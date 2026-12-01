@@ -1,0 +1,98 @@
+:root {
+  color-scheme: dark;
+  font-family: "DM Sans", "Microsoft YaHei", system-ui, sans-serif;
+  color: #edf5f2;
+  background: #16212c;
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+button, a { font: inherit; }
+button { cursor: pointer; }
+[hidden] { display: none !important; }
+button:focus-visible, a:focus-visible, canvas:focus-visible { outline: 3px solid #ffcc68; outline-offset: -3px; }
+#player {
+  display: flex;
+  flex-direction: column;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+  height: 100vh;
+  height: 100dvh;
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+  background: #16212c;
+}
+#player:fullscreen, #player.expanded { width: 100%; height: 100%; }
+#player.expanded { position: fixed; inset: 0; z-index: 99; }
+.toolbar { display: flex; align-items: center; gap: 8px; padding: 4px clamp(8px, 3vw, 36px); background: #192632; }
+.toolbar a, .toolbar button {
+  padding: 8px;
+  color: #edf5f2;
+  font-weight: 600;
+  text-decoration: none;
+  border: 0;
+  background: transparent;
+}
+#save-status { margin-left: auto; font-size: .82rem; font-weight: 450; color: #b8cac7; }
+#screen { flex: 1 1 0; position: relative; min-height: 0; overflow: hidden; background: #142129; }
+#game, #launch { display: block; position: absolute; inset: 0; width: 100%; height: 100%; }
+#game, #touch-controls, #launch {
+  -webkit-user-select: none; user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+}
+#game, #touch-controls { touch-action: none; }
+#game { border: 0; }
+#launch {
+  display: grid; place-items: center; padding: 14px;
+  overflow-y: auto; text-align: center;
+  background: radial-gradient(ellipse at 50% 43%, #294351, #172630 70%);
+}
+.intro { display: grid; justify-items: center; gap: clamp(8px, 1.7vh, 20px); }
+.box-art {
+  display: grid; place-items: center; width: clamp(52px, 14vmin, 120px); aspect-ratio: 1;
+  background: #578692; border: clamp(5px, 1vmin, 10px) solid #355460;
+  box-shadow: 6px 6px 0 #101e29;
+}
+.box-art i { display: grid; place-items: center; width: 64%; aspect-ratio: 1; background: #8fbd9f; border: 4px solid #49756b; }
+.box-art i i { position: relative; border: none; background: #efb963; }
+.box-art b::before, .box-art b::after { content: ""; position: absolute; top: 35%; width: 12%; height: 24%; background: #563f39; }
+.box-art b::before { left: 24%; }
+.box-art b::after { right: 24%; }
+h1 { margin: 0; font-size: clamp(1.9rem, 7.5vmin, 5.5rem); line-height: 1; letter-spacing: -.055em; }
+h1 span { color: #acd4be; }
+#message { max-width: 36em; margin: 0; color: #c9d6d6; line-height: 1.55; overflow-wrap: anywhere; }
+#progress { accent-color: #a5cfac; width: min(260px, 82vw); height: 8px; }
+#start {
+  border: 1px solid #edc57b; border-radius: 8px; padding: .65em 2.4em;
+  background: #f1c273; color: #232b28; font-weight: 750;
+}
+#touch-controls { display: none; }
+@media (any-pointer: coarse), (max-width: 660px) {
+  #touch-controls { display: flex; align-items: center; justify-content: space-around; gap: 8px; padding: 5px 8px; }
+  #touch-controls button {
+    min-width: 36px; min-height: 40px; border: 1px solid #53717d; border-radius: 7px;
+    background: #2c414e; color: #f1f5ed; font-weight: 650; touch-action: none;
+  }
+  #touch-controls button.held { background: #9cc5ae; border-color: #c8ead6; color: #20332d; }
+  .direction-pad, .actions { display: grid; gap: 4px; }
+  .direction-pad { grid-template-columns: repeat(3, clamp(36px, 12vw, 54px)); }
+  .direction-pad [data-code="ArrowUp"] { grid-column: 2; }
+  .direction-pad [data-code="ArrowLeft"] { grid-column: 1; }
+  .actions { grid-template-columns: repeat(3, minmax(36px, 54px)); }
+  .actions [data-code="Enter"] { grid-column: span 2; background: #385b55; }
+}
+@media (orientation: landscape) and (max-height: 560px) {
+  .toolbar { padding-block: 0; }
+  .toolbar a, .toolbar button { padding-block: 4px; }
+  #touch-controls:not([hidden]) { padding-block: 3px; justify-content: space-between; }
+  .direction-pad, .actions { display: flex; align-items: center; gap: 5px; }
+  .direction-pad [data-code="ArrowLeft"] { order: -1; }
+  #touch-controls button { min-width: 44px; min-height: 36px; }
+}
+dialog {
+  max-width: min(88vw, 27rem); color: #eaf3ee; background: #213743;
+  border: 1px solid #67828a; border-radius: 12px; padding: 1.4rem;
+}
+dialog::backdrop { background: #0a121bba; }
+dialog h2 { margin-top: 0; }
+dialog button { margin: 3px; padding: 8px 12px; }

@@ -1,0 +1,174 @@
+{
+  "Music/Area_00_Intro": {
+    "loopEnd": 84.002667,
+    "loopStart": 20.002667
+  },
+  "Music/Area_00_Intro-hub": {
+    "loopEnd": 84.002667,
+    "loopStart": 20.002667
+  },
+  "Music/Area_00_Intro-title": {
+    "loopEnd": 98.008,
+    "loopStart": 0.008333
+  },
+  "Music/Area_01_Enter": {
+    "loopEnd": 112.802667,
+    "loopStart": 0.002667
+  },
+  "Music/Area_01_Enter-hub": {
+    "loopEnd": 112.802667,
+    "loopStart": 0.002667
+  },
+  "Music/Area_02_Empty": {
+    "loopEnd": 105.4,
+    "loopStart": 0.399333
+  },
+  "Music/Area_02_Empty-hub": {
+    "loopEnd": 105.4,
+    "loopStart": 0.399333
+  },
+  "Music/Area_03_Eat": {
+    "loopEnd": 117.602667,
+    "loopStart": 0.002667
+  },
+  "Music/Area_03_Eat-hub": {
+    "loopEnd": 117.602667,
+    "loopStart": 0.002667
+  },
+  "Music/Area_04_Reference": {
+    "loopEnd": 170.669333,
+    "loopStart": 0.002667
+  },
+  "Music/Area_04_Reference-hub": {
+    "loopEnd": 170.669333,
+    "loopStart": 0.002667
+  },
+  "Music/Area_05_Center": {
+    "loopEnd": 192.002667,
+    "loopStart": 0.002667
+  },
+  "Music/Area_05_Center-hub": {
+    "loopEnd": 192.002667,
+    "loopStart": 0.002667
+  },
+  "Music/Area_06_Clone": {
+    "loopEnd": 133.570667,
+    "loopStart": 0.005667
+  },
+  "Music/Area_06_Clone-hub": {
+    "loopEnd": 133.570667,
+    "loopStart": 0.005667
+  },
+  "Music/Area_07_Transfer": {
+    "loopEnd": 105.005333,
+    "loopStart": 0.004667
+  },
+  "Music/Area_07_Transfer-hub": {
+    "loopEnd": 105.005333,
+    "loopStart": 0.004667
+  },
+  "Music/Area_08_Open": {
+    "loopEnd": 178.616,
+    "loopStart": 0.011333
+  },
+  "Music/Area_08_Open-hub": {
+    "loopEnd": 178.616,
+    "loopStart": 0.011333
+  },
+  "Music/Area_09_Flip": {
+    "loopEnd": 141.186667,
+    "loopStart": 0.010333
+  },
+  "Music/Area_09_Flip-hub": {
+    "loopEnd": 141.186667,
+    "loopStart": 0.010333
+  },
+  "Music/Area_10_Cycle": {
+    "loopEnd": 133.965333,
+    "loopStart": 0.011333
+  },
+  "Music/Area_10_Cycle-hub": {
+    "loopEnd": 133.965333,
+    "loopStart": 0.011333
+  },
+  "Music/Area_11_Swap": {
+    "loopEnd": 121.272,
+    "loopStart": 0.008333
+  },
+  "Music/Area_11_Swap-hub": {
+    "loopEnd": 121.272,
+    "loopStart": 0.008333
+  },
+  "Music/Area_12_Player": {
+    "loopEnd": 120.002667,
+    "loopStart": 0.002667
+  },
+  "Music/Area_12_Player-hub": {
+    "loopEnd": 120.002667,
+    "loopStart": 0.002667
+  },
+  "Music/Area_13_Possess": {
+    "loopEnd": 180.002667,
+    "loopStart": 0.002667
+  },
+  "Music/Area_13_Possess-hub": {
+    "loopEnd": 180.002667,
+    "loopStart": 0.002667
+  },
+  "Music/Area_14_Wall": {
+    "loopEnd": 128.002667,
+    "loopStart": 0.002667
+  },
+  "Music/Area_14_Wall-hub": {
+    "loopEnd": 128.002667,
+    "loopStart": 0.002667
+  },
+  "Music/Area_15_InfiniteExit": {
+    "loopEnd": 180.002667,
+    "loopStart": 0.002667
+  },
+  "Music/Area_15_InfiniteExit-hub": {
+    "loopEnd": 180.002667,
+    "loopStart": 0.002667
+  },
+  "Music/Area_16_InfiniteEnter": {
+    "loopEnd": 144.002667,
+    "loopStart": 0.002667
+  },
+  "Music/Area_16_InfiniteEnter-hub": {
+    "loopEnd": 144.002667,
+    "loopStart": 0.002667
+  },
+  "Music/Area_17_MultiInfinite": {
+    "loopEnd": 180.002667,
+    "loopStart": 0.002667
+  },
+  "Music/Area_17_MultiInfinite-hub": {
+    "loopEnd": 180.002667,
+    "loopStart": 0.002667
+  },
+  "Music/Area_18_Reception": {
+    "loopEnd": 123.010667,
+    "loopStart": 3.010667
+  },
+  "Music/Area_18_Reception-hub": {
+    "loopEnd": 123.010667,
+    "loopStart": 3.010667
+  },
+  "Music/Area_19_Appendix": {
+    "loopEnd": 115.202667,
+    "loopStart": 0.002667
+  },
+  "Music/Area_19_Appendix-hub": {
+    "loopEnd": 115.202667,
+    "loopStart": 0.002667
+  },
+  "Music/Credits": {
+    "loopEnd": 79.810667,
+    "loopStart": 4.21
+  },
+  "Music/Pause": {
+    "loopEnd": 46.008,
+    "loopStart": 0.008333
+  }
+}

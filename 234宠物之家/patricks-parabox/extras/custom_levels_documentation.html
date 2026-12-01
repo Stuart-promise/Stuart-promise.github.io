@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+    <title>Patrick's Parabox custom levels documentation</title>
+    <link rel="icon" href="images/favicon.ico">
+    <meta name="description" content="Patrick's Parabox is a mind-bending recursive puzzle game about boxes within boxes within boxes within boxes."/>
+    <meta name="viewport" content="width=device-width, initial-scale=1"> 
+    <link href="https://fonts.googleapis.com/css?family=Open+Sans&display=swap" rel="stylesheet"> 
+    <style type="text/css">
+* { margin:0; padding:0; font-family:'Open Sans', sans-serif; }
+body { background-color:black; color:white; text-align:left; }
+#root { width:auto; margin:auto; padding-left:1em; padding-right:1em; max-width:45em; }
+.header { text-align:center; }
+#logo { max-width:24em; width:80%; margin-top:1.5em; }
+a { color:#F389C8; }
+p { margin-bottom:1em; }
+h1 { margin-top:1.5em; margin-bottom:0.5em; margin-left:-1em; }
+h2 { margin-top:1em; margin-bottom: 0.5em; margin-left:-1em; }
+li { margin-left:1em; }
+li li { margin-left:2em; }
+code { font-family: Consolas, monospace; display:block; white-space:pre-wrap; background-color: #333; margin-bottom:1em; }
+    </style>
+  </head>
+  <body>
+    <div id="root">
+
+      <div class="header">
+        <img id="logo" src="images/patricks_parabox_logo.png" alt="Patrick's Parabox logo"/>
+        <h1>Custom levels documentation</h1>
+      </div>
+
+      <h1>Overview</h1>
+      <p>I have included a few level editing features and tools in Parabox, as a cost-effective (in terms of development effort) alternative to making a fully-featured in-game level editor. I hope these tools are useful! And I'm looking forward to seeing the levels people make! :)</p>
+      <ul>
+        <li><a href="#sharing">Finding and sharing levels</a></li>
+        <li><a href="#load">Loading levels</a></li>
+        <li><a href="#unity-project">Unity project (making levels)</a></li>
+        <li><a href="#file-format">File format</a></li>
+      </ul>
+
+
+
+      <h1 id="sharing">Finding and sharing levels</h1>
+      <p>These places may be nice to share and find custom level files:</p>
+      <p>Parabox itch.io forum: <a href="https://patricktraynor.itch.io/patricks-parabox/community">https://patricktraynor.itch.io/patricks-parabox/community</a></p>
+      <p>Parabox Steam forum: <a href="https://steamcommunity.com/app/1260520/discussions">https://steamcommunity.com/app/1260520/discussions</a></p>
+      <a href="#root">Back to top</a>
+
+
+
+      <h1>Loading levels</h1>
+      <ol>
+        <li><p>Open the game's save file folder.
+        <br/>
+        <br/>
+        On Windows, it will be something like: <code>C:\Users\&lt;userprofile&gt;\AppData\LocalLow\Patrick Traynor\Patrick's Parabox</code>
+        On Mac, it will be something like: <code>~/Library/Application Support/com.PatrickTraynor.PatricksParabox
+OR
+~/Library/Application Support/Patrick Traynor/Patrick's Parabox</code>
+        On Linux, it will be something like: <code>~/.config/unity3d/Patrick Traynor/Patrick's Parabox</code>
+        Note: This folder is Unity's Application.persistentDataPath.
+        For more information, see <a href="https://docs.unity3d.com/ScriptReference/Application-persistentDataPath.html">this</a>
+        and <a href="https://stackoverflow.com/a/44421935">this</a>.</p></li>
+        <br/>
+        <li><p>Place your level .txt files into the custom_levels folder there. You are allowed to make additional folders inside custom_levels to organize your levels.</p></li>
+        <li><p>In the game's menu, go to Extras -> Custom Levels, and you should see the levels there!</p></li>
+      </ol>
+      <a href="#root">Back to top</a>
+
+
+
+      <h1 id="unity-project">Unity project (making levels)</h1>
+      <p>A Unity project is included in the game's files, which lets you create custom levels. It is kind of inconvenient to have to install Unity to make levels, but it was cost-effective for me to include this stripped-down version of the game's Unity project, instead of creating a whole user-friendly level editor.</p>
+      <img src="images/unity_project.png">
+      <h2>How to get set up</h2>
+      <ol>
+        <li><p>Install Unity 2020.3.18f1 or later.
+        <br/><br/>Note you may want to install the Unity Hub program if you have or will have multiple Unity versions on your computer. Also note the editor project may not work with higher Unity versions.</p></li>
+        <li><p>Open the game's executable folder to find parabox_editor_project.zip.
+        <br/>
+        <br/>
+        If you bought the game from itch.io, you should hopefully know where you put the folder.
+        <br/>
+        <br/>
+        If you bought the game from Steam, you can right-click on the game in your Steam library, then Properties -> Local Files -> Browse Local Files.
+            <a href="https://savelocation.net/steam-game-folder">These instructions</a> may also help you.</p></li>
+        <li><p>Unzip parabox_editor_project.zip to someplace safe, probably
+        outside of the game's executable folder.</p></li>
+        <li><p>Open the project in Unity.</p></li>
+        <li><p>Duplicate one of the existing scenes.</p></li>
+        <li><p>Edit the scene. Useful shortcuts are documented below.</p></li>
+        <li><p>Press Ctrl-S to save, which will save the .unity scene file, and also export a .txt file into the exported_levels folder.</p></li>
+        <li><p>For convenience, you can use the "Square -> Set export dir" toolbar option to make .txt files be saved directly to your game's custom_levels folder.<p></li>
+        <li><p>In the actual game, load up the level to test it out!</p></li>
+        <li><p>For convenience, you can press F5 in game to do a quick reload of the last loaded custom level path.<p></li>
+      </ol>
+
+      <h2>"Square" toolbar menu</h2>
+      <ul>
+      <li><p>Set export dir
+      <br/>
+      Set the folder where level .txt files will be saved when you press Ctrl-S.</p></li>
+      <li><p>Import txt
+      <br/>
+      Import a level txt file into the current scene. (erases all existing objects)</p></li>
+      <li><p>Instantiate NxN walled block
+      <br/>
+      Instantiate a block with a layer of walls along the edge.
+      Useful so you don't have to manually construct that shape.</p></li>
+      </ul>
+
+      <h2>Hotkeys</h2>
+      <ul>
+      <li><p>Alt-I, Alt-D: Increment/decrement size and anchor
+      <br/>
+      With a block selected, adjusts the level size.</p></li>
+      <li><p>Alt-V, Alt-H, Alt-M: Mirror vertical/horizontal/across diagonal
+      <br/>
+      With a block selected, mirrors the contents.</p></li>
+      <li><p>Alt-N: Enter
+      <br/>
+      Move the selected object(s) inside of a block at that same
+      (x,y) coordinate. If you have multiple objects selected, position the
+      top-left-most object on top of the block to enter.
+      Useful so you don't have to manually drag in the Hierarchy.</p></li>
+      <li><p>Alt-X: Exit
+      <br/>
+      Move the selected object(s) one layer outwards.</p></li>
+      <li><p>Alt-T: Focus on parent
+      <br/>
+      Selects the block one layer outwards from the
+      current selection.
+      Useful to select blocks which have every space full.</p></li>
+      <li><p>Shift-W,A,S,D: Move up/right/left/down
+      <br/>
+      Move the selected object(s) around.
+      Often quicker than dragging with the mouse.</p></li>
+      <li><p>Alt-E: Instantiate prefab to root
+      <br/>
+      Instantiate a prefab you have selected in the Prefabs folder.</p></li>
+      <li><p>Alt-1: Assign ref
+      <br/>
+      With a block and a refblock selected (using ctrl-click), links them.
+      Useful so you don't have to manually drag it in the Inspector.</p></li>
+      <li><p>Alt-2: Assign inf enter ref
+      <br/>
+      Same as above, but with inf enter level.
+      Inf enter links can only happen with a refblock, which can make
+      simple level setups annoying. You can see the sample inf enter level
+      for how it's done.</p></li>
+      <li><p>Alt-A: Snap all
+      <br/>
+      Fix block positions, SpriteRenderer colors and depths.
+      This really should not be needed, but it's there in case
+      things get messed up.</p></li>
+      </ul>
+
+      <h2>Color palette</h2>
+      <p>If you set the level's color palette to something other than -1, the game will convert blocks with certain special colors to use one of the game's built-in color palettes. Here are the special colors:</p>
+      <ul>
+        <li><p>0 saturation - color A, usually gray, for root blocks</p></li>
+        <li><p>0.6 hue - color B, usually blue, for blocks</p></li>
+        <li><p>0.4 hue - color C, usually green, for blocks</p></li>
+        <li><p>0.1 hue - color D, usually orange, for solid blocks</p></li>
+        <li><p>0.9 hue - color E, usually pink, for player</p></li>
+        <li><p>0.55 hue - color F, usually teal, for levels that need an additional block color</p></li>
+      </ul>
+
+      <h2>Tips</h2>
+      <ul>
+      <li><p>Use the Rect tool, selectable in the top-left.</p></li>
+      <li><p>Ctrl-D duplicates the current selection of objects or scenes.</p></li>
+      <li><p>In the Gizmos dropdown of the Scene panel, uncheck "Show Grid"
+      for a cleaner view.</p></li>
+      <li><p>Blocks with walls all along their border, and empty in the center,
+      will get converted to plain solid 1x1 blocks with a wall in them.
+      This is a convenience for making plain solid blocks.</p></li>
+      <li><p>The "Fill with walls" property is another way to make plain solid blocks.</p></li>
+      <li><p>The "Float in space" property makes the block have a null OuterLevel,
+      so it floats in the void. In the editor, this block still needs to exist
+      somewhere within the tree of GameObjects though. This field is
+      a hack so that levels can still be just 1 tree of GameObjects in
+      the editor.</p></li>
+      <li><p>Making Infinite Enter blocks is kind of a hassle. See the example level. The Inf Enter property can only be set on RefBlocks, for format simplicity. So you have to create a Block, set floatinspace=true, then make a refblock, with exitblock=true, and put that one in the level where you want it.</p></li>
+      <li><p>If your level does not load properly, check out the game's log file,
+      to see if there are any warnings or errors logged.
+      <br/>
+      <br/>
+      On Windows, it will be something like:
+      <code>C:\Users\&lt;userprofile&gt;\AppData\LocalLow\Patrick Traynor\Patrick's Parabox\output_log.txt</code>
+      On Mac, it will be something like:
+      <code>~/Library/Logs/Patrick Traynor/PatricksParabox/Player.log</code>
+      On Linux, it will be something like:
+      <code>~/.config/unity3d/Patrick Traynor/Patrick's Parabox/Player.log</code>
+      For more information, see <a href="https://docs.unity3d.com/Manual/LogFiles.html">here</a>.
+      </p></li>
+      </ul>
+
+      <a href="#root">Back to top</a>
+
+
+
+      <h1 id="file-format">File format</h1>
+      <p>Level files have a simple text-based format. You don't need to read this unless you want to make your own level editor tool, or are just curious! Here is an example level:</p>
+      <code>version 4
+#
+Block -1 -1 0 9 9 0.6 0.8 1 1 0 0 0 0 0 0 0
+	Ref 3 3 0 1 0 0 0 0 -1 0 0 0 0 0 0
+	Ref 3 5 0 0 0 0 0 0 -1 0 0 0 0 0 0
+	Wall 3 7 0 0 0
+	Wall 4 1 0 0 0
+	Wall 4 7 0 0 0
+	Wall 5 7 0 0 0
+	Block 5 3 1 3 3 0.4 0.8 1 1 0 0 0 0 0 0 0
+		Ref 1 1 1 1 0 0 0 0 -1 0 0 0 0 0 0
+		Floor 1 0 PlayerButton
+		Floor 2 0 Button
+	Block 5 5 2 5 5 0.9 1 0.7 1 1 1 1 0 0 0 0</code>
+<img src="images/file_format_example_level.png">
+      <h2>Header</h2>
+      <p>The header is all lines before "#". "version" is the only required item. Here are all available items, and comments in parentheses:</p>
+      <ul>
+        <li><code>version 4 (only required item)</code></li>
+        <li><code>attempt_order push,enter,eat,possess (used in Priority area in-game with value "enter,eat,push,possess".)</code></li>
+        <li><code>shed (enables Shed area behavior)</code></li>
+        <li><code>inner_push (enables Inner Push area behavior)</code></li>
+        <li><code>draw_style tui (Text graphics)</code></li>
+        <li><code>draw_style grid (Like tui, but with blocks instead of text)</code></li>
+        <li><code>draw_style oldstyle (Gallery area development graphics)</code></li>
+        <li><code>custom_level_music -1 (-1 means no music)</code></li>
+        <li><code>custom_level_palette -1 (-1 means no palette is applied)</code></li>
+      </ul>
+      <h2>Objects</h2>
+      <p>After the # line, objects are listed. Tab indentation indicates block children.</p>
+      <ul>
+        <li><code>Block x y id width height hue sat val zoomfactor fillwithwalls player possessable playerorder fliph floatinspace specialeffect</code>
+        A block, which has children objects.<br/><br/>
+        <ul>
+          <li>x - x position</li>
+          <li>y - y position</li>
+          <li>id - block ID number</li>
+          <li>hue, sat, val - color</li>
+          <li>zoomfactor - camera zoom when in this block, 1 is normal</li>
+          <li>fillwithwalls - if 1, this block gets turned into a 1x1 with a wall inside it</li>
+          <li>player - if 1, this block is a player</li>
+          <li>possessable - if 1, this block is possessable</li>
+          <li>playerorder - if player is set, this number is the order in which this player moves, if there are multiple players</li>
+          <li>fliph - if 1, this block is flipped</li>
+          <li>floatinspace - if 1, this block will not actually be at this x,y position. instead, it will have no parent, and will "float in space". this property exists as a hack so that you can make levels with these kinds of blocks, while keeping the level structure in the editor just 1 tree, instead of 2 or more trees.</li>
+          <li>specialeffect - magic number used to flag blocks in various situations.</li>
+        </ul><br/>
+        </li>
+        <li><code>Ref x y id exitblock infexit infexitnum infenter infenternum infenterid player posssessable playerorder fliph floatinspace specialeffect</code>
+        A reference to a Block that is defined elsewhere in the file.<br/></br/>
+        <ul>
+          <li>id - block this is a reference to</li>
+          <li>exitblock - if 1, this is the exit block for this level</li>
+          <li>infexit - if 1, this is an infexit block for this level</li>
+          <li>infexitnum - degree of infexit, if that is set</li>
+          <li>infenter - if 1, this is an infenter block for some level</li>
+          <li>infenternum - degree of infenter, if that is set</li>
+          <li>infenterid - which level is infenter, if that is set</li>
+        </ul><br/>
+        </li>
+        <li><code>Wall x y player possessable playerorder</code>Wall.<br/><br/></li>
+        <li><code>Floor x y type</code>Floor. Types are: Button, PlayerButton<br/></li>
+      </ul>
+      <h2>Unity project code</h2>
+      <p>You may find it helpful to look at the Unity project's C# code for saving and loading levels, to see how various properties work.</p>
+      <a href="#root">Back to top</a>
+      <br/>
+      <br/>
+      <br/>
+      <br/>
+
+      <a href="https://www.patricksparabox.com">Patrick's Parabox homepage</a>
+      <br/>
+      <br/>
+
+    </div>
+  </body>
+</html>

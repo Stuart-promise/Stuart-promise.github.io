@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#16212c">
+  <title>Patrick’s Parabox · 游戏大厅</title>
+  <link rel="stylesheet" href="./shell.css">
+  <link rel="stylesheet" href="./file-tools.css">
+  <script defer src="../account.js"></script>
+  <script type="module" src="./shell.mjs"></script>
+  <script type="module" src="./file-tools.mjs"></script>
+  <script type="module" src="./achievements.mjs"></script>
+</head>
+<body>
+  <main id="player">
+    <nav class="toolbar" aria-label="游戏工具">
+      <a id="back" href="../games.html">‹ 游戏大厅</a>
+      <a href="../account.html" id="save-status" aria-live="polite">网站账号</a>
+      <button id="show-achievements" type="button" hidden>成就</button>
+      <button id="show-files" type="button" hidden>游戏文件</button>
+      <button id="fullscreen" type="button" aria-pressed="false">全屏</button>
+    </nav>
+    <dialog id="achievements-panel" aria-labelledby="achievements-heading">
+      <h2 id="achievements-heading">已获成就</h2>
+      <p id="achievement-count" role="status"></p>
+      <dl id="achievement-list" lang="en"></dl>
+      <button type="button" id="close-achievements">返回游戏</button>
+    </dialog>
+    <dialog id="file-tools" aria-labelledby="files-heading">
+      <h2 id="files-heading">自定义关卡</h2>
+      <p>导入原版 .txt 后，在游戏的「附加内容 → 自定义关卡」中打开。关卡文件保存在当前浏览器。</p>
+      <div class="file-actions">
+        <button type="button" id="pick-levels">导入文件</button>
+        <button type="button" id="pick-folder" hidden>导入文件夹</button>
+        <input type="file" id="level-input" accept=".txt" multiple hidden>
+        <input type="file" id="folder-input" webkitdirectory multiple hidden>
+      </div>
+      <label for="level-list">本机关卡</label>
+      <select id="level-list"></select>
+      <button type="button" id="export-level" disabled>导出选中关卡</button>
+      <p id="file-status" role="status"></p>
+      <div class="file-actions tools-docs">
+        <a href="./extras/custom_levels_documentation.html" target="_blank" rel="noopener">原版关卡制作说明</a>
+        <a href="./extras/parabox_editor_project.zip" download>下载原版 Unity 编辑器工程</a>
+      </div>
+      <div class="file-actions">
+        <button type="button" id="capture-frame" disabled>截取游戏画面</button>
+        <a id="screenshot-link" hidden>下载截图</a>
+        <button type="button" id="close-files">返回游戏</button>
+      </div>
+    </dialog>
+    <div id="screen">
+      <canvas id="game" tabindex="0" aria-label="Patrick’s Parabox 游戏画面"></canvas>
+      <section id="launch" aria-labelledby="title">
+        <div class="intro">
+          <div class="box-art" aria-hidden="true"><i><i><b></b></i></i></div>
+          <h1 id="title">Patrick’s <span>Parabox</span></h1>
+          <p id="message" role="status">推动箱子，走进箱子里的世界。</p>
+          <progress id="progress" max="1" aria-label="游戏载入进度" hidden></progress>
+          <button id="start" type="button">开始游戏</button>
+        </div>
+      </section>
+    </div>
+    <section id="touch-controls" aria-label="触屏游戏手柄" hidden>
+      <div class="direction-pad" role="group" aria-label="移动">
+        <button type="button" data-code="ArrowUp" aria-label="向上">▲</button>
+        <button type="button" data-code="ArrowLeft" aria-label="向左">◀</button>
+        <button type="button" data-code="ArrowDown" aria-label="向下">▼</button>
+        <button type="button" data-code="ArrowRight" aria-label="向右">▶</button>
+      </div>
+      <div class="actions" role="group" aria-label="游戏操作">
+        <button type="button" data-code="Backspace">撤销</button>
+        <button type="button" data-code="KeyX">重做</button>
+        <button type="button" data-code="KeyR">重试</button>
+        <button type="button" data-code="Escape">菜单</button>
+        <button type="button" data-code="Enter">确定</button>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
