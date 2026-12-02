@@ -57,7 +57,7 @@ export const shellFiles = [
  ],
  [
   "index.html",
-  "c2cd709660be929c8d717afe"
+  "63e99c88bd56ad06c3dc0e2e"
  ],
  [
   "logo.webp",
@@ -69,7 +69,7 @@ export const shellFiles = [
  ],
  [
   "player.mjs",
-  "7144092c3a6c7d711902f67b"
+  "8e1c9666be779905b3123ddf"
  ],
  [
   "survivor.webp",

@@ -56,6 +56,7 @@ start.addEventListener('click',async()=>{
     await startBrotato({canvas,cloud,onProgress:progress,onError:fail});
   })().catch(fail);
 });
+start.disabled=false;
 sync.addEventListener('click',async()=>{
   if(!cloud||syncing)return;
   syncing=true;sync.disabled=true;
