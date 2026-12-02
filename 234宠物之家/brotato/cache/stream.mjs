@@ -2,6 +2,7 @@ import {loadCatalog,cachedHashes,canStoreChunks,chunk,assemble} from './parts.mj
 const scope=new URL('../',import.meta.url);
 let registration,game,booting,catalog,backgroundTask,notify,trackLookup,activeRequests=0,backgroundComplete=false;
 const staged=new Map();
+let availableParts=new Set();
 const canDownload=()=>!document.hidden && navigator.onLine && !navigator.connection?.saveData;
 function clock(catalog,ids,phase,known,callback) {
   const unique=[...new Set(ids)], counted=new Set();
@@ -37,8 +38,17 @@ export async function prepareBrotato(progress) {
   if(!booting)booting=(async()=>{
     await registerBrotatoOffline();
     catalog=await loadCatalog();
-    const mark=clock(catalog,catalog.opening.parts,'opening',await cachedHashes(),progress);
-    return assemble(catalog,catalog.opening,{compressed:true,onPart:mark});
+    const known=await cachedHashes();
+    availableParts=known;
+    const missing=record=>record.parts.reduce((total,id)=>{
+      const [hash,size]=catalog.parts[id];
+      return total+(known.has(hash)?0:size);
+    },0);
+    // After an update, finish whichever playable pack needs fewer network bytes.
+    const legacy=catalog.legacyOpening;
+    const opening=legacy && missing(legacy)<missing(catalog.opening)?legacy:catalog.opening;
+    const mark=clock(catalog,opening.parts,'opening',known,progress);
+    return assemble(catalog,opening,{compressed:true,onPart:mark});
   })().finally(()=>{booting=null;});
   return booting;
 }
@@ -55,6 +65,7 @@ window.BrotatoAssets = {
     if(!game || !catalog)return '';
     const track=musicInfo(name);
     if(!track)return '';
+    if(!navigator.onLine && track.parts.some(id=>!availableParts.has(catalog.parts[id][0])))return '';
     const old=staged.get(track.hash);
     if(old) {
       if(old.bytes) {
@@ -66,7 +77,7 @@ window.BrotatoAssets = {
     }
     const state={path:''};staged.set(track.hash,state);
     activeRequests++;
-    assemble(catalog,track,{concurrency:2,onPart:id=>notify?.(id)}).then(bytes=>{
+    assemble(catalog,track,{concurrency:2,onPart:id=>{availableParts.add(catalog.parts[id][0]);notify?.(id);}}).then(bytes=>{
       if(staged.get(track.hash)!==state)return;
       state.bytes=bytes;
       // If the user switched scenes while loading, do not pin a discarded song in linear memory.
@@ -94,7 +105,7 @@ function background() {
       if(!canDownload())return;
       while(activeRequests>0 && canDownload())await new Promise(resolve=>setTimeout(resolve,200));
       if(!canDownload() || !await canStoreChunks())return;
-      await chunk(catalog,id,true);notify(id);
+      await chunk(catalog,id,true);availableParts.add(catalog.parts[id][0]);notify(id);
     }
     backgroundComplete=true;
   })().catch(()=>{}).finally(()=>{backgroundTask=null;});

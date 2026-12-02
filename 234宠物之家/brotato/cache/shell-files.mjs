@@ -29,7 +29,7 @@ export const shellFiles = [
  ],
  [
   "cache/assets.json",
-  "37a2c3aa56d3c2d00a321aae"
+  "4ca3e6a8c763f5e672a9deaa"
  ],
  [
   "cache/parts.mjs",
@@ -37,7 +37,7 @@ export const shellFiles = [
  ],
  [
   "cache/stream.mjs",
-  "77546684faf594882ff7704f"
+  "de6fe23e276a188a1bb1834b"
  ],
  [
   "cloud.mjs",
