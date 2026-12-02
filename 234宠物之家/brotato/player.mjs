@@ -3,7 +3,7 @@ import {bindControls} from './controls.mjs';
 const $=id=>document.getElementById(id);
 const player=$('player'),canvas=$('game'),screenBox=$('screen'),launcher=$('launcher');
 const start=$('start'),meter=$('progress'),message=$('message'),sync=$('sync'),full=$('fullscreen');
-let cloud, pending, battle=false, ready=false, failed=false, syncing=false;
+let cloud, pending, inWave=false, battle=false, ready=false, failed=false, syncing=false;
 const clearControls=bindControls(canvas,()=>battle);
 const mb=n=>(n/1000000).toFixed(1)+' MB';
 function phase(value){player.dataset.phase=value;}
@@ -22,10 +22,19 @@ function fail(error){
   start.hidden=false;start.disabled=false;start.textContent='重新载入';
   message.textContent='暂时无法打开游戏。'+(error?.message||String(error||'请稍后重试。'));
 }
+function showBattleControls(active){
+  clearControls();
+  battle=active;
+  player.toggleAttribute('data-battle',active);
+  $('cancel').textContent=active?'暂停':'返回';
+}
 window.BrotatoView={
   sceneChanged(path){
-    clearControls();battle=String(path).split('?')[0]==='res://main.tscn';
-    $('cancel').textContent=battle?'暂停':'返回';
+    inWave=String(path).split('?')[0]==='res://main.tscn';
+    showBattleControls(inWave);
+  },
+  waveMenuChanged(open){
+    showBattleControls(inWave && !open);
   },
   ready(){
     if(ready||failed)return;

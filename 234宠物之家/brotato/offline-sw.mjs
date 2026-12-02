@@ -18,7 +18,11 @@ function staticFile(path, request) {
   })().finally(()=>ongoing.delete(path)));
   return ongoing.get(path).then(r=>r.clone());
 }
-self.addEventListener('install', event => event.waitUntil(self.skipWaiting()));
+self.addEventListener('install', event => event.waitUntil((async()=>{
+  // Keep a returning player's current offline shell until its replacement is usable.
+  if(self.registration.active)await warm();
+  await self.skipWaiting();
+})()));
 self.addEventListener('activate', event => event.waitUntil((async()=>{
   await self.clients.claim();
   const target=await cache;
@@ -33,13 +37,19 @@ function warm() {
     const existing=new Set((await target.keys()).map(r=>r.url));
     const paths=[...files.keys()].filter(p=>!existing.has(key(p)) && (p!==runtime || !globalThis.DecompressionStream));
     let next=0;
-    async function fill(){while(next<paths.length){await staticFile(paths[next++]);}}
+    async function fill(){
+      while(next<paths.length){
+        const path=paths[next++];
+        const response=await staticFile(path);
+        if(!response.ok || !await target.match(key(path)))throw new Error('Incomplete offline shell: '+path);
+      }
+    }
     await Promise.all([fill(),fill(),fill()]);
-  })().catch(()=>{}).finally(()=>{warmed=null;});
+  })().finally(()=>{warmed=null;});
   return warmed;
 }
 self.addEventListener('message', e=>{
-  if(e.data==='warm-brotato-shell' && e.source?.url.startsWith(scope.href))e.waitUntil(warm());
+  if(e.data==='warm-brotato-shell' && e.source?.url.startsWith(scope.href))e.waitUntil(warm().catch(()=>{}));
 });
 self.addEventListener('fetch',event=>{
   const req=event.request,url=new URL(req.url);

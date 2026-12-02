@@ -16,6 +16,14 @@ export const shellFiles = [
   "9db3ac6d795df49dab2488ec"
  ],
  [
+  "../game-touch.css",
+  "70a98791c977d8feb62017bb"
+ ],
+ [
+  "../game-touch.js",
+  "6e49c84c546c8cfe4d67dfa2"
+ ],
+ [
   "backdrop.webp",
   "3c7c9a4708826f39ec523d83"
  ],
@@ -49,7 +57,11 @@ export const shellFiles = [
  ],
  [
   "engine/launch.mjs",
-  "4c995034e03ac868709fabe5"
+  "7c82a028cf0d4c61ce971b7c"
+ ],
+ [
+  "engine/touch_view.gd",
+  "d382b3f54f09246926e2091f"
  ],
  [
   "icon.webp",
@@ -65,11 +77,11 @@ export const shellFiles = [
  ],
  [
   "player.css",
-  "f17075f4b13340336c234a8d"
+  "bd8fd385463973a36bb699d9"
  ],
  [
   "player.mjs",
-  "8e1c9666be779905b3123ddf"
+  "2da72f63b2e284e10a1de22c"
  ],
  [
   "survivor.webp",

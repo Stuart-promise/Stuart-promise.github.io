@@ -33,12 +33,23 @@ footer{background:#1c1a23;color:#d3cbbf;font-size:12px;min-height:29px;justify-c
   .thumb{position:absolute;width:42%;height:42%;left:29%;top:29%;border-radius:50%;background:#85798d;border:2px solid #aa9cb2;pointer-events:none;transform:translate(var(--x,0px),var(--y,0px))}
   #stick.held .thumb,.action-bank button.held{filter:brightness(1.2)}
 }
+@media (orientation:landscape) and (any-pointer:coarse){
+ #player[data-phase=playing]:not([data-battle]) .play-area{grid-template-columns:clamp(88px,13vw,126px) minmax(0,1fr) clamp(60px,9vw,90px);gap:3px}
+ #player[data-phase=playing]:not([data-battle]) #screen{grid-column:2;grid-row:1}
+ #player:not([data-battle]) .move-bank{grid-column:1;grid-row:1;width:100%}
+ #player:not([data-battle]) .action-bank{grid-column:3;grid-row:1}
+ #player:not([data-battle]) #stick{width:min(94%,120px)}
+ #player[data-battle] #screen{width:100%;height:100%;aspect-ratio:auto}
+ #player[data-battle] :is(.move-bank,.action-bank){position:absolute;z-index:1;pointer-events:none}
+ #player[data-battle] .move-bank{left:15.8%;top:73%;transform:translate(-50%,-50%)}
+ #player[data-battle] #stick{width:clamp(80px,min(12.3vw,29vh),128px);pointer-events:auto;background:radial-gradient(circle,#47404fa8,#282532a8 76%)}
+ #player[data-battle] #stick .thumb{background:#9a8da3aa}
+ #player[data-battle] .action-bank{right:clamp(4px,1vw,12px);top:50%;transform:translateY(-50%)}
+ #player[data-battle] .action-bank button{pointer-events:auto}
+ #player:fullscreen .toolbar{display:none}#player:fullscreen footer{display:none}
+}
 @media (orientation:landscape) and (max-height:640px) and (any-pointer:coarse){
  .toolbar{min-height:43px}footer{font-size:10px;min-height:17px;padding:1px 8px}
- #player[data-phase=playing] .play-area{grid-template-columns:clamp(88px,13vw,126px) minmax(0,1fr) clamp(60px,9vw,90px);gap:3px}
- #player[data-phase=playing] #screen{grid-column:2;grid-row:1}
- .move-bank{grid-column:1;grid-row:1}.action-bank{grid-column:3;grid-row:1}
- #player:fullscreen .toolbar{display:none}#player:fullscreen footer{display:none}
  .welcome p{font-size:14px;margin:9px 0}
 }
 @media (orientation:portrait) and (any-pointer:coarse){
@@ -52,6 +63,3 @@ footer{background:#1c1a23;color:#d3cbbf;font-size:12px;min-height:29px;justify-c
 
 
 .survivor{transform:translateX(13%)}
-@media (orientation:landscape) and (max-height:640px) and (any-pointer:coarse){
- .move-bank{width:100%;min-width:0}#stick{width:min(94%,120px)}
-}

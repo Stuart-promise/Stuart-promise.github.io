@@ -1,6 +1,7 @@
 import {prepareBrotato, registerBrotatoOffline, startBrotatoBackground} from '../cache/stream.mjs';
 
 const engineBase = new URL('godot', import.meta.url).href;
+const touchView = new URL('touch_view.gd', import.meta.url).href;
 let template;
 
 function loadEngine() {
@@ -30,14 +31,24 @@ export async function startBrotato({canvas, cloud, onProgress, onError}) {
   });
   const [, bytes] = await Promise.all([engine.init(engineBase), prepareBrotato(onProgress)]);
   const filesystem = engine.rtenv.FS;
+  // Let Godot draw the extra field on wide screens while keeping sprites proportional.
+  filesystem.writeFile('/override.cfg', `[display]
+window/stretch/aspect="expand"
+
+[autoload]
+BrotatoTouchView="*/brotato_touch_view.gd"
+`);
   filesystem.mkdirTree('/userfs');
   await cloud.attachFS(filesystem);
   filesystem.mkdirTree('/userfs/logs');
-  await engine.preloadFile(bytes, 'Brotato.pck');
+  await Promise.all([
+    engine.preloadFile(bytes, 'Brotato.pck'),
+    engine.preloadFile(touchView, '/brotato_touch_view.gd')
+  ]);
   window.addEventListener('brotato-menu-ready', () => {
     Promise.resolve(startBrotatoBackground(engine, onProgress)).catch(error => console.warn(error));
   }, {once:true});
-  await engine.start({args:['--main-pack','Brotato.pck']});
+  await engine.start({args:['--main-pack','/Brotato.pck']});
   canvas.focus({preventScroll:true});
   return engine;
 }
