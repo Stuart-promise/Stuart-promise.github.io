@@ -34,16 +34,15 @@ async function play() {
   start.hidden = true;
   tell('正在读取存档…');
   try {
-    const {prepareCloud} = await import('./CloudSave/browser.mjs').catch(() => {
-      throw Error('存档服务未能载入。请检查网络后重试。');
-    });
-    cloud = await prepareCloud({onStatus(text) { saveStatus.textContent = text; }});
     tell('正在准备地图与前三关…');
     progress.hidden = false;
-    const build = await prepareOpening(value => { progress.value = value * .65; });
+    const [build, save] = await Promise.all([
+      prepareOpening(value => { progress.value = value * .65; }),
+      import('./CloudSave/browser.mjs').then(({prepareCloud}) => prepareCloud({onStatus(text) { saveStatus.textContent = text; }})),
+      loadUnity().catch(() => { throw Error('游戏启动文件加载失败，请稍后重试。'); })
+    ]);
+    cloud = save;
     unlockAudio();
-    try { await loadUnity(); }
-    catch { throw Error('当前未能加载游戏启动文件。请稍后重试，或返回游戏大厅。'); }
 
     const config = {
       dataUrl: build.data,

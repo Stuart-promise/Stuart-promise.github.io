@@ -31,6 +31,12 @@ self.openStolenStore = async function(base) {
     return result;
   }
   function stored(file,r) {return keys.has(key(r)) || parts(file,r).every(p=>keys.has(p.url));}
+  async function saveBlock(row, bytes) {
+    const match = key(row);
+    if(canCache)try{await cache.put(match,new Response(bytes));keys.add(match);}
+    catch{canCache=false;}
+    if(!canCache)temporary.set(match,bytes);
+  }
   async function get(file,row) {
     const match=key(row);
     if(temporary.has(match))return temporary.get(match);
@@ -63,11 +69,7 @@ self.openStolenStore = async function(base) {
         const bytes=new Uint8Array(await new Blob(slices).arrayBuffer());
         if(bytes.length!==row[3])throw Error('游戏片段下载中断');
         await check(bytes,row[4]);
-        if(!allOld) {
-          if(canCache)try{await cache.put(match,new Response(bytes));keys.add(match);}
-          catch{canCache=false;}
-          if(!canCache)temporary.set(match,bytes);
-        }
+        if(!allOld)await saveBlock(row,bytes);
         return bytes;
       };
       const task=navigator.locks ? navigator.locks.request('stolen-block-'+row[4],run) : run();
@@ -107,6 +109,64 @@ self.openStolenStore = async function(base) {
   const startData = data.segments.filter(isOpening);
   const tailData = data.segments.filter(r=>!isOpening(r));
   const cold = [...startData.map(r=>[data,r]),...wasm.segments.map(r=>[wasm,r])];
+  // Each request may span adjacent blocks. Persistent keys are still per verified block.
+  async function prepare(progress) {
+    if(cache)for(const request of await cache.keys())keys.add(request.url);
+    const jobs=[];
+    const total=cold.reduce((sum,[,row])=>sum+row[3],0);
+    let done=0, next=0, batch;
+    const report=n=>progress(done+=n,total);
+    for(const [file,row] of cold) {
+      if(temporary.has(key(row)) || stored(file,row)){done+=row[3];batch=null;continue;}
+      const ranges=parts(file,row);
+      if(ranges.length!==1){jobs.push({file,row});batch=null;continue;}
+      const range=ranges[0];
+      if(!batch || batch.url!==range.url || batch.hi!==range.lo || range.hi-batch.lo>4*1024*1024) {
+        batch={...range,rows:[]};
+        jobs.push(batch);
+      }
+      batch.rows.push(row);
+      batch.hi=range.hi;
+    }
+    report(0);
+    async function download(batch) {
+      if(batch.row){await get(batch.file,batch.row);report(batch.row[3]);return;}
+      const {url,lo,hi,size,rows}=batch;
+      const response=await fetchNow(url,{headers:{Range:'bytes='+lo+'-'+(hi-1)},cache:'no-store'});
+      if(response.status!==206 || response.headers.get('content-range')!=='bytes '+lo+'-'+(hi-1)+'/'+size) {
+        await response.body?.cancel();
+        throw Error('游戏服务器未返回指定的资源片段');
+      }
+      const reader=response.body.getReader();
+      let index=0, used=0, block=new Uint8Array(rows[0][3]);
+      try {
+        for(;;){
+          const {done,value}=await reader.read();
+          if(done)break;
+          for(let offset=0;offset<value.length;){
+            if(index>=rows.length)throw Error('游戏资源长度不符');
+            const count=Math.min(block.length-used,value.length-offset);
+            block.set(value.subarray(offset,offset+count),used);
+            used+=count;offset+=count;
+            if(used===block.length){
+              await check(block,rows[index][4]);await saveBlock(rows[index],block);report(used);
+              index++;used=0;
+              if(index<rows.length)block=new Uint8Array(rows[index][3]);
+            }
+          }
+        }
+        if(index!==rows.length)throw Error('游戏片段下载中断');
+      }finally{await reader.cancel().catch(()=>{});}
+    }
+    let failed;
+    async function worker(){
+      while(!failed && next<jobs.length){
+        try{await download(jobs[next++]);}catch(error){failed=error;}
+      }
+    }
+    await Promise.all(Array.from({length:4},worker));
+    if(failed)throw failed;
+  }
   async function warm(items,threads,progress,background=false) {
     let next=0,done=0,failed;
     const total=items.reduce((n,[,r])=>n+r[3],0);
@@ -163,7 +223,7 @@ self.openStolenStore = async function(base) {
     return {url:absolute('./__stolen_audio/'+id+'.m4a'),duration:spec[3]};
   }
   return {openData,openWasm,clip,audio,clips:index.clips,
-    prepare:progress=>warm(cold,4,progress),
+    prepare:progress=>navigator.locks ? navigator.locks.request('stolen-opening',()=>prepare(progress)) : prepare(progress),
     background:progress=>warm(tailData.map(r=>[data,r]),1,progress,true),
     get canCache(){return canCache;}};
 };

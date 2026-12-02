@@ -1,5 +1,5 @@
 importScripts('./stream-build.js','./stream-store.js','./stream-player.js');
-const cacheName='probably-stolen-shell-progressive-v4';
+const cacheName='probably-stolen-shell-progressive-v5';
 const base=self.registration.scope;
 const shell=['index.html','cloud-save.js?v=1','web-stream-loader.js?v=cache1',
   'stream-store.js','stream-build.js','stream-player.js','shop-player.js','shop-touch.js',

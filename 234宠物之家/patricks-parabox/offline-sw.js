@@ -65,7 +65,7 @@ async function shared(request) {
 self.addEventListener('install', event => event.waitUntil((async () => {
   const cache = await caches.open(shellCache);
   await cache.add(new Request(new URL('offline-files.js', root), {cache: 'reload'}));
-  const openingShell = Object.keys(files).filter(path => !path.startsWith('Audio/') && !path.startsWith('Build/') && !path.startsWith('Levels/area-'));
+  const openingShell = Object.keys(files).filter(path => path === 'Build/Parabox.loader.js' || (!path.startsWith('Audio/') && !path.startsWith('Build/') && !path.startsWith('Levels/area-')));
   await Promise.all(openingShell.map(cachedAsset));
   await Promise.all(sharedAccount.map(path => shared(new Request(new URL(path, root))).catch(() => {})));
 })()));

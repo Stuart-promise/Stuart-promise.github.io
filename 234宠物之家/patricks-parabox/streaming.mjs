@@ -21,29 +21,77 @@ async function get(path, priority = 'auto') {
   return response;
 }
 
+async function readBundle(file, paths, cache, advance) {
+  const blocks = new Array(paths.length);
+  const key = i => new URL('.cached/' + assets.files[paths[i]][0], root);
+  const size = i => assets.files[paths[i]][1];
+  async function valid(i, blob) {
+    if (blob.size !== size(i)) return false;
+    const hash = await crypto.subtle.digest('SHA-256', await blob.arrayBuffer());
+    const shortHash = Array.from(new Uint8Array(hash, 0, 12), n => n.toString(16).padStart(2, '0')).join('');
+    return shortHash === assets.files[paths[i]][0];
+  }
+  async function accept(i, blob) {
+    if (!await valid(i, blob)) throw Error('启动资源校验失败，请重试。');
+    blocks[i] = blob;
+    try { await cache?.put(key(i), new Response(blob)); } catch {}
+    advance(blob.size);
+  }
+  for (let i = 0; cache && i < paths.length; i++) {
+    const hit = await cache.match(key(i));
+    if (!hit) continue;
+    const blob = await hit.blob();
+    if (!await valid(i, blob)) { await cache.delete(key(i)); continue; }
+    blocks[i] = blob;
+    advance(blob.size);
+  }
+
+  // A cold browser gets a single stream per Unity file. Save each old block as it arrives.
+  if (!blocks.some(Boolean) && assets.downloads?.[file]) {
+    const res = await fetch(new URL(assets.downloads[file], root), {priority:'high'});
+    if (res.ok) {
+      const reader = res.body.getReader();
+      let part = 0, used = 0, bytes = new Uint8Array(size(0));
+      try {
+        for (;;) {
+          const {done,value} = await reader.read();
+          if (done) break;
+          for (let offset = 0; offset < value.length;) {
+            if (part >= paths.length) throw Error('启动资源长度异常');
+            const count = Math.min(value.length - offset, bytes.length - used);
+            bytes.set(value.subarray(offset, offset + count), used);
+            used += count; offset += count;
+            if (used === bytes.length) {
+              await accept(part, new Blob([bytes])); part++; used = 0;
+              if (part < paths.length) bytes = new Uint8Array(size(part));
+            }
+          }
+        }
+        if (part !== paths.length) throw Error('下载已中断，重新进入即可续传。');
+      } finally { await reader.cancel().catch(() => {}); }
+    } else { await res.body?.cancel(); }
+  }
+  for (let i = 0; i < paths.length; i++) {
+    if (!blocks[i]) await accept(i, await (await get(paths[i], 'high')).blob());
+  }
+  return new Blob(blocks, {type:'application/octet-stream'});
+}
+
 export async function prepareOpening(progress) {
   if (!assets) throw Error('游戏资源清单未能载入，请重新打开游戏。');
-  await Promise.race([workerReady, new Promise(resolve => setTimeout(resolve, 6000))]);
-  index = await (await get('Levels/index.json')).json();
-  const queued = Object.values(assets.bundles).flat();
-  const total = queued.reduce((n, p) => n + assets.files[p][1], 0);
-  const bytes = new Map();
+  const cache = await window.caches?.open('pet234-parabox-content-v1').catch(() => null);
+  const bundles = Object.entries(assets.bundles);
+  const total = bundles.flatMap(([, paths]) => paths).reduce((n, path) => n + assets.files[path][1], 0);
   let done = 0;
-  async function download() {
-    while (queued.length) {
-      const path = queued.shift(), data = await (await get(path, 'high')).blob();
-      if (data.size !== assets.files[path][1]) throw Error('启动文件未完整下载，请重试。');
-      bytes.set(path, data);
-      progress((done += data.size) / total);
-    }
-  }
-  await Promise.all([download(), download(), download()]);
-  const urls = {};
-  for (const [file, parts] of Object.entries(assets.bundles)) {
-    const name = file.split('/').pop().split('.')[1];
-    urls[name] = URL.createObjectURL(new Blob(parts.map(path => bytes.get(path)), {type: 'application/octet-stream'}));
-  }
-  return urls;
+  const advance = size => progress((done += size) / total);
+  const [directory, blobs] = await Promise.all([
+    get('Levels/index.json').then(response => response.json()),
+    Promise.all(bundles.map(([file, paths]) => readBundle(file, paths, cache, advance)))
+  ]);
+  index = directory;
+  return Object.fromEntries(bundles.map(([file], i) => [
+    file.split('/').pop().split('.')[1], URL.createObjectURL(blobs[i])
+  ]));
 }
 
 function loadPack(file) {
