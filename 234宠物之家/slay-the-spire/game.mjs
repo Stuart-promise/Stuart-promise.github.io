@@ -75,8 +75,8 @@ async function start() {
     const audio = makeAudio(async path => (await storePromise).read(path));
     audio.unlock();
     const input = bindInput(canvas,el('keyboard'),el('type-name'));
-    const [cloud,store,canDemandFonts,mod] = await Promise.all([
-      prepareSpireCloud({onStatus}),storePromise,offlineReady,
+    const [cloud,store,mod] = await Promise.all([
+      prepareSpireCloud({onStatus}),storePromise,
       offlineReady.then(() => window.createSpire({canvas, noInitialRun:true, spireInput:input, spireAudio:audio,
         onAbort: reason => failure(new Error(String(reason)))}))
     ]);
@@ -84,7 +84,7 @@ async function start() {
       el('progress').value = done/total;
       show(phase === 'download' ? '正在准备开局资源 · '+mb(done)+' / '+mb(total)+' MB' :
         '正在打开已准备的资源 · '+Math.round(100*done/total)+'%');
-    },canDemandFonts);
+    });
     mod.FS.unlink('/assets/build.properties');
     mod.FS.writeFile('/assets/build.properties','distributor=web\n');
     // Desktop GLSL has an implicit default float precision. GLSL ES requires a declaration.

@@ -1,9 +1,9 @@
 import {openGameResources} from './progressive.mjs';
 
-const shellCache = 'slay-the-spire-shell-progressive-v3';
-const shell = ['index.html','screen.css','game.mjs','progressive.mjs','progressive-index.json',
+const shellCache = 'slay-the-spire-shell-progressive-v4';
+const shell = ['index.html','screen.css','game.mjs','progressive.mjs','progressive-index.json','startup-plan.json',
   'input.mjs','audio.mjs','spire-cloud.mjs','spire-fs.mjs','spire.wasm','spire.js',
-  'cover.jpg','logo.png','../account.js?v=session2'];
+  'cover.jpg','logo.png','../account.js?v=session2','../creative-codec/fflate-0.8.2.js','sha256-0.11.1.js'];
 const urls = new Set(shell.map(p => new URL(p,self.registration.scope).href));
 const indexURL = new URL('index.html',self.registration.scope).href;
 let store;
