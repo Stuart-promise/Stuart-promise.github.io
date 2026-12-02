@@ -20,6 +20,8 @@ System.register(["./application.574a7.js"], function (_export, _context) {
         return application.init(engine);
       }).then(function () {
         return application.start();
+      }).then(function () {
+        if (window.parent !== window) window.parent.document.documentElement.dataset.zhaoReady='true';
       })["catch"](function (err) {
         console.error(err);
       });

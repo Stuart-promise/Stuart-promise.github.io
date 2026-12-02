@@ -145,6 +145,7 @@ function finishMove() {
   if(game.started&&!startedAt)startedAt=Date.now();
   if((game.status==="lost"||game.status==="won")&&startedAt){elapsed=Math.floor((Date.now()-startedAt)/1000);startedAt=0;}
   render();
+  saveBoard();
 }
 function cancelOpening() {
   opening?.worker?.terminate();
@@ -182,12 +183,27 @@ function act(i,flag=false) {
   else game.reveal(i);
   finishMove();
 }
-function reset(level) {
+function reset(level, saved=null) {
   cancelOpening();
   cancelTouchPress();
   game=new Minesweeper(level);flagMode=false;startedAt=0;elapsed=0;
   document.getElementById("flag-mode").setAttribute("aria-pressed","false");
   document.getElementById("timer").textContent="00:00";
+  if (saved && typeof saved.bits==='string' && saved.bits.length===game.cells.length && /^[0-7]+$/.test(saved.bits)) {
+    const packed=Array.from(saved.bits,Number);
+    const indices=packed.flatMap((bits,i)=>bits&1?[i]:[]);
+    if ((!indices.length && saved.status==='ready') || (indices.length===game.mines && ['playing','won','lost'].includes(saved.status))) {
+      if (indices.length) game.installMines(indices);
+      packed.forEach((bits,i)=>{game.cells[i].open=!!(bits&2);game.cells[i].flag=!!(bits&4);});
+      game.opened=game.cells.filter(c=>c.open&&!c.mine).length;
+      game.status=saved.status;
+      elapsed=Math.max(0,Number(saved.seconds)||0);
+      startedAt=game.status==='playing'?Date.now()-elapsed*1000:0;
+      flagMode=saved.flagMode===true;
+      document.getElementById("flag-mode").setAttribute("aria-pressed",String(flagMode));
+    }
+  }
+  levelSelect.value=level;
   gameBoard.replaceChildren();cells.length=0;
   gameBoard.style.setProperty("--mine-cols",game.cols);
   game.cells.forEach((_,i)=>{
@@ -215,11 +231,26 @@ document.getElementById("flag-mode").onclick=()=>{
 };
 document.getElementById("new-game").onclick=()=>{
   if(game.status==="playing"&&!confirm("结束当前扫雷，重新开始？"))return;
-  reset(levelSelect.value);
+  reset(levelSelect.value);saveBoard();
 };
 levelSelect.onchange=()=>{
   if(game.status==="playing"&&!confirm("切换难度会开始新的一局，确定切换？")){levelSelect.value=game.level;return;}
-  reset(levelSelect.value);
+  reset(levelSelect.value);saveBoard();
 };
 setInterval(()=>{document.getElementById("timer").textContent=clockText(startedAt?Math.floor((Date.now()-startedAt)/1000):elapsed);},1000);
-reset("easy");
+let checkpoint;
+function saveBoard(){
+  if (!checkpoint || !game) return;
+  checkpoint.write({level:game.level,bits:game.cells.map(c=>Number(c.mine)+2*Number(c.open)+4*Number(c.flag)).join(''),
+    status:game.status,flagMode,seconds:startedAt?Math.floor((Date.now()-startedAt)/1000):elapsed});
+}
+(async()=>{
+  const main=document.querySelector('main'); main.inert=true;
+  try {
+    checkpoint=await GameProgress.open('mines');
+    const saved=checkpoint.read();
+    reset(saved && Object.hasOwn(Minesweeper.levels,saved.level)?saved.level:'easy',saved);
+  } finally { if(!game)reset('easy');main.inert=false; }
+})();
+addEventListener('pagehide',()=>{if(game?.started){saveBoard();checkpoint?.flush();}});
+document.addEventListener('visibilitychange',()=>{if(document.hidden && game?.started)saveBoard();});

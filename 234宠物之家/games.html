@@ -1,160 +1,134 @@
 <!doctype html>
-<html lang="zh-CN">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>游戏页面 · 234宠物之家</title>
-  <style>
-    .game-cards .spider-card { background:#e5ede6 }
-    .spider-art { height:clamp(135px,20vw,180px); margin:14px 0 20px; border-radius:14px; overflow:hidden; display:grid; place-items:center; background:radial-gradient(ellipse at 50% 90%,#246953,#0c3b32) }
-    .spider-art span { grid-area:1/1; width:62px; height:86px; padding:5px 7px; border-radius:6px; background:#fffaf0; border:1px solid #d4c8a9; box-shadow:0 3px 7px #092d2880; color:#202b29; font:700 18px/1.04 Georgia,serif; transform:translate(-42px,5px) rotate(-17deg) }
-    .spider-art i { display:block; text-align:center; margin-top:2px; font:normal 39px/1 Georgia,serif }
-    .spider-art span:nth-child(2) { transform:translateY(-4px) }
-    .spider-art span:last-child { transform:translate(42px,5px) rotate(17deg) }
-    .game-cards .atlas-card { background:#e8eee3 }
-    .game-cards .light-card { background:#eae8f2 }
-    .creative-art { height:clamp(135px,20vw,180px); margin:14px 0 20px; overflow:hidden; border-radius:14px; background:#8aa8c1 }
-    .creative-art img { display:block; width:100%; height:100%; object-fit:cover }
-    .light-card .creative-art { background:#08090b }
-    .light-card .creative-art img { object-fit:contain }
-    @media (any-pointer:coarse) {
-      .game-cards,.game-cards * { -webkit-touch-callout:none; -webkit-user-select:none; user-select:none }
-      .game-cards img { -webkit-user-drag:none }
-    }
-  </style>
-  <link rel="stylesheet" href="./style.css?v=peer1">
-  <script defer src="./home.js?v=peer1"></script>
-<link rel="stylesheet" href="./flight.css?v=peer1">
-<link rel="stylesheet" href="./checkers.css?v=checkers1">
-<link rel="stylesheet" href="./solo.css?v=solo1">
-<link rel="stylesheet" href="./animal2048.css?v=animals1">
-<link rel="stylesheet" href="./animal-drop.css?v=drop1">
-<link rel="stylesheet" href="./blocks.css?v=blocks1">
-<link rel="stylesheet" href="./account.css?v=forum1"><script src="./account.js?v=session2"></script><link rel="stylesheet" href="./hidden.css?v=1"><link rel="preconnect" href="https://111.228.4.20" crossorigin></head>
-<body>
-  <header><a class="brand" href="./?v=portal1"><span class="paw" aria-hidden="true">🐾</span>234宠物之家</a><a class="back-home" href="./?v=portal1">← 主界面</a></header>
-  <main class="home">
-    <div class="intro"><span class="eyebrow">一起玩一局 <i></i> PLAY</span><h1>游戏页面</h1><p>和朋友下盘棋，挑战一款游戏，或翻开一本小说慢慢读。</p></div>
-    <nav class="game-cards" aria-label="选择游戏或阅读">
-      <a class="game-card" href="./slay-the-spire/" style="background:#eee5d4">
-        <div class="creative-art" style="background:linear-gradient(90deg,#101721db,transparent),url('./slay-the-spire/cover.jpg') center/cover;display:flex;align-items:center;justify-content:flex-start;padding:6%">
-          <img src="./slay-the-spire/logo.png" alt="" width="900" height="320" draggable="false" decoding="async" style="width:58%;height:auto;object-fit:contain">
-        </div>
-        <h2>杀戮尖塔</h2>
-        <p>在岔路上选择下一场战斗，收集卡牌与遗物，组出自己的登塔牌组。</p>
-        <span class="card-footer"><span>单人 · 卡牌冒险 · 云存档</span><b>进入尖塔 ↗</b></span>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>游戏大厅 · 234宠物之家</title>
+<link rel="stylesheet" href="./account.css?v=forum1"><link rel="stylesheet" href="./games-hall.css?v=1">
+<script src="./account.js?v=hall1"></script><script defer src="./home.js?v=peer1"></script><script defer src="./games-hall.js?v=1"></script>
+<link rel="stylesheet" href="./game-touch.css?v=1"><script defer src="./game-touch.js?v=1"></script>
+</head><body>
+<header><a class="brand" href="./"><span aria-hidden="true">🐾</span>234宠物之家</a><a class="home-link" href="./">返回首页</a></header>
+<main>
+<h1>游戏大厅</h1>
+<section class="features" aria-label="精选游戏">
+<a class="feature tower" href="./slay-the-spire/"><img src="./slay-the-spire/cover.jpg" alt="" fetchpriority="high"><div><span>卡牌冒险</span><h2>杀戮尖塔</h2><p>选一条登塔路线，打出你的牌组。</p><b>进入尖塔　↗</b></div></a>
+<a class="feature farm" href="./stardew-valley/"><img src="./stardew-cover.png" alt=""><div><span>农场经营</span><h2>星露谷物语</h2><b>前往农场　↗</b></div></a>
+</section>
+<section aria-labelledby="library"><div class="library-head"><h2 id="library">全部游戏</h2><label class="search"><span aria-hidden="true">⌕</span><input type="search" id="search" placeholder="搜索游戏名称" aria-label="搜索游戏名称"></label></div>
+<div class="filters" aria-label="按类型筛选"><button type="button" aria-pressed="true" data-filter="">全部</button><button type="button" aria-pressed="false" data-filter="冒险经营">冒险经营</button><button type="button" aria-pressed="false" data-filter="卡牌棋类">卡牌棋类</button><button type="button" aria-pressed="false" data-filter="益智街机">益智街机</button><button type="button" aria-pressed="false" data-filter="创作故事">创作故事</button></div>
+<div class="results" role="status" aria-live="polite" id="count">共 28 款</div>
+<nav class="game-grid" aria-label="游戏列表">
+      <a class="game-tile" data-category="卡牌棋类" data-alias="Balatro" href="./balatro/">
+        <div class="tile-art art-balatro" style="--ink:#37496a"><img src="./balatro/cover.png" loading="lazy" decoding="async" alt="" draggable="false"></div>
+        <div class="tile-copy"><span class="genre">卡牌棋类</span><h3>小丑牌</h3><p>用小丑牌改变计分规则，让一手普通扑克牌也能突破盲注。</p></div>
       </a>
-      <a class="game-card" href="./patricks-parabox/" style="background:#e7edf0">
-        <div class="creative-art" style="display:flex;align-items:center;justify-content:center;gap:3%;background:#163563">
-          <img src="./patricks-parabox/cover.webp" width="511" height="512" alt="" draggable="false" decoding="async" style="width:45%;height:100%;object-fit:contain">
-          <img src="./patricks-parabox/extras/images/patricks_parabox_logo.png" width="2000" height="800" alt="Patrick’s Parabox" lang="en" draggable="false" decoding="async" style="width:44%;height:auto;object-fit:contain">
-        </div>
-        <h2>帕特里克的箱子无穷奇遇</h2>
-        <p>走进一层套一层的箱子，把自己和箱子送到标记处。</p>
-        <span class="card-footer"><span>单人解谜 · 云存档</span><b>进入箱中世界 ↗</b></span>
+      <a class="game-tile" data-category="益智街机" data-alias="Patrick’s Parabox Patrick&#x27;s Parabox" href="./patricks-parabox/">
+        <div class="tile-art art-patricks-parabox" style="--ink:#715733"><img src="./patricks-parabox/cover.webp" loading="lazy" decoding="async" alt="" draggable="false"></div>
+        <div class="tile-copy"><span class="genre">益智街机</span><h3>帕特里克的箱子无穷奇遇</h3><p>走进一层套一层的箱子，把自己和箱子送到标记处。</p></div>
       </a>
-      <a class="game-card spider-card" href="./spider/">
-        <div class="spider-art" aria-hidden="true"><span>J<i>♠</i></span><span>10<i>♠</i></span><span>9<i>♠</i></span></div>
-        <h2>蜘蛛纸牌</h2><p>在十列牌之间腾挪，把同花色从 K 排到 A，收齐八组。</p>
-        <span class="card-footer"><span>单人 · 一色 / 双色 / 四色</span><b>开始牌局 ↗</b></span>
+      <a class="game-tile" data-category="冒险经营" data-alias="" href="./zhaoyun-adou/">
+        <div class="tile-art art-zhaoyun-adou" style="--ink:#544265"><img src="./zhaoyun-adou/cover.webp" loading="lazy" decoding="async" alt="" draggable="false"></div>
+        <div class="tile-copy"><span class="genre">冒险经营</span><h3>赵云与阿斗</h3><p>征兵合成，布下阵势，守护阿斗。</p></div>
       </a>
-      <a class="game-card" href="./anjia-zufang/" style="background:#e5eee7">
-        <div class="creative-art"><img src="./anjia-zufang/img/h1_living.jpg" alt="" draggable="false" decoding="async"></div>
-        <h2>安栖租房</h2><p>一套月租 444 元的两居室。翻翻照片，再问问经纪人，这间房为什么这么便宜？</p>
-        <span class="card-footer"><span>单人 · 互动恐怖故事</span><b>开始看房 ↗</b></span>
+      <a class="game-tile" data-category="冒险经营" data-alias="" href="./probably-stolen/">
+        <div class="tile-art art-probably-stolen" style="--ink:#2b6272"><img src="./probably-stolen/cover.jpg" loading="lazy" decoding="async" alt="" draggable="false"></div>
+        <div class="tile-copy"><span class="genre">冒险经营</span><h3>Probably Stolen</h3><p>打理自己的店铺，整理库存，再休息迎接新的一天。</p></div>
       </a>
-      <a class="game-card atlas-card" href="./fantasy-map/">
-        <div class="creative-art"><img src="./assets/creative-games/atlas.webp" width="840" height="408" alt="" draggable="false" decoding="async"></div>
-        <h2>Azgaar · 奇幻地图生成器</h2><p>生成一片大陆，为城镇命名，再画出你心目中的国界。</p>
-        <span class="card-footer"><span>地图创作 · 云存档</span><b>展开地图 ↗</b></span>
+      <a class="game-tile" data-category="卡牌棋类" data-alias="" href="./spider/">
+        <div class="tile-art art-spider" style="--ink:#304a43"><span class="tile-symbol" aria-hidden="true">♤</span></div>
+        <div class="tile-copy"><span class="genre">卡牌棋类</span><h3>蜘蛛纸牌</h3><p>在十列牌之间腾挪，把同花色从 K 排到 A，收齐八组。</p></div>
       </a>
-      <a class="game-card light-card" href="./ray-maze/">
-        <div class="creative-art"><img src="./assets/creative-games/light.webp" width="507" height="470" alt="" draggable="false" decoding="async"></div>
-        <h2>射线光学模拟 · 光线迷宫</h2><p>转动光线的起始方向，让它穿过镜面迷宫；也可以摆出自己的光路。</p>
-        <span class="card-footer"><span>光学实验 · 云存档</span><b>进入迷宫 ↗</b></span>
+      <a class="game-tile" data-category="益智街机" data-alias="" href="./arcade/">
+        <div class="tile-art art-arcade" style="--ink:#794031"><img src="./arcade/screens/super-mario-bros.png" loading="lazy" decoding="async" alt="" draggable="false"></div>
+        <div class="tile-copy"><span class="genre">益智街机</span><h3>街机游戏厅</h3><p>和马力欧一起闯关，开坦克守基地，也可以翻牌、打砖块。</p></div>
       </a>
-      <a class="game-card" href="./zhaoyun-adou/" style="background:#f3e8d3">
-        <span class="card-number">ZHAO YUN &amp; A DOU</span>
-        <div class="game-art" style="height:180px;overflow:hidden;background:#c9aa77;border-radius:14px"><img src="./zhaoyun-adou/cover.webp" alt="" width="800" height="410" decoding="async" style="display:block;width:100%;height:100%;object-fit:cover"></div>
-        <h2>赵云与阿斗</h2><p>征兵合成，布下阵势，守护阿斗。</p>
-        <span class="card-footer"><span>单人 · 征兵 · 布阵</span><b>进入军营 ↗</b></span>
+      <a class="game-tile" data-category="冒险经营" data-alias="Slay the Spire" href="./slay-the-spire/">
+        <div class="tile-art art-slay-the-spire" style="--ink:#304a43"><img src="./slay-the-spire/cover.jpg" loading="lazy" decoding="async" alt="" draggable="false"></div>
+        <div class="tile-copy"><span class="genre">冒险经营</span><h3>杀戮尖塔</h3><p>在岔路上选择下一场战斗，收集卡牌与遗物，组出自己的登塔牌组。</p></div>
       </a>
-      <a class="game-card" href="./gold-miner/" style="background:#f3e6c9">
-        <span class="card-number">GOLD MINER</span>
-        <div class="game-art" style="height:180px;overflow:hidden;background:#916039"><img src="./gold-miner/cover.webp" alt="" width="800" height="410" style="display:block;width:100%;height:100%;object-fit:cover"></div>
-        <h2>黄金矿工</h2><p>看准方向放下钩爪，独自淘金，或和朋友合力挖够下一关的路费。</p>
-        <span class="card-footer"><span>单人 · 双人同屏 · 双人联机</span><b>开始挖矿 ↗</b></span>
+      <a class="game-tile" data-category="冒险经营" data-alias="Stardew Valley" href="./stardew-valley/">
+        <div class="tile-art art-stardew-valley" style="--ink:#794031"><img src="./stardew-cover.png" loading="lazy" decoding="async" alt="" draggable="false"></div>
+        <div class="tile-copy"><span class="genre">冒险经营</span><h3>星露谷物语</h3><p>继承爷爷的农场，种地、钓鱼，和小镇居民作朋友。</p></div>
       </a>
-      <a class="game-card" href="./arcade/" style="background:#eee3cb">
-        <span class="card-number">FAMILY COMPUTER</span>
-        <div class="game-art" aria-hidden="true" style="display:flex;align-items:center;justify-content:center;gap:6px;height:180px;padding:12px;background:#493833;border-radius:18px;overflow:hidden">
-          <img src="./arcade/screens/super-mario-bros.png" alt="" style="width:32%;height:auto;image-rendering:pixelated">
-          <img src="./arcade/screens/battle-city.png" alt="" style="width:32%;height:auto;image-rendering:pixelated">
-          <img src="./arcade/screens/void-lancer.png" alt="" style="width:32%;height:auto;image-rendering:pixelated">
-        </div>
-        <h2>街机游戏厅</h2><p>和马力欧一起闯关，开坦克守基地，也可以翻牌、打砖块。</p>
-        <span class="card-footer"><span>FC 原作 · 键盘 / 触屏</span><b>进入游戏厅 ↗</b></span>
+      <a class="game-tile" data-category="创作故事" data-alias="" href="./fantasy-map/">
+        <div class="tile-art art-fantasy-map" style="--ink:#37496a"><img src="./assets/creative-games/atlas.webp" loading="lazy" decoding="async" alt="" draggable="false"></div>
+        <div class="tile-copy"><span class="genre">创作故事</span><h3>Azgaar · 奇幻地图生成器</h3><p>生成一片大陆，为城镇命名，再画出你心目中的国界。</p></div>
       </a>
-      <a class="game-card" href="./uno/?v=1" style="background:#ece7d5"><span class="card-number">NEW / ONE TABLE, THREE FRIENDS</span><div class="game-art" style="height:180px;display:grid;place-items:center;background:radial-gradient(ellipse at center,#37674b,#153e2d);border-radius:18px;overflow:hidden" aria-hidden="true"><svg viewBox="0 0 400 180" width="100%" height="180"><ellipse cx="200" cy="93" rx="136" ry="66" fill="none" stroke="#b9b17c" stroke-opacity=".25"/><g transform="translate(122 28) rotate(-18 42 61)"><rect width="84" height="122" rx="10" fill="#4f83b9" stroke="#f1e6c9" stroke-width="5"/><ellipse cx="42" cy="61" rx="30" ry="51" transform="rotate(25 42 61)" fill="none" stroke="#f1e6c9" stroke-width="1.5"/><text x="42" y="79" text-anchor="middle" fill="#fff4dc" font-size="49" font-family="system-ui,sans-serif" font-weight="700">↶</text></g><g transform="translate(213 30) rotate(17 42 61)"><rect width="84" height="122" rx="10" fill="#e0b94f" stroke="#f1e6c9" stroke-width="5"/><ellipse cx="42" cy="61" rx="30" ry="51" transform="rotate(25 42 61)" fill="none" stroke="#f1e6c9" stroke-width="1.5"/><text x="42" y="80" text-anchor="middle" fill="#3d3a1e" font-size="52" font-family="system-ui,sans-serif" font-weight="750">7</text></g><g transform="translate(165 18) rotate(-3 42 61)"><rect width="84" height="122" rx="10" fill="#c8554b" stroke="#f1e6c9" stroke-width="5"/><ellipse cx="42" cy="61" rx="30" ry="51" transform="rotate(25 42 61)" fill="none" stroke="#f1e6c9" stroke-width="1.5"/><text x="42" y="80" text-anchor="middle" fill="#fff4dc" font-size="54" font-family="system-ui,sans-serif" font-weight="750">3</text></g><path d="M80 60v10m-5-5h10M324 117v10m-5-5h10" stroke="#d8be83"/></svg></div><h2>三人 UNO</h2><p>约上两位好友，同一张牌桌，三份出牌的快乐。</p><span class="card-footer"><span>三人在线 · 手机电脑同桌 · 好友邀请</span><b>来开一桌 ↗</b></span></a>
-      <a class="game-card" href="./seven-sins/" style="background:#eee7ef"><span class="card-number">NEW / THE SEVEN DESIRES</span><div class="game-art" style="height:180px;display:grid;place-items:center;background:#211b2e;border-radius:18px;overflow:hidden" aria-hidden="true"><svg viewBox="0 0 400 180" width="100%" height="180"><circle cx="200" cy="90" r="66" fill="none" stroke="#ae9375" stroke-opacity=".4"/><circle cx="200" cy="90" r="52" fill="none" stroke="#ae9375" stroke-opacity=".2" stroke-dasharray="2 6"/><path d="m200 24 29 125-93-74h128l-93 74 29-125Z" fill="none" stroke="#c6ad87" stroke-opacity=".25"/><circle cx="200" cy="90" r="31" fill="#2b2436" stroke="#ae9375" stroke-opacity=".6"/><text x="200" y="100" text-anchor="middle" fill="#dfc494" font-family="Georgia,serif" font-size="30">VII</text><g stroke="#211b2e" stroke-width="3"><circle cx="200" cy="24" r="8" fill="#bc9cdf"/><circle cx="252" cy="49" r="8" fill="#d7ba75"/><circle cx="264" cy="105" r="8" fill="#d391ac"/><circle cx="229" cy="149" r="8" fill="#88b29b"/><circle cx="171" cy="149" r="8" fill="#d38f7c"/><circle cx="136" cy="105" r="8" fill="#c3a17a"/><circle cx="148" cy="49" r="8" fill="#8aaccd"/></g><path d="M83 59v10m-5-5h10M317 111v10m-5-5h10" stroke="#9d8269"/><text x="80" y="113" fill="#a496b5" font-size="9" font-family="system-ui,sans-serif" letter-spacing="3">SEVEN</text><text x="284" y="75" fill="#a496b5" font-size="9" font-family="system-ui,sans-serif" letter-spacing="3">SIDES</text></svg></div><h2>七宗罪测试</h2><p>28道日常情境，看见你最近的七种欲望倾向。</p><span class="card-footer"><span>趣味测试 · 七维结果 · 约4分钟</span><b>打开我的欲望档案 ↗</b></span></a>
-      <a class="game-card" href="./word-match/?v=crossplay2" style="background:#f0ece1"><span class="card-number">NEW / TWO MINDS, ONE WORD</span><div class="game-art" style="height:180px;display:grid;place-items:center;background:#faf7ed;border-radius:18px;overflow:hidden" aria-hidden="true"><svg viewBox="0 0 400 180" width="100%" height="180"><path d="M64 76C64 41 97 25 133 31C162 35 181 52 181 79C181 111 153 131 120 126L88 145L93 117C74 107 64 94 64 76Z" fill="#e9b59a"/><path d="M216 84C216 50 245 30 280 35C313 39 338 60 337 91C335 120 310 138 280 135L309 155L268 135C238 130 216 112 216 84Z" fill="#cbdba9"/><text x="123" y="90" text-anchor="middle" fill="#805336" font-family="system-ui,sans-serif" font-size="28" font-weight="600">默</text><text x="277" y="96" text-anchor="middle" fill="#526b3c" font-family="system-ui,sans-serif" font-size="28" font-weight="600">契</text><path d="M190 78H208M190 91H208" stroke="#899a70" stroke-width="3" stroke-linecap="round"/><path d="M194 40V50M189 45H199M203 131V141M198 136H208" stroke="#bda77d" stroke-width="2" stroke-linecap="round"/></svg></div><h2>默契猜词</h2><p>各自写下一个词，直到你们想到一起。</p><span class="card-footer"><span>好友双人 · 同时揭晓 · 不限轮数</span><b>试试我们的默契 ↗</b></span></a>
-      <a class="game-card" href="./reader/" style="background:#f2e9d9"><span class="card-number">NEW / A QUIET CHAPTER</span><div class="game-art" style="height:180px;display:grid;place-items:center;background:#244b42;border-radius:18px;overflow:hidden" aria-hidden="true"><svg viewBox="0 0 400 180" width="100%" height="180"><circle cx="321" cy="40" r="24" fill="#edcf90"/><path d="M63 156Q200 130 337 156" fill="none" stroke="#769182" stroke-width="2"/><path d="M93 44Q141 30 200 54Q259 30 307 44V133Q256 121 200 147Q144 121 93 133Z" fill="#c7a373"/><path d="M100 37Q148 27 200 50V139Q150 116 100 126Z" fill="#f6ecd2"/><path d="M200 50Q252 27 300 37V126Q250 116 200 139Z" fill="#e8d8b3"/><path d="M200 50V139" stroke="#b99a69" stroke-width="2"/><path d="M119 57Q152 53 182 66M119 72Q152 68 182 81M119 87Q152 83 174 94M219 66Q249 53 281 57M219 81Q249 68 281 72M219 96Q249 83 273 87" fill="none" stroke="#b8ab8d" stroke-width="3" stroke-linecap="round"/><path d="M259 34V86L270 77L280 83V32" fill="#b77454"/><path d="M54 52V66M47 59H61M341 104V114M336 109H346" stroke="#d5c391" stroke-width="2"/></svg></div><h2>小说阅读</h2><p>从一回故事开始，把闲暇交给书中的世界。</p><span class="card-footer"><span>网文搜索 · 我的书架 · 自动翻页 · 夜间模式</span><b>翻开一本书 ↗</b></span></a>
-      <a class="game-card" href="./fishing/?v=crossplay2" style="background:#eaf0e0"><span class="card-number">NEW / THE QUIET ANGLER</span><div class="game-art" style="height:180px;display:grid;place-items:center;background:linear-gradient(#e3ecd3 35%,#90c8b1 35%,#2d7d7d);border-radius:18px;overflow:hidden" aria-hidden="true"><svg viewBox="0 0 300 180" width="100%" height="180"><circle cx="235" cy="32" r="20" fill="#fff0bb"/><path d="M0 65L50 25L100 65L170 20L235 65" fill="#9dbb9d"/><path d="M0 76H65V87H0M235 76H300V87H235" stroke="#8e7852" stroke-width="6"/><path d="M43 75L95 22Q139 20 148 100" fill="none" stroke="#435f49" stroke-width="2"/><ellipse cx="148" cy="106" rx="5" ry="9" fill="#e9ac72"/><ellipse cx="200" cy="140" rx="24" ry="10" fill="#d6e4a6"/><path d="M222 140L237 129V151Z" fill="#d6e4a6"/></svg></div><h2>钓鱼模拟器</h2><p>一竿湖光，一尾远方。约好友来水边坐坐。</p><span class="card-footer"><span>单人 / 好友同钓 · 图鉴 · 云存档</span><b>去湖边坐坐 ↗</b></span></a>
-      <a class="game-card" href="./coin-tycoon/" style="background:#f4eddb"><span class="card-number">NEW / COIN TYCOON 1.0</span><div class="game-art" style="height:180px;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 90%,#e9bb58,transparent 65%),#214e43;border-radius:18px;color:#f5cc65;font-size:86px;letter-spacing:-24px;text-shadow:0 7px 0 #b9812d;overflow:hidden" aria-hidden="true">◉ ◉ ◉</div><h2>金币大亨</h2><p>从徒手拾取，到用吸币器搬空整间金币仓库。</p><span class="card-footer"><span>第一人称 · 增量 · 科技树 · 云存档</span><b>进入金币房间 ↗</b></span></a>
-      <a class="game-card" href="./wanjie/" style="background:#e8eedc"><span class="card-number">NEW / WANJIE 1.0</span><div class="game-art" style="height:180px;overflow:hidden"><img src="./wanjie/assets/characters.webp" alt="万界传送门角色" width="720" height="480" decoding="async" style="width:100%;height:100%;object-fit:cover;object-position:top"></div><h2>万界传送门</h2><p>狩猎万界食材，经营你的虚空小馆。</p><span class="card-footer"><span>横屏 · 肉鸽 · 餐厅 · 云存档</span><b>穿过传送门 ↗</b></span></a>
-      <a class="game-card gomoku-card" href="./gomoku.html?v=crossplay2">
-        <span class="card-number">01 / GOMOKU</span>
-        <div class="game-art gomoku-art" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
-        <h2>五子棋</h2><p>黑白交替，五子成线。</p>
-        <span class="card-footer"><span>在线 · 同屏 · 人机</span><b>开始对弈 ↗</b></span>
+      <a class="game-tile" data-category="创作故事" data-alias="" href="./ray-maze/">
+        <div class="tile-art art-ray-maze" style="--ink:#715733"><img src="./assets/creative-games/light.webp" loading="lazy" decoding="async" alt="" draggable="false"></div>
+        <div class="tile-copy"><span class="genre">创作故事</span><h3>射线光学模拟 · 光线迷宫</h3><p>转动光线的起始方向，让它穿过镜面迷宫；也可以摆出自己的光路。</p></div>
       </a>
-      <a class="game-card xiangqi-card" href="./xiangqi.html?v=crossplay2">
-        <span class="card-number">02 / XIANGQI</span>
-        <div class="game-art xiangqi-art" aria-hidden="true"><img src="./pieces/rK.svg" alt=""><span>楚河<br>汉界</span><img src="./pieces/bK.svg" alt=""></div>
-        <h2>中国象棋</h2><p>楚河汉界，车马争锋。</p>
-        <span class="card-footer"><span>在线 · 同屏 · 人机</span><b>开始对弈 ↗</b></span>
+      <a class="game-tile" data-category="创作故事" data-alias="" href="./anjia-zufang/">
+        <div class="tile-art art-anjia-zufang" style="--ink:#544265"><img src="./anjia-zufang/img/h1_living.jpg" loading="lazy" decoding="async" alt="" draggable="false"></div>
+        <div class="tile-copy"><span class="genre">创作故事</span><h3>安栖租房</h3><p>一套月租 444 元的两居室。翻翻照片，再问问经纪人，这间房为什么这么便宜？</p></div>
       </a>
-      <a class="game-card flight-card" href="./flight.html?v=crossplay2">
-        <span class="card-number">03 / AEROPLANE</span>
-        <div class="game-art flight-art" aria-hidden="true"><span>✈</span><span>✈</span></div>
-        <h2>飞行棋</h2><p>对角出发，掷 5 或 6 即可起飞。</p>
-        <span class="card-footer"><span>在线 · 人机</span><b>进入机场 ↗</b></span>
+      <a class="game-tile" data-category="冒险经营" data-alias="" href="./wanjie/">
+        <div class="tile-art art-wanjie" style="--ink:#2b6272"><img src="./wanjie/assets/characters.webp" loading="lazy" decoding="async" alt="" draggable="false"></div>
+        <div class="tile-copy"><span class="genre">冒险经营</span><h3>万界传送门</h3><p>狩猎万界食材，经营你的虚空小馆。</p></div>
       </a>
-      <a class="game-card checkers-card" href="./checkers.html?v=crossplay2">
-        <span class="card-number">04 / CHINESE CHECKERS</span>
-        <div class="game-art checkers-art" aria-hidden="true"><span>●<br>● ●</span><b>✦</b><span>● ●<br>●</span></div>
-        <h2>跳棋</h2><p>两军相对，连跳进营。</p>
-        <span class="card-footer"><span>在线 · 同屏 · 人机</span><b>开始跳棋 ↗</b></span>
+      <a class="game-tile" data-category="冒险经营" data-alias="" href="./fishing/?v=crossplay2">
+        <div class="tile-art art-fishing" style="--ink:#304a43"><span class="tile-symbol" aria-hidden="true">🎣</span></div>
+        <div class="tile-copy"><span class="genre">冒险经营</span><h3>钓鱼模拟器</h3><p>一竿湖光，一尾远方。约好友来水边坐坐。</p></div>
       </a>
-      <a class="game-card mines-card" href="./mines.html?v=deduction2">
-        <span class="card-number">05 / MINESWEEPER</span><div class="game-art solo-art mines-art" aria-hidden="true"><span>1</span><span>⚑</span><span>2</span></div>
-        <h2>扫雷</h2><p>步步推理，找到安全的落点。</p><span class="card-footer"><span>单人 · 简单 / 中等 / 困难</span><b>开始排雷 ↗</b></span>
+      <a class="game-tile" data-category="冒险经营" data-alias="" href="./coin-tycoon/">
+        <div class="tile-art art-coin-tycoon" style="--ink:#794031"><span class="tile-symbol" aria-hidden="true">◎</span></div>
+        <div class="tile-copy"><span class="genre">冒险经营</span><h3>金币大亨</h3><p>从徒手拾取，到用吸币器搬空整间金币仓库。</p></div>
       </a>
-      <a class="game-card sudoku-card" href="./sudoku.html?v=portal1">
-        <span class="card-number">06 / SUDOKU</span><div class="game-art solo-art sudoku-art" aria-hidden="true"><span>1</span><span>5</span><span>9</span></div>
-        <h2>数独</h2><p>填满九宫格，解开数字谜题。</p><span class="card-footer"><span>单人 · 简单 / 中等 / 困难</span><b>开始解题 ↗</b></span>
+      <a class="game-tile" data-category="冒险经营" data-alias="" href="./gold-miner/">
+        <div class="tile-art art-gold-miner" style="--ink:#37496a"><img src="./gold-miner/cover.webp" loading="lazy" decoding="async" alt="" draggable="false"></div>
+        <div class="tile-copy"><span class="genre">冒险经营</span><h3>黄金矿工</h3><p>看准方向放下钩爪，独自淘金，或和朋友合力挖够下一关的路费。</p></div>
       </a>
-      <a class="game-card animals-card" href="./animal2048.html?v=portal1">
-        <span class="card-number">07 / ANIMAL 2048</span><div class="game-art animals-art" aria-hidden="true"><span>🐹</span><span>🐈</span><span>🐘</span></div>
-        <h2>动物 2048</h2><p>从小仓鼠到大象，越合越大。</p><span class="card-footer"><span>单人 · 滑动合成 · 自动保存</span><b>开始合成 ↗</b></span>
+      <a class="game-tile" data-category="卡牌棋类" data-alias="" href="./uno/?v=1">
+        <div class="tile-art art-uno" style="--ink:#715733"><span class="tile-symbol" aria-hidden="true">+4</span></div>
+        <div class="tile-copy"><span class="genre">卡牌棋类</span><h3>三人 UNO</h3><p>约上两位好友，同一张牌桌，三份出牌的快乐。</p></div>
       </a>
-      <a class="game-card drop-card" href="./animal-drop.html?v=portal1">
-        <span class="card-number">08 / ANIMAL DROP</span><div class="game-art drop-art" aria-hidden="true"><span>🐹</span><span>🐼</span><span>🐘</span></div>
-        <h2>动物合成大西瓜</h2><p>投下一只小动物，碰撞合成大家伙。</p><span class="card-footer"><span>单人 · 下落碰撞 · 最高分保存</span><b>开始投放 ↗</b></span>
+      <a class="game-tile" data-category="卡牌棋类" data-alias="" href="./gomoku.html?v=crossplay2">
+        <div class="tile-art art-gomoku" style="--ink:#544265"><span class="tile-symbol" aria-hidden="true">⚫</span></div>
+        <div class="tile-copy"><span class="genre">卡牌棋类</span><h3>五子棋</h3><p>黑白交替，五子成线。</p></div>
       </a>
-      <a class="game-card blocks-card" href="./blocks.html?v=portal1">
-        <span class="card-number">09 / FALLING BLOCKS</span><div class="game-art blocks-art" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
-        <h2>俄罗斯方块</h2><p>旋转下落，消行升级，挑战节奏。</p><span class="card-footer"><span>单人 · 等级加速 · 最高分保存</span><b>开始消行 ↗</b></span>
+      <a class="game-tile" data-category="卡牌棋类" data-alias="" href="./xiangqi.html?v=crossplay2">
+        <div class="tile-art art-xiangqi" style="--ink:#2b6272"><span class="tile-symbol" aria-hidden="true">帥</span></div>
+        <div class="tile-copy"><span class="genre">卡牌棋类</span><h3>中国象棋</h3><p>楚河汉界，车马争锋。</p></div>
       </a>
-    </nav>
-    <script>
-      const gameCards = document.querySelector('.game-cards');
-      gameCards.addEventListener('contextmenu', event => {
-        if (matchMedia('(any-pointer: coarse)').matches) event.preventDefault();
-      });
-    </script>
-    <a class="hidden-entry" href="./hidden.html"><strong>✦ 隐藏空间</strong><span>凭密码进入 →</span></a>
-    <p class="home-tip">开房后分享房间码，好友加入即可开始。对局期间请保持双方页面打开。</p>
-  </main>
-</body>
-</html>
+      <a class="game-tile" data-category="益智街机" data-alias="Minesweeper" href="./mines.html?v=deduction2">
+        <div class="tile-art art-mines" style="--ink:#304a43"><span class="tile-symbol" aria-hidden="true">⚑</span></div>
+        <div class="tile-copy"><span class="genre">益智街机</span><h3>扫雷</h3><p>步步推理，找到安全的落点。</p></div>
+      </a>
+      <a class="game-tile" data-category="益智街机" data-alias="Sudoku" href="./sudoku.html?v=portal1">
+        <div class="tile-art art-sudoku" style="--ink:#794031"><span class="tile-symbol" aria-hidden="true">₁59</span></div>
+        <div class="tile-copy"><span class="genre">益智街机</span><h3>数独</h3><p>填满九宫格，解开数字谜题。</p></div>
+      </a>
+      <a class="game-tile" data-category="益智街机" data-alias="" href="./blocks.html?v=portal1">
+        <div class="tile-art art-blocks" style="--ink:#37496a"><span class="tile-symbol" aria-hidden="true">▟</span></div>
+        <div class="tile-copy"><span class="genre">益智街机</span><h3>俄罗斯方块</h3><p>旋转下落，消行升级，挑战节奏。</p></div>
+      </a>
+      <a class="game-tile" data-category="益智街机" data-alias="" href="./word-match/?v=crossplay2">
+        <div class="tile-art art-word-match" style="--ink:#715733"><span class="tile-symbol" aria-hidden="true">言</span></div>
+        <div class="tile-copy"><span class="genre">益智街机</span><h3>默契猜词</h3><p>各自写下一个词，直到你们想到一起。</p></div>
+      </a>
+      <a class="game-tile" data-category="卡牌棋类" data-alias="" href="./flight.html?v=crossplay2">
+        <div class="tile-art art-flight" style="--ink:#544265"><span class="tile-symbol" aria-hidden="true">✈</span></div>
+        <div class="tile-copy"><span class="genre">卡牌棋类</span><h3>飞行棋</h3><p>对角出发，掷 5 或 6 即可起飞。</p></div>
+      </a>
+      <a class="game-tile" data-category="卡牌棋类" data-alias="" href="./checkers.html?v=crossplay2">
+        <div class="tile-art art-checkers" style="--ink:#2b6272"><span class="tile-symbol" aria-hidden="true">✦</span></div>
+        <div class="tile-copy"><span class="genre">卡牌棋类</span><h3>跳棋</h3><p>两军相对，连跳进营。</p></div>
+      </a>
+      <a class="game-tile" data-category="益智街机" data-alias="" href="./animal2048.html?v=portal1">
+        <div class="tile-art art-animal2048" style="--ink:#304a43"><span class="tile-symbol" aria-hidden="true">2048</span></div>
+        <div class="tile-copy"><span class="genre">益智街机</span><h3>动物 2048</h3><p>从小仓鼠到大象，越合越大。</p></div>
+      </a>
+      <a class="game-tile" data-category="益智街机" data-alias="" href="./animal-drop.html?v=portal1">
+        <div class="tile-art art-animal-drop" style="--ink:#794031"><span class="tile-symbol" aria-hidden="true">🍉</span></div>
+        <div class="tile-copy"><span class="genre">益智街机</span><h3>动物合成大西瓜</h3><p>投下一只小动物，碰撞合成大家伙。</p></div>
+      </a>
+      <a class="game-tile" data-category="创作故事" data-alias="" href="./seven-sins/">
+        <div class="tile-art art-seven-sins" style="--ink:#37496a"><span class="tile-symbol" aria-hidden="true">Ⅶ</span></div>
+        <div class="tile-copy"><span class="genre">创作故事</span><h3>七宗罪测试</h3><p>28道日常情境，看见你最近的七种欲望倾向。</p></div>
+      </a>
+      <a class="game-tile" data-category="创作故事" data-alias="" href="./reader/">
+        <div class="tile-art art-reader" style="--ink:#715733"><span class="tile-symbol" aria-hidden="true">书</span></div>
+        <div class="tile-copy"><span class="genre">创作故事</span><h3>小说阅读</h3><p>从一回故事开始，把闲暇交给书中的世界。</p></div>
+      </a></nav>
+<p id="empty" hidden>没有找到匹配的游戏。<button type="button" id="reset">清除筛选</button></p>
+</section></main>
+</body></html>

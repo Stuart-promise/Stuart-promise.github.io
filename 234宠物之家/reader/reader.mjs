@@ -1,5 +1,5 @@
 import {createPageMotion} from './reader-motion.mjs?v=1';
-import {initWebLibrary,webBookDetail,webChapter} from './web-library.mjs?v=5';
+import {initWebLibrary,webBookDetail,webChapter} from './web-library.mjs?v=6';
 const $=s=>document.querySelector(s);
 const STORE='pet234:reader:v1',INTERVALS=[5,10,20,30,60],COLORS=['#496451','#5b6876','#9a654c','#716075'];
 const state={books:[],book:null,chapter:0,text:'',pages:[],page:0,chapterIssue:'',busy:false,revision:0,auto:false,timer:0,cache:new Map(),storageOK:true,turning:false,scrollFrame:0,scrollOffset:0,autoDwell:false};
@@ -14,8 +14,9 @@ const atScrollEnd=()=>$('#page-viewport').scrollTop>=scrollLimit()-2;
 function cancelMotion(){turnRevision++;state.turning=false;motion.cancel();gesture=null;controls();}
 
 function integer(n,lo,hi,fallback=lo){return Number.isFinite(n)?Math.min(hi,Math.max(lo,Math.floor(n))):fallback;}
-function readPrefs(){try{const d=JSON.parse(localStorage.getItem(STORE));if(!d||d.version!==1)return;const p=defaults();p.font=integer(d.font,14,30,20);p.night=d.night===true;p.interval=INTERVALS.includes(d.interval)?d.interval:20;p.mode=d.mode==='scroll'?'scroll':'page';if(d.progress&&typeof d.progress==='object'){for(const [id,v] of Object.entries(d.progress).sort((a,b)=>(Number(b[1]?.updatedAt)||0)-(Number(a[1]?.updatedAt)||0)).slice(0,140)){if(/^[A-Za-z0-9:_-]{1,160}$/.test(id)&&v&&typeof v==='object')p.progress[id]={chapter:integer(v.chapter,0,30000),offset:integer(v.offset,0,2000000),updatedAt:integer(v.updatedAt,0,9e15)};}}prefs=p;}catch{state.storageOK=false;}}
-function persist(){prefs.progress=Object.fromEntries(Object.entries(prefs.progress).sort((a,b)=>b[1].updatedAt-a[1].updatedAt).slice(0,140));try{localStorage.setItem(STORE,JSON.stringify(prefs));state.storageOK=true;}catch{state.storageOK=false;}}
+const progressStore=await PetAccount.open('reader');
+function readPrefs(){try{const d=JSON.parse(progressStore.getItem(STORE));if(!d||d.version!==1)return;const p=defaults();p.font=integer(d.font,14,30,20);p.night=d.night===true;p.interval=INTERVALS.includes(d.interval)?d.interval:20;p.mode=d.mode==='scroll'?'scroll':'page';if(d.progress&&typeof d.progress==='object'){for(const [id,v] of Object.entries(d.progress).sort((a,b)=>(Number(b[1]?.updatedAt)||0)-(Number(a[1]?.updatedAt)||0)).slice(0,140)){if(/^[A-Za-z0-9:_-]{1,160}$/.test(id)&&v&&typeof v==='object')p.progress[id]={chapter:integer(v.chapter,0,30000),offset:integer(v.offset,0,2000000),updatedAt:integer(v.updatedAt,0,9e15)};}}prefs=p;}catch{state.storageOK=false;}}
+function persist(){prefs.progress=Object.fromEntries(Object.entries(prefs.progress).sort((a,b)=>b[1].updatedAt-a[1].updatedAt).slice(0,140));try{progressStore.setItem(STORE,JSON.stringify(prefs));state.storageOK=true;}catch{state.storageOK=false;}}
 function remember(){if(state.book&&state.text&&!state.busy){state.scrollOffset=currentOffset();prefs.progress[state.book.id]={chapter:state.chapter,offset:state.scrollOffset,updatedAt:Date.now()};persist();}}
 function toast(text){clearTimeout(toastTimer);$('#toast').textContent=text;$('#toast').hidden=false;toastTimer=setTimeout(()=>$('#toast').hidden=true,3500);}
 function el(tag,cls,text){const n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=text;return n;}
@@ -199,6 +200,6 @@ viewport.addEventListener('wheel',event=>{
 
 readPrefs();applySettings();
 webLibrary=initWebLibrary({
- onOpen:openWebBook,onChange:shelfButton,getProgress:id=>prefs.progress[id]
+ storage:progressStore,onOpen:openWebBook,onChange:shelfButton,getProgress:id=>prefs.progress[id]
 });
 loadLibrary();

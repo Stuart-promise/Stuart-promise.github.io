@@ -66,6 +66,7 @@ function findWin(index) {
 }
 
 function render() {
+  if(typeof saveLocalBoard==="function") saveLocalBoard();
   const won = winningLine.length > 0;
   const full = moves.length === stones.length;
   document.querySelector("#count").textContent = moves.length;

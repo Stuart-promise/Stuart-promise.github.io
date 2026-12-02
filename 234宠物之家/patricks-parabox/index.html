@@ -8,6 +8,7 @@
   <link rel="stylesheet" href="./shell.css">
   <link rel="stylesheet" href="./file-tools.css">
   <script defer src="../account.js"></script>
+  <script src="./offline-files.js" defer></script>
   <script type="module" src="./shell.mjs"></script>
   <script type="module" src="./file-tools.mjs"></script>
   <script type="module" src="./achievements.mjs"></script>
@@ -52,6 +53,13 @@
     </dialog>
     <div id="screen">
       <canvas id="game" tabindex="0" aria-label="Patrick’s Parabox 游戏画面"></canvas>
+      <section id="level-loading" hidden>
+        <div role="status" id="level-message"></div>
+        <div>
+          <button id="level-retry" type="button" hidden>重试</button>
+          <button id="level-leave" type="button" hidden>返回地图</button>
+        </div>
+      </section>
       <section id="launch" aria-labelledby="title">
         <div class="intro">
           <div class="box-art" aria-hidden="true"><i><i><b></b></i></i></div>
@@ -64,10 +72,10 @@
     </div>
     <section id="touch-controls" aria-label="触屏游戏手柄" hidden>
       <div class="direction-pad" role="group" aria-label="移动">
-        <button type="button" data-code="ArrowUp" aria-label="向上">▲</button>
-        <button type="button" data-code="ArrowLeft" aria-label="向左">◀</button>
-        <button type="button" data-code="ArrowDown" aria-label="向下">▼</button>
-        <button type="button" data-code="ArrowRight" aria-label="向右">▶</button>
+        <button type="button" data-code="ArrowUp" aria-label="向上"></button>
+        <button type="button" data-code="ArrowLeft" aria-label="向左"></button>
+        <button type="button" data-code="ArrowDown" aria-label="向下"></button>
+        <button type="button" data-code="ArrowRight" aria-label="向右"></button>
       </div>
       <div class="actions" role="group" aria-label="游戏操作">
         <button type="button" data-code="Backspace">撤销</button>

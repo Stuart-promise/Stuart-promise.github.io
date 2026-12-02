@@ -189,6 +189,7 @@ function stop() {
 function pause() {
   if (!running) return;
   stop();
+  recordCartridge(true);
   status("已暂停");
   $("#pause").textContent = "继续";
 }
@@ -230,6 +231,35 @@ async function quickStart(machine, game, token) {
     }
   }
 }
+const arcadeProgress = GameProgress.open('arcade');
+let snapshotRevision = 0;
+let checkpoints;
+arcadeProgress.then(value=>{checkpoints=value;});
+function recordCartridge(immediate=false) {
+  if (!nes || !current || !checkpoints) return;
+  const slot=current.id, revision=++snapshotRevision;
+  try {
+    const data=fflate.strToU8(JSON.stringify(nes.toJSON()));
+    function store(bytes) {
+      if(revision!==snapshotRevision)return;
+      let binary='';
+      for(let i=0;i<bytes.length;i+=8192)binary+=String.fromCharCode(...bytes.subarray(i,i+8192));
+      checkpoints.write(btoa(binary),slot);
+      if(immediate)checkpoints.flush();
+    }
+    if(immediate)store(fflate.gzipSync(data,{level:1}));
+    else fflate.gzip(data,{level:1},(error,bytes)=>{if(!error)store(bytes);});
+  } catch {status('本次卡带进度暂未保存');}
+}
+function restoreCartridge(machine, saved){
+  if(typeof saved!=='string')return false;
+  try {
+    const bytes=Uint8Array.from(atob(saved),ch=>ch.charCodeAt(0));
+    machine.fromJSON(JSON.parse(fflate.strFromU8(fflate.gunzipSync(bytes))));
+    for(let k=0;k<8;k++)machine.buttonUp(1,k);
+    return true;
+  }catch{return false;}
+}
 async function load(game, quick) {
   const token = ++generation;
   stop();
@@ -253,7 +283,8 @@ async function load(game, quick) {
     if (token !== generation) return;
     const machine = new jsnes.NES({ onFrame:draw, onAudioSample:sample, sampleRate });
     machine.loadROM(rom);
-    if (quick) await quickStart(machine, game, token);
+    const checkpoint=await arcadeProgress;
+    if (quick && !restoreCartridge(machine,checkpoint.read(game.id))) await quickStart(machine, game, token);
     if (token !== generation) return;
     nes = machine;
     screen.putImageData(frameImage, 0, 0);
@@ -328,6 +359,7 @@ $("#sound").onclick = () => {
 $("#menu").onclick = () => load(current, false);
 $("#leave").onclick = () => player.close();
 player.addEventListener("close", () => {
+  recordCartridge(true);
   generation++;
   stop();
   nes = null;
@@ -337,3 +369,6 @@ player.addEventListener("close", () => {
 window.addEventListener("blur", pause);
 document.addEventListener("visibilitychange", () => { if (document.hidden) pause(); });
 
+
+setInterval(()=>{if(running&&!document.hidden)recordCartridge();},45000);
+window.addEventListener('pagehide',()=>{if(running)recordCartridge(true);});

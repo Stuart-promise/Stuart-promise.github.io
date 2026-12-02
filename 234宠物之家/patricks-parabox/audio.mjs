@@ -32,8 +32,8 @@ function effectBuffer(name) {
   return samples.get(name);
 }
 
-export function unlockAudio() {
-  if (!loopsLoaded && performance.now() >= loopRetryAt) {
+export function unlockAudio(warm = true) {
+  if (warm && !loopsLoaded && performance.now() >= loopRetryAt) {
     loopRetryAt = Infinity;
     fetch(new URL('loops.json', assetRoot)).then(async response => {
       if (!response.ok) throw Error(String(response.status));
@@ -55,8 +55,8 @@ export function unlockAudio() {
         output.connect(context.destination);
       } catch { /* HTML audio is also available for sound effects. */ }
     }
-    for (const name of ['Move', 'Move-push', 'Undo', 'Bump', 'MenuSelect']) effectBuffer('SFX/' + name);
   }
+  if (warm) for (const name of ['Move', 'Move-push', 'Undo', 'Bump', 'MenuSelect']) effectBuffer('SFX/' + name);
   if (context?.state === 'suspended') context.resume().catch(() => {});
   for (const voice of musicVoices.values()) {
     if (voice.current?.media.paused) resume(voice.current.media);

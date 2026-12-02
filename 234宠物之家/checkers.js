@@ -72,6 +72,7 @@ function drawBoard() {
   board.append(element("text",{x:360,y:744,"text-anchor":"middle",fill:"#a23836","font-size":18,"font-weight":700},"红方 · 10 枚"));
 }
 function render() {
+  if(typeof saveLocalBoard==="function") saveLocalBoard();
   const online=!localMode;
   const ready=localMode||room.phase==="playing";
   const active=activeTurn();

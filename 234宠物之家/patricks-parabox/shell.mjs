@@ -1,4 +1,5 @@
 import {unlockAudio} from './audio.mjs';
+import {prepareOpening, streamDuringPlay} from './streaming.mjs';
 const player = document.querySelector('#player');
 const canvas = document.querySelector('#game');
 const launch = document.querySelector('#launch');
@@ -28,7 +29,7 @@ function loadUnity() {
 async function play() {
   if (failed) { location.reload(); return; }
   if (start.disabled) return;
-  unlockAudio();
+  unlockAudio(false);
   start.disabled = true;
   start.hidden = true;
   tell('正在读取存档…');
@@ -37,15 +38,18 @@ async function play() {
       throw Error('存档服务未能载入。请检查网络后重试。');
     });
     cloud = await prepareCloud({onStatus(text) { saveStatus.textContent = text; }});
-    tell('正在载入游戏…');
+    tell('正在准备地图与前三关…');
     progress.hidden = false;
+    const build = await prepareOpening(value => { progress.value = value * .65; });
+    unlockAudio();
     try { await loadUnity(); }
     catch { throw Error('当前未能加载游戏启动文件。请稍后重试，或返回游戏大厅。'); }
 
     const config = {
-      dataUrl: './Build/Parabox.data',
-      frameworkUrl: './Build/Parabox.framework.js',
-      codeUrl: './Build/Parabox.wasm',
+      dataUrl: build.data,
+      frameworkUrl: build.framework,
+      codeUrl: build.wasm,
+      cacheControl: () => 'no-store',
       streamingAssetsUrl: './StreamingAssets',
       companyName: 'Patrick Traynor',
       productName: "Patrick's Parabox",
@@ -53,15 +57,16 @@ async function play() {
       devicePixelRatio: Math.min(window.devicePixelRatio || 1, 2)
     };
     try {
-      unity = await window.createUnityInstance(canvas, config, value => { progress.value = value; });
+      unity = await window.createUnityInstance(canvas, config, value => { progress.value = .65 + value * .35; });
       window.dispatchEvent(new CustomEvent('parabox-player-ready', {detail: unity}));
     } catch (error) {
       console.error('Parabox startup', error);
       throw Error('游戏资源未能启动。请确认网络正常，并使用支持 WebGL 的浏览器重试。');
-    }
+    } finally { Object.values(build).forEach(url => URL.revokeObjectURL(url)); }
     running = true;
     launch.hidden = true;
     controls.hidden = false;
+    streamDuringPlay(unity);
     canvas.focus({preventScroll: true});
   } catch (error) {
     console.error('Parabox', error);
@@ -137,6 +142,9 @@ window.addEventListener('blur', releaseAll);
 document.addEventListener('visibilitychange', () => { if (document.hidden) releaseAll(); });
 for (const type of ['contextmenu', 'selectstart', 'dragstart']) {
   player.addEventListener(type, event => event.preventDefault());
+}
+for (const surface of [canvas, controls]) {
+  surface.addEventListener('touchstart', event => event.preventDefault(), {passive: false});
 }
 
 function updateFullscreen() {

@@ -1,4 +1,4 @@
-export function makeAudio() {
+export function makeAudio(readResource) {
   const context = new AudioContext();
   const assets = new Map();
   const voices = new Map();
@@ -18,17 +18,25 @@ export function makeAudio() {
     return id;
   }
   function musicElement(a) {
-    if (!a.media) {
-      const bytes = a.getBytes();
-      const wav = bytes[0] === 82 && bytes[1] === 73;
-      a.url = URL.createObjectURL(new Blob([bytes], {type: wav ? 'audio/wav' : 'audio/ogg'}));
-      a.media = new Audio(a.url);
-      a.media.onended = () => { if (!a.loop) a.wanted = false; };
-      a.media.volume = a.volume;
-      a.media.loop = a.loop;
+    if (!a.ready) {
+      a.ready = Promise.resolve().then(a.getBytes).then(bytes => {
+        if (a.released) return null;
+        const wav = bytes[0] === 82 && bytes[1] === 73;
+        a.url = URL.createObjectURL(new Blob([bytes], {type: wav ? 'audio/wav' : 'audio/ogg'}));
+        a.media = new Audio(a.url);
+        a.media.onended = () => { if (!a.loop) a.wanted = false; };
+        a.media.volume = a.volume;
+        a.media.loop = a.loop;
+        return a.media;
+      }).catch(error => { a.ready = null; throw error; });
     }
-    return a.media;
+    return a.ready;
   }
+  window.addEventListener('online', () => {
+    for (const a of assets.values()) if (a.music && a.wanted && !a.media) {
+      musicElement(a).then(media => { if (a.wanted && media) return media.play(); }).catch(() => {});
+    }
+  });
   function end(v) {
     if (v.node) {
       v.node.onended = null;
@@ -57,8 +65,8 @@ export function makeAudio() {
     const a = assets.get(assetId);
     if (!a || a.music) return 0;
     if (!a.decoded) {
-      const bytes = a.getBytes();
-      a.decoded = context.decodeAudioData(bytes.slice().buffer);
+      a.decoded = Promise.resolve().then(a.getBytes).then(bytes =>
+        context.decodeAudioData(bytes.slice().buffer)).catch(error => { a.decoded = null; throw error; });
     }
     const id = next++;
     const v = {id, assetId, gain: context.createGain(), pan: context.createStereoPanner(), pitch, loop, paused: false, offset: 0};
@@ -73,7 +81,9 @@ export function makeAudio() {
     if (a?.music) {
       if (cmd === 3) { a.volume = Math.max(0,Math.min(1,value)); if (a.media) a.media.volume = a.volume; }
       if (cmd === 5) { a.loop = !!value; if (a.media) a.media.loop = a.loop; }
-      if (cmd === 2) { a.wanted = true; musicElement(a).play().catch(() => {}); }
+      if (cmd === 2) { a.wanted = true; musicElement(a).then(media => {
+        if (media && a.wanted) return media.play();
+      }).catch(() => {}); }
       if (cmd === 0 || cmd === 1) { a.wanted = false; if (a.media) { a.media.pause(); if (cmd === 0) a.media.currentTime = 0; } }
       return;
     }
@@ -86,7 +96,7 @@ export function makeAudio() {
     }
     if (cmd === 2 && v.paused) {
       v.paused = false;
-      assets.get(v.assetId)?.decoded.then(buf => start(v,buf)).catch(() => {});
+      assets.get(v.assetId)?.decoded?.then(buf => start(v,buf)).catch(() => {});
     }
     if (cmd === 3) v.gain.gain.value = Math.max(0,value);
     if (cmd === 4) {
@@ -98,13 +108,16 @@ export function makeAudio() {
   function free(id) {
     const a = assets.get(id);
     if (!a) return;
+    a.released = true;
+    a.wanted = false;
     if (a.media) { a.media.pause(); a.media.removeAttribute('src'); a.media.load(); URL.revokeObjectURL(a.url); }
     for (const v of voices.values()) if (v.assetId === id) action(v.id,0,0);
     assets.delete(id);
   }
   return {
     unlock, load: (bytes,music) => load(() => bytes,music),
-    loadPath: (p,music,fs) => load(() => fs.readFile(p),music),
+    loadPath: (p,music,fs) => load(() => readResource && p.startsWith('/assets/') ?
+      readResource(p.slice(8)) : fs.readFile(p),music),
     playSound, action, free, playing: id => Number(!!assets.get(id)?.wanted)
   };
 }

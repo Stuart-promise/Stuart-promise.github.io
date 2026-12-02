@@ -1,0 +1,7 @@
+@media (pointer:coarse),(any-pointer:coarse) {
+  html,body,body * {-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+  img {-webkit-user-drag:none}
+  input:not([type]),input:is([type=text],[type=search],[type=email],[type=url],[type=password],[type=number],[type=tel]),textarea,[contenteditable]:not([contenteditable=false]),[contenteditable]:not([contenteditable=false]) * {
+    -webkit-user-select:text;user-select:text;-webkit-touch-callout:default
+  }
+}

@@ -67,27 +67,51 @@ h1 span { color: #acd4be; }
   background: #f1c273; color: #232b28; font-weight: 750;
 }
 #touch-controls { display: none; }
+#level-loading {
+  position: absolute; inset: 0; display: grid; place-content: center; justify-items: center;
+  gap: 14px; padding: 16px; text-align: center; background: #142129e8; z-index: 3;
+}
+#level-loading button { min-height: 46px; margin-inline: 5px; padding-inline: 16px; }
+#touch-controls, #touch-controls *, #game {
+  -webkit-touch-callout: none; -webkit-user-select: none; user-select: none;
+  -webkit-tap-highlight-color: transparent; touch-action: none;
+}
 @media (any-pointer: coarse), (max-width: 660px) {
-  #touch-controls { display: flex; align-items: center; justify-content: space-around; gap: 8px; padding: 5px 8px; }
+  #touch-controls {
+    --arrow: clamp(48px, 14.25vw, 64px); display: flex; align-items: center;
+    justify-content: space-around; gap: 6px; padding: 8px 5px;
+  }
   #touch-controls button {
-    min-width: 36px; min-height: 40px; border: 1px solid #53717d; border-radius: 7px;
+    min-width: 44px; min-height: 46px; border: 1px solid #53717d; border-radius: 9px;
     background: #2c414e; color: #f1f5ed; font-weight: 650; touch-action: none;
   }
   #touch-controls button.held { background: #9cc5ae; border-color: #c8ead6; color: #20332d; }
   .direction-pad, .actions { display: grid; gap: 4px; }
-  .direction-pad { grid-template-columns: repeat(3, clamp(36px, 12vw, 54px)); }
+  .direction-pad { grid-template-columns: repeat(3, var(--arrow)); grid-auto-rows: var(--arrow); }
+  .direction-pad button { display: grid; place-content: center; }
+  .direction-pad button::after {
+    content: ""; display: block; width: 13px; height: 13px; border: solid currentColor;
+    border-width: 4px 4px 0 0; transform: rotate(-45deg); pointer-events: none;
+  }
+  .direction-pad [data-code="ArrowLeft"]::after { transform: rotate(-135deg); }
+  .direction-pad [data-code="ArrowRight"]::after { transform: rotate(45deg); }
+  .direction-pad [data-code="ArrowDown"]::after { transform: rotate(135deg); }
   .direction-pad [data-code="ArrowUp"] { grid-column: 2; }
   .direction-pad [data-code="ArrowLeft"] { grid-column: 1; }
-  .actions { grid-template-columns: repeat(3, minmax(36px, 54px)); }
+  .actions { grid-template-columns: repeat(3, minmax(44px, 54px)); }
+  .actions button { padding: 1px 3px; }
   .actions [data-code="Enter"] { grid-column: span 2; background: #385b55; }
 }
-@media (orientation: landscape) and (max-height: 560px) {
+@media (orientation: landscape) and (max-height: 560px) and (any-pointer: coarse) {
   .toolbar { padding-block: 0; }
   .toolbar a, .toolbar button { padding-block: 4px; }
-  #touch-controls:not([hidden]) { padding-block: 3px; justify-content: space-between; }
-  .direction-pad, .actions { display: flex; align-items: center; gap: 5px; }
-  .direction-pad [data-code="ArrowLeft"] { order: -1; }
-  #touch-controls button { min-width: 44px; min-height: 36px; }
+  #touch-controls:not([hidden]) {
+    --arrow: clamp(48px, 14dvh, 60px); position: absolute; z-index: 2;
+    left: max(4px, env(safe-area-inset-left)); right: max(4px, env(safe-area-inset-right));
+    bottom: max(4px, env(safe-area-inset-bottom)); pointer-events: none;
+    align-items: end; justify-content: space-between; padding: 0;
+  }
+  #touch-controls button { pointer-events: auto; box-shadow: 0 1px 5px #101e2980; }
 }
 dialog {
   max-width: min(88vw, 27rem); color: #eaf3ee; background: #213743;

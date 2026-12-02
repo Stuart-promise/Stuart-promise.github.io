@@ -26,10 +26,10 @@ export async function readerAPI(path,{signal}={}){
 export async function webBookDetail(book,signal){const data=normalizeWebBook(await readerAPI('/books/'+book.sourceId+'/'+book.bookId,{signal}),{detail:true});if(data.id!==book.id)throw Error('返回的书籍与所选小说不一致，请重试。');return data;}
 export async function webChapter(book,index,signal){const chapter=book.chapters[index];if(chapter.locked){const e=Error('这一章需要原站登录、订阅或暂未公开，当前书源不能提供正文。可从目录选择其他公开章节。');e.code='chapter_locked';throw e;}return readerAPI('/books/'+book.sourceId+'/'+book.bookId+'/chapters/'+chapter.id,{signal});}
 
-export function initWebLibrary({onOpen,onChange,getProgress}){
+export function initWebLibrary({storage,onOpen,onChange,getProgress}){
  let shelf=[],results=[],query='',selected='all',page=1,hasMore=false,searchController=null,searchRevision=0,storageOK=true;
- try{const data=JSON.parse(localStorage.getItem(SHELF_KEY));if(data?.version===1&&Array.isArray(data.books)){const seen=new Set();for(const item of data.books.slice(0,100)){try{const book=normalizeWebBook(item);if(!seen.has(book.id)){seen.add(book.id);shelf.push(book);}}catch{}}}}catch{storageOK=false;}
- function save(){try{localStorage.setItem(SHELF_KEY,JSON.stringify({version:1,books:shelf}));storageOK=true;}catch{storageOK=false;}}
+ try{const data=JSON.parse(storage.getItem(SHELF_KEY));if(data?.version===1&&Array.isArray(data.books)){const seen=new Set();for(const item of data.books.slice(0,100)){try{const book=normalizeWebBook(item);if(!seen.has(book.id)){seen.add(book.id);shelf.push(book);}}catch{}}}}catch{storageOK=false;}
+ function save(){try{storage.setItem(SHELF_KEY,JSON.stringify({version:1,books:shelf}));storageOK=true;}catch{storageOK=false;}}
  function contains(book){return shelf.some(b=>b.id===book.id);}
  function add(book){if(contains(book))return true;if(shelf.length>=100){setStatus('书架最多保留100本，请先移除几本再添加。');return false;}shelf.unshift(normalizeWebBook(book));save();refresh();renderResults();onChange?.();return true;}
  function remove(id){shelf=shelf.filter(b=>b.id!==id);save();refresh();renderResults();onChange?.();}
@@ -39,7 +39,7 @@ export function initWebLibrary({onOpen,onChange,getProgress}){
   grid.replaceChildren();
   $('#my-shelf-count').textContent=shelf.length+' / 100';
   $('#my-shelf-empty').hidden=shelf.length>0;
-  $('#web-save-note').textContent=storageOK?'书架与阅读进度保存在本机浏览器。':'浏览器暂时不允许保存，当前仍可搜索和阅读。';
+  $('#web-save-note').textContent=storageOK?(window.PetAccount?.session?'书架与阅读进度随账号同步。':'书架与阅读进度保存在本机浏览器。'):'浏览器暂时不允许保存，当前仍可搜索和阅读。';
   for(const b of shelf){
    const card=node('article','web-shelf-card'),mark=node('div','web-book-mark',b.title.slice(0,1));
    mark.setAttribute('aria-hidden','true');

@@ -1,5 +1,6 @@
 /* 安栖租房 · 主逻辑 */
-(() => {
+(async () => {
+const progressStore = await PetAccount.open("anjia-zufang");
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const app = $('#app'), body = document.body;
 const KEY = 'anjia_rent_v1';
@@ -17,7 +18,7 @@ const fresh = () => ({ lv: 0, acts: 0, name: '', from: '', booked: false, chat: 
 function readProgress() {
   const progress = { ...fresh(), white: false };
   try {
-    const stored = JSON.parse(localStorage.getItem(KEY));
+    const stored = JSON.parse(progressStore.getItem(KEY));
     if (!stored || typeof stored !== 'object') return progress;
     for (const [key, initial] of Object.entries(progress)) {
       const value = stored[key];
@@ -39,7 +40,7 @@ if (urlFrom && urlFrom !== S.from) { S = fresh(); S.from = urlFrom; }
 if (location.hash === '#reset') { S = fresh(); S.from = urlFrom; location.hash = '#/'; }
 if (S.lv === 4) S.lv = 3;               // VR中途关掉，回到第3阶段
 if (S.lv === 5) { S.lv = 0; S.ended = true; }
-const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { } };
+const save = () => { try { progressStore.setItem(KEY, JSON.stringify(S)); } catch (e) { } };
 const sinceLv = () => (Date.now() - S.lvAt) / 1000;
 const visitName = () => S.name || '新租客';
 
@@ -671,7 +672,7 @@ $('.city').onclick = () => {
 $('#searchInput').onkeydown = e => { if (e.key === 'Enter') $('#searchBtn').click(); };
 $('#appbarX').onclick = () => { $('#appbar').classList.add('hide'); if (S.lv >= 2) setTimeout(() => $('#appbar').classList.remove('hide'), 4000); };
 $('#modalMask').onclick = e => { if (e.target.id === 'modalMask' && S.lv < 3) closeModal(); };
-$('#resetLink').onclick = () => { if (confirm('确定清除全部浏览记录，从头开始吗？')) { resetting = true; localStorage.removeItem(KEY); location.hash = '#/'; location.reload(); } };
+$('#resetLink').onclick = () => { if (confirm('确定清除全部浏览记录，从头开始吗？')) { resetting = true; progressStore.removeItem(KEY); PetAccount.flushBeforeExit("anjia-zufang"); location.hash = '#/'; location.reload(); } };
 let maxScroll = 0;
 window.addEventListener('scroll', () => { const y = window.scrollY; if (y > maxScroll + 700) { maxScroll = y; act(); } }, { passive: true });
 

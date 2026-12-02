@@ -1,4 +1,4 @@
-import {mountSpireAssets} from './archive.mjs';
+import {openGameResources,mountStartingGame,profileLanguages} from './progressive.mjs';
 import {prepareSpireCloud} from './spire-cloud.mjs';
 import {bindSpireFS} from './spire-fs.mjs';
 import {bindInput} from './input.mjs';
@@ -8,9 +8,47 @@ const el = id => document.getElementById(id);
 const canvas = el('spire-canvas');
 const onStatus = text => { el('cloud').textContent = text; };
 const show = text => { el('message').textContent = text; };
-const local = ['localhost','127.0.0.1','[::1]'].includes(location.hostname);
-const index = local ? './assets/archive-index.json' : 'https://111.228.4.20/game-assets/slay-the-spire/archive-index.json';
+const offlineReady = (async () => {
+  if (!navigator.serviceWorker) return false;
+  try {
+    const registration = await navigator.serviceWorker.register('./offline-worker.js',{type:'module'});
+    if (navigator.serviceWorker.controller?.scriptURL === new URL('./offline-worker.js',location.href).href) return true;
+    const active = registration.installing || registration.waiting || registration.active;
+    if (!active) return false;
+    if (active.state !== 'activated' && active.state !== 'redundant') await new Promise(resolve => {
+      active.addEventListener('statechange',() => {
+        if (active.state === 'activated' || active.state === 'redundant') resolve();
+      });
+    });
+    return !!navigator.serviceWorker.controller && active.state === 'activated';
+  } catch { return false; }
+})();
 let mounted, live = false, starting = false;
+const mb = bytes => Math.ceil(bytes/1000000);
+async function fillCache(store, blocks) {
+  let retryDelay = 3000;
+  const status = el('assets-status');
+  while (live) {
+    try {
+      if (!store.canCache) { status.textContent = '本机缓存空间不足'; return; }
+      await store.warm(blocks,(_n,_total,saved,overall) => {
+        if (!store.canCache) throw Error('缓存空间不足');
+        status.textContent = '资源缓存 '+Math.floor(saved/overall*100)+'%';
+      },1);
+      status.textContent = store.storedBytes === store.size ? '资源已缓存' : '本机缓存空间不足';
+      return;
+    } catch {
+      if (!store.canCache) { status.textContent = '本机缓存空间不足'; return; }
+      status.textContent = '后台下载暂停 · 联网后继续';
+      await new Promise(resolve => {
+        const resume = () => { clearTimeout(timer); window.removeEventListener('online',resume); resolve(); };
+        const timer = setTimeout(resume,retryDelay);
+        window.addEventListener('online',resume,{once:true});
+      });
+      retryDelay = Math.min(30000,retryDelay*2);
+    }
+  }
+}
 async function leave() {
   try { await mounted?.flush(); location.assign(el('hall').href); }
   catch (err) { onStatus(err.message); }
@@ -33,18 +71,20 @@ async function start() {
   el('progress').hidden = false;
   show('正在准备游戏和存档…');
   try {
-    const audio = makeAudio();
+    const storePromise = openGameResources();
+    const audio = makeAudio(async path => (await storePromise).read(path));
     audio.unlock();
     const input = bindInput(canvas,el('keyboard'),el('type-name'));
-    const [cloud,mod] = await Promise.all([
-      prepareSpireCloud({onStatus}),
-      window.createSpire({canvas, noInitialRun:true, spireInput:input, spireAudio:audio,
-        onAbort: reason => failure(new Error(String(reason)))})
+    const [cloud,store,canDemandFonts,mod] = await Promise.all([
+      prepareSpireCloud({onStatus}),storePromise,offlineReady,
+      offlineReady.then(() => window.createSpire({canvas, noInitialRun:true, spireInput:input, spireAudio:audio,
+        onAbort: reason => failure(new Error(String(reason)))}))
     ]);
-    await mountSpireAssets(mod.FS,index,{onProgress(done,total) {
+    const plan = await mountStartingGame(mod.FS,store,profileLanguages(cloud.hydrate()),(done,total,phase) => {
       el('progress').value = done/total;
-      show('正在准备原版资源 · ' + Math.round(100*done/total) + '%');
-    }});
+      show(phase === 'download' ? '正在准备开局资源 · '+mb(done)+' / '+mb(total)+' MB' :
+        '正在打开已准备的资源 · '+Math.round(100*done/total)+'%');
+    },canDemandFonts);
     mod.FS.unlink('/assets/build.properties');
     mod.FS.writeFile('/assets/build.properties','distributor=web\n');
     // Desktop GLSL has an implicit default float precision. GLSL ES requires a declaration.
@@ -64,6 +104,7 @@ async function start() {
     el('save').hidden = false;
     canvas.focus();
     live = true;
+    el('assets-status').hidden = false;
     function frame() {
       if (!live) return;
       try {
@@ -73,6 +114,7 @@ async function start() {
       catch (err) { failure(err); }
     }
     requestAnimationFrame(frame);
+    setTimeout(() => { void fillCache(store,plan.background); },0);
   } catch (err) { failure(err); }
 }
 el('start').onclick = start;

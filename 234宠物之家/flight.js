@@ -97,6 +97,7 @@ function renderBoard() {
   });
 }
 function render(){
+  if(cpu.level && flightProgress && room?.flight)flightProgress.write(room.flight,cpu.level);
   $("entry").hidden=!!room;
   $("tools").hidden=!room || !!cpu.level;
   $("computer-form").hidden=!!room && !cpu.level;
@@ -281,11 +282,19 @@ $("leave").onclick=leave;
 $("home-link").onclick=event=>{
   if(!cpu.level && room && !leave())event.preventDefault();
 };
+let flightProgress;
 const invite=normalizeRoomCode(new URLSearchParams(location.search).get("room"));
 if(/^R?[0-9]{6}$/.test(invite||""))$("code").value=invite;
 if(cpu.level){
   isHost=true;
   room={seat:0,version:0,phase:"playing",players:[true,true],flight:newFlight([0,1],true)};
+  try {
+    flightProgress=await GameProgress.open('flight');
+    const saved=flightProgress.read(cpu.level);
+    if (saved?.longCourse===true && [0,1].includes(saved.turn) && Array.isArray(saved.players) && saved.players.join(',')==='0,1'
+        && Array.isArray(saved.planes) && saved.planes.length===2 && saved.planes.every(row=>Array.isArray(row)&&row.length===4&&row.every(n=>Number.isInteger(n)&&n>=-1&&n<=FINISH)))
+      room.flight=saved;
+  } catch {}
   document.querySelector(".lobby h2").textContent="与电脑对弈";
   document.querySelector(".lobby .badge").textContent="人机 · "+cpu.label;
   note("你执红方先掷，蓝方由电脑操作。");

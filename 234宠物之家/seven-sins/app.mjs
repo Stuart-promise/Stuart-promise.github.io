@@ -5,25 +5,29 @@ const byId=new Map(DIMENSIONS.map(d=>[d.id,d]));
 const own=(object,key)=>Object.prototype.hasOwnProperty.call(object,key);
 const namespace='pet234:seven-sins:v'+VERSION+':';
 const accountScope=()=>String(window.PetAccount?.session?.user?.id||'guest');
+await PetAccount.ready;
+const cloud=await PetAccount.open('seven-sins');
+const cloudKey='pet234:game:seven-sins:answers';
+let cloudEnabled=!!PetAccount.session && cloud.getItem(cloudKey)!==null;
 let scope=accountScope(),answers={},index=0,view='welcome',result=null,storageAvailable=true,exporting=false;
 const notice=message=>{$('notice').textContent=message;};
 const el=(tag,className,content)=>{const node=document.createElement(tag);if(className)node.className=className;if(content!==undefined)node.textContent=content;return node;};
 const count=()=>Object.keys(answers).length;
 function save(){
-  try{localStorage.setItem(namespace+scope,JSON.stringify({version:VERSION,answers,index}));storageAvailable=true;}
+  try{const record=JSON.stringify({version:VERSION,answers,index});localStorage.setItem(namespace+scope,record);if(cloudEnabled) cloud.setItem(cloudKey,record);storageAvailable=true;}
   catch{storageAvailable=false;notice('浏览器暂时无法保存进度，你仍可继续答题；关闭页面后这次进度可能丢失。');}
 }
 function restore(){
   answers={};index=0;result=null;
   try{
-    const text=localStorage.getItem(namespace+scope);
+    const text=cloudEnabled?cloud.getItem(cloudKey):localStorage.getItem(namespace+scope);
     if(text){const saved=validateProgress(JSON.parse(text));if(saved){answers=saved.answers;index=saved.index;}else notice('旧答题记录无法读取，请开始一次新的测试。');}
   }catch{storageAvailable=false;notice('本机进度暂时无法读取，可以直接开始测试。');}
 }
 function checkScope(){
   const next=accountScope();
   if(next===scope)return true;
-  scope=next;hideFallback();restore();show('welcome');notice('账号状态已变化，已切换到对应的本机答题记录。');return false;
+  cloudEnabled=false;scope=next;hideFallback();restore();show('welcome');notice('账号状态已变化，已切换到对应的本机答题记录。');return false;
 }
 function focusOn(id){requestAnimationFrame(()=>{const node=$(id);if(!node)return;node.focus({preventScroll:true});if(id==='question-text'&&view==='quiz')node.scrollIntoView({block:'nearest',behavior:'instant'});});}
 function show(next){
@@ -34,12 +38,17 @@ function show(next){
   if(next==='result'){renderResult();$('result-title').tabIndex=-1;focusOn('result-title');}
   window.scrollTo({top:0,behavior:'instant'});
 }
+$('enable-cloud').onclick=()=>{
+  if(!checkScope() || !PetAccount.session)return;
+  cloudEnabled=true;save();renderWelcome();notice('已启用账号云存档。');
+};
 function renderWelcome(){
+  $('enable-cloud').hidden=!PetAccount.session || cloudEnabled;
   const total=count();
   $('start-test').hidden=total>0;
   $('continue-test').hidden=!total;$('clear-progress').hidden=!total;
   $('continue-test').textContent=total===QUESTIONS.length?'查看上次结果 ↗':'继续测试 · 已答 '+total+' / '+QUESTIONS.length;
-  $('saved-progress').textContent=total?(storageAvailable?'本机已保存':'本次已作答')+' '+total+' / '+QUESTIONS.length+' 题。'+(total===QUESTIONS.length?'也可以回看并修改答案。':'随时回来，接着了解自己。'):'答案仅保存在当前浏览器，不上传到服务器。';
+  $('saved-progress').textContent=total?(storageAvailable?(cloudEnabled?'账号存档':'本机已保存'):'本次已作答')+' '+total+' / '+QUESTIONS.length+' 题。'+(total===QUESTIONS.length?'也可以回看并修改答案。':'随时回来，接着了解自己。'):(cloudEnabled?'已启用账号云存档。':'答案默认仅保存在当前浏览器。');
 }
 function renderProgress(){
   const total=count();

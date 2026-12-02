@@ -14,6 +14,20 @@ const seatingNote = `房主执${firstColor}，好友执${secondColor}。`;
 const validCode = code => /^R?[0-9]{6}$/.test(code);
 const note = message => { byId("room-note").textContent = message; };
 
+let boardProgress, restoringBoard=false;
+const boardSlot=()=>cpu.level?'cpu-'+cpu.level:'table';
+function saveLocalBoard(){
+  if(localMode&&boardProgress&&!restoringBoard)boardProgress.write(moves.map(m=>typeof m==='number'?m:{from:m.from,to:m.to}),boardSlot());
+}
+function restoreLocalBoard(){
+  const saved=boardProgress?.read(boardSlot());
+  if(!localMode||!Array.isArray(saved)||!saved.length)return;
+  restoringBoard=true;
+  try{
+    clearBoard();
+    for(const move of saved){if(!legalMove(move))break;place(move);}
+  }finally{restoringBoard=false;}
+}
 function refreshLobby() {
   const busy = room.phase !== "idle";
   byId("computer-form").hidden = busy;
@@ -205,7 +219,8 @@ byId("leave").onclick = () => {
 byId("switch-mode").onclick = () => {
   if (localMode && moves.length && !window.confirm("结束同屏对局，切换为在线模式？")) return;
   localMode = !localMode;
-  clearBoard();
+  restoringBoard=true;clearBoard();restoringBoard=false;
+  if(localMode)restoreLocalBoard();
   note(localMode ? "同屏模式：两人在这台设备上轮流落子。" : seatingNote);
   refreshLobby();
 };
@@ -233,6 +248,14 @@ document.querySelectorAll("[data-home]").forEach(link => {
       return;
     }
     if (room.link?.open) transmit({type: "leave"});
-    stopRoom("idle", "");
+    if (!localMode) stopRoom("idle", "");
   });
 });
+
+(async()=>{
+  const main=document.querySelector('main'); main.inert=true;
+  try{
+    boardProgress=await GameProgress.open(document.body.dataset.game);
+    if(localMode) restoreLocalBoard();
+  } finally {main.inert=false;}
+})();

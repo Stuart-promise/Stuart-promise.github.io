@@ -8,6 +8,7 @@ button,input{font:inherit}
 button{cursor:pointer;color:inherit;border:1px solid #706344;border-radius:6px;background:#30312d;padding:5px 11px}
 button:focus-visible,a:focus-visible{outline:2px solid #f2be6b;outline-offset:2px}
 #cloud{margin-right:auto;font-size:.82rem;line-height:1.2}
+#assets-status{font-size:.75rem;color:#beb6a9;white-space:nowrap}
 #stage{position:relative;min-height:0;flex:1;display:grid;place-items:center;overflow:hidden;container-type:size;background:#080a0c}
 canvas{display:block;width:min(100cqw,176.470588cqh);height:auto;aspect-ratio:960/544;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;outline:none}
 #launch{position:absolute;inset:0;display:grid;place-items:center;background:linear-gradient(90deg,#0b121bea 0%,#15202fb8 47%,#10151d30),url(./cover.jpg) center/cover;overflow:auto}
@@ -20,3 +21,4 @@ dialog{border:1px solid #8c7653;background:#20272b;color:#fff0d2;border-radius:1
 dialog::backdrop{background:#0009}form{display:grid;gap:14px}form div{justify-self:end}input{border:1px solid #b6a076;padding:8px;min-width:0}
 [hidden]{display:none!important}
 @media(max-width:680px){nav{gap:5px;font-size:12px;min-height:35px}nav button{padding:4px 6px}#cloud{font-size:11px}.panel{padding:12px}}
+@media(max-width:460px){nav{flex-wrap:wrap}#assets-status{font-size:10px}}

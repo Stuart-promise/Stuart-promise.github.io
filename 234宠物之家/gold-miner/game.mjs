@@ -11,6 +11,19 @@ const bombButtons = [...document.querySelectorAll("[data-bomb]")];
 const castButtons = [...document.querySelectorAll("[data-cast]")];
 const currency = value => "$" + Math.floor(value).toLocaleString("en-US");
 
+const checkpoint=await GameProgress.open('gold-miner');
+function saveMine(){
+  if(!online && ['working','paused','shop','result'].includes(view)) checkpoint.write({game,view},'players-'+players);
+}
+function continueMine(){
+  const saved=checkpoint.read('players-'+players);
+  if(!saved || saved.game?.players!==players || !Array.isArray(saved.game.items) || !Array.isArray(saved.game.hooks))return;
+  game={...saved.game,random:Math.random};
+  for(const hook of game.hooks) if(hook.item)hook.item=game.items.find(item=>item.id===hook.item.id)||null;
+  if(game.phase==='shop'){renderStock();show('shop');}
+  else if(game.phase==='playing')show('paused');
+  else if(['lost','cleared'].includes(game.phase))finish();
+}
 let players = 1;
 let online = false;
 let room = null;
@@ -97,6 +110,7 @@ function show(panel) {
   el("quit").hidden = el("back").hidden = online;
   hud();
   drawMine(ctx, game);
+  saveMine();
 }
 function closeRoom() {
   roomGeneration++;
@@ -128,6 +142,7 @@ function choose(count, useNetwork = false) {
     : "两人各控一根钩子，在同一片矿区合作。60 秒内共同攒够 " + currency(game.target) + "。";
   show("lobby");
   hint();
+  if(!online)continueMine();
 }
 function showRoomError(message) {
   el("room-error").textContent = message;
@@ -272,6 +287,7 @@ function renderStock() {
       if (online) { room?.act("buy", item.id); return; }
       if (view === "shop" && buy(game, item.id)) {
         beep(660, 990, .11);
+        saveMine();
         renderStock();
         hud();
         announce("已购买" + item.name + "，余额 " + currency(game.money));
@@ -369,7 +385,7 @@ el("copy-room").onclick = async () => {
 el("begin").onclick = start;
 el("pause").onclick = () => view === "paused" ? resume() : pause();
 el("resume").onclick = resume;
-el("quit").onclick = el("back").onclick = () => choose(players);
+el("quit").onclick = el("back").onclick = () => { checkpoint.write(null,"players-"+players); choose(players); };
 el("restart").onclick = () => { if (online) room?.act("restart"); else start(); };
 el("to-shop").onclick = () => {
   if (online) { room?.act("shop"); return; }
@@ -399,3 +415,7 @@ if (!el("online").hidden && invitation && /^\d{6}$/.test(invitation)) {
 } else choose(1);
 refreshRoomEntry();
 requestAnimationFrame(tick);
+
+setInterval(()=>{if(!document.hidden&&view==='working')saveMine();},12000);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)saveMine();});
+addEventListener('pagehide',()=>{saveMine();checkpoint.flush();});

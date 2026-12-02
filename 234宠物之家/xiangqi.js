@@ -46,6 +46,7 @@ function drawGrid() {
 }
 
 function render() {
+  if(typeof saveLocalBoard==="function") saveLocalBoard();
   const online = !localMode;
   const ready = !online || room.phase === "playing";
   const active = canPlay();
