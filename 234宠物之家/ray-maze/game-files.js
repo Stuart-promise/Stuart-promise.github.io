@@ -2,7 +2,7 @@ self.gameFiles = [
 ["../account.css", "78734c2aad4fa4a10161363ed21093818942876b91d4c7f711dd03983f568582"],
 ["../account.js", "8d6bfc8ce7c2485c87857e2f24660798beed5bca59fed69d58f5dd12485a637c"],
 ["../creative-codec/fflate-0.8.2.js", "c3b34f2e9f5e74d4d7d64e01cac7a0c01954c6c406414d42185c7b53d6875ddf"],
-["../creative-save.js", "69b26c09335703481b27aff52cc1684f7e43cc13a6ebca0203b927f614292a11"],
+["../creative-save.js", "9db3ac6d795df49dab2488ece4015536708118a41491c23568cc0e37dc28e46b"],
 ["../game-assets.js", "1a50df83450c74b2cc770b9441cb472028e61940c66715101e8886c378d36e1b"],
 ["../game-touch.css", "70a98791c977d8feb62017bb2992558865e122bc1f21f6795af7dc2d6b0a139d"],
 ["../game-touch.js", "6e49c84c546c8cfe4d67dfa2e2d07e8cf33104575e940a0923d97b2775807b72"],

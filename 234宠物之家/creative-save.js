@@ -2,7 +2,7 @@
   'use strict';
   const A = window.PetAccount;
   const base = new URL('.', document.currentScript.src);
-  const titles = {'fantasy-map':'奇幻地图生成器','ray-maze':'射线光学模拟 · 光线迷宫'};
+  const titles = {'fantasy-map':'奇幻地图生成器','ray-maze':'射线光学模拟 · 光线迷宫','brotato':'土豆兄弟'};
   const statuses = {guest:'游客作品已存本机', synced:'已同步到云端', empty:'账号云存档已就绪', pending:'已存本机 · 等待云同步',
     offline:'离线 · 使用本机副本', saving:'正在保存作品…', checking:'正在读取存档…', conflict:'本机和云端各有一个版本',
     stale:'作品已在另一个标签页更新，请重新打开', error:'存档失败'};

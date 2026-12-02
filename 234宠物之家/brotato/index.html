@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#191722">
+  <title>土豆兄弟 · Brotato · 234宠物之家</title>
+  <link rel="icon" href="./icon.webp">
+  <link rel="stylesheet" href="../game-touch.css?v=1">
+  <link rel="stylesheet" href="./player.css">
+  <script src="../account.js?v=hall1" data-game-account></script>
+  <script src="../creative-save.js?v=brotato1"></script>
+  <script defer src="../game-touch.js?v=1"></script>
+  <script type="module" src="./player.mjs"></script>
+</head>
+<body>
+<main id="player" data-phase="intro">
+  <nav class="toolbar" aria-label="游戏工具">
+    <a id="back" href="../games.html">‹ 游戏大厅</a>
+    <h1>土豆兄弟</h1>
+    <span class="tool-spacer"></span>
+    <button type="button" id="sync" disabled>同步存档</button>
+    <button type="button" id="fullscreen" aria-pressed="false">全屏</button>
+  </nav>
+  <div class="play-area">
+    <section id="screen" aria-label="土豆兄弟游戏画面">
+      <canvas id="game" tabindex="0" aria-label="土豆兄弟原版游戏"></canvas>
+      <section id="launcher">
+        <img class="backdrop" src="./backdrop.webp" alt="" draggable="false">
+        <img class="survivor" src="./survivor.webp" alt="" draggable="false">
+        <div class="welcome">
+          <img src="./logo.webp" alt="Brotato" class="wordmark" draggable="false">
+          <p id="message" role="status">走位避开敌群，自动开火，带着战利品撑过下一波。</p>
+          <progress id="progress" max="1" hidden aria-label="开局资源下载进度"></progress>
+          <button type="button" id="start">开始游戏</button>
+        </div>
+      </section>
+    </section>
+    <div class="move-bank" aria-label="移动控制" hidden>
+      <div id="stick" role="group" aria-label="方向摇杆，按住并拖动" tabindex="-1">
+        <i aria-hidden="true" class="north">▴</i><i aria-hidden="true" class="east">▸</i>
+        <i aria-hidden="true" class="south">▾</i><i aria-hidden="true" class="west">◂</i>
+        <span class="thumb"></span>
+      </div>
+    </div>
+    <div class="action-bank" aria-label="游戏按键" hidden>
+      <button type="button" id="accept" aria-label="确认">确认</button>
+      <button type="button" id="cancel">返回</button>
+      <button type="button" id="shrink" hidden>收起</button>
+    </div>
+  </div>
+  <footer>
+    <span id="account-status" role="status">正在读取账号…</span>
+    <span id="cache-status" role="status"></span>
+  </footer>
+</main>
+</body>
+</html>
