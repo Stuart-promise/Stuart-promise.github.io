@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <title>Probably Stolen · 234宠物之家</title>
   <style>
     *{box-sizing:border-box}html,body{margin:0;min-height:100%;background:#121b19;color:#f4f1e7;font-family:system-ui,sans-serif}
@@ -12,63 +12,36 @@
     #loading{position:absolute;inset:0;display:grid;place-content:center;text-align:center;padding:24px;background:#15221e}#loading p{max-width:500px;line-height:1.7}.track{height:8px;background:#31443c;border-radius:9px;overflow:hidden}#progress{height:100%;width:0;background:#c6df8b;transition:width .2s}
     footer{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:#a6b9ae;font-size:13px;padding:14px 2px 22px}#status{color:#c6df8b}#unity-warning{position:absolute;top:10px;left:10px;right:10px}
     @media(max-width:600px){header{padding:12px;font-size:14px;gap:10px}h1{font-size:15px}main{padding:0 6px}.screen{border-radius:4px}footer{padding:12px 6px}}
+    [hidden]{display:none!important}.screen,canvas{touch-action:none;-webkit-touch-callout:none;user-select:none;-webkit-user-select:none}
+    #touch-actions{display:flex;gap:6px;align-items:center;justify-content:center;padding:5px;position:absolute;bottom:0;right:0;background:#12211de0;border-radius:6px 0 0 0}
+    #touch-actions button{padding:5px 9px;font-size:12px}#touch-actions button[aria-pressed=true]{background:#d5e39a;color:#182119}
+    .screen:fullscreen{width:100vw;height:100dvh;aspect-ratio:auto;border-radius:0;display:grid;place-items:center}
+    .screen:fullscreen canvas{width:min(100vw,177.7778dvh);height:auto;aspect-ratio:16/9}
+    @media(pointer:coarse) and (orientation:landscape) and (max-height:550px){header{padding:3px 10px}header button{padding:4px 9px}main{padding:0}.screen{width:min(100%,calc((100dvh - 34px)*16/9));margin:auto}.screen:fullscreen{width:100vw}}
+    @media(pointer:coarse){.screen{display:grid;grid-template-rows:auto auto;aspect-ratio:auto}canvas{aspect-ratio:16/9;height:auto}#touch-actions{position:static;background:#17251f}.screen:fullscreen{align-content:center}.screen:fullscreen canvas{width:min(100vw,calc((100dvh - 36px)*16/9))}}
+    @media(pointer:coarse) and (orientation:landscape) and (max-height:550px){.screen{width:min(100%,calc((100dvh - 116px)*16/9))}}
+    #touch-actions .extra{position:absolute;bottom:38px;right:0;display:flex;flex-wrap:wrap;gap:5px;max-width:350px;padding:5px;background:#17251f;border-radius:5px}
   </style>
-<link rel="stylesheet" href="../account.css?v=forum1"><script src="../account.js?v=session2"></script><link rel="stylesheet" href="../game-touch.css?v=1"><script defer src="../game-touch.js?v=1"></script></head>
+<link rel="stylesheet" href="../account.css?v=forum1"><script src="../account.js?v=session2"></script></head>
 <body>
   <header><a href="../games.html">← 游戏大厅</a><h1>Probably Stolen</h1><button id="fullscreen" disabled>全屏游玩</button></header>
   <main>
     <div class="screen">
       <canvas id="unity-canvas" width="1280" height="720" tabindex="0" aria-label="Probably Stolen 游戏画面"></canvas>
-      <div id="loading"><div><h2 id="loading-title">正在准备游戏资源</h2><p id="message">首次加载约 242 MB，下载完成的资源将缓存在此设备。</p><div class="track"><div id="progress"></div></div><p id="percent">0%</p><p id="cache-message" role="status">正在检查设备缓存…</p></div></div>
+      <div id="loading"><div><h2 id="loading-title">正在准备游戏资源</h2><p id="message">先准备店铺和常用音效，其他音乐会在游玩时继续下载。</p><div class="track"><div id="progress"></div></div><p id="percent">0%</p><button id="retry" hidden>继续加载</button><p id="cache-message" role="status">正在检查设备缓存…</p></div></div>
       <div id="unity-warning"></div>
+      <div id="touch-actions" aria-label="触屏操作" hidden><button type="button" data-mode="inspect" aria-pressed="false">查看</button><button type="button" data-mode="transfer" aria-pressed="false">快速转移</button><button type="button" data-key="back">返回</button><button type="button" data-more="1" aria-expanded="false">更多</button>
+        <div class="extra" hidden><button data-mode="display" aria-pressed="false">移至展示柜</button><button data-mode="counter" aria-pressed="false">移至柜台</button><button data-key="left">左旋</button><button data-key="right">右旋</button><button data-key="flip">翻转</button><button data-key="skip">跳过对话</button><button data-key="help">教程</button></div>
+      </div>
     </div>
-    <footer><span>休息进入下一天时自动保存。登录后同步账号存档；游客记录保存在此设备。推荐电脑键鼠游玩。</span><span id="status">正在准备存档…</span><button id="cloud-export">导出本机存档</button><button id="cloud-reopen" hidden>重新打开并选择存档</button></footer>
+    <footer><span>休息进入下一天时自动保存。登录后同步账号存档；游客记录保存在此设备。触屏点按或拖动物品，长按查看；点“快速转移”后再点物品。</span><span id="cache-state" hidden></span><span id="status">正在准备存档…</span><button id="cloud-export">导出本机存档</button><button id="cloud-reopen" hidden>重新打开并选择存档</button></footer>
   </main>
   <script src="cloud-save.js?v=1"></script>
   <script src="web-stream-loader.js?v=cache1"></script>
-  <script src="Build/WebGL.loader.b11099846f50.js"></script>
-  <script>
-    let game;
-    window.addEventListener('probably-stolen-assets', ({detail}) => {
-      const cached = detail.cachedParts;
-      document.getElementById('cache-message').textContent = detail.cacheUnavailable
-        ? '设备未能完整保留资源缓存，本次仍可继续游玩。'
-        : '已读取缓存 ' + cached + ' / ' + detail.totalParts + ' 份；新资源下载后自动保留。';
-      if (cached === detail.totalParts) {
-        document.getElementById('message').textContent = '游戏资源已从设备读取，正在启动游戏。';
-      }
-    });
-    document.getElementById('fullscreen').addEventListener('click', () => game?.SetFullscreen(1));
-    (async () => {
-      try {
-        await PetAccount.ready;
-        const pet234Database = await PetGameCloud.prepare();
-        await installGamePayload('payload.b327b79285cc.json');
-        game = await createUnityInstance(document.getElementById('unity-canvas'), {
-          pet234Database,
-          dataUrl:'Build/WebGL.data',frameworkUrl:'Build/WebGL.framework.fe3aabc98c27.js',codeUrl:'Build/WebGL.wasm',
-          streamingAssetsUrl:'StreamingAssets',companyName:'Probably Stolen',productName:'Probably Stolen',productVersion:'1.0',
-          cacheControl:()=>'no-store',
-          showBanner:(message,type)=>{
-            if(type!=='error')return;
-            document.getElementById('message').textContent=message;
-            const banner=document.getElementById('unity-warning');
-            banner.textContent=message;
-            banner.style.cssText='background:#762f2f;color:white;padding:12px;border-radius:6px';
-          }
-        }, progress => {
-          document.getElementById('progress').style.width=(progress*100)+'%';
-          document.getElementById('percent').textContent=Math.floor(progress*100)+'%';
-          if (progress >= .9) document.getElementById('loading-title').textContent='正在启动游戏';
-        });
-        document.getElementById('loading').style.display='none';
-        document.getElementById('fullscreen').disabled=false;
-        document.getElementById('unity-canvas').focus();
-      } catch(error) {
-        console.error(error);
-        document.getElementById('message').textContent='加载失败：'+error.message+' 请刷新重试。';
-      }
-    })();
-  </script>
+  <script src="stream-build.js"></script>
+  <script src="stream-player.js"></script>
+  <script src="stream-store.js"></script>
+  <script src="shop-touch.js"></script>
+  <script src="shop-player.js"></script>
 </body>
 </html>

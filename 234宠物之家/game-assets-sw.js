@@ -56,7 +56,9 @@ self.addEventListener('message', event => {
     const first = (Array.isArray(event.data.used)?event.data.used:[]).slice(0,2000).flatMap(href => {
       try { const u=new URL(href); const path=u.pathname.endsWith('/')?u.pathname+'index.html':u.pathname; return u.origin===scope.origin&&files.has(path)?[path]:[]; } catch { return []; }
     });
+    const existing = new Set((await (await cache).keys()).map(request=>request.url));
     for (const path of new Set([...first,...files.keys()])) {
+      if (existing.has(key(path))) continue;
       const open=await self.clients.matchAll({type:'window'});
       if (!open.some(c => c.url.startsWith(scope.href) && c.visibilityState !== 'hidden')) break;
       try { await asset(path,true); } catch { break; }
