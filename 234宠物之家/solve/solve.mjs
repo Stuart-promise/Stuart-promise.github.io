@@ -1,4 +1,4 @@
-import {renderAnswer} from './answer.mjs';
+import {renderAnswer} from './answer.mjs?v=2';
 
 const $ = id => document.getElementById(id);
 const account = window.PetAccount;

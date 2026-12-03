@@ -12,11 +12,25 @@ function formula(source, display, complete) {
   el.className = display ? 'answer-equation' : 'answer-inline';
   try {
     if (!complete || !source || source.length > 6000) throw new Error();
-    katex.render(source, el, {
+    const options = {
       displayMode: display, output: 'htmlAndMathml',
       strict: 'ignore', throwOnError: true, trust: false,
       maxSize: 7, maxExpand: 300, macros: {}
-    });
+    };
+    // TeX ignores ordinary newlines. Keep the model's step breaks in
+    // simple chains of equalities, leaving explicit environments alone.
+    if (display && !/\\begin|\\end|\\\\|&|%/.test(source)) {
+      const lines = source.split(/\n\s*(?==)/);
+      if (lines.length > 1 && lines.length <= 32 &&
+          lines.every(line => !line.includes('\n') && line.split('{').length === line.split('}').length)) {
+        try {
+          katex.render('\\begin{aligned}&' + lines.join('\\\\&') + '\\end{aligned}',
+                       el, {...options, macros: {}});
+          return el;
+        } catch { /* If a command spans two steps, render the unmodified input. */ }
+      }
+    }
+    katex.render(source, el, options);
   } catch {
     // Preserve the exact expression. Never substitute a guessed equation or
     // insert a parser error as HTML.
