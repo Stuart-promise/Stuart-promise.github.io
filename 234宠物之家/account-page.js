@@ -63,12 +63,15 @@ document.querySelectorAll('[data-mode]').forEach(button=>button.onclick=()=>{
   $('password').autocomplete=mode==='login'?'current-password':'new-password';
   $('recovery-label').hidden=mode!=='recover';$('recovery').required=mode==='recover';
 });
-const fromResourceShare=new URLSearchParams(location.search).get('from')==='resources';
+const signInSource=new URLSearchParams(location.search).get('from');
+const fromResourceShare=signInSource==='resources';
 function finishSignIn(){
   if(fromResourceShare) location.replace('./resources/#publish');
+  else if(signInSource==='solve') location.replace('./solve/');
   else location.reload();
 }
 if(fromResourceShare) $('continue-account').textContent='我已保存，继续发布资源';
+if(signInSource==='solve') $('continue-account').textContent='我已保存，继续解题';
 $('auth-form').onsubmit=async e=>{
   e.preventDefault();$('auth-submit').disabled=true;message('正在连接…');
   try {

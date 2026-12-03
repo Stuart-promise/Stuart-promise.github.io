@@ -1,0 +1,65 @@
+@import url("./vendor/katex/katex.min.css");
+
+.solve-answer {
+  min-width: 0;
+  color: #20342f;
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+  text-align: start;
+}
+.solve-answer > :first-child { margin-top: 0; }
+.solve-answer > :last-child { margin-bottom: 0; }
+.solve-answer h3, .solve-answer h4 {
+  color: #106557;
+  margin: 1.35em 0 .45em;
+  line-height: 1.5;
+  font-size: 1.14em;
+}
+.solve-answer h4 { font-size: 1.04em; }
+.solve-answer p, .solve-answer ul, .solve-answer ol { margin: .6em 0; }
+.solve-answer ul, .solve-answer ol { padding-inline-start: 1.65em; }
+.solve-answer li + li { margin-top: .4em; }
+.solve-answer li::marker { color: #106557; font-weight: 650; }
+.solve-answer hr { border: 0; border-top: 1px solid #d9e3dc; margin: 1.2em 0; }
+.solve-answer strong { font-weight: 700; }
+.solve-answer code { white-space: pre-wrap; font-size: .94em; }
+
+.answer-inline, .answer-equation {
+  box-sizing: border-box;
+  position: relative;
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: thin;
+  /* Hide the scroll shadows on whichever edge is already in view. */
+  background:
+    linear-gradient(90deg, white 45%, transparent) left / 24px 100% local no-repeat,
+    linear-gradient(270deg, white 45%, transparent) right / 24px 100% local no-repeat,
+    radial-gradient(farthest-side at left, #124c3e30, transparent) left / 10px 100% no-repeat,
+    radial-gradient(farthest-side at right, #124c3e30, transparent) right / 10px 100% no-repeat;
+}
+.answer-inline {
+  display: inline-block;
+  vertical-align: middle;
+  line-height: 1.3;
+  padding: .18em .08em;
+}
+.answer-equation { display: block; margin: .45em 0; padding: .5em .2em; }
+.solve-answer .katex {
+  font-size: 1.12em;
+  white-space: nowrap;
+  overflow-wrap: normal;
+  word-break: normal;
+}
+/* Center short formulas; start a wide one at its left edge so it can
+   be scrolled end to end without widening the surrounding text. */
+.answer-equation > .katex-display { width: max-content; min-width: 100%; margin: 0; }
+.solve-answer .answer-invalid {
+  display: block;
+  margin: .4em 0;
+  padding: .45em .7em;
+  line-height: 1.55;
+  border-left: 3px solid #b78735;
+  background: #fff6df;
+}
+.answer-invalid small { display: block; color: #78521a; }

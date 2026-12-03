@@ -6,6 +6,8 @@
 .course-card p {margin:8px 0}
 .course-card strong {display:inline-block;margin-top:12px}
 .study-index .resource-entry {margin-bottom:16px;background:#e4eeea;border-color:#afc8c0}
+.study-index .solve-entry {position:relative;margin-bottom:16px;padding-right:28%;background:#e6eaf6;border-color:#bdc9e1}
+.solve-entry svg {position:absolute;width:21%;max-width:145px;right:4%;top:50%;transform:translateY(-50%) rotate(-5deg);color:#465c94}
 .study-index .plot-entry {margin-top:16px;background:#e6eff0;border-color:#b9cdd0}
 
 .study-index .vocab-entry {margin-top:16px;background:#f5ecd9;border-color:#d9c9aa}

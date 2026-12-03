@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>智能解题 · 234宠物之家</title>
+  <link rel="stylesheet" href="../account.css?v=forum1">
+  <link rel="stylesheet" href="./solve.css?v=1">
+  <link rel="stylesheet" href="./answer.css?v=1">
+  <script defer data-game-account src="../account.js?v=study2"></script>
+  <script type="module" src="./solve.mjs?v=1"></script>
+</head>
+<body>
+  <header class="top">
+    <nav>
+      <a class="brand" href="../"><span aria-hidden="true">🐾</span> 234宠物之家</a>
+      <a href="../study.html">← 学习页面</a>
+    </nav>
+  </header>
+  <main>
+    <h1>智能解题</h1>
+    <input hidden id="camera" type="file" accept="image/*" capture="environment">
+    <input hidden id="gallery" type="file" accept="image/*">
+    <section id="picker" class="panel" aria-labelledby="pick-title">
+      <div class="sample" aria-hidden="true">
+        <svg viewBox="0 0 280 200" fill="none">
+          <rect x="18" y="28" width="238" height="159" rx="6" transform="rotate(-6 140 110)" fill="#bfd8cc"/>
+          <rect x="25" y="20" width="230" height="160" rx="6" fill="#fffdf7" stroke="#afc6bb"/>
+          <path stroke="#d8e1d7" stroke-width="2" d="M55 32h62m-62 136h95"/>
+          <rect x="48" y="44" width="184" height="112" stroke="#7ba99c" stroke-dasharray="4 4"/>
+          <path d="M48 59V44h15m154 0h15v15m0 82v15h-15m-154 0H48v-15" stroke="#106557" stroke-width="5" stroke-linecap="round"/>
+          <path d="M99 60v66h88Z" fill="#dfefe5" stroke="#264c43" stroke-width="2.6" stroke-linejoin="round"/>
+          <path d="M99 115h11v11" stroke="#264c43" stroke-width="1.6"/>
+          <g fill="#264c43" font-family="Georgia,serif" font-size="20">
+            <text x="82" y="101">3</text><text x="137" y="146">4</text>
+            <text x="146" y="88" fill="#a4551a" font-style="italic" font-size="25">x</text>
+          </g>
+        </svg>
+      </div>
+      <div class="intro">
+        <h2 id="pick-title">拍照或上传题目</h2>
+        <p>框选一道完整的题目，获取 DeepSeek 的答案和详细解析。</p>
+        <a id="login" hidden class="primary" href="../account.html?from=solve">登录后解题</a>
+        <div class="options" id="pick-buttons" hidden>
+          <button class="primary" id="take" type="button">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M8 6l1.4-2h5.2L16 6h4a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2z"/><circle cx="12" cy="13" r="4"/></svg>拍照
+          </button>
+          <button id="choose" type="button">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="9" r="1.5"/><path d="m6 20 9-9 6 6"/></svg>选择图片
+          </button>
+        </div>
+        <noscript>请开启浏览器的 JavaScript 后使用。</noscript>
+      </div>
+    </section>
+    <section id="editor" class="panel inset" hidden aria-labelledby="crop-title">
+      <div class="row">
+        <h2 id="crop-title">框选一道题</h2>
+        <button type="button" class="small" id="change">更换图片</button>
+      </div>
+      <p id="hints" class="hint">拖出选区后，可拖动边角调整大小或拖动框内移动。请保留题干、选项和配图。</p>
+      <div class="mat">
+        <div id="stage" role="group" aria-label="裁剪题目" aria-describedby="hints">
+          <img id="photo" alt="题目原图" draggable="false">
+          <div class="mask" aria-hidden="true"><div id="shade"></div></div>
+          <div id="frame" tabindex="0" role="group" aria-label="用方向键移动选区">
+            <button data-edge="nw" aria-label="用方向键移动左上角"></button>
+            <button data-edge="ne" aria-label="用方向键移动右上角"></button>
+            <button data-edge="sw" aria-label="用方向键移动左下角"></button>
+            <button data-edge="se" aria-label="用方向键移动右下角"></button>
+            <button data-edge="n" aria-label="用方向键移动上边框"></button>
+            <button data-edge="s" aria-label="用方向键移动下边框"></button>
+            <button data-edge="w" aria-label="用方向键移动左边框"></button>
+            <button data-edge="e" aria-label="用方向键移动右边框"></button>
+          </div>
+        </div>
+      </div>
+      <div class="submit-row">
+        <p class="hint">仅框内图片会发送给 DeepSeek，请避开姓名等个人信息。</p>
+        <button type="button" class="primary" id="solve" aria-live="polite">解答这道题</button>
+      </div>
+    </section>
+    <div id="notice" role="status" aria-live="polite" hidden></div>
+    <section id="result" class="panel inset" hidden aria-label="解题结果">
+      <div class="row"><h2>题目</h2><button type="button" class="small" id="next">换一题</button></div>
+      <img id="crop" alt="已提交的题目">
+      <div id="answer"></div>
+      <p class="hint caution">DeepSeek 的解析可能有误，请核对题目与计算过程。</p>
+    </section>
+  </main>
+</body>
+</html>
