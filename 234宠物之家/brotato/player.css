@@ -42,7 +42,14 @@ footer{background:#1c1a23;color:#d3cbbf;font-size:12px;min-height:29px;justify-c
  #player[data-battle] #screen{width:100%;height:100%;aspect-ratio:auto}
  #player[data-battle] :is(.move-bank,.action-bank){position:absolute;z-index:1;pointer-events:none}
  #player[data-battle] .move-bank{left:15.8%;top:73%;transform:translate(-50%,-50%)}
- #player[data-battle] #stick{width:clamp(80px,min(12.3vw,29vh),128px);pointer-events:auto;background:radial-gradient(circle,#47404fa8,#282532a8 76%)}
+ #player[data-battle] #stick{
+   --stick-scale:1.25;
+   width:calc(clamp(80px,min(12.3vw,29vh),128px) * var(--stick-scale));
+   max-width:48cqh;
+   pointer-events:auto;
+   background:radial-gradient(circle,#47404fa8,#282532a8 76%)
+ }
+ #player[data-battle] #stick i{font-size:clamp(21px,2.8vw,26px);color:#f4edf6;text-shadow:0 1px 3px #201a29;z-index:1}
  #player[data-battle] #stick .thumb{background:#9a8da3aa}
  #player[data-battle] .action-bank{right:clamp(4px,1vw,12px);top:50%;transform:translateY(-50%)}
  #player[data-battle] .action-bank button{pointer-events:auto}

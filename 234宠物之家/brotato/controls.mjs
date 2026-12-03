@@ -7,7 +7,7 @@ const keys = {
 export function bindControls(canvas, isBattle) {
   const stick=document.getElementById('stick');
   const held=new Set(), timers=new Map();
-  let stickPointer=null;
+  let stickPointer=null, stickScale=1;
   function send(code, down, repeat=false) {
     const [key,n]=keys[code];
     const event=new KeyboardEvent(down?'keydown':'keyup', {key,code,keyCode:n,which:n,repeat,bubbles:true,cancelable:true});
@@ -35,7 +35,8 @@ export function bindControls(canvas, isBattle) {
     const x=(event.clientX-r.left-radius)/radius, y=(event.clientY-r.top-radius)/radius;
     const length=Math.hypot(x,y), factor=radius*.42/Math.max(1,length);
     stick.style.setProperty('--x',(x*factor)+'px');stick.style.setProperty('--y',(y*factor)+'px');
-    const v=length>.22?length:Infinity;
+    // Enlarging the pad should not require a longer push to start moving.
+    const v=length>.22/stickScale?length:Infinity;
     const codes=isBattle()?['KeyA','KeyD','KeyW','KeyS']:['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'];
     const active=new Set();
     for(const [i,value] of [-x,x,-y,y].entries())if(value/v>.38)active.add(codes[i]);
@@ -47,6 +48,7 @@ export function bindControls(canvas, isBattle) {
   }
   stick.addEventListener('pointerdown',event=>{
     if(stickPointer!==null||event.button!==0)return;
+    stickScale=Number(getComputedStyle(stick).getPropertyValue('--stick-scale'))||1;
     event.preventDefault();canvas.focus({preventScroll:true});stickPointer=event.pointerId;
     stick.setPointerCapture(event.pointerId);stick.classList.add('held');move(event);
   });

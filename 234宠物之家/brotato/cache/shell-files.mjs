@@ -45,7 +45,7 @@ export const shellFiles = [
  ],
  [
   "controls.mjs",
-  "55e0c982898d2b6d010eb767"
+  "21e20b30606f145c7f460d3c"
  ],
  [
   "engine/godot.audio.worklet.js",
@@ -77,7 +77,7 @@ export const shellFiles = [
  ],
  [
   "player.css",
-  "bd8fd385463973a36bb699d9"
+  "fc128b21e1afa170124610d8"
  ],
  [
   "player.mjs",
