@@ -131,8 +131,31 @@ main > h1 { margin:0 0 18px;font-size:clamp(24px,4vw,32px);line-height:1.3 }
 #frame.thin [data-edge="w"],#frame.thin [data-edge="e"],
 #frame.narrow [data-edge="n"],#frame.narrow [data-edge="s"] { display:none }
 #editor[aria-busy="true"] #stage { pointer-events:none;opacity:.8 }
-.submit-row { margin-top:18px }
-#solve { min-width:165px;white-space:nowrap }
+.model-head {
+  margin:18px 0 8px;
+  display:flex;align-items:baseline;justify-content:space-between;gap:4px 12px;flex-wrap:wrap;
+}
+#balance { font-variant-numeric:tabular-nums }
+#models { display:flex;gap:8px }
+#models label {
+  display:flex;align-items:center;gap:8px;
+  min-height:46px;min-width:0;
+  cursor:pointer;
+  padding:0 15px;
+  border:1px solid var(--line);
+  border-radius:10px;
+  font-size:14px;
+  font-weight:600;
+  line-height:1.3;
+  overflow-wrap:anywhere;
+}
+#models input { width:17px;height:17px;flex:none;margin:0;accent-color:var(--pine) }
+#models label:has(:checked) { background:#edf7f2;border-color:var(--pine);color:var(--pine) }
+#models label:has(:focus-visible) { outline:3px solid #ba6833;outline-offset:2px }
+#models label:has(:disabled) { cursor:wait }
+.submit-row { margin-top:14px }
+#privacy,#receipt { overflow-wrap:anywhere }
+#solve { min-width:184px;flex-shrink:0 }
 #notice { margin-top:14px;padding:12px 16px;border-radius:10px;color:#8a4119;background:#ffeee0;overflow-wrap:anywhere }
 #notice a { color:inherit;margin-left:.5em }
 #crop { display:block;margin:16px auto;max-width:100%;max-height:36vh;object-fit:contain }
@@ -149,6 +172,7 @@ main > h1 { margin:0 0 18px;font-size:clamp(24px,4vw,32px);line-height:1.3 }
   .intro p { margin-bottom:19px }
   #login,#solve { width:100% }
   .options button,#choose { flex:1;padding-inline:8px }
+  #models label { flex:1 1 auto;min-width:0;max-width:100%;padding:4px 9px;gap:6px;min-height:40px }
   .submit-row { margin-top:12px;gap:12px;flex-direction:column;align-items:stretch }
   #stage { width:min(100%,calc(44vh * var(--ratio)));width:min(100%,calc(44svh * var(--ratio))) }
 }

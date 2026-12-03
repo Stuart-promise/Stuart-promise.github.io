@@ -5,10 +5,10 @@
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <title>智能解题 · 234宠物之家</title>
   <link rel="stylesheet" href="../account.css?v=forum1">
-  <link rel="stylesheet" href="./solve.css?v=1">
+  <link rel="stylesheet" href="./solve.css?v=2">
   <link rel="stylesheet" href="./answer.css?v=1">
   <script defer data-game-account src="../account.js?v=study2"></script>
-  <script type="module" src="./solve.mjs?v=1"></script>
+  <script type="module" src="./solve.mjs?v=2"></script>
 </head>
 <body>
   <header class="top">
@@ -39,7 +39,7 @@
       </div>
       <div class="intro">
         <h2 id="pick-title">拍照或上传题目</h2>
-        <p>框选一道完整的题目，获取 DeepSeek 的答案和详细解析。</p>
+        <p>框选一道题，选择模型，查看答案和详细解析。每题 5 积分，解题失败不扣分。</p>
         <a id="login" hidden class="primary" href="../account.html?from=solve">登录后解题</a>
         <div class="options" id="pick-buttons" hidden>
           <button class="primary" id="take" type="button">
@@ -74,17 +74,23 @@
           </div>
         </div>
       </div>
+      <div class="model-head">
+        <strong id="model-label">解题模型</strong>
+        <span id="balance" aria-live="polite" class="hint"></span>
+      </div>
+      <div id="models" role="radiogroup" aria-labelledby="model-label" aria-describedby="privacy"></div>
       <div class="submit-row">
-        <p class="hint">仅框内图片会发送给 DeepSeek，请避开姓名等个人信息。</p>
-        <button type="button" class="primary" id="solve" aria-live="polite">解答这道题</button>
+        <p id="privacy" class="hint" aria-live="polite"></p>
+        <button type="button" class="primary" id="solve" aria-live="polite" aria-describedby="privacy balance" disabled>读取模型中…</button>
       </div>
     </section>
     <div id="notice" role="status" aria-live="polite" hidden></div>
     <section id="result" class="panel inset" hidden aria-label="解题结果">
       <div class="row"><h2>题目</h2><button type="button" class="small" id="next">换一题</button></div>
+      <p id="receipt" class="hint"></p>
       <img id="crop" alt="已提交的题目">
       <div id="answer"></div>
-      <p class="hint caution">DeepSeek 的解析可能有误，请核对题目与计算过程。</p>
+      <p class="hint caution">AI 的解析可能有误，请核对题目与计算过程。</p>
     </section>
   </main>
 </body>

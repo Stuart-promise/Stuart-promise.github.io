@@ -6,6 +6,72 @@ const picker = $('picker'), editor = $('editor'), result = $('result');
 const stage = $('stage'), frame = $('frame'), photo = $('photo');
 const solve = $('solve'), notice = $('notice');
 let imageURL, selection, drag, busy = false;
+const price = 5;
+let model, loadingModels = false, attempt, submittedBox;
+
+function balance() {
+  const points = account?.profile?.balance;
+  $('balance').textContent = Number.isSafeInteger(points) ? `可用 ${points.toLocaleString('zh-CN')} 积分` : '积分待确认';
+}
+window.addEventListener('pet-account-profile', balance);
+
+function submitState() {
+  const submitting = editor.hasAttribute('aria-busy');
+  const choose = !model && $('models').childElementCount > 0;
+  for (const radio of $('models').querySelectorAll('input')) radio.disabled = submitting;
+  $('change').disabled = submitting;
+  solve.disabled = submitting || loadingModels || choose;
+  solve.textContent = submitting ? '正在解题…' : loadingModels ? '读取模型中…'
+    : choose ? '请先选择模型' : model ? `解答这道题 · ${price} 积分` : '重新读取模型';
+}
+
+function selectModel(item) {
+  model = item;
+  const service = item.id === 'deepseek' ? ' DeepSeek' : '第三方 '+(item.provider || 'GPT 服务');
+  $('privacy').textContent = `仅框内图片会发给${service}。请避开个人信息。解题失败不扣分。`;
+}
+
+async function loadModels() {
+  if (loadingModels) return;
+  loadingModels = true;
+  const previous = model?.id;
+  model = null;
+  $('models').replaceChildren();
+  $('privacy').textContent = '';
+  submitState();
+  try {
+    const data = await account.request('/v1/solve/models', {timeoutMs:10000});
+    if (data.price !== price) {
+      $('privacy').textContent = '解题费用已变更，请刷新页面后再试。';
+      return;
+    }
+    const items = data.models.filter(item => ['deepseek','gpt'].includes(item.id) && item.name);
+    if (!items.length) {
+      $('privacy').textContent = '暂时没有可用的解题模型，请稍后再试。';
+      return;
+    }
+    const selected = items.find(item => item.id === (previous || 'deepseek'));
+    if (selected) selectModel(selected);
+    else $('privacy').textContent = '请从当前可用的模型中选择。';
+    for (const item of items) {
+      const label = document.createElement('label');
+      const radio = document.createElement('input');
+      radio.type = 'radio';
+      radio.name = 'model';
+      radio.value = item.id;
+      radio.checked = model === item;
+      radio.onchange = () => { selectModel(item); submitState(); message(); };
+      label.append(radio, item.name);
+      $('models').append(label);
+    }
+  } catch (e) {
+    if (!account.session || e.status === 401) expired();
+    else $('privacy').textContent = e.identityChanged ? e.message : '未能读取解题模型，请检查网络后重试。';
+  } finally {
+    loadingModels = false;
+    submitState();
+  }
+}
 
 function message(text = '', login = false) {
   notice.textContent = text;
@@ -42,9 +108,13 @@ function start() {
 }
 $('change').onclick = $('next').onclick = start;
 start();
-account?.ready.then(() => {
-  if (!account.session && !busy) start();
-});
+function expired() {
+  $('login').hidden = false;
+  $('pick-buttons').hidden = true;
+  balance();
+  if (!editor.hidden) message('登录已过期，请重新登录。', true);
+}
+window.addEventListener('pet-account-session', expired);
 
 // Coordinates are fractions of the oriented original. Rotating the device or
 // resizing the viewport must never round or change the final pixel rectangle.
@@ -81,6 +151,9 @@ async function openPhoto(file) {
     stage.style.setProperty('--ratio', photo.naturalWidth / photo.naturalHeight);
     show(editor);
     draw({l:0,t:0,r:1,b:1});
+    balance();
+    if (account.session) loadModels();
+    else expired();
   } catch {
     clearPhoto();
     show(picker);
@@ -194,38 +267,55 @@ function crop() {
 }
 
 solve.onclick = async () => {
-  if (busy || drag || editor.hidden) return;
+  if (busy || drag || editor.hidden || loadingModels) return;
   if (!account?.session) return message('请登录后再解题。', true);
+  if (!model) return loadModels();
   busy = true;
   editor.setAttribute('aria-busy','true');
-  solve.disabled = $('change').disabled = true;
-  solve.textContent = '正在解题…';
+  submitState();
   message();
   let sent = false;
   try {
     await account.ready;
-    const image = crop();
+    if (!account.session) return expired();
+    // A lost response can still have been billed. Retry the same bytes with
+    // the same ID on an explicit click only, even if the balance is now zero.
+    const image = attempt && selection === submittedBox ? 'data:image/jpeg;base64,' + attempt.image : crop();
+    const encoded = image.slice(image.indexOf(',')+1);
+    if (attempt?.model !== model.id || attempt.image !== encoded) {
+      if (!crypto.randomUUID) throw Error('请在新版浏览器中通过 HTTPS 打开本站后再试。');
+      attempt = {model:model.id, price, requestId:crypto.randomUUID(), image:encoded};
+    }
+    submittedBox = selection;
     sent = true;
-    const {answer} = await account.request('/v1/solve', {
+    const {answer, profile} = await account.request('/v1/solve', {
       method:'POST',timeoutMs:155000,
-      body:JSON.stringify({image:image.slice(image.indexOf(',')+1)})
+      body:JSON.stringify(attempt)
     });
     if (typeof answer !== 'string' || !answer.trim()) throw Error();
-    await renderAnswer($('answer'), answer);
+    account.updateProfile(profile);
+    renderAnswer($('answer'), answer);
+    $('receipt').textContent = `${model.name} · 本题已扣 ${price} 积分`;
     $('crop').src = image;
     show(result);
     clearPhoto();
+    attempt = null;
   } catch (e) {
-    if (!account.session || e.status === 401) message('登录已过期，请重新登录。', true);
+    if (!account.session || e.status === 401) expired();
+    else if (e.status === 402 || e.status === 409) {
+      if (e.status === 409) attempt = null;
+      message(e.status === 402 ? '积分不足，解答一道题需要 5 积分。' : e.message+' 再次提交将按新题计费。');
+      account.checkIn().catch(() => {});
+    }
     else if (e.status === 413) message('图片太大，请缩小选区再试。');
     else if (e.status || e.identityChanged || (!sent && !(e instanceof DOMException))) message(e.message);
     else if (!sent) message('无法裁剪这张图片，请换一张题目截图。');
-    else message('未收到完整解析，请检查网络或稍后再试。');
+    else message('未收到完整解析。请保留本页、模型和选区，联网后尽快重试，同一次解题不会重复扣分。');
+    if (e.status === 503 || e.status === 422) loadModels();
     notice.scrollIntoView({block:'nearest'});
   } finally {
     editor.removeAttribute('aria-busy');
-    solve.disabled = $('change').disabled = false;
-    solve.textContent = '解答这道题';
+    submitState();
     busy = false;
   }
 };
