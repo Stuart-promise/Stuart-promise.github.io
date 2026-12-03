@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#111522">
+<title>逃出地牢 · 234宠物之家</title>
+<link rel="icon" href="./art/marine.webp">
+<link rel="stylesheet" href="../game-touch.css?v=1">
+<link rel="stylesheet" href="./player.css">
+<script defer src="../account.js?v=hall1" data-game-account></script>
+<script defer src="../creative-save.js?v=1"></script>
+<script defer src="../game-touch.js?v=1"></script>
+<script type="module" src="./player.mjs"></script>
+</head>
+<body>
+<main id="stage">
+  <section id="intro">
+    <header><a href="../games.html">‹ 游戏大厅</a><button id="help">操作指南</button></header>
+    <article>
+      <div class="poster" aria-hidden="true">
+        <img src="./art/logo.webp" alt="" draggable="false">
+        <img src="./art/marine.webp" alt="" draggable="false">
+      </div>
+      <div class="pitch">
+        <span>EXIT THE GUNGEON</span><h1>逃出地牢</h1>
+        <p>地牢正在崩塌，搭上电梯一路向上。<br>翻滚穿过弹幕，随时准备换枪。</p>
+        <button id="start" disabled>开始游戏</button>
+        <progress hidden id="progress" aria-label="载入进度"></progress>
+        <p id="note" role="status">声音边玩边下载</p>
+      </div>
+    </article>
+    <footer><span id="identity">游客 · 进度仅存本机</span><a href="../account.html" id="login">登录网站</a></footer>
+  </section>
+  <div id="view" hidden>
+    <canvas id="screen" tabindex="0" aria-label="逃出地牢游戏画面"></canvas>
+    <button id="open" aria-label="存档与操作指南">☰<i></i></button>
+    <span class="rotate">横屏游玩，视野更大</span>
+  </div>
+  <dialog id="menu">
+    <div class="heading"><h2 id="title">操作指南</h2><button id="close" aria-label="关闭">×</button></div>
+    <section id="details" hidden>
+      <h3 id="owner">游戏存档</h3>
+      <p id="saved" role="status"></p>
+      <p>四个存档位保留解锁和统计。退出会结束当前战斗，建议结算后再返回大厅。</p>
+      <div class="buttons"><button id="sync">立即同步</button><button id="full">全屏</button><button id="leave">返回大厅</button></div>
+      <h3>配乐与音效</h3><progress id="audio" aria-label="音频缓存进度"></progress><p id="sound"></p>
+      <button id="retry" hidden>继续下载</button><p id="warn" hidden></p>
+    </section>
+    <section id="guide">
+      <h3>初次进入</h3>
+      <p>听完对话后，向左走到尽头找曼努埃尔爵士。点对话选项，选择接受或跳过教学，再从中央大门出发。</p>
+      <h3>手机</h3>
+      <p>点「确认」跳过开场动画，在标题画面再点一次进入游戏。对话时点「确认」或「互动」继续。</p>
+      <p>左摇杆移动，右侧按钮跳跃、翻滚、互动。拖动「开火」手动瞄准。在「更多」里可以切换自动射击、换弹和切枪。</p>
+      <p>建议横屏。点画面左边的 ☰ 查看存档或进入全屏。</p>
+      <h3>电脑</h3>
+      <p>在标题画面按 Enter 开始。WASD 移动，鼠标瞄准，左键开火，右键翻滚，空格跳跃。E 互动，R 换弹，Q 空响弹，左 Ctrl 打开武器菜单，Esc 暂停。</p>
+      <small>Dodge Roll · Singlecore Games · Devolver Digital</small>
+    </section>
+    <section id="failure" hidden><p id="reason"></p><button id="reload">重新进入</button> <a href="../games.html">返回大厅</a></section>
+  </dialog>
+</main>
+</body></html>

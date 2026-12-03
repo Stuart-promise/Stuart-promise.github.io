@@ -1,0 +1,63 @@
+*{box-sizing:border-box}
+html{color:#fcf4e2;background:#101422;font:16px/1.6 system-ui,"Microsoft YaHei",sans-serif}
+body,p,h1,h2,h3{margin:0}
+[hidden]{display:none!important}
+a,button{touch-action:manipulation;-webkit-tap-highlight-color:transparent;color:inherit;cursor:pointer;font:inherit}
+a{text-underline-offset:3px}
+button{padding:7px 16px;border:1px solid #57647d;border-radius:7px;background:#29354d;min-height:44px;font-weight:650}
+button:disabled{cursor:wait;opacity:.72}
+a:focus-visible,button:focus-visible{outline:3px solid #ffd574;outline-offset:2px}
+#stage{display:grid;min-height:100vh;min-height:100dvh;place-items:center;background:radial-gradient(ellipse at 32% 0,#223454,#101422 68%)}
+#intro{width:min(978px,100vw);padding:max(16px,env(safe-area-inset-top)) max(30px,env(safe-area-inset-right)) max(36px,env(safe-area-inset-bottom)) max(30px,env(safe-area-inset-left))}
+header,footer,.heading{display:flex;align-items:center;justify-content:space-between;gap:10px}
+header a{font-weight:650;text-decoration:none;padding:9px 0}
+footer{font-size:14px;color:#c3ccdd;overflow-wrap:anywhere}
+article{margin:18px 0;display:grid;grid-template-columns:1fr 1fr;overflow:hidden;border:1px solid #506079;border-radius:12px;background:#1b253a;box-shadow:0 15px 46px #0608174d}
+.poster{position:relative;overflow:hidden;background:radial-gradient(ellipse at 50% 85%,#b755242e,#284b8b2e 80%),url("./art/dungeon.webp") center/cover;border-right:1px solid #455671;image-rendering:pixelated}
+.poster img{position:absolute;left:50%;transform:translateX(-50%);object-fit:contain;max-width:91%;filter:drop-shadow(0 4px 0 #050913)}
+.poster img:first-child{top:5%;height:32%}
+.poster img:last-child{bottom:0;height:61%}
+.pitch{padding:clamp(25px,5vw,56px)}
+.pitch span,h3{color:#ffad60}
+.pitch span{font-size:12px;letter-spacing:.14em;font-weight:bold}
+h1{font-size:clamp(34px,4.8vw,48px);line-height:1.25;letter-spacing:.03em;margin:7px 0 15px}
+.pitch p{color:#cfd6e5}
+#start{width:100%;margin:28px 0 9px;background:#ff9c47;color:#271523;font-size:18px;box-shadow:0 4px 0 #af462b;border:1px solid #ffb675;font-weight:800}
+#note,#sound,small{font-size:14px;color:#bfcce1}
+progress{display:block;width:100%;height:9px;margin:8px auto;accent-color:#ff9647}
+#view{position:fixed;inset:0;display:grid;grid-template:minmax(0,1fr)/minmax(0,1fr);place-items:center;background:#090c14;touch-action:none}
+#screen{display:block;width:100%;height:100%;outline:0;touch-action:none}
+#open{position:absolute;z-index:3;min-width:44px;padding:5px;left:max(5px,env(safe-area-inset-left));top:35%;background:#101624b9;color:white}
+#open i{position:absolute;right:5px;top:5px;border-radius:50%;width:7px;height:7px;background:#5adbb1}
+#open.attention i{background:#ffaf44}
+.rotate{display:none}
+dialog{border:1px solid #647696;border-radius:12px;color:inherit;background:#1c263a;padding:0 22px 23px;width:min(480px,94vw);max-height:90dvh;overflow:auto;touch-action:pan-y}
+dialog::backdrop{background:#070913b8}
+.heading{position:sticky;top:0;z-index:1;padding:10px 0;background:#1c263a;border-bottom:1px solid #46536d}
+h2{font-size:19px}h3{margin:18px 0 7px;font-size:16px}
+dialog p{margin:6px 0 14px;color:#e8ebf4;font-size:15px}
+#close{font-size:23px;padding:0;width:44px}
+.buttons{display:flex;gap:8px;flex-wrap:wrap}
+#warn,#saved{color:#ffcb86}
+@media(orientation:portrait){
+ #screen{width:100%;height:56.25vw}
+ .rotate{display:block;position:absolute;top:max(24px,env(safe-area-inset-top));font-size:13px;color:#afbed3}
+ #open{top:max(10px,env(safe-area-inset-top))}
+}
+@media(max-width:640px) and (orientation:portrait){
+ #intro{padding-inline:16px}
+ article{grid-template-columns:1fr}
+ .poster{height:clamp(134px,26vh,236px);border-right:0;border-bottom:1px solid #455671}
+ .poster img:first-child{left:7%;transform:none;width:56%;height:auto;top:16%}
+ .poster img:last-child{height:80%;max-width:55%;object-position:bottom;left:76%}
+ .pitch{padding:22px}#start{margin-top:20px}
+}
+@media(max-height:560px) and (orientation:landscape){
+ #intro{padding-block:7px}
+ article{margin:6px 0 8px}
+ .pitch{padding:clamp(12px,4vh,24px) 4vw;font-size:14px}
+ h1{font-size:30px;margin:2px 0 7px}
+ #start{margin-top:12px}
+ #note{font-size:13px}
+}
+@media(max-height:350px){.pitch span{display:none}}
