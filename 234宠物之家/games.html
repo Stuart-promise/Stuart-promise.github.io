@@ -2,30 +2,25 @@
 <html lang="zh-CN"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>游戏大厅 · 234宠物之家</title>
-<link rel="stylesheet" href="./account.css?v=forum1"><link rel="stylesheet" href="./games-hall.css?v=ck1">
-<script src="./account.js?v=hall1"></script><script defer src="./home.js?v=peer1"></script><script defer src="./games-hall.js?v=1"></script>
+<link rel="stylesheet" href="./account.css?v=forum1"><link rel="stylesheet" href="./games-hall.css?v=ports1">
+<script src="./account.js?v=hall1"></script><script defer src="./home.js?v=peer1"></script><script defer src="./games-hall.js?v=ports1"></script>
 <link rel="stylesheet" href="./game-touch.css?v=1"><script defer src="./game-touch.js?v=1"></script>
 </head><body>
 <header><a class="brand" href="./"><span aria-hidden="true">🐾</span>234宠物之家</a><a class="home-link" href="./">返回首页</a></header>
 <main>
-<h1>游戏大厅</h1>
-<section class="features" aria-label="精选游戏">
-<a class="feature tower" href="./slay-the-spire/"><img src="./slay-the-spire/cover.jpg" alt="" fetchpriority="high"><div><span>卡牌冒险</span><h2>杀戮尖塔</h2><p>选一条登塔路线，打出你的牌组。</p><b>进入尖塔　↗</b></div></a>
-<a class="feature farm" href="./stardew-valley/"><img src="./stardew-cover.png" alt=""><div><span>农场经营</span><h2>星露谷物语</h2><b>前往农场　↗</b></div></a>
-</section>
-<section aria-labelledby="library"><div class="library-head"><h2 id="library">全部游戏</h2><label class="search"><span aria-hidden="true">⌕</span><input type="search" id="search" placeholder="搜索游戏名称" aria-label="搜索游戏名称"></label></div>
-<div class="filters" aria-label="按类型筛选"><button type="button" aria-pressed="true" data-filter="">全部</button><button type="button" aria-pressed="false" data-filter="冒险经营">冒险经营</button><button type="button" aria-pressed="false" data-filter="卡牌棋类">卡牌棋类</button><button type="button" aria-pressed="false" data-filter="益智街机">益智街机</button><button type="button" aria-pressed="false" data-filter="创作故事">创作故事</button></div>
+<section aria-labelledby="library"><div class="library-head"><h1 id="library">全部游戏</h1><label class="search"><span aria-hidden="true">⌕</span><input type="search" id="search" placeholder="搜索游戏名称" aria-label="搜索游戏名称"></label></div>
+<div class="filters" role="group" aria-label="游戏分类"><button type="button" aria-pressed="true" data-filter="">全部</button><button type="button" aria-pressed="false" data-filter="移植游戏">移植游戏</button><button type="button" aria-pressed="false" data-filter="冒险经营">冒险经营</button><button type="button" aria-pressed="false" data-filter="卡牌棋类">卡牌棋类</button><button type="button" aria-pressed="false" data-filter="益智街机">益智街机</button><button type="button" aria-pressed="false" data-filter="创作故事">创作故事</button></div>
 <div class="results" role="status" aria-live="polite" id="count">共 35 款</div>
 <nav class="game-grid" aria-label="游戏列表">
-      <a class="game-tile" data-category="冒险经营" data-alias="Core Keeper CoreKeeper 地心守护者 地心护核者 挖矿 探险" href="./core-keeper/">
+      <a class="game-tile" data-collection="移植游戏" data-category="冒险经营" data-alias="Core Keeper CoreKeeper 地心守护者 地心护核者 挖矿 探险" href="./core-keeper/">
         <div class="tile-art art-core" aria-hidden="true"><img src="./core-keeper/art/title_text_test.webp" alt="" draggable="false" loading="lazy"></div>
         <div class="tile-copy"><span class="genre">冒险经营</span><h3>地心护核者</h3><p>独自探索地下世界，采矿、建造并唤醒核心。需支持 WebGPU。</p></div>
       </a>
-      <a class="game-tile" data-category="冒险经营" data-alias="Exit the Gungeon XTG 逃出枪牢 逃离地牢 弹幕射击" href="./exit-the-gungeon/">
+      <a class="game-tile" data-collection="移植游戏" data-category="冒险经营" data-alias="Exit the Gungeon XTG 逃出枪牢 逃离地牢 弹幕射击" href="./exit-the-gungeon/">
         <div class="tile-art art-xtg" aria-hidden="true"><img src="./exit-the-gungeon/art/logo.webp" alt="" draggable="false" loading="lazy"></div>
         <div class="tile-copy"><span class="genre">冒险经营</span><h3>逃出地牢</h3><p>搭电梯逃离崩塌的地牢，翻滚穿过弹幕，用不断变化的武器迎战。</p></div>
       </a>
-      <a class="game-tile" data-category="卡牌棋类" data-alias="Luck be a Landlord LBAL 幸运房东 符号构筑" href="./luck-be-a-landlord/">
+      <a class="game-tile" data-collection="移植游戏" data-category="卡牌棋类" data-alias="Luck be a Landlord LBAL 幸运房东 符号构筑" href="./luck-be-a-landlord/">
         <div class="tile-art art-luck" aria-hidden="true"><span>
           <img src="./luck-be-a-landlord/art/cherry.webp" alt="" draggable="false" loading="lazy">
           <img src="./luck-be-a-landlord/art/lucky_seven.webp" alt="" draggable="false" loading="lazy">
@@ -33,27 +28,27 @@
         </span></div>
         <div class="tile-copy"><span class="genre">卡牌棋类</span><h3>幸运房东</h3><p>让猫喝牛奶、让蜜蜂给花授粉，靠符号组合攒够下期房租。</p></div>
       </a>
-      <a class="game-tile" data-category="冒险经营" data-alias="yorgio3 基地建设 塔防 僵尸" href="./yorg-io-3/">
+      <a class="game-tile" data-collection="移植游戏" data-category="冒险经营" data-alias="yorgio3 基地建设 塔防 僵尸" href="./yorg-io-3/">
         <div class="tile-art art-yorg yorg3"><img src="./yorg-io-3/game/res/logo.png" loading="lazy" decoding="async" alt="" draggable="false"></div>
         <div class="tile-copy"><span class="genre">冒险经营</span><h3>YORG.io 3</h3><p>铺设运输线、研究科技，用工厂持续给前线炮塔供弹。</p></div>
       </a>
-      <a class="game-tile" data-category="冒险经营" data-alias="yorgio 初代 基地建设 塔防 僵尸" href="./yorg-io/">
+      <a class="game-tile" data-collection="移植游戏" data-category="冒险经营" data-alias="yorgio 初代 基地建设 塔防 僵尸" href="./yorg-io/">
         <div class="tile-art art-yorg yorg1"><img src="./yorg-io/game/assets/logo.png" loading="lazy" decoding="async" alt="" draggable="false"></div>
         <div class="tile-copy"><span class="genre">冒险经营</span><h3>YORG.io</h3><p>白天采集水晶、连接矿场，夜里守住基地，抵挡一波波僵尸。</p></div>
       </a>
-      <a class="game-tile" data-category="冒险经营" data-alias="Plants vs Zombies Plants vs. Zombies PvZ 塔防" href="./plants-vs-zombies/">
+      <a class="game-tile" data-collection="移植游戏" data-category="冒险经营" data-alias="Plants vs Zombies Plants vs. Zombies PvZ 塔防" href="./plants-vs-zombies/">
         <div class="tile-art art-pvz" style="--ink:#759047"><img src="./plants-vs-zombies/titlescreen.jpg" loading="lazy" decoding="async" alt="" draggable="false"></div>
         <div class="tile-copy"><span class="genre">冒险经营</span><h3>植物大战僵尸</h3><p>收集阳光，种下豌豆射手，从前院草坪一路守到屋顶。</p></div>
       </a>
-      <a class="game-tile" data-category="冒险经营" data-alias="Brotato 马铃薯兄弟 土豆兄弟" href="./brotato/">
+      <a class="game-tile" data-collection="移植游戏" data-category="冒险经营" data-alias="Brotato 马铃薯兄弟 土豆兄弟" href="./brotato/">
         <div class="tile-art art-brotato" style="--ink:#423954"><img src="./brotato/backdrop.webp" loading="lazy" decoding="async" alt="" draggable="false"><img class="brotato-character" src="./brotato/survivor.webp" loading="lazy" decoding="async" alt="" draggable="false"></div>
         <div class="tile-copy"><span class="genre">冒险经营</span><h3>土豆兄弟</h3><p>一边走位一边自动开火，在两波敌人之间挑选武器和升级。</p></div>
       </a>
-      <a class="game-tile" data-category="卡牌棋类" data-alias="Balatro" href="./balatro/">
+      <a class="game-tile" data-collection="移植游戏" data-category="卡牌棋类" data-alias="Balatro" href="./balatro/">
         <div class="tile-art art-balatro" style="--ink:#37496a"><img src="./balatro/cover.png" loading="lazy" decoding="async" alt="" draggable="false"></div>
         <div class="tile-copy"><span class="genre">卡牌棋类</span><h3>小丑牌</h3><p>用小丑牌改变计分规则，让一手普通扑克牌也能突破盲注。</p></div>
       </a>
-      <a class="game-tile" data-category="益智街机" data-alias="Patrick’s Parabox Patrick&#x27;s Parabox" href="./patricks-parabox/">
+      <a class="game-tile" data-collection="移植游戏" data-category="益智街机" data-alias="Patrick’s Parabox Patrick&#x27;s Parabox" href="./patricks-parabox/">
         <div class="tile-art art-patricks-parabox" style="--ink:#715733"><img src="./patricks-parabox/cover.webp" loading="lazy" decoding="async" alt="" draggable="false"></div>
         <div class="tile-copy"><span class="genre">益智街机</span><h3>帕特里克的箱子无穷奇遇</h3><p>走进一层套一层的箱子，把自己和箱子送到标记处。</p></div>
       </a>
@@ -61,7 +56,7 @@
         <div class="tile-art art-zhaoyun-adou" style="--ink:#544265"><img src="./zhaoyun-adou/cover.webp" loading="lazy" decoding="async" alt="" draggable="false"></div>
         <div class="tile-copy"><span class="genre">冒险经营</span><h3>赵云与阿斗</h3><p>征兵合成，布下阵势，守护阿斗。</p></div>
       </a>
-      <a class="game-tile" data-category="冒险经营" data-alias="" href="./probably-stolen/">
+      <a class="game-tile" data-collection="移植游戏" data-category="冒险经营" data-alias="" href="./probably-stolen/">
         <div class="tile-art art-probably-stolen" style="--ink:#2b6272"><img src="./probably-stolen/cover.jpg" loading="lazy" decoding="async" alt="" draggable="false"></div>
         <div class="tile-copy"><span class="genre">冒险经营</span><h3>Probably Stolen</h3><p>打理自己的店铺，整理库存，再休息迎接新的一天。</p></div>
       </a>
@@ -73,11 +68,11 @@
         <div class="tile-art art-arcade" style="--ink:#794031"><img src="./arcade/screens/super-mario-bros.png" loading="lazy" decoding="async" alt="" draggable="false"></div>
         <div class="tile-copy"><span class="genre">益智街机</span><h3>街机游戏厅</h3><p>和马力欧一起闯关，开坦克守基地，也可以翻牌、打砖块。</p></div>
       </a>
-      <a class="game-tile" data-category="冒险经营" data-alias="Slay the Spire" href="./slay-the-spire/">
+      <a class="game-tile" data-collection="移植游戏" data-category="冒险经营" data-alias="Slay the Spire" href="./slay-the-spire/">
         <div class="tile-art art-slay-the-spire" style="--ink:#304a43"><img src="./slay-the-spire/cover.jpg" loading="lazy" decoding="async" alt="" draggable="false"></div>
         <div class="tile-copy"><span class="genre">冒险经营</span><h3>杀戮尖塔</h3><p>在岔路上选择下一场战斗，收集卡牌与遗物，组出自己的登塔牌组。</p></div>
       </a>
-      <a class="game-tile" data-category="冒险经营" data-alias="Stardew Valley" href="./stardew-valley/">
+      <a class="game-tile" data-collection="移植游戏" data-category="冒险经营" data-alias="Stardew Valley" href="./stardew-valley/">
         <div class="tile-art art-stardew-valley" style="--ink:#794031"><img src="./stardew-cover.png" loading="lazy" decoding="async" alt="" draggable="false"></div>
         <div class="tile-copy"><span class="genre">冒险经营</span><h3>星露谷物语</h3><p>继承爷爷的农场，种地、钓鱼，和小镇居民作朋友。</p></div>
       </a>
