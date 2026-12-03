@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#281d3a">
+  <title>幸运房东 · 234宠物之家</title>
+  <link rel="icon" href="./art/coin.webp">
+  <link rel="stylesheet" href="../game-touch.css?v=1">
+  <link rel="stylesheet" href="./player.css">
+  <script defer src="../account.js?v=hall1" data-game-account></script>
+  <script defer src="../creative-save.js?v=1"></script>
+  <script defer src="../game-touch.js?v=1"></script>
+  <script type="module" src="./player.mjs"></script>
+</head>
+<body>
+<main id="player">
+  <section id="intro">
+    <header><a href="../games.html">‹ 游戏大厅</a><button data-guide>玩法指南</button></header>
+    <div class="case">
+      <div class="reels" aria-hidden="true">
+        <img draggable="false" alt="" src="./art/cat.webp">
+        <img draggable="false" alt="" src="./art/cherry.webp">
+        <img draggable="false" alt="" src="./art/diamond.webp">
+        <img draggable="false" alt="" src="./art/banana.webp">
+        <img draggable="false" alt="" src="./art/coin.webp">
+        <img draggable="false" alt="" src="./art/milk.webp">
+        <img draggable="false" alt="" src="./art/flower.webp">
+        <img draggable="false" alt="" src="./art/bee.webp">
+        <img draggable="false" alt="" src="./art/lucky_cat.webp">
+        <img draggable="false" alt="" src="./art/cherry.webp">
+        <img draggable="false" alt="" src="./art/coin.webp">
+        <img draggable="false" alt="" src="./art/lucky_seven.webp">
+        <img draggable="false" alt="" src="./art/lucky_seven.webp">
+        <img draggable="false" alt="" src="./art/lucky_seven.webp">
+        <img draggable="false" alt="" src="./art/diamond.webp">
+        <img draggable="false" alt="" src="./art/diamond.webp">
+        <img draggable="false" alt="" src="./art/cherry.webp">
+        <img draggable="false" alt="" src="./art/coin.webp">
+        <img draggable="false" alt="" src="./art/cat.webp">
+        <img draggable="false" alt="" src="./art/milk.webp">
+      </div>
+      <article>
+        <span>Luck be a Landlord</span>
+        <h1>幸运房东</h1>
+        <p class="pitch">还有五次旋转，就要交房租了。<br>挑选能互相加成的符号，赚够下一期租金。</p>
+        <button id="start" class="gold" disabled>开始游戏</button>
+        <progress id="loading" hidden aria-label="开局资源加载进度"></progress>
+        <p id="note" role="status">先加载开局，音乐边玩边下载。</p>
+      </article>
+    </div>
+    <footer><span id="identity">游客 · 进度仅存本机</span><a href="../account.html" id="login">登录网站</a></footer>
+    <noscript>请启用浏览器脚本以运行游戏。</noscript>
+  </section>
+  <section id="board" hidden>
+    <nav id="tools">
+      <button id="leave" aria-label="存档并返回大厅">‹ 大厅</button>
+      <button data-guide>指南</button>
+      <button id="status"><i></i>存档</button>
+      <button id="full">全屏</button>
+    </nav>
+    <div id="field">
+      <canvas id="canvas" width="1024" height="576" tabindex="0" aria-label="幸运房东游戏画面"></canvas>
+    </div>
+    <p id="rotate">横屏游玩，符号和文字会更大</p>
+  </section>
+  <dialog id="panel">
+    <div class="heading"><h2 id="title"></h2><button id="close" aria-label="关闭">×</button></div>
+    <section id="guide" hidden>
+      <h3>怎样付清房租</h3>
+      <p>每次旋转，面板上的符号都会结算金币。留意下次房租和剩余次数，旋转后可以挑一个新符号，也可以跳过。</p>
+      <p>试试让猫和牛奶相邻。猫会喝掉牛奶，换来额外金币。</p>
+      <h3>操作与存档</h3>
+      <p>点邮件底部的 ✓ 进入游戏。手机轻点选择，长按符号看说明，上下滑动列表。按住物品，再用另一根手指轻点画面，可停用或启用该物品。</p>
+      <p>电脑按空格旋转，右键点击物品可停用或启用它，按 Esc 打开选项。</p>
+      <p>换设备前，点「存档」确认同步完成。登录同一网站账号后，从游戏菜单继续游玩。</p>
+      <small>原作 TrampolineTales · <a href="../brotato/engine/LICENSE.txt" target="_blank" rel="noopener">Godot 许可</a> · <a href="../brotato/engine/COPYRIGHT.txt" target="_blank" rel="noopener">组件声明</a></small>
+    </section>
+    <section id="details" hidden>
+      <h3 id="owner">玩家进度</h3>
+      <p id="saved" role="status"></p>
+      <button id="sync">立即同步</button>
+      <h3>背景音乐</h3>
+      <progress id="music" aria-label="背景音乐下载进度"></progress>
+      <p id="songs">正在准备曲目…</p>
+      <button id="retry" hidden>继续下载</button>
+      <p id="warning" hidden></p>
+    </section>
+    <section id="fatal" hidden>
+      <p id="problem"></p><button id="restart">重新进入</button> <a href="../games.html">返回大厅</a>
+    </section>
+  </dialog>
+</main>
+</body></html>

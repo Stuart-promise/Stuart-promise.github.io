@@ -1,6 +1,6 @@
 const A=window.PetAccount,$=id=>document.getElementById(id);
-const checkpointModules={'plants-vs-zombies':'pvz','yorg-io':'yorg-io','yorg-io-3':'yorg-io-3'};
-Object.assign(CreativeSave.titles,{'plants-vs-zombies':'植物大战僵尸','yorg-io':'YORG.io','yorg-io-3':'YORG.io 3'});
+const checkpointModules={'plants-vs-zombies':'pvz','yorg-io':'yorg-io','yorg-io-3':'yorg-io-3','luck-be-a-landlord':'lbal'};
+Object.assign(CreativeSave.titles,{'plants-vs-zombies':'植物大战僵尸','yorg-io':'YORG.io','yorg-io-3':'YORG.io 3','luck-be-a-landlord':'幸运房东'});
 let mode='login',recoveryResult;
 let creativeRecords;
 async function loadCreativeRecords(){
