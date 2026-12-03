@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#08191a">
+<title>地心护核者 · 234宠物之家</title>
+<link rel="icon" href="./art/title_text_test.webp">
+<link rel="stylesheet" href="../game-touch.css?v=1">
+<link rel="stylesheet" href="./player.css">
+<script defer src="../account.js?v=hall1" data-game-account></script>
+<script defer src="../creative-save.js?v=1"></script>
+<script defer src="../game-touch.js?v=1"></script>
+<script type="module" src="./player.mjs"></script>
+</head>
+<body>
+<main id="stage">
+  <section id="intro">
+    <header><a href="../games.html">‹ 游戏大厅</a><button id="help">操作指南</button></header>
+    <article>
+      <div class="poster" aria-hidden="true">
+        <img src="./art/title_text_test.webp" alt="" draggable="false">
+      </div>
+      <div class="pitch">
+        <span>单人探索 · 1.3.1.1</span><h1>地心护核者</h1>
+        <p>从沉睡的核心出发，挖矿、建造营地，<br>探索不断延伸的地下世界。</p>
+        <label class="choice"><input type="checkbox" id="prefetch" checked> 游玩时下载全部声音</label>
+        <button id="start" disabled>开始游戏</button>
+        <progress hidden id="progress" aria-label="载入进度"></progress>
+        <p id="note" role="status">声音边玩边下载</p>
+      </div>
+    </article>
+    <footer><span id="identity">游客 · 进度仅存本机</span><a href="../account.html" id="login">登录网站</a></footer>
+  </section>
+  <div id="view" hidden>
+    <canvas id="screen" tabindex="0" aria-label="地心护核者游戏画面"></canvas>
+    <span id="boot" role="status">正在准备地下世界，请稍候</span>
+    <button id="open" aria-label="存档与操作指南">☰<i></i></button>
+    <span class="rotate">横屏游玩，视野更大</span>
+  </div>
+  <dialog id="menu">
+    <div class="heading"><h2 id="title">操作指南</h2><button id="close" aria-label="关闭">×</button></div>
+    <section id="details" hidden>
+      <h3 id="owner">游戏存档</h3>
+      <p id="saved" role="status"></p>
+      <p>离开前请先暂停游戏，选「保存并退出」，等返回标题画面。切换设备前确认上方显示「已同步到京东云」。</p>
+      <div class="buttons"><button id="sync">立即同步</button><button id="backup">下载备份</button><button id="previous" hidden>导出冲突副本</button><button id="full">全屏</button><button id="leave">返回大厅</button></div>
+      <h3>配乐与音效</h3><progress id="audio" aria-label="音频缓存进度"></progress><p id="sound"></p>
+      <button id="retry" hidden>继续下载</button><p id="warn" hidden></p>
+      <label class="choice"><input type="checkbox" id="prefetch-live"> 游玩时下载全部声音</label>
+    </section>
+    <section id="guide">
+      <h3>初次进入</h3>
+      <p>创建世界和角色后，在核心旁挖树根取木材，打开背包制作火把和工具。选探险家开局时，用「快移」装备背包里的小型提灯。</p>
+      <p>网页版支持单人游玩。首次生成世界时可能短暂停顿。再次进入会先检查缓存，仍需时间启动游戏。设备内存不足时，请先关闭其他应用。</p>
+      <h3>手机</h3>
+      <p>左手移动，按住「挖 / 攻」或「放置」拖动瞄准。点画面可精确选格，放置时在「更多」里切到「右键」。</p>
+      <p>起名时可点右侧「键盘」。背包可切换快移、右键、查看和半组。退出前，点「更多」里的「暂停」，选「保存并退出」。</p>
+      <p>建议横屏。点画面左边的 ☰ 查看存档或进入全屏。</p>
+      <h3>电脑</h3>
+      <p>WASD 移动，鼠标左键挖掘或攻击，右键放置。用数字键切换工具，E 互动，Tab 打开背包，M 查看地图，Esc 暂停。</p>
+      <h3>存档</h3>
+      <p>登录网站后，游戏写入的角色、地图和世界会同步到京东云。全部存档压缩后上限为 96 MiB。游客进度只存在当前浏览器。清理网站数据前请下载备份。</p>
+      <small>Pugstorm · Fireshine Games</small>
+    </section>
+    <section id="failure" hidden><p id="reason"></p><button id="reload">重新进入</button> <a href="../games.html">返回大厅</a></section>
+  </dialog>
+</main>
+</body></html>

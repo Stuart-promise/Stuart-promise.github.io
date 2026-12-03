@@ -1,6 +1,6 @@
 const A=window.PetAccount,$=id=>document.getElementById(id);
 const checkpointModules={'plants-vs-zombies':'pvz','yorg-io':'yorg-io','yorg-io-3':'yorg-io-3','luck-be-a-landlord':'lbal','exit-the-gungeon':'xtg'};
-Object.assign(CreativeSave.titles,{'plants-vs-zombies':'植物大战僵尸','yorg-io':'YORG.io','yorg-io-3':'YORG.io 3','luck-be-a-landlord':'幸运房东','exit-the-gungeon':'逃出地牢'});
+Object.assign(CreativeSave.titles,{'plants-vs-zombies':'植物大战僵尸','yorg-io':'YORG.io','yorg-io-3':'YORG.io 3','luck-be-a-landlord':'幸运房东','exit-the-gungeon':'逃出地牢','core-keeper':'地心护核者'});
 let mode='login',recoveryResult;
 let creativeRecords;
 async function loadCreativeRecords(){
@@ -37,7 +37,7 @@ function render() {
   }
   for(const [module,title] of Object.entries(CreativeSave.titles)) {
     const local=CreativeSave.metadata(A.owner,module), cloud=creativeRecords?.[module];
-    const game=Object.hasOwn(checkpointModules,module)||module==='brotato';
+    const game=Object.hasOwn(checkpointModules,module)||module==='brotato'||module==='core-keeper';
     const item=game?'存档':'作品', app=game?'游戏':'工具';
     const subtitle=local.conflict?'有不同设备的'+item+'版本，请打开'+app+'选择':local.dirty?'已保存在本机，等待云同步':cloud?'云端版本 '+cloud.version+' · '+new Date(cloud.updated*1000).toLocaleString():creativeRecords?'暂无云端'+item:'等待确认云端'+item;
     const entry=row(title,subtitle),open=document.createElement('a');
