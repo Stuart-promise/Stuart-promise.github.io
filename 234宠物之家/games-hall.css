@@ -12,3 +12,6 @@ main{width:min(1220px,92%);margin:28px auto 64px}h1,h2,h3,p{margin:0}h1{font-siz
 
 .art-brotato .brotato-character{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .art-pvz img{position:absolute;inset:0;object-position:center 48%}
+.art-yorg.yorg1{background:radial-gradient(#87dfde2c 1px,transparent 2px) center/16px 16px,linear-gradient(130deg,#18515e,#182341)}
+.art-yorg.yorg3{background:repeating-linear-gradient(120deg,transparent 0 21px,#d4f09b12 22px,transparent 23px),linear-gradient(130deg,#347251,#162026)}
+.art-yorg img{width:83%;height:auto;max-height:86%;object-fit:contain;filter:drop-shadow(0 3px 6px #070f1685)}

@@ -1,5 +1,6 @@
 const A=window.PetAccount,$=id=>document.getElementById(id);
-CreativeSave.titles['plants-vs-zombies']='植物大战僵尸';
+const checkpointModules={'plants-vs-zombies':'pvz','yorg-io':'yorg-io','yorg-io-3':'yorg-io-3'};
+Object.assign(CreativeSave.titles,{'plants-vs-zombies':'植物大战僵尸','yorg-io':'YORG.io','yorg-io-3':'YORG.io 3'});
 let mode='login',recoveryResult;
 let creativeRecords;
 async function loadCreativeRecords(){
@@ -36,7 +37,7 @@ function render() {
   }
   for(const [module,title] of Object.entries(CreativeSave.titles)) {
     const local=CreativeSave.metadata(A.owner,module), cloud=creativeRecords?.[module];
-    const game=module==='plants-vs-zombies'||module==='brotato';
+    const game=Object.hasOwn(checkpointModules,module)||module==='brotato';
     const item=game?'存档':'作品', app=game?'游戏':'工具';
     const subtitle=local.conflict?'有不同设备的'+item+'版本，请打开'+app+'选择':local.dirty?'已保存在本机，等待云同步':cloud?'云端版本 '+cloud.version+' · '+new Date(cloud.updated*1000).toLocaleString():creativeRecords?'暂无云端'+item:'等待确认云端'+item;
     const entry=row(title,subtitle),open=document.createElement('a');
@@ -102,9 +103,11 @@ $('export-account').onclick=async()=>{
   for(const m of Object.keys(A.modules))backup.local[m]=A.read(m);
   try {Object.assign(backup.local,await CreativeSave.exportLocal());}catch(e){message('本机作品读取失败：'+e.message);}
   A.assertOwner();
-  for(const suffix of ['',':previous']){
-    const staged=localStorage.getItem('pet234:pvz:checkpoint:'+A.owner+suffix);
-    if(staged)backup.local['plants-vs-zombies:checkpoint'+suffix]=staged;
+  for(const [module,prefix] of Object.entries(checkpointModules)){
+    for(const suffix of ['',':previous']){
+      const staged=localStorage.getItem('pet234:'+prefix+':checkpoint:'+A.owner+suffix);
+      if(staged)backup.local[module+':checkpoint'+suffix]=staged;
+    }
   }
   try{backup.cloud=await A.request('/v1/export');}catch{message('未能取得云端副本，本次导出此设备的学习与小游戏记录。Probably Stolen 请使用游戏内存档备份按钮。');}
   download('pet234-records-'+new Date().toISOString().slice(0,10)+'.json',backup);

@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="zh-CN" data-game="yorg-io-3">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#131c29">
+  <title>YORG.io 3 · 234宠物之家</title>
+  <link rel="stylesheet" href="../game-touch.css?v=1">
+  <link rel="stylesheet" href="../yorg-shared/player.css">
+  <script defer src="../account.js?v=hall1" data-game-account></script>
+  <script defer src="../creative-save.js?v=1"></script>
+  <script defer src="../game-touch.js?v=1"></script>
+  <script type="module" src="../yorg-shared/player.mjs"></script>
+</head>
+<body>
+<main id="player">
+  <section id="intro">
+    <nav><a href="../games.html">‹ 游戏大厅</a><button data-guide>玩法指南</button></nav>
+    <div class="scene">
+      <img class="preview" src="./preview.jpg" alt="" draggable="false">
+      <div class="copy">
+        <span class="kicker">三代 · 单人模式</span>
+        <h1><img src="./game/res/logo.png" alt="YORG.io 3" draggable="false"></h1>
+        <p class="story">开矿造弹，守住炮塔的补给线。</p>
+        <button id="start" class="primary" disabled>开始游戏</button>
+        <progress id="progress" hidden aria-label="开局下载进度"></progress>
+        <p id="message" role="status">优先读取缓存，后续资源边玩边下载。</p>
+        <noscript>请开启浏览器脚本以运行游戏。</noscript>
+      </div>
+    </div>
+    <footer><span id="user">游客进度仅保存在本机</span><a id="login" href="../account.html">登录网站</a></footer>
+  </section>
+  <section id="board" hidden>
+    <nav id="tools">
+      <button id="leave" aria-label="保存并返回游戏大厅">‹ 大厅</button>
+      <b>YORG.io 3</b>
+      <button data-guide>指南</button>
+      <button id="status"><i></i>存档</button>
+      <button id="full">全屏</button>
+    </nav>
+    <iframe title="YORG.io 3 游戏" id="frame" allow="autoplay; fullscreen"></iframe>
+  </section>
+  <dialog id="panel">
+    <div class="panel-header"><h2 id="title"></h2><button id="close" aria-label="关闭">×</button></div>
+    <section id="guide" hidden>
+      <h3>第一天</h3>
+      <p>进「单人游戏」，选「森林 → 简单」开始教学，基地已放好。点镐头，选水晶矿，点紧挨红水晶的空格，再点 ✓ 确认。接着建石矿、炮弹工厂和加农炮。</p>
+      <p>点已建的建筑可以升级或拆除。此版本支持单人游玩，未接入原厂的多人匹配、在线商店和排行榜。</p>
+      <h3>移动地图</h3>
+      <p>手机用单指拖动、双指缩放，横屏更方便查看建筑。电脑用鼠标拖动，滚轮缩放。</p>
+      <h3>保存进度</h3>
+      <p>登录网站账号后，进度会自动同步到京东云。换设备前，点「存档」确认已同步。下次进入「单人游戏」，从「继续游戏」选一局，点 ▶ 恢复时间。</p>
+      <small>原作 Tobias Springer · YORG.io 3</small>
+    </section>
+    <section id="details" hidden>
+      <h3 id="owner">当前玩家</h3>
+      <p id="save-state"></p>
+      <button id="save">立即保存</button>
+      <h3>游戏资源</h3>
+      <progress id="download" hidden aria-label="后台缓存进度"></progress>
+      <p id="cache-state">开局后继续缓存后续资源。</p>
+      <button id="retry" hidden>继续下载</button>
+    </section>
+    <section id="fatal" hidden>
+      <p id="error"></p>
+      <button id="restart">重新进入</button>
+      <a href="../games.html">返回大厅</a>
+    </section>
+  </dialog>
+</main>
+</body>
+</html>

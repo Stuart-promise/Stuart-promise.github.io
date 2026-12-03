@@ -1,0 +1,727 @@
+
+<!DOCTYPE html>
+<html lang=zh-CN>
+
+<head>
+    <meta charset=UTF-8>
+    <title>YORG.io Standalone</title>
+
+    <meta content='width=device-width,height=device-height,initial-scale=1,minimum-scale=1,user-scalable=no,maximum-scale=1,minimal-ui' name=viewport>
+    <meta content=True name=HandheldFriendly>
+
+    <meta content=500 name=MobileOptimized>
+    <meta content=on http-equiv=cleartype>
+
+    <meta content='telephone=no' name=format-detection>
+    <meta content='text/html;charset=UTF-8' http-equiv=content-type>
+    <meta content='IE=edge,chrome=1' http-equiv=X-UA-Compatible>
+    <meta content=#333344 name=theme-color>
+    <meta content=#333344 name=msapplication-navbutton-color>
+
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob:; connect-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; worker-src 'self' data: blob:; frame-src 'none'; media-src 'self' data: blob:; base-uri 'self'">
+
+    <style>@font-face{font-family:Roboto;font-style:normal;font-weight:300;src:url(fonts/roboto-v19-cyrillic_latin_greek_vietnamese_cyrillic-ext_greek-ext_latin-ext-300.woff2) format('woff2');font-display:swap}@font-face{font-family:Roboto;font-style:normal;font-weight:400;src:url(fonts/roboto-v19-cyrillic_latin_greek_vietnamese_cyrillic-ext_greek-ext_latin-ext-regular.woff2) format('woff2');font-display:swap}@font-face{font-family:Roboto;font-style:normal;font-weight:700;src:url(fonts/roboto-v19-cyrillic_latin_greek_vietnamese_cyrillic-ext_greek-ext_latin-ext-700.woff2) format('woff2');font-display:swap}@font-face{font-family:'Roboto Mono';font-style:normal;font-weight:400;src:url(fonts/roboto-mono-v6-cyrillic_latin_greek_vietnamese_cyrillic-ext_greek-ext_latin-ext-regular.woff2) format('woff2');font-display:swap}@font-face{font-family:'Roboto Mono';font-style:normal;font-weight:700;src:url(fonts/roboto-mono-v6-cyrillic_latin_greek_vietnamese_cyrillic-ext_greek-ext_latin-ext-700.woff2) format('woff2');font-display:swap}</style>
+
+    <style>*{margin:0;padding:0;font-weight:400;font-family:Roboto,sans-serif;outline:0;-webkit-tap-highlight-color:transparent;-webkit-tap-highlight-color:transparent}b,strong{font-weight:700}i{font-style:normal}body{background:#333}body.highlightTranslations [data-translate]{color:red!important}.noselect{user-select:none;-webkit-user-select:none;-moz-user-select:none}.mainTitle{display:none}#renderer{display:block;position:fixed;top:0;right:0;bottom:0;left:0}#renderer canvas{position:absolute;top:0!important;left:0!important;right:0!important;bottom:0!important;image-rendering:crisp-edges;image-rendering:-moz-crisp-edges;image-rendering:-webkit-optimize-contrast;-ms-interpolation-mode:nearest-neighbor}#fontPreload{position:fixed;top:-1000px;left:-1000px;display:block}#validationToken{position:fixed;top:20px;left:0;right:0;display:block;text-align:center;font-family:Roboto Mono;font-weight:700;font-size:14px;color:#eee;text-shadow:0 1px 3px #000;padding:10px}#validationToken .channelHint{font-size:10px;display:block;font-weight:400;font-family:Roboto}#day_night_overlay,#validationToken .channelHint{user-select:none;-moz-user-select:none;-webkit-user-select:none}#day_night_overlay{position:fixed;pointer-events:none;-moz-pointer-events:none;-webkit-pointer-events:none;opacity:0;transition:background-color 4s ease-in-out,opacity 4s ease-in-out;top:0;left:0;right:0;bottom:0;background:0 0}#day_night_overlay.active{background:rgba(0,0,190,.25);opacity:1}#day_night_overlay.active.boss{background-color:rgba(190,0,0,.25)}body.globalUpgradesDialogOpen #day_night_overlay{display:none!important}::-webkit-scrollbar{width:6px;border-radius:2px}::-webkit-scrollbar-track{background:hsla(0,0%,100%,.1);border-radius:2px}::-webkit-scrollbar-thumb{background:#888;border-radius:2px}::-webkit-scrollbar-thumb:hover{background:#848484}input[type=checkbox]{appearance:none;-webkit-appearance:none;-moz-appearance:none;border:2px solid #f77;width:10px;height:10px;margin-right:4px;background:0 0;border-radius:10px;display:inline-block;transition:background .1s ease-in-out,border-color .1s ease-in-out;cursor:pointer}input[type=checkbox]:checked{background:#7f7;border-color:#7f7}#welcome_ad{left:0}#welcome_ad,#welcome_ad_right{width:300px;height:250px;position:absolute;top:0}#welcome_ad_right{display:inline-block;right:0;margin:0}#footer_ad{display:inline-block;margin-top:10px}#footer_ad,#gameover_ad{width:970px;height:90px;overflow:hidden}#gameover_ad{position:fixed;left:50%;bottom:30px;margin:0 0 0 -485px;display:none}#additional_ad{position:fixed;width:300px;height:250px;display:none}#additional_ad_wide{position:fixed;width:970px;height:90px;display:none}#adVideoBg{display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,22,.9);padding-top:100px}#adVideoWrapper{display:inline-block}#welcomeInner #adblockHint{background:#444!important;color:hsla(0,0%,100%,.7)!important;cursor:pointer;position:absolute;top:0;left:0;right:0;bottom:0;margin:0}#welcomeInner #adblockHint:hover{background:#474747!important}body.haveAds #adblockHint,body.inThirdpartyIframe #adblockHint{display:none!important}body.globalUpgradesDialogOpen #additional_ad{display:block;top:5px;left:5px;margin:0}body.gameOver #additional_ad{display:block!important;top:10px;left:10px}body.gameOver #additional_ad_wide{display:block!important;bottom:10px;left:calc(50% - 485px)}@media (min-width:1130px){body.dialogOpened #additional_ad{display:block!important;left:10px;top:10px;position:fixed!important;z-index:99999!important}}@media (min-height:510px){body.dialogOpened #additional_ad_wide{display:block!important;left:calc(50% - 485px);bottom:10px;position:fixed!important;z-index:99999!important}}body.noAds #additional_ad,body.noAds #gameover_ad{top:-9999px!important;display:none!important}body.noAds #footer_ad,body.noAds #welcome_ad,body.noAds #welcome_ad_right{display:none!important}body.noAds #adVideoBg,body.noAds .showOnlyWithAds{display:none}body.isDev #additional_ad,body.isDev #additional_ad_wide,body.isDev #footer_ad,body.isDev #gameover_ad,body.isDev #welcome_ad,body.isDev #welcome_ad_right{background:#ccc!important}@keyframes bounceInDialog{0%{opacity:.2;transform:scale(.9)}30%{opacity:.9;transform:scale(1.04)}80%{opacity:1;transform:scale(.99)}to{opacity:1;transform:scale(1)}}.dialog_overlay_bg{position:fixed;padding:10px;background:rgba(0,0,17,0);text-align:center;overflow-y:auto;display:inline-block;top:-9999px;left:-9999px;transition:background-color .15s ease-in-out}.dialog_overlay_bg.visible_dialog{display:block;top:0;right:0;left:0;bottom:0;background:rgba(0,0,17,.7)}.dialog_overlay_bg.visible_dialog .dialog_box{animation-name:bounceInDialog;animation-duration:.3s;animation-timing-function:ease-in-out;animation-fill-mode:forwards}.dialog_overlay_bg .dialog_box{background:#333338;border-radius:3px;padding:20px;width:450px;padding-bottom:10px;padding-top:15px;margin-top:10px;color:#fff;display:inline-block;font-size:14px;position:relative;text-align:left;box-shadow:0 1px 15px 0 rgba(0,0,0,.5)}.dialog_overlay_bg .dialog_box.buttonless{padding-bottom:5px!important}.dialog_overlay_bg .dialog_box.warning_dialog_box{background:#534}.dialog_overlay_bg .dialog_box.warning_dialog_box h3{color:#f77}.dialog_overlay_bg .dialog_box.warning_dialog_box .dialog_content_section{color:#baa!important}.dialog_overlay_bg .dialog_box h3{font-size:18px;font-weight:400;user-select:none;-moz-user-select:none;-webkit-user-select:none;text-transform:uppercase}.dialog_overlay_bg .dialog_box .dialog_content_section{padding:25px 20px;background:rgba(0,0,0,.13);color:#aaa;margin:13px -20px 0}.dialog_overlay_bg .dialog_box a{color:#39f;text-decoration:none}.dialog_overlay_bg .dialog_box .header_button{padding:0;margin-right:-14px;margin-top:-8px;float:right;border:0;background:url(data:image/png;charset=utf-8;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAQAAAC1+jfqAAAABGdBTUEAALGPC/xhBQAAACBjSFJNAAB6JgAAgIQAAPoAAACA6AAAdTAAAOpgAAA6mAAAF3CculE8AAAAAmJLR0QAAKqNIzIAAAAJcEhZcwAADdcAAA3XAUIom3gAAAAHdElNRQfiBgwHJSSDcXiCAAAAbklEQVQoz42RyQ2AMAwEN4gq+KU8clIHBUB5dJLlAVgQgox/1ozkYw1nbGZFszjCghMLXRM7Fk7AofgX9ifGpYQHDjcsSpQuVliUBABMDSxKZv7AolS4w/9SRihLKmcqj1JerYXVY4Bvx20WEnYHv6ODcMpm+C8AAAAldEVYdGRhdGU6Y3JlYXRlADIwMTgtMDYtMTJUMDc6Mzc6MzYrMDI6MDAf+x2OAAAAJXRFWHRkYXRlOm1vZGlmeQAyMDE4LTA2LTEyVDA3OjM3OjM2KzAyOjAwbqalMgAAABl0RVh0U29mdHdhcmUAd3d3Lmlua3NjYXBlLm9yZ5vuPBoAAAAASUVORK5CYII=) 50% no-repeat;width:40px;height:40px;overflow:hidden;text-indent:-9999px;cursor:pointer;transition:transform .15s ease-out}.dialog_overlay_bg .dialog_box .header_button:hover{transform:scale(1.4)}.dialog_button{font-size:14px;cursor:pointer;border:0;background:#5c5;color:#fff;padding:8px 12px 6px;float:right;border-radius:2px;box-shadow:0 1px 2px 0 rgba(0,0,0,.6);border-bottom:2px solid rgba(0,0,0,.2);transition:background-color .1s ease-in-out;margin-left:5px;text-transform:uppercase;user-select:none;-webkit-user-select:none;-moz-user-select:none;margin-top:-7px;font-weight:700}.dialog_button:hover{background:#5ad15a}.dialog_button.cancel{background:#f77;float:left;margin-left:0}.dialog_button.cancel:hover{background:#ff7c7c}.dialog_button.visit_external_button{background:#77f}.dialog_button.visit_external_button:hover{background:#8282ff}.dialog_button.reload{background:#f77}.dialog_button.reload:hover{background:#ff7c7c}.dialog_button:active{position:relative;top:1px;box-shadow:0 0 2px 0 rgba(0,0,0,.6)}@media (max-width:550px){.dialog_overlay_bg .dialog_box{position:absolute;top:10px;right:10px;left:10px;margin-bottom:20px;width:inherit!important}}@media (max-height:600px){.dialog_box{margin-top:0!important}}#component_inspector,#debug_overlay,#fps_overlay{position:fixed;top:0;right:0;display:inline-block;color:#eee;font-family:Consolas,Arial!important;font-size:11px;padding:20px;text-align:right;font-weight:300}#component_inspector,#component_inspector *,#debug_overlay,#debug_overlay *,#fps_overlay,#fps_overlay *{user-select:none;-webkit-user-select:none;-moz-user-select:none;-moz-user-focus:ignore;-webkit-focus:ignore;pointer-events:none}#fps_overlay{padding:0;right:350px;top:20px;font-size:10px;font-family:Roboto Mono}#debug_overlay{bottom:250px;top:inherit;font-size:10px;line-height:10px}#debug_overlay i{font-style:normal;display:inline-block;width:25px;text-align:left}#debug_overlay .modifier{background:#000;color:#6df;padding:4px 5px;font-family:Consolas,Arial;font-weight:700;border-radius:3px;display:inline-block;margin-bottom:4px}#component_inspector{left:170px;background:rgba(30,30,30,.8);text-align:left;display:none;right:inherit}#component_inspector .component_title{color:#6df;font-family:Consolas!important}#component_inspector .component_id{display:inline-block;font-weight:700;color:#888;font-family:Consolas!important}.particle_badge{display:inline-block;text-align:right;font-weight:700;font-family:Roboto Mono,monospace;width:35px}.particle_badge.mode_fast{color:#4f4}.particle_badge.mode_entity{color:#af4}.particle_badge.mode_batch{color:#ff4}.particle_badge.mode_regular{color:#f77}.worker_usage_canvas{position:fixed;left:20px;bottom:300px;background:rgba(0,0,0,.9);border-radius:2px;padding:10px;width:150px;padding-bottom:3px}.worker_usage_canvas span{display:block;font-size:9px;font-family:Roboto;font-weight:400;color:#eee;margin-bottom:4px}.worker_usage_canvas canvas{border:1px solid #333}#leaderboard{position:fixed;top:50px;right:10px;color:#eee;text-shadow:0 1px 1px #000;font-size:13px;pointer-events:none;display:block}#leaderboard *{user-select:none;-webkit-user-select:none;-moz-user-select:none;-moz-user-focus:ignore;-webkit-focus:ignore}#leaderboard table{background:rgba(34,34,34,.94);padding:4px;border-radius:4px}#leaderboard td,#leaderboard th{border:0;text-align:left;padding:3px 5px}#leaderboard .leaderboard_error{color:#f77;font-weight:700;background:rgba(34,34,34,.6);border-radius:4px;padding:3px 5px}#leaderboard .td_player{padding-right:10px;padding-left:5px;min-width:118px}#leaderboard .td_day{text-align:center}#leaderboard .currentPlayer{color:#40d67c}#leaderboard .topDivider td{border-top:1px solid hsla(0,0%,100%,.07);padding-top:5px;margin-top:5px}.globalUpgradesDialogOpen #leaderboard{display:none}@media (max-width:650px){#leaderboard{display:none;top:-9999px!important}}#report_bug_button{position:fixed;top:10px;right:10px;cursor:pointer;padding:7px 10px;font-family:Arial;font-size:11px;text-transform:uppercase;background:#77f;color:#eee;border-radius:3px;border:0}#report_bug_button:active{top:11px}#report_bug_button:hover{opacity:.9}#bug_report_inner{width:450px}#bug_report_inner ul{padding-left:20px}#bug_report_inner ul li{padding:4px 0}#bug_report_inner a{color:#39f;text-decoration:none}@media (min-width:800px){#report_bug_button{display:inline-block}}#stomt_create{text-align:center;margin-top:-5px;margin-bottom:-15px}#stomt_create iframe{border:0;display:inline-block}#betaWarning{background:#fcc!important}#betaWarning a{color:#333;font-weight:700}#beta_overlay{position:fixed;right:-40px;top:400px;user-select:none;-webkit-user-select:none;-moz-user-select:none;font-family:Roboto;font-weight:700;font-size:22px;text-transform:uppercase;color:#f55;pointer-events:none;transform:rotate(-90deg) translateZ(0);backface-visibility:hidden}#welcomeFull{position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(20,20,33,.92);z-index:1000;text-align:center;display:block}#welcomeInner{overflow:auto;max-width:1140px;height:100%;padding-top:30px;position:relative}#welcomeInner,#welcomeLogo{display:inline-block;width:100%}#thirdpartyWelcomeLogo{display:inline-block;margin-top:-40px}@keyframes bounceH2{0%{transform:scale(.95) rotate(0)}50%{transform:scale(1) rotate(0)}to{transform:scale(.95) rotate(0)}}#welcomeLogoPreload{display:inline-block;margin-top:100px}#welcomeLogoPreload h2{color:#42f48c;font-size:20px;text-align:center;font-weight:700;width:40px;position:relative;top:-90px;left:150px;margin:0!important;display:inline-block;font-family:Roboto;animation:bounceH2 .5s ease-in-out infinite;text-shadow:0 1px 10px rgba(0,0,0,.5)}#welcomeInner .welcomeHint{padding:20px 20px 15px;line-height:1.3em;text-align:center;z-index:50;display:flex;justify-content:center;align-items:center;border-radius:4px;flex-direction:column}#welcomeInner .welcomeHint h3{font-size:18px!important;color:#eee!important;line-height:1.4em}#welcomeInner .welcomeBox{background:rgba(45,45,63,.97);text-align:left;display:block;padding:20px;color:#aaa;margin-bottom:15px;font-size:12px;width:300px;border-radius:4px;line-height:1.7em}#welcomeInner .welcomeBox .headerIcon{width:26px;height:26px;float:left;margin-top:-5px;margin-right:15px}#welcomeInner .welcomeBox h3{font-weight:700;text-transform:uppercase;font-size:16px;color:#eee;margin-top:-4px;margin-bottom:11px}#welcomeInner .welcomeBox h3 i{opacity:.6;font-size:16px;font-style:normal}#welcomeInner .welcomeBox a{text-decoration:none;color:#28e}#welcomeInner .welcomeBox ul{padding-left:15px}#welcomeInner select{font-family:Roboto;font-size:12px;padding:5px;border:0;color:#eee;border-radius:2px;margin-right:3px;background:#223;cursor:pointer}#welcomeInner select option{padding:2px 3px;color:#eee}#welcomeInner .col{display:inline-block;vertical-align:top}#welcomeInner .col.leftCol,#welcomeInner .col.rightCol{padding:0 10px}#welcomeInner .col.rightCol{display:inline-flex;justify-content:center;align-items:center;width:1100px;margin:0;padding:0}#welcomeInner .col.rightCol .spacer{flex-grow:1}#welcomeInner #ag_sponsorship_logo{max-width:150px;cursor:pointer}#welcomeInner #ag_sponsorship_logo:hover{opacity:.95}#welcomeInner #footer{color:#888;font-size:12px;padding:20px;line-height:1.7em;text-align:right;position:absolute;top:0;left:0;right:0}#welcomeInner #footer p{font-size:14px;max-width:950px;display:inline-block;color:#aaa}#welcomeInner #footer a{color:#aaa;text-decoration:none;margin:0 3px;font-size:12px}#welcomeInner #footer a:last-child{margin-right:0}#welcomeInner #footer a.discordLink{color:#7289da!important}#welcomeInner #footer i{display:inline-block;padding:0 10px;font-style:normal}#gameStarters{display:inline-block}#gameLoadingIndicator{color:#eee;font-family:Roboto;font-size:18px;display:flex;align-items:center;justify-content:center;height:85%}#gameStartForm{display:inline}#gameStarterButtons{width:320px;background:rgba(45,45,63,.97);border-radius:2px;padding:20px 10px 0;height:115px}#gameStarterButtons .gameStarterCol{display:none}#gameStarterButtons.gameLoaded,#gameStarterButtons.gameLoaded .gameStarterCol{display:inline-block}#gameStarterButtons .gameStarterCol{width:130px;text-align:left;vertical-align:top}#gameStarterButtons #gameStarterInputs{width:170px}#gameStarterButtons #playerName{background:#fff;border:0;border-radius:2px;outline:0;color:#333;font-size:20px;font-family:Roboto,Arial;padding:12px 10px 10px;font-weight:700;width:120px;vertical-align:middle;box-shadow:0 1px 4px 0 rgba(0,0,0,.9);user-select:text;-moz-user-select:text;-webkit-user-select:text;margin:0!important}#gameStarterButtons #playerName .invalidPlayerName{background:#fcc}#gameStarterButtons #playButton,#gameStarterButtons #tutorialButton{background-color:#6d6;padding:11px 15px;border-radius:2px;color:#fff;cursor:pointer;vertical-align:middle;border:0;font-size:20px;text-shadow:0 1px 2px rgba(0,0,0,.4);box-shadow:0 1px 4px 0 rgba(0,0,0,.9);user-select:none;border-bottom:3px solid #49a849;border-right:1px solid #49a849;-webkit-user-select:none;-moz-user-select:none;font-weight:700;width:130px}#gameStarterButtons #playButton:hover,#gameStarterButtons #tutorialButton:hover{background-color:#6be26b}#gameStarterButtons #playButton:active,#gameStarterButtons #tutorialButton:active{position:relative;top:1px;box-shadow:0 0 4px 0 rgba(0,0,0,.9)}#gameStarterButtons #playButton{margin-bottom:5px;letter-spacing:1px;transform-origin:50% 80%;animation:PlayBtnAnim 1s ease-in-out infinite}@keyframes PlayBtnAnim{0%{transform:scale(1);opacity:.8}50%{transform:scale(1.02);opacity:1}to{transform:scale(1);opacity:.8}}#gameStarterButtons #tutorialButton{background-color:#8c42f4;padding-top:7px;padding-bottom:7px;font-size:17px;margin-top:3px;border-color:#602aac}#gameStarterButtons #tutorialButton:hover{background-color:#9147f9}#gameStarterButtons label{color:#eee;margin-top:10px;margin-bottom:3px;font-size:12px;display:inline-block;text-transform:uppercase;font-weight:700}#gameStarterButtons option,#gameStarterButtons select{background:#eee;color:#777;font-weight:700;margin:0;padding:0 10px}#gameStarterButtons select{cursor:pointer;width:140px;padding:6px 10px;margin-top:14px;font-size:14px;box-shadow:0 1px 4px 0 rgba(0,0,0,.9)}#changelogScroll{max-height:140px;overflow:auto;line-height:1.4em}#changelog b{color:#ddd}#changelog b:first-child{margin-top:0}#welcomeHeader{display:inline-block;text-align:center;position:relative;height:250px}#welcomeHeader,#welcomeHeader *{user-select:none;-webkit-user-select:none;-moz-user-select:none;-webkit-user-drag:none;-moz-user-drag:none}#welcomeContent{margin-top:20px;position:relative;width:1100px;display:inline-block;text-align:center}#cookieHint{display:inline-block;margin-top:5px;font-size:11px;max-width:900px}#loadingGif{display:inline-block;vertical-align:middle;margin-left:5px;border-radius:20px}#showAllChangelogButton{display:inline-block;cursor:pointer;border:0;text-transform:uppercase;color:#aaa;background:0 0;font-weight:700;padding:2px 3px}#showAllChangelogButton:hover{color:#6be26b}#versionContainer{display:block;margin-bottom:5px;margin-top:5px;text-align:right;padding:0}#versionContainer form{display:inline-block}#first_time_dialog_bg .dialog_button.dg_tutorial_button{background-color:#8c42f4!important;margin-left:10px}#first_time_dialog_bg .dialog_button.dg_tutorial_button:hover{background-color:#9147f9!important}#news{background:#2db883!important;color:hsla(0,0%,100%,.8)!important;cursor:pointer}#news:hover{background:#30c28a!important}#news h3{color:#eee!important}#news .newsIcon{width:50px;height:50px;margin-top:5px;display:block;float:left;margin-right:16px}#news *{position:relative;z-index:10}#news .partyBackground{position:absolute;background:url(https://media.giphy.com/media/DgLwPZVu5tT32/giphy.gif) repeat;top:0;right:0;left:0;bottom:0;z-index:1;opacity:.3}#translatorHelp{background:#83c41b!important;cursor:pointer}#translatorHelp,#translatorHelp h3{color:#eee!important}#translatorHelp:hover{background:#88c920!important}#thirdpartyHint{display:none!important;cursor:pointer;background:#4e96b7!important;color:hsla(0,0%,100%,.6)!important;position:absolute;top:0;left:0;right:0;bottom:0;margin:0}#thirdpartyHint h3{color:#eee!important}#thirdpartyHint:hover{background:#539bbc!important}body.inThirdpartyIframe #thirdpartyHint{display:flex!important}.clickableWelcomeBox{cursor:pointer}.twitter_follow_button{border:0;border-radius:2px;background:#7289da url(data:image/png;charset=utf-8;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAfCAYAAACGVs+MAAAACXBIWXMAAAsTAAALEwEAmpwYAAAFHGlUWHRYTUw6Y29tLmFkb2JlLnhtcAAAAAAAPD94cGFja2V0IGJlZ2luPSLvu78iIGlkPSJXNU0wTXBDZWhpSHpyZVN6TlRjemtjOWQiPz4gPHg6eG1wbWV0YSB4bWxuczp4PSJhZG9iZTpuczptZXRhLyIgeDp4bXB0az0iQWRvYmUgWE1QIENvcmUgNS42LWMxNDUgNzkuMTYzNDk5LCAyMDE4LzA4LzEzLTE2OjQwOjIyICAgICAgICAiPiA8cmRmOlJERiB4bWxuczpyZGY9Imh0dHA6Ly93d3cudzMub3JnLzE5OTkvMDIvMjItcmRmLXN5bnRheC1ucyMiPiA8cmRmOkRlc2NyaXB0aW9uIHJkZjphYm91dD0iIiB4bWxuczp4bXA9Imh0dHA6Ly9ucy5hZG9iZS5jb20veGFwLzEuMC8iIHhtbG5zOmRjPSJodHRwOi8vcHVybC5vcmcvZGMvZWxlbWVudHMvMS4xLyIgeG1sbnM6cGhvdG9zaG9wPSJodHRwOi8vbnMuYWRvYmUuY29tL3Bob3Rvc2hvcC8xLjAvIiB4bWxuczp4bXBNTT0iaHR0cDovL25zLmFkb2JlLmNvbS94YXAvMS4wL21tLyIgeG1sbnM6c3RFdnQ9Imh0dHA6Ly9ucy5hZG9iZS5jb20veGFwLzEuMC9zVHlwZS9SZXNvdXJjZUV2ZW50IyIgeG1wOkNyZWF0b3JUb29sPSJBZG9iZSBQaG90b3Nob3AgQ0MgMjAxOSAoV2luZG93cykiIHhtcDpDcmVhdGVEYXRlPSIyMDE5LTA0LTA1VDE3OjM5OjA4KzAyOjAwIiB4bXA6TW9kaWZ5RGF0ZT0iMjAxOS0wNC0wNVQxNzozOTozMSswMjowMCIgeG1wOk1ldGFkYXRhRGF0ZT0iMjAxOS0wNC0wNVQxNzozOTozMSswMjowMCIgZGM6Zm9ybWF0PSJpbWFnZS9wbmciIHBob3Rvc2hvcDpDb2xvck1vZGU9IjMiIHBob3Rvc2hvcDpJQ0NQcm9maWxlPSJzUkdCIElFQzYxOTY2LTIuMSIgeG1wTU06SW5zdGFuY2VJRD0ieG1wLmlpZDpmMzdiYTkxMy04ZmM4LTMxNDAtYWUxNC04NDIxMzU5ODcwODgiIHhtcE1NOkRvY3VtZW50SUQ9InhtcC5kaWQ6ZjM3YmE5MTMtOGZjOC0zMTQwLWFlMTQtODQyMTM1OTg3MDg4IiB4bXBNTTpPcmlnaW5hbERvY3VtZW50SUQ9InhtcC5kaWQ6ZjM3YmE5MTMtOGZjOC0zMTQwLWFlMTQtODQyMTM1OTg3MDg4Ij4gPHhtcE1NOkhpc3Rvcnk+IDxyZGY6U2VxPiA8cmRmOmxpIHN0RXZ0OmFjdGlvbj0iY3JlYXRlZCIgc3RFdnQ6aW5zdGFuY2VJRD0ieG1wLmlpZDpmMzdiYTkxMy04ZmM4LTMxNDAtYWUxNC04NDIxMzU5ODcwODgiIHN0RXZ0OndoZW49IjIwMTktMDQtMDVUMTc6Mzk6MDgrMDI6MDAiIHN0RXZ0OnNvZnR3YXJlQWdlbnQ9IkFkb2JlIFBob3Rvc2hvcCBDQyAyMDE5IChXaW5kb3dzKSIvPiA8L3JkZjpTZXE+IDwveG1wTU06SGlzdG9yeT4gPC9yZGY6RGVzY3JpcHRpb24+IDwvcmRmOlJERj4gPC94OnhtcG1ldGE+IDw/eHBhY2tldCBlbmQ9InIiPz4G+91nAAAB+UlEQVRIieXXz4tOYRQH8M87Iz+WwmKK/IgoC0o2FiMpZadJ8mM/FixkM1YWdvgHUKwsJqLsTeotlCQlw0xRRkomTRSjMI/F86g7d66593XveBe+9fS89zznPefbueec59xWCEE30dNV71g0z9k+7MEP/KzhYxle4zq+zDkNIRSt06F5jIQQevO+ipzvXQDnvzGU91eUA1trhLsMm/OCIgLz5UXjKCIw020CZXiPyQL5J4zqsGI6DfdVPMBqfMNzfMX6JBtPNs9iU9MEDuIWVpkbgXtpX4FpseYfY0eZ0aqvYCw5V+A8i49iROByFcNVCdyuqJfFHRUSuiqBkczvXpzE7oxsJYawJSP7gHap5YJOeCrXvSZzLfRM5mxjkt1Nzy9KbF2r0gnzeGZ2aWXDGnJ7PuRjZcarVMFE2nuS/gUxEd/iVTo7hEEx+2GpWKZvmiCwJO0z2IntuILvGZ0pnMcuHMGlJF/cBIHDeIKLuC/W+TieJvk0lmNATLrj6X99uNkEAWLYT4idcErseutwIKc3mmSD2F/FcCedcC3OlegMpFUZRVXQ6sRAXSzUUFp51C4i8K4BAm08+lsCNzBck0AfjqnRiI7iIbaJt1snXy8hEfgs3g0TWPNn7eKxvOnVrnMXNIF+vBSHmVn4lxNwPzbkha3wv3+c/gKeUxMN8H1e3QAAAABJRU5ErkJggg==) 7px 7px/18px 18px no-repeat;color:#eee;padding:6px 10px 7px 30px;cursor:pointer}.twitter_follow_button:hover{opacity:.99}.twitter_follow_button:active{position:relative;top:1px}#socialMedia{padding:0!important;text-align:center!important;padding-bottom:5px!important;margin-bottom:15px;display:flex;justify-content:center;align-items:center}#socialMedia>a{border-radius:4px;display:inline-block;text-align:center;padding:10px 8px 5px;color:#eee!important;vertical-align:top;margin-top:7px;margin-bottom:7px;transition:background-color .07s ease-in-out}#socialMedia>a:hover{background-color:hsla(0,0%,100%,.1)}#socialMedia select{cursor:pointer;font-size:16px;width:135px;margin-left:40px}#permanentLeaderboard{position:absolute;top:0;left:0;padding-bottom:10px!important}#permanentLeaderboard #leaderboardGamemodeSelector{width:140px}#permanentLeaderboard #permanentLeaderboardDynamicInner{min-height:130px;text-align:center;padding-bottom:0}#permanentLeaderboard #leaderboardRangeSelector{width:90px;margin-right:0}#permanentLeaderboard option,#permanentLeaderboard select{font-size:11px;font-weight:700;text-transform:uppercase}#permanentLeaderboard option{padding:0 10px}#permanentLeaderboard table{width:100%;text-align:left;border-spacing:0}#permanentLeaderboard table td,#permanentLeaderboard table th,#permanentLeaderboard table tr{margin:0;padding:0}#permanentLeaderboard table tr{color:#aaa;border-radius:2px}#permanentLeaderboard table tr:nth-child(2n){background:rgba(0,0,0,.09)}#permanentLeaderboard table tr th{background:0 0!important;font-weight:700;text-transform:uppercase;color:#eee}#permanentLeaderboard table tr.lbRank0 *{color:#ffd344!important}#permanentLeaderboard table tr.lbRank1 *{color:#d2e3ef!important}#permanentLeaderboard table tr.lbRank2 *{color:#ed7f40!important}#permanentLeaderboard table tr td,#permanentLeaderboard table tr th{padding:3px 7px;line-height:17px}#permanentLeaderboard table tr td.lbDay,#permanentLeaderboard table tr td.lbHeader_day,#permanentLeaderboard table tr th.lbDay,#permanentLeaderboard table tr th.lbHeader_day{width:30px;text-align:right;font-weight:700}#permanentLeaderboard table tr td.lbHeader_crystals,#permanentLeaderboard table tr td.lbPlayerGems,#permanentLeaderboard table tr th.lbHeader_crystals,#permanentLeaderboard table tr th.lbPlayerGems{width:90px;text-align:right;font-weight:700}#permanentLeaderboard table tr td.lbPlayerGems,#permanentLeaderboard table tr th.lbPlayerGems{color:#eee!important}#permanentLeaderboard table tr td.lbPlayerGems:after,#permanentLeaderboard table tr th.lbPlayerGems:after{content:url(data:image/png;charset=utf-8;base64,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);width:12px;height:12px;margin-left:5px;position:relative;vertical-align:center;top:1px;display:inline-block}#external_ad{display:inline-block;margin-right:-3px;display:flex;transition:opacity .1s ease-in-out}#external_ad a{border-radius:6px;overflow:hidden;display:flex;justify-content:center;align-items:center;border:1px solid #000;border-bottom-width:3px}#external_ad a img{width:220px}#external_ad:hover{opacity:.9}.welcomeBoxInner{margin:-20px -20px 10px;background:hsla(0,0%,100%,.05);padding:8px 10px;border-top-left-radius:2px;border-top-right-radius:2px}#announcements{position:absolute;top:0;right:0;display:inline-block;padding-bottom:0!important;border-radius:0!important;background:0 0!important;padding:0!important;width:340px!important}#announcements #devlog_inner{margin:0!important;border-radius:4px;border:2px solid #f146aa;background:rgba(45,45,63,.97);user-select:text;justify-content:center;align-items:flex-start;display:flex}#announcements #devlog_inner .steamPresale{cursor:pointer}#announcements #devlog_inner .steamPresale h2{color:#fff;margin-bottom:4px;font-size:16px;text-transform:uppercase;margin-top:5px}#announcements #devlog_inner .steamPresale .desc{font-size:14px;display:block;line-height:18px!important;color:hsla(0,0%,100%,.7)}#announcements #devlog_inner .steamPresale .desc .keypoint{font-weight:700;color:#fff}#announcements #devlog_inner .steamPresale .desc a{display:inline-block;text-transform:uppercase;font-weight:700;margin-bottom:3px;margin-top:6px;padding:12px 25px;background:#f146aa;font-size:16px;color:#fff;border-radius:3px;position:relative;border-bottom:3px solid rgba(0,0,0,.8);box-shadow:0 3px 2px 0 rgba(0,0,0,.45);transition:background-color .15s ease-in-out;border-radius:4px!important;border:0}#announcements #devlog_inner .steamPresale .desc a:hover{opacity:.95}#announcements #devlog_inner .steamPresale img{float:right;margin-left:10px;margin-bottom:10px;width:40px;height:40px;position:relative;top:-30px;animation:autogen_anim_uf202d9cd 1s ease-in-out infinite}@keyframes autogen_anim_uf202d9cd{0%{transform:scale(1)}50%{transform:scale(1.05)}to{transform:scale(1)}}#announcements #devlog_inner .point{flex-grow:1;justify-content:flex-start;align-items:center;flex-direction:column;display:flex;margin:10px 4px 5px}#announcements #devlog_inner .point:first-child{margin-left:0}#announcements #devlog_inner .point:last-child{margin-right:0}#announcements #devlog_inner .point h2{margin:0;color:#eee;margin-top:8px;text-transform:uppercase;font-size:17px}#announcements #devlog_inner .point img{width:40px;height:40px}#announcements #devlog_inner .point span{margin-top:3px;line-height:17px;text-align:center}#welcomeHeader{width:1100px;margin-top:20px}#welcomeLogoPreload{width:350px}#welcome_ad{position:absolute;top:0;left:0;margin:0}#welcomeInner .welcomeBox{font-size:13px}@media (min-width:1121px){body.noAds #welcomeHeader{height:200px!important}body.noAds #welcomeHeader #welcomeLogoPreload{margin-top:20px!important}}@media (max-width:1120px){#welcomeContent{width:340px;display:inline-block;vertical-align:top}#announcements,#welcomeFull #permanentLeaderboard{position:relative;display:inline-block!important}#welcomeHeader{width:350px!important;height:unset!important;display:inline-block;vertical-align:top;padding:0 50px}#welcomeLogoPreload{margin-top:20px;height:85px!important}#welcome_ad{margin-top:0;display:inline-block!important;position:relative!important}#welcomeInner .welcomeBox{margin-bottom:0!important}#welcome_ad_right{display:inline-block!important;position:relative!important;margin-top:30px}.welcomeCol{display:inline-block;width:340px;vertical-align:top}#welcomeContentLeftCol{display:block}#gameStarters{margin-top:10px}#welcomeLogo{margin-top:5px}body.noAds #welcomeLogo{margin-top:200px}#languageChooserParent{margin-top:-10px;float:left}.col.rightCol{width:770px!important;margin-left:30px!important}body.noAds #ag_sponsorship_logo{top:-225px}}@media (max-width:793px){#welcome_ad{display:none!important}#welcome_ad_right{margin:-20px 0 -10px!important}#welcomeFull #permanentLeaderboard{display:none!important}body #welcomeLogo{margin-top:-10px!important}.col.rightCol{width:inherit!important;text-align:center!important}#languageChooserParent{float:none}#welcomeHeader{padding:0!important;width:100%!important}}@media (max-width:460px){#welcomeHeader{padding:0!important;width:100%!important}#welcomeLogoPreload{width:auto!important;padding:0 10px!important}#welcomeLogoPreload #welcomeLogo{width:100%!important;max-width:350px!important}#report_bug_button,.col.rightCol{display:none!important}}@keyframes tutorialArrowAnim{0%{opacity:1;transform:rotate(0)}50%{opacity:.6;transform:rotate(10deg)}to{opacity:1;transform:rotate(0)}}#tutorial_bg{text-align:center;user-select:none;-webkit-user-select:none;-moz-user-select:none}#tutorial_bg #tutorial_text{width:400px;margin-top:100px;background:rgba(20,20,27,.5)!important;padding:15px;border-radius:4px;box-shadow:none}#tutorial_bg #tutorial_text .dialog_button.cancel{background:#444}#tutorial_bg #tutorial_text .dialog_button.cancel:hover{background:#474747}#tutorial_bg #tutorial_next_text{display:inline-block;font-size:13px;color:#ddd}#tutorial_bg #tutorial_next_text b{color:#fff}#tutorial_bg.visible_dialog{background:rgba(0,0,17,.1);display:block;align-items:inherit;justify-content:inherit}#tutorial_bg #tutorial_arrow{position:fixed;top:0;left:0;width:100px;height:100px;background:rgba(0,255,127,.05);display:none;border-radius:100px;border:4px solid #6d6;margin:-54px 0 0 -54px;transition:opacity .2s;text-shadow:0 1px 3px rgba(0,0,0,.4);box-shadow:0 0 10px 0 rgba(0,0,0,.6)}#tutorial_bg #tutorial_arrow.clickable{cursor:pointer;-webkit-animation:tutorialArrowAnim 1s infinite;-moz-animation:tutorialArrowAnim 1s infinite;-o-animation:tutorialArrowAnim 1s infinite;animation:tutorialArrowAnim 1s infinite;border-style:dashed}#tutorial_bg #tutorial_time_bar{height:6px;border-radius:1px;background:rgba(0,0,0,.1);margin:20px 0 0;padding:0;overflow:hidden;position:relative;display:none}#tutorial_bg #tutorial_time_bar #tutorial_time_bar_value{width:20%;height:6px;position:absolute;top:0;left:0;display:inline-block;background:#51c751;border-radius:1px}@media (max-height:680px){#tutorial_text{margin-top:80px!important;font-size:12px;padding:15px;margin-right:20px}#tutorial_bg{text-align:right}#tutorial_bg .dialog_button{font-size:12px;padding:4px 8px!important;margin-top:-10px}}#renderer{z-index:100}#sandbox_overlay{z-index:110}#leaderboard{z-index:120}#component_inspector{z-index:130}#debug_overlay{z-index:140}#fps_overlay{z-index:150}#worker_usage_canvas{z-index:160}#tutorial_bg{z-index:170}#tutorial_arrow{z-index:180}#beta_overlay{z-index:190}#validationToken{z-index:200}#report_bug_button{z-index:210}#notifications_area{z-index:220}#day_night_overlay{z-index:230}#ingame_chat{z-index:240}#keybindings_dialog_bg{z-index:250}#unlock_tips_dialog_bg{z-index:260}#restart_dialog_bg{z-index:270}#settings_dialog_bg{z-index:280}#save_game_dialog_bg{z-index:290}#sell_all_confirmation_bg{z-index:300}#additional_ad{z-index:310}#additional_ad_wide{z-index:320}#welcomeFull{z-index:330}#standaloneWelcome{z-index:340}#load_game_dialog_bg{z-index:350}#disable_adblock_bg{z-index:360}#changelog_dialog_bg{z-index:370}#bug_report_bg{z-index:380}#first_time_dialog_bg{z-index:390}#no_local_storage_bg{z-index:400}#ie_warning_bg{z-index:410}#twitter_follow_dialog{z-index:420}#savegame_bg{z-index:430}#std_choose_name{z-index:440}#focus_lost_bg{z-index:450}#high_topbar_bg{z-index:460}#languageChooser{z-index:470}#adVideoBg{z-index:480}#pre-content-player{z-index:490}body>div:last-child{z-index:99999}#full_changelog_content{height:300px;overflow-y:scroll}#full_changelog_content ul{padding-left:20px;padding-right:20px;font-size:12px;line-height:1.3em}#full_changelog_content>b{margin-top:15px;display:block;font-size:22px;color:#eee;border-top:1px solid #444;padding-top:5px;margin-right:20px}#full_changelog_content>b:first-child{margin-top:-5px;border:0;padding-top:0}#full_changelog_content>b>i{font-size:12px;color:#aaa;font-style:normal;margin-left:10px;color:#6d6}#full_changelog_content>b>i:before{content:"Release Date: "}#keybindings_dialog_inner .keybinding_name{font-weight:400;display:inline-block;min-width:160px;padding-right:10px}#keybindings_dialog_inner .keybinding_key{display:inline-block;padding:2px 6px;border-radius:2px;background:#eee;border:1px solid #222;box-shadow:0 1px 1px 0 #111;font-weight:400;margin-right:4px;color:#333;position:relative;top:-1px;font-family:Roboto Mono,monospace;font-size:12px}#keybindings_dialog_inner .mouse_hint{color:#888;font-size:11px;display:inline-block;margin-top:-3px}#keybindings_dialog_inner .keybinding_entry{display:block;margin-bottom:5px;border-top:1px solid #333;padding-top:4px}#keybindings_dialog_inner .keybinding_entry .keybinding_keys{float:right}#keybindings_dialog_inner .keybinding_section_header{display:block;margin-top:20px;margin-bottom:4px;color:#eee}#keybindings_dialog_inner #keybindings_content{padding-top:5px!important;padding-bottom:10px!important;max-height:300px;overflow-y:auto}#settings_dialog_bg #settings_dialog_inner #settings_dialog_content{max-height:275px;overflow-y:scroll}#settings_dialog_bg #settings_dialog_inner strong{display:block;margin-top:25px;margin-bottom:4px;color:#eee}#settings_dialog_bg #settings_dialog_inner strong:first-child{margin-top:0}#settings_dialog_bg #settings_dialog_inner .build_info{font-size:11px}#settings_dialog_bg #settings_dialog_inner .build_info i{opacity:.05}#settings_dialog_bg #settings_dialog_inner .settings_row{display:block;padding:10px;cursor:pointer;border-radius:3px;margin:0 -7px}#settings_dialog_bg #settings_dialog_inner .settings_row:hover{background:hsla(0,0%,100%,.05)}#settings_dialog_bg #settings_dialog_inner .settings_row input[type=checkbox]{margin-right:8px;margin-bottom:5px;vertical-align:middle;position:relative;top:2px}#settings_dialog_bg #settings_dialog_inner .settings_row span{display:block;font-size:11px;color:#888;padding-left:18px}#unlock_tips_dialog_bg{position:fixed;top:0;left:0;bottom:0;right:0;text-align:center;pointer-events:none;-webkit-pointer-events:none;-moz-pointer-events:none;display:none}#unlock_tips_dialog_bg.visible{display:block}#unlock_tips_dialog_bg h3{font-size:20px;text-transform:uppercase;color:#fff}#unlock_tips_dialog_bg #unlock_tips_dialog_inner{pointer-events:all;-webkit-pointer-events:all;-moz-pointer-events:all;margin-top:80px;display:inline-block;background:hsla(0,0%,6%,.95);text-align:left;color:#eee;width:400px;border-radius:3px;padding:13px;box-shadow:0 2px 17px 0 rgba(0,0,0,.4)}#unlock_tips_dialog_bg #unlock_tips_dialog_inner .contents{margin-top:8px;line-height:19px;font-size:13px;color:#aaa;display:block}#unlock_tips_dialog_bg #unlock_tips_dialog_inner .contents img{float:left;border:1px solid hsla(0,0%,100%,.05);margin-right:20px;box-shadow:0 2px 5px 0 rgba(0,0,0,.4);display:none;max-width:200px}#unlock_tips_dialog_bg #unlock_tips_dialog_inner .contents img.isVisible{display:block}#unlock_tips_dialog_bg #unlock_tips_dialog_inner .contents button{font-size:14px;cursor:pointer;border:0;color:#fff;padding:8px 12px 6px;border-radius:2px;box-shadow:0 1px 2px 0 rgba(0,0,0,.6);border-bottom:2px solid rgba(0,0,0,.2);transition:background-color .1s ease-in-out;text-transform:uppercase;user-select:none;-webkit-user-select:none;-moz-user-select:none;font-weight:700;background:#77f;margin-top:10px}#unlock_tips_dialog_bg #unlock_tips_dialog_inner .contents button:hover{background:#8282ff}#unlock_tips_dialog_bg #unlock_tips_dialog_inner .contents button:active{position:relative;top:1px;box-shadow:0 0 2px 0 rgba(0,0,0,.6)}#unlock_tips_dialog_bg #unlock_tips_dialog_inner .closeBtn{border:0;text-transform:uppercase;user-select:none;-webkit-user-select:none;-moz-user-select:none;cursor:pointer;background:#5c5;color:#fff;padding:8px 12px 6px;border-radius:2px;box-shadow:0 1px 2px 0 rgba(0,0,0,.6);border-bottom:2px solid rgba(0,0,0,.2);transition:background-color .1s ease-in-out;font-weight:700;float:right}#unlock_tips_dialog_bg #unlock_tips_dialog_inner .closeBtn:active{position:relative;top:1px;box-shadow:0 0 2px 0 rgba(0,0,0,.6)}#unlock_tips_dialog_bg #unlock_tips_dialog_inner .closeBtn:hover{background:#5ad15a}#focus_lost_bg{display:none;color:#eee;text-align:center;justify-content:center;cursor:pointer;align-items:center;background:rgba(0,0,20,.95)}#focus_lost_bg>div{display:block}#focus_lost_bg>div h3{font-size:30px;text-transform:uppercase;font-weight:300}#focus_lost_bg>div strong{font-size:20px;margin-top:10px;opacity:.6;display:block}.dialog_box .dragdrop_area{background:rgba(0,0,0,.15);display:block;height:120px;border:0;font-size:18px;color:#888;border-radius:2px;margin:30px 0 0;resize:none;width:calc(100% - 15px);border:2px solid transparent;display:flex!important;align-items:center;justify-content:center;align-content:center;color:#5c5}.dialog_box .dragdrop_area.acceptDrag{border-color:#5c5}@keyframes removeSavegame{0%{opacity:.2;transform:scale(.9)}30%{opacity:.9;transform:scale(1.04)}80%{opacity:0;transform:scale(0);height:70px}to{opacity:0;height:0;margin-bottom:0}}#savegame_dialog_inner{user-select:none;-moz-user-select:none;-webkit-user-select:none}.dialog_button.import_savegame{padding-left:35px;background-image:url(data:image/png;charset=utf-8;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAQAAAC1+jfqAAAABGdBTUEAALGPC/xhBQAAACBjSFJNAAB6JgAAgIQAAPoAAACA6AAAdTAAAOpgAAA6mAAAF3CculE8AAAAAmJLR0QAAKqNIzIAAAAJcEhZcwAADdcAAA3XAUIom3gAAAAHdElNRQfiCA0OAivBVjX9AAAAi0lEQVQoz42RMQrDMBAER1f6B+kFaR3Qa/QIPUsPMH6GIHUgdfICu900Do4gkj3t7t0tt44NeSKBABQK2T3ZkVPSol8WJbldnvWPebMoqUUC5Kvlo8bqkDciAy0GohHoEZxeXAC4AfAArgDcAXgbR2iqctchpcko3fliZNamvJKPH3Xi1f2yvp5m3R+CLeCnq1Y6RAAAACV0RVh0ZGF0ZTpjcmVhdGUAMjAxOC0wOC0xM1QxNDowMjo0MyswMjowMCIdnMoAAAAldEVYdGRhdGU6bW9kaWZ5ADIwMTgtMDgtMTNUMTQ6MDI6NDMrMDI6MDBTQCR2AAAAGXRFWHRTb2Z0d2FyZQB3d3cuaW5rc2NhcGUub3Jnm+48GgAAAABJRU5ErkJggg==)!important;background-repeat:no-repeat!important;background-position:10px 8px!important}#pastGames .gameslist,#savegames_list{overflow-y:auto;max-height:300px;padding-right:10px}#pastGames .gameslist .savegame,#savegames_list .savegame{display:block;background:rgba(0,0,0,.2);margin-bottom:6px;overflow:hidden;border-radius:4px;height:70px;position:relative}#pastGames .gameslist .savegame.active,#savegames_list .savegame.active{border:2px solid #5c5;margin-bottom:20px}#pastGames .gameslist .savegame.removed,#savegames_list .savegame.removed{animation-name:removeSavegame;animation-duration:.3s;animation-timing-function:ease-in-out;animation-fill-mode:forwards}#pastGames .gameslist .savegame>.savegame_preview,#savegames_list .savegame>.savegame_preview{float:left;height:70px;width:70px;border-radius:4px;overflow:hidden}#pastGames .gameslist .savegame .restore_savegame,#savegames_list .savegame .restore_savegame{width:30px!important;height:30px;background-image:url(data:image/png;charset=utf-8;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAQAAAC1+jfqAAAABGdBTUEAALGPC/xhBQAAACBjSFJNAAB6JgAAgIQAAPoAAACA6AAAdTAAAOpgAAA6mAAAF3CculE8AAAAAmJLR0QAAKqNIzIAAAAJcEhZcwAADdcAAA3XAUIom3gAAAAHdElNRQfiCA0OBCgOBcPBAAAAY0lEQVQoz5XROw0CURQE0AkVFR1CUICEtYAHdKwFLOCDUCKAcrFAwVkFzIOpT3I/kyRxc0qLBVf7DniZOoCLXQc8HTvgY7ZtAB4OHfB2TpJNfsm/IwZLDs6sjxq8upZ1/173Ci4nwqVUdj+LAAAAJXRFWHRkYXRlOmNyZWF0ZQAyMDE4LTA4LTEzVDE0OjA0OjQwKzAyOjAwHuv2EAAAACV0RVh0ZGF0ZTptb2RpZnkAMjAxOC0wOC0xM1QxNDowNDo0MCswMjowMG+2TqwAAAAZdEVYdFNvZnR3YXJlAHd3dy5pbmtzY2FwZS5vcmeb7jwaAAAAAElFTkSuQmCC);background-position:50%;background-repeat:no-repeat;vertical-align:middle;margin-left:6px!important}#pastGames .gameslist .savegame .delete_savegame_confirm,#savegames_list .savegame .delete_savegame_confirm{position:absolute;background:rgba(30,30,30,.84);padding-top:10px;top:100px;left:0;right:0;bottom:0;z-index:20;opacity:0;text-align:center;transition:top .1s ease-in-out,opacity .2s ease-in-out}#pastGames .gameslist .savegame .delete_savegame_confirm.visible,#savegames_list .savegame .delete_savegame_confirm.visible{opacity:1;top:0}#pastGames .gameslist .savegame .delete_savegame_confirm .dialog_button,#savegames_list .savegame .delete_savegame_confirm .dialog_button{float:none!important;margin-top:3px!important;padding-top:4px;padding-bottom:3px}#pastGames .gameslist .savegame .savegame_actions,#savegames_list .savegame .savegame_actions{position:absolute;top:13px;right:15px;width:120px;text-align:right}#pastGames .gameslist .savegame .savegame_actions .dialog_button,#savegames_list .savegame .savegame_actions .dialog_button{float:none!important;margin:0!important;width:100px}#pastGames .gameslist .savegame .savegame_actions .active_savegame_text,#savegames_list .savegame .savegame_actions .active_savegame_text{color:#5c5}#pastGames .gameslist .savegame .savegame_actions .delete_savegame,#pastGames .gameslist .savegame .savegame_actions .export_savegame,#savegames_list .savegame .savegame_actions .delete_savegame,#savegames_list .savegame .savegame_actions .export_savegame{cursor:pointer;width:24px;height:24px;display:inline-block;opacity:.3;vertical-align:middle}#pastGames .gameslist .savegame .savegame_actions .delete_savegame:hover,#pastGames .gameslist .savegame .savegame_actions .export_savegame:hover,#savegames_list .savegame .savegame_actions .delete_savegame:hover,#savegames_list .savegame .savegame_actions .export_savegame:hover{opacity:.26}#pastGames .gameslist .savegame .savegame_actions .delete_savegame,#savegames_list .savegame .savegame_actions .delete_savegame{background:transparent url(data:image/png;charset=utf-8;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAQAAAC1+jfqAAAABGdBTUEAALGPC/xhBQAAACBjSFJNAAB6JgAAgIQAAPoAAACA6AAAdTAAAOpgAAA6mAAAF3CculE8AAAAAmJLR0QAAKqNIzIAAAAJcEhZcwAADdcAAA3XAUIom3gAAAAHdElNRQfiCA0NEAgZg4oFAAAAkklEQVQoz8WPsQ3CMBREn1HaDBAUiTYrIDFQKoZhk3QZIBINZQZIkSKdTefuaIhtbCRKXmU9n+70ISCrHRutSQLixh04czWJBzTKySnFyWkEqAB44CmZkwlNtNn3ai6xAVpOfOUQXgMN0NMDDcOuqxDwZhM8AcwmXzbwa+J/gXhFrQ44AqijznJalLN8Ttii+21ef1JOCRWDgBIAAAAldEVYdGRhdGU6Y3JlYXRlADIwMTgtMDgtMTNUMTM6MTY6MDgrMDI6MDARRr8oAAAAJXRFWHRkYXRlOm1vZGlmeQAyMDE4LTA4LTEzVDEzOjE2OjA4KzAyOjAwYBsHlAAAABl0RVh0U29mdHdhcmUAd3d3Lmlua3NjYXBlLm9yZ5vuPBoAAAAASUVORK5CYII=) 50% no-repeat}#pastGames .gameslist .savegame .savegame_actions .export_savegame,#savegames_list .savegame .savegame_actions .export_savegame{background:transparent url(data:image/png;charset=utf-8;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAQAAAC1+jfqAAAABGdBTUEAALGPC/xhBQAAACBjSFJNAAB6JgAAgIQAAPoAAACA6AAAdTAAAOpgAAA6mAAAF3CculE8AAAAAmJLR0QAAKqNIzIAAAAJcEhZcwAADdcAAA3XAUIom3gAAAAHdElNRQfiCA0NEQLgTVJaAAAAbElEQVQoz72PoQ2AMBQFrwSBbMIAKCZgGRJGQTMKO7AECZ5hHoa2If0Fx8l3Zx5EdChwpLXigx+CGtQzAODj6jUCsLsTUKNNFpuacNBKkjaTp86SXD8SW8ekrO/kTVs40MJUsKuba6ClKwQtXHK6ch70HrrzAAAAJXRFWHRkYXRlOmNyZWF0ZQAyMDE4LTA4LTEzVDEzOjE3OjAyKzAyOjAwWvSLWAAAACV0RVh0ZGF0ZTptb2RpZnkAMjAxOC0wOC0xM1QxMzoxNzowMiswMjowMCupM+QAAAAZdEVYdFNvZnR3YXJlAHd3dy5pbmtzY2FwZS5vcmeb7jwaAAAAAElFTkSuQmCC) 50% no-repeat}#pastGames .gameslist .savegame .savegame_stats,#savegames_list .savegame .savegame_stats{padding-left:20px;padding-top:10px;font-size:12px;display:inline-block}#pastGames .gameslist .savegame .sv_stat,#savegames_list .savegame .sv_stat{display:block;color:#eee;font-weight:400}#pastGames .gameslist .savegame .sv_stat i,#savegames_list .savegame .sv_stat i{text-transform:uppercase;font-size:12px;margin-right:4px;display:inline-block;min-width:60px;color:#666;font-weight:700!important;font-style:normal!important}body.mobileDevice #adblockHint,body.mobileDevice .hideOnMobile{display:none!important}body.mobileDevice #changelog{display:none}body.mobileDevice #tutorial_next_text{font-size:11px;line-height:1.1em!important}body.mobileDevice #tutorial_text{padding:7px!important;margin-top:60px!important}body.mobileDevice #tutorial_time_bar{margin:14px 0 0!important}@keyframes showNotification{0%{opacity:.2;transform:scale(.9)}5%{opacity:.9;transform:scale(1.04)}10%{opacity:1;transform:scale(.99)}15%{opacity:1;transform:scale(1)}95%{opacity:1;transform:scale(1)}to{opacity:0;transform:scale(.5,0)}}@keyframes showLongNotification{0%{opacity:.2;transform:scale(.9)}3%{opacity:.9;transform:scale(1.04)}6%{opacity:1;transform:scale(.99)}9%{opacity:1;transform:scale(1)}97%{opacity:1;transform:scale(1)}to{opacity:0;transform:scale(.5,0)}}#notifications_area{position:fixed;top:130px;left:0;right:0;pointer-events:none;-moz-pointer-events:none;-webkit-pointer-events:none;text-align:center;padding:0 10px;max-height:200px;overflow-y:hidden}#notifications_area #notifications_dynamic{display:inline-block;text-align:center;width:400px}#notifications_area .notification{display:block;color:#eee;padding:10px;max-width:400px;background:rgba(25,25,35,.98);border-radius:3px;box-shadow:0 3px 4px 0 rgba(0,0,0,.5);font-size:12px;text-align:left;animation-name:showNotification;animation-duration:3s;animation-timing-function:ease-in-out;animation-fill-mode:forwards;margin-bottom:4px;overflow:hidden;padding-left:50px;background-size:16px 16px!important}#notifications_area .notification.long{animation-duration:6s!important;animation-name:showLongNotification!important}#notifications_area .notification.error{background:rgba(238,48,64,.952) url(data:image/png;charset=utf-8;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAQAAADZc7J/AAAABGdBTUEAALGPC/xhBQAAACBjSFJNAAB6JgAAgIQAAPoAAACA6AAAdTAAAOpgAAA6mAAAF3CculE8AAAAAmJLR0QAAKqNIzIAAAAJcEhZcwAADdcAAA3XAUIom3gAAAAHdElNRQfiBgYNMxjSrNRgAAABOUlEQVRIx62VPW7CQBCFn2mwTxCLO6AcgC6tj+KLuKZAlnIF2kgrIaXD1Klo6JAQ6ZHTRPpSxIll766xsaecnfdm5z+QQ4j0okTPelIs6apPfehN78GX7gsLckpcUpKz6AbPyTzgmiRj7oPHHOgjB2IXfMm5FxzgzNL23h/+SxE3Y+/3+WYgdS7IBsMBsrpw5UMEZVVU8tbDiZTCMj+y5bulyyURWf5TiRDT0BlCia31h0gklq+CsEVhKs3Rsk3ExhGdaVAYi7CWjdg7E1SDuuCwFydPjv+AXXA4iZu3TIZQ6oTDbdZjwu/M/+gQRidxdBntRtp5G8lu8MTVyitvK6cty5LINUyvrNhZvgpSK+H5BOM8k4KL1g91wDq4TLXSRi/VCdb6BIelysWY0/a/owcd18BJMuC8/wBmBIcVnqCfHAAAACV0RVh0ZGF0ZTpjcmVhdGUAMjAxOC0wNi0wNlQxMzo1MToyNCswMjowMK9EuhkAAAAldEVYdGRhdGU6bW9kaWZ5ADIwMTgtMDYtMDZUMTM6NTE6MjQrMDI6MDDeGQKlAAAAGXRFWHRTb2Z0d2FyZQB3d3cuaW5rc2NhcGUub3Jnm+48GgAAAABJRU5ErkJggg==) 10px 10px no-repeat}#notifications_area .notification.success{background:rgba(19,187,33,.952) url(data:image/png;charset=utf-8;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAQAAADZc7J/AAAABGdBTUEAALGPC/xhBQAAACBjSFJNAAB6JgAAgIQAAPoAAACA6AAAdTAAAOpgAAA6mAAAF3CculE8AAAAAmJLR0QAAKqNIzIAAAAJcEhZcwAADdcAAA3XAUIom3gAAAAHdElNRQfiBgYNNBSUWw6MAAABiUlEQVRIx62VP0gCYRjGnytCCSQIAp2ioaBBWmoMQoJwiJag9pZoaW2O2x2VxtamxhoCo8G1KXAJcrgoGvIQFNNfQ1/qned1er3T3XPf8977Pe8/SwFGQjntaVUZZSQ5cvSka91ZLf1tZChSJ8jqFMmEk5PYNAizBjbJUfQ0FaJYhXQQPUstEh2gRnb479HpPy7S3rtHC957kb4W2GPTAex+4hoTOWiYpFKciA5QlCwSelcqQoVJUlsznndXC1PKRaR3daZ5bWqwnFPKiVKkYFscGMVuPXhJlH1HHW748mEu2yMEL4uqB3hjVmKDDw+2buhLvtNQFa4HuO8V9qtBnlk22BrO0NVcvwPYMcdXeAEefxuYLT4DtHE1FFSTXUNZ5JI587xPM1Dc6rCI0ObQ12ondEZkpxycxg5HA/TzkPSWRD7wQ5dTSWKaC8IsLxIjJiBcccxDKL1OInYzxW7nKclyVIjYjV4rWM5/jbTYQ9VUf5yxbqKIs1iMFnFWW29kjLVcrUAnY6z3b2bCR0NQsG8wAAAAJXRFWHRkYXRlOmNyZWF0ZQAyMDE4LTA2LTA2VDEzOjUyOjIwKzAyOjAwsDwlCQAAACV0RVh0ZGF0ZTptb2RpZnkAMjAxOC0wNi0wNlQxMzo1MjoyMCswMjowMMFhnbUAAAAZdEVYdFNvZnR3YXJlAHd3dy5pbmtzY2FwZS5vcmeb7jwaAAAAAElFTkSuQmCC) 10px 10px no-repeat}#notifications_area .notification.hint{background:rgba(140,66,244,.952) url(data:image/png;charset=utf-8;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAQAAADZc7J/AAAABGdBTUEAALGPC/xhBQAAACBjSFJNAAB6JgAAgIQAAPoAAACA6AAAdTAAAOpgAAA6mAAAF3CculE8AAAAAmJLR0QAAKqNIzIAAAAJcEhZcwAADdcAAA3XAUIom3gAAAAHdElNRQfiBgYNMjWOaLlUAAABAElEQVRIx+2UIQ7CQBBFp6glpA0CyQFICNyAM9TAJRB4HEdAYTkPN8ARElKFoiRg4GGgbEm3nS4GwVdt8t/Ldrq7IiUhZsOGWPxCmzMAZ9ruVqPEEEtLRERaEnsIiGSUvYyI6i2+x4oUOykrelp8zIWiXBhr8Bk3XLkxq8InVGVShht2lYIdxi2YV+IAc7dgrxLsbSaw8FBOyh8VBenr0d5IfSWea9oC7UbJNW2BUQtMscArf8GvCQZqqqjJQnWQXll8h38qmNbGAabvGQy95jcUed4HdKXjITgGh9yF8jEVkzve2+BaU0/IPfvaO6HHCllngrXXjGiyJCFhSdPdegDRP72lI25pawAAACV0RVh0ZGF0ZTpjcmVhdGUAMjAxOC0wNi0wNlQxMzo1MDo1MyswMjowMI/k5rAAAAAldEVYdGRhdGU6bW9kaWZ5ADIwMTgtMDYtMDZUMTM6NTA6NTMrMDI6MDD+uV4MAAAAGXRFWHRTb2Z0d2FyZQB3d3cuaW5rc2NhcGUub3Jnm+48GgAAAABJRU5ErkJggg==) 10px 10px no-repeat}@media (max-width:420px){#notifications_area #notifications_dynamic{width:inherit!important;max-width:100%!important}}#high_topbar_bg{display:none}body.highTopbar #fps_overlay{top:72px}body.highTopbar #leaderboard{top:112px}body.highTopbar #report_bug_button{top:72px}body.highTopbar #high_topbar_bg{pointer-events:none;user-select:none;-webkit-user-select:none;-moz-user-select:none;position:fixed;display:block;top:0;left:0;right:0;height:55px;background:rgba(17,17,30,.97)}body.highTopbar #high_topbar_bg strong{display:block;color:#888;font-size:11px;padding-top:35px;padding-left:10px}#sandbox_overlay{position:fixed;top:0;right:0;bottom:0;left:0;display:none;border:4px solid #39f;pointer-events:none;user-select:none;-webkit-user-select:none;-moz-user-select:none}#sandbox_overlay #sandbox_controlls{pointer-events:all;position:absolute;right:20px;top:80px;background:rgba(17,17,43,.95);padding:10px;color:#eee;border-radius:2px;font-size:12px;width:200px}#sandbox_overlay #sandbox_controlls select{padding:4px 5px 3px;border:1px solid #ccc;border-radius:2px;vertical-align:middle;font-size:11px}#sandbox_overlay #sandbox_controlls button{padding:6px 7px;border:0;border-radius:2px;background:#39f;color:#eee;cursor:pointer;text-transform:uppercase;font-size:11px;font-weight:700;vertical-align:middle}#sandbox_overlay #sandbox_controlls button.btn_heal{background:#39b94c}#sandbox_overlay #sandbox_controlls button.btn_fill{background:#d32d72}#sandbox_overlay #sandbox_controlls button:hover{opacity:.99}#sandbox_overlay #sandbox_controlls button:active{position:relative;top:1px}#ingame_chat{position:fixed;left:10px;bottom:10px;background:rgba(20,21,24,.6);color:#eee;padding:8px;flex-direction:column;border-radius:2px 0 0 2px;overflow:hidden;box-sizing:border-box;width:200px;height:200px;width:calc(50% - 260px);max-width:500px;display:none}#ingame_chat.visible{display:flex}#ingame_chat iframe{width:100%;height:100%;background:0 0;border:0}body.globalUpgradesDialogOpen #ingame_chat{display:none}body.gameOver #ingame_chat{background:rgba(20,21,24,.98);z-index:9999!important;bottom:110px}body.standalone select{padding:4px 10px;border-radius:2px;border:0}body.standalone #std_choose_name form,body.standalone .dialog_overlay_bg{display:flex;justify-content:center;align-items:center}body.standalone #std_choose_name button{display:inline-flex;margin:0!important;padding:10px 15px;font-size:16px;border:1px solid transparent;transition:border-color .1s ease-in-out}body.standalone #std_choose_name button:focus{border-color:#111}body.standalone #std_choose_name input#std_name_input{flex-grow:1;padding:12px 15px!important;background:rgba(0,0,0,.2);font-size:16px;border:1px solid transparent;border-radius:2px;transition:border-color .1s ease-in-out;margin-right:20px;pointer-events:all;color:#fff}body.standalone #std_choose_name input#std_name_input:focus{border-color:#5c5}body.standalone #std_choose_name input#std_name_input.invalid{border-color:#f77!important;background:rgba(100,0,0,.2)}body.standalone #standaloneWelcome{position:fixed;top:0;right:0;bottom:0;left:0;background:#141421;display:flex;flex-direction:column;justify-content:center;align-items:center}body.standalone #standaloneWelcome #languageChooserParent{position:absolute;top:20px;left:20px;margin:0!important}body.standalone #standaloneWelcome #stdLogo{display:flex;justify-content:center;align-items:center;flex-direction:column;margin-bottom:20px}body.standalone #standaloneWelcome #stdLogo img{width:300px}body.standalone #standaloneWelcome #stdLogo strong{color:#6d6;margin-top:10px;font-size:20px;text-transform:uppercase;font-weight:700;margin-top:5px;display:block}body.standalone #permanentLeaderboard{position:absolute;top:20px;right:20px!important;left:unset!important;padding:0;text-align:right}body.standalone #permanentLeaderboard option,body.standalone #permanentLeaderboard select{text-align:left}body.standalone #permanentLeaderboard #permanentLeaderboardDynamicInner{background:rgba(0,0,0,.2);padding:10px!important;border-radius:4px;margin-top:10px;color:#fff;display:flex;justify-content:center;align-items:center;width:300px;padding:0;font-size:14px}body.standalone #permanentLeaderboard #permanentLeaderboardDynamicInner table td{font-size:14px}body.standalone #socialMedia{position:absolute;bottom:10px;right:10px;padding:0!important;margin:0!important}body.standalone #socialMedia,body.standalone #socialMedia a{display:inline-flex;justify-content:center;align-items:center}body.standalone #socialMedia a{padding:10px!important;margin:0 5px!important}body.standalone #pastGames{display:flex;background:rgba(45,45,63,.97);padding:20px;border-radius:2px;margin-top:10px;color:#eee;min-height:100px;justify-content:center;align-items:center;flex-direction:column}body.standalone #pastGames>strong{text-transform:uppercase;font-weight:400}body.standalone #pastGames .loading,body.standalone #pastGames .nogames{color:#aaa;display:inline-block;text-transform:uppercase;font-weight:400;text-align:center;margin:0;padding:0}body.standalone #pastGames .import_savegame{margin:0!important;margin-top:10px!important}body.standalone #pastGames .gameslist{font-size:12px;margin-top:10px;max-height:160px;overflow-y:auto;padding-right:5px;width:400px;display:block;text-align:center}body.standalone #pastGames .gameslist .savegame{text-align:left}body.standalone #gameStarterButtons{display:flex;justify-content:center;align-items:center;padding:20px;width:100%;box-sizing:border-box;height:85px}body.standalone #gameStarterButtons .loadedButtons{display:none}body.standalone #gameStarterButtons.gameLoaded .loadedButtons{display:flex;justify-content:center;align-items:center;flex-direction:row}body.standalone #gameStarterButtons.gameLoaded .loadedButtons select{flex-grow:1;box-sizing:border-box;margin:0;padding:14px;margin-right:20px}body.standalone #gameStarterButtons.gameLoaded .loadedButtons #playButton,body.standalone #gameStarterButtons.gameLoaded .loadedButtons #tutorialButton{padding:10px!important;margin:0;width:110px!important;font-size:20px}body.standalone #gameStarterButtons.gameLoaded .loadedButtons #playButton{margin-right:15px}</style>
+
+<link rel="stylesheet" href="./web.css">
+</head>
+
+<body class='noAds standalone' oncontextmenu=return!1 style=background-color:#141421>
+
+
+
+    <div id=renderer onclick=window.focus()></div>
+    <div id=leaderboard class=noselect></div>
+    <div id=fps_overlay></div>
+
+
+
+
+
+    <div id=standaloneWelcome>
+        <div id=languageChooserParent>
+            <select id=languageChooserInner onchange='window.location.href="?lang="+this.options[this.selectedIndex].value'>
+                <option value=en class=language data-language=en>
+                              English
+                            <option value=ru class=language data-language=ru>
+                              Русский
+                            <option value=zh-tw class=language data-language=zh-tw>
+                              台語
+                            <option value=zh-cn class=language data-language=zh-cn>
+                              中文
+                            <option value=tr class=language data-language=tr>
+                              Türkçe
+                            <option value=es-419 class=language data-language=es-419>
+                              Español
+                            <option value=ko class=language data-language=ko>
+                              한국어
+                            <option value=de class=language data-language=de>
+                              Deutsch
+                            <option value=ar class=language data-language=ar>
+                              اللغة العربية الفصحى
+                            <option value=pt-br class=language data-language=pt-br>
+                              português
+                            <option value=cs class=language data-language=cs>
+                              čeština
+                            <option value=it class=language data-language=it>
+                              italiano
+                            <option value=fr class=language data-language=fr>
+                              français
+                            <option value=hr class=language data-language=hr>
+                              Hrvatski
+                            <option value=ro class=language data-language=ro>
+                              român
+                            <option value=mt-mt class=language data-language=mt-mt>
+                              Malti
+                            <option value=hu class=language data-language=hu>
+                              magyar
+                            <option value=da class=language data-language=da>
+                              dansk
+                            <option value=et class=language data-language=et>
+                              eesti keel
+                            <option value=pt-pt class=language data-language=pt-pt>
+                              português
+                            <option value=nl class=language data-language=nl>
+                              Nederlands
+                            <option value=pl class=language data-language=pl>
+                              polski
+                            <option value=lt class=language data-language=lt>
+                              lietuviu
+                            <option value=el class=language data-language=el>
+                              ΕΛΛΗΝΙΝΑ
+                            </option>
+            </select>
+        </div>
+
+        <div id=stdLogo class=noselect>
+            <img alt='yorg.io logo' src='./assets/logo.png'>
+
+        </div>
+
+        <div id=gameStarters>
+            <div id=gameStarterButtons>
+                <form action=# onsubmit='return window.startGame&&window.startGame(),!1' id=gameStartForm name=startGameForm>
+                    <div id=gameLoadingIndicator><span data-translate='loading_game'>Loading Game</span>
+
+                    </div>
+
+                    <div class=loadedButtons>
+                        <select id=gamemode_select></select>
+                        <span id="modeRecord"></span><button type=submit id=playButton data-translate='play_button'>PLAY</button>
+                        <button onclick=window.startTutorial&&window.startTutorial() id=tutorialButton type=button data-translate='tutorial_button'>Tutorial</button>
+                    </div>
+                </form>
+            </div>
+
+            <div id=pastGames><strong id="history">继续游戏</strong>
+                <div class=gameslist>
+                    <strong class=loading data-translate='loading_savegames'>Loading Savegames ...</strong>
+                </div>
+                <button onclick=window.importSavegame&&window.importSavegame(!0) class='dialog_button import_savegame visit_external_button' data-translate='import_savegame'>Import</button>
+
+
+            </div>
+        </div>
+
+        <select id=leaderboardGamemodeSelector hidden></select>
+
+
+
+    </div>
+
+
+<div id=tutorial_bg class='dialog_overlay_bg noselect'>
+
+    <div id=tutorial_text class=dialog_box>
+        <span id=tutorial_next_text>...</span>
+        <div id=tutorial_time_bar><span id=tutorial_time_bar_value></span></div>
+        <br><br>
+
+        <button onclick=window.tutorialNextStep&&window.tutorialNextStep(),this.blur() class=dialog_button id=next_tutorial_btn data-translate='tutorial_continue'>Continue</button>
+
+        <button onclick=window.stopTutorial&&window.stopTutorial(),this.blur() class='dialog_button cancel' id=abort_tutorial_btn>...</button>
+    </div>
+
+    <div id=tutorial_arrow onclick=window.tutorialArrowClicked(),this.blur()></div>
+</div>
+
+<div id=settings_dialog_bg class='dialog_overlay_bg noselect'>
+    <div id=settings_dialog_inner class='dialog_box buttonless'>
+        <button onclick='window.closeDialog("settings_dialog_bg"),this.blur()' class=header_button data-translate='close_dialog'>Close</button>
+        <h3 data-translate='settings'>Settings</h3>
+        <div id=settings_dialog_content class=dialog_content_section>
+            <div id=settings_dialog_dynamic_content></div>
+        </div>
+    </div>
+</div>
+
+<div id=keybindings_dialog_bg class='dialog_overlay_bg noselect'>
+    <div id=keybindings_dialog_inner class='dialog_box buttonless'>
+        <button onclick='window.closeDialog("keybindings_dialog_bg"),this.blur()' class=header_button data-translate='close_dialog'>Close</button>
+        <h3 data-translate='keyboard_shortcuts'>Keyboard Shortcuts</h3>
+        <div id=keybindings_content class=dialog_content_section>
+        </div>
+    </div>
+</div>
+
+<div id=restart_dialog_bg class='dialog_overlay_bg noselect'>
+    <div id=restart_dialog_inner class=dialog_box>
+        <h3 data-translate='back_to_menu_title'>Back to main menu</h3>
+        <div id=restart_content class=dialog_content_section>
+            <span data-translate='back_to_menu_confirm'>Make sure you have saved all your progress, otherwise its lost!</span>
+        </div>
+        <br>
+
+        <button onclick=window.restartGame() class='dialog_button cancel' data-translate='back_to_menu_btn'>Leave Game</button>
+        <button onclick='window.closeDialog("restart_dialog_bg"),this.blur()' class=dialog_button data-translate='restart_continue_playing'>Continue Playing</button>
+    </div>
+</div>
+
+<div id=unlock_tips_dialog_bg class=noselect>
+    <div id=unlock_tips_dialog_inner>
+        <h3 id=unlock_tips_header></h3>
+        <div class=contents>
+            <img alt=img id=unlock_tips_image>
+            <span id=unlock_tips_dynamic_content></span>
+        </div>
+        <button onclick=window.closeUnlockTips(),this.blur() class=closeBtn data-translate='close_dialog'>Close</button>
+    </div>
+</div>
+
+<div id=first_time_dialog_bg class='dialog_overlay_bg noselect'>
+    <div id=first_time_dialog_inner class=dialog_box>
+    <button onclick='window.closeDialog("first_time_dialog_bg"),this.blur()' class=header_button data-translate='close_dialog'>Close</button>
+        <h3 data-translate='first_time_title'>So, you want to skip the tutorial?</h3>
+        <div class=dialog_content_section>
+            <span data-translate='first_time_desc'>It seems this is the first time you are playing <b>YORG.io</b>. Are you sure you want to start playing without using the tutorial? This is not recommended!</span>
+        </div>
+        <br>
+        <button onclick='window.closeDialog("first_time_dialog_bg",!0)&&window.startTutorial&&window.startTutorial()' class='dialog_button dg_tutorial_button' data-translate='start_with_tutorial'>Start Tutorial</button>
+        <button onclick='window.closeDialog("first_time_dialog_bg",!0)&&window.startGame&&window.startGame(!0)' class='dialog_button dg_play_button' data-translate='start_game_anyways'>Play anyways</button>
+    </div>
+</div>
+
+<div id=changelog_dialog_bg class=dialog_overlay_bg>
+    <div id=changelog_dialog_inner class='dialog_box buttonless'>
+        <button onclick='window.closeDialog("changelog_dialog_bg"),this.blur()' class=header_button data-translate='close_dialog'>Close</button>
+        <h3 data-translate='changelog'>Changelog</h3>
+        <div class=dialog_content_section>
+            <div id=full_changelog_content>
+
+                        <b>v2.6.6 <i>01.05.2020</i></b>
+                        <ul>
+                          <li>Minor performance improvements</li>
+                          <li>Update translations</li>
+                          <li>Change back to old resource textures</li>
+                        </ul>
+
+                        <b>v2.6.5 <i>21.06.2019</i></b>
+                        <ul>
+                          <li>Minor fixes</li>
+                          <li>Clean up front page</li>
+                          <li>Added link to help translate</li>
+                        </ul>
+
+                        <b>v2.6.4 <i>08.05.2019</i></b>
+                        <ul>
+                          <li>Updated resource artwork</li>
+                        </ul>
+
+                        <b>v2.6.3 <i>26.04.2019</i></b>
+                        <ul>
+                          <li>Improved ingame chat system!</li>
+                        </ul>
+
+                        <b>v2.6.2 <i>08.04.2019</i></b>
+                        <ul>
+                          <li>Minor fixes and improvements</li>
+                        </ul>
+
+                        <b>v2.6.1 <i>04.04.2019</i></b>
+                        <ul>
+                          <li>Improved and resizeable chat</li>
+                          <li>Enhanced the start page</li>
+                          <li>Minor fixes and improvements</li>
+                        </ul>
+
+                        <b>v2.6.0 <i>01.04.2019</i></b>
+                        <ul>
+                          <li>Ingame chat! Connect with other players from all over the world</li>
+                        </ul>
+
+                        <b>v2.5.4 <i>26.03.2019</i></b>
+                        <ul>
+                          <li>Update translations</li>
+                          <li>Fix savegame download in microsoft edge</li>
+                          <li>Sounds and notifications when a building is destroyed now also appear with particles disabled</li>
+                          <li>Decreased the amount of ingame video ads, in exchange showing one in the beginning</li>
+                        </ul>
+
+                        <b>v2.5.3 <i>13.03.2019</i></b>
+                        <ul>
+                          <li>Update translations</li>
+                        </ul>
+
+                        <b>v2.5.2 <i>30.01.2019</i></b>
+                        <ul>
+                          <li>Fix crash in Microsoft Edge (Use Chrome for the best experience)</li>
+                        </ul>
+
+                        <b>v2.5.1 <i>23.01.2019</i></b>
+                        <ul>
+                          <li>Fix bug when moving camera while pressing space</li>
+                          <li>Do not increase zombie speed past day 200 to avoid zombies getting stuck</li>
+                          <li>Add Greek translations</li>
+                        </ul>
+
+                        <b>v2.5.0 <i>14.01.2019</i></b>
+                        <ul>
+                          <li><b style=color:#39f>Global Transport!</b> There is now a skill which fixes lategame lag!</li>
+                          <li>You can now download savegames instead of having to copy them</li>
+                        </ul>
+
+                        <b>v2.4.0 <i>05.12.2018</i></b>
+                        <ul>
+                          <li>Resource statistics UI can now be toggled in the settings</li>
+                          <li>Add introductory tutorial</li>
+                          <li>Fix tooltips overlapping on small screens</li>
+                          <li>Update translations</li>
+                        </ul>
+
+                        <b>v2.3.3 <i>03.09.2018</i></b>
+                        <ul>
+                          <li>Fix smaller bugs</li>
+                          <li>Revert music and sounds</li>
+                          <li>Fix tutorial not working</li>
+                          <li>Fix leaderboard shown on mobile</li>
+                          <li>Update colors</li>
+                        </ul>
+
+                        <b>v2.3.1 <i>23.08.2018</i></b>
+                        <ul>
+                          <li>Added <b>Sell All</b> option when holding shift in the building tooltip</li>
+                          <li>Added Lithuanian Translations</li>
+                        </ul>
+
+                        <b>v2.3.0 <i>20.08.2018</i></b>
+                        <ul>
+                          <li><b>Brand new save system! (Yes, you can import your old saves)</b></li>
+                          <li>Days no longer get longer past day 100</li>
+                          <li>Fix resource amounts not being updated while paused</li>
+                          <li>Fix network recomputation sometimes getting stuck</li>
+                          <li>Added a FAQ</li>
+                        </ul>
+
+                        <b>v2.2.1 <i>25.07.2018</i></b>
+                        <ul>
+                          <li>Fix 'fill all' button in sandbox mode</li>
+                          <li>Fix error when clicking follow button twice</li>
+                        </ul>
+
+                        <b>v2.2.0 <i>18.07.2018</i></b>
+                        <ul>
+                          <li><b>Sandbox mode!</b></li>
+                        </ul>
+
+                        <b>v2.1.2 <i>16.07.2018</i></b>
+                        <ul>
+                          <li>Smaller preparations for the next update</li>
+                        </ul>
+
+                        <b>v2.1.1 <i>11.07.2018</i></b>
+                        <ul>
+                          <li>Fix bug regarding all settings being disabled by default</li>
+                          <li>Fix some cheats</li>
+                          <li>Improve ui on smaller resolutions</li>
+                          <li>Make easy the default game mode</li>
+                        </ul>
+
+                        <b>v2.1.0 <i>09.07.2018</i></b>
+                        <ul>
+                          <li><b>The map is now four times as big as previously!</b></li>
+                          <li>Unfortunately, this makes old savegames incompatible. Sorry!</li>
+                          <li>You can now hold M to increase the minimap size</li>
+                          <li>Made invisible transporters available earlier</li>
+                          <li>Added skills to place up to 12 crystals per resource</li>
+                          <li>Fix crash when selling invisible transporters</li>
+                          <li>Fix exploit when loading savegames multiple times</li>
+                          <li>When a building got destroyed, show its icon and also an indicator on the minimap</li>
+                          <li>Big numbers are now better formatted</li>
+                          <li>Made easy mode easier, increased difficulty of the challenge mode</li>
+                          <li>Minor fixes</li>
+                        </ul>
+
+                        <b>v2.0.0 <i>15.06.2018</i></b>
+                        <ul>
+                          <li><b>Skill tree!</b></li>
+                          <li><b>Save / Load your games! (very experimental)</b></li>
+                          <li><b>Shield Towers!</b></li>
+                          <li><b>Permanent Leaderboard (All Time / Today)!</b></li>
+                          <li><b>19 New Levels, up to Level 30!</b></li>
+                          <li>Show hints when unlocking new features</li>
+                          <li>The resource visualizer (bottom left) now shows the demand instead of the stored amount of resources</li>
+                          <li>Improve Performance by a lot</li>
+                          <li>Zombies now collide with each other</li>
+                          <li>Improve zombie AI</li>
+                          <li>Multiple particles are now grouped together to save performance</li>
+                          <li>When pressing ALT while placing, buildings will be upgraded  automatically</li>
+                          <li>Hold N / X or Alt and click on a building to upgrade / sell or max out it without having to open the tooltip</li>
+                          <li>Allow pause during night</li>
+                          <li>Add key to toggle GUI</li>
+                          <li>Fix missing resources shown also while paused</li>
+                          <li>The game no longer pauses on focus lost, instead when getting invisible</li>
+                          <li>Also disable shoot animation when disabling particles</li>
+                          <li>Remove collectable crystals on startup</li>
+                          <li>Added map fog</li>
+                          <li>Fix crystals sometimes being dropped when using long transport routes</li>
+                          <li>Improve Defensive Towers, they don't shoot at enemies which will die anyways anymore</li>
+                          <li>Show crystals over time statistics on gameover</li>
+                          <li>Improved welcome screen and added blog posts</li>
+                        </ul>
+
+                        <b>v1.9.1 <i>25.05.2018</i></b>
+                        <ul>
+                          <li>Defensive towers now have an animation when shooting</li>
+                          <li>Mobile optimization</li>
+                          <li>Improve page load speed</li>
+                          <li>Fix zoom on firefox</li>
+                          <li>Fix always showing 'Did you even play' on Gameover screen</li>
+                          <li>GDPR compliance</li>
+                        </ul>
+
+                        <b>v.1.9.0 <i>20.05.2018</i></b>
+                        <ul>
+                          <li><b>Sound effects!</b></li>
+                          <li><b>Translations for various languages! Not all are fully translated yet - You can help translate them!</b></li>
+                          <li><b>Add settings to disable particles and more</b></li>
+                          <li>Show dialog when playing for the first time and not choosing the tutorial</li>
+                          <li>Fix cannons sometimes not dealing damage when zombies come from the bottom</li>
+                        </ul>
+
+                        <b>v.1.8.0 <i>14.05.2018</i></b>
+                        <ul>
+                          <li>New Levels! There is now level 8, 9, 10 and 11!</li>
+                        </ul>
+
+                        <b>v1.7.1 <i>11.05.2018</i></b>
+                        <ul>
+                          <li>Fix zoom also scrolling page when running on thirdparty sites</li>
+                          <li>Show current rank in leaderboard</li>
+                        </ul>
+
+                        <b>v1.7.0 <i>08.05.2018</i></b>
+                        <ul>
+                          <li><b>Zooming! Use the mouse wheel to control the zoom level</b></li>
+                          <li>Fix upgrade to max level option being permanent sometimes</li>
+                        </ul>
+
+                        <b>v1.6.4 <i>07.05.2018</i></b>
+                        <ul>
+                          <li>Show transporter radius in detail view</li>
+                        </ul>
+
+                        <b>v1.6.3 <i>05.05.2018</i></b>
+                        <ul>
+                          <li>Fast forward is now unlocked from the beginning</li>
+                          <li>Improve validation token display on game over</li>
+                          <li>Preparing for the next big update</li>
+                        </ul>
+
+                        <b>v1.6.2 <i>29.04.2018</i></b>
+                        <ul>
+                          <li>Fix rendering bug causing the game to crash sometimes</li>
+                        </ul>
+
+                        <b>v1.6.1 <i>26.04.2018</i></b>
+                        <ul>
+                          <li>Rewrote rendering code to improve performance, especially on later levels</li>
+                          <li>Add keybinding to max out the current or all buildings to the maximum level. Check out the keybindings dialog!</li>
+                          <li>Optimize page load speed</li>
+                          <li>Prevent some cheats</li>
+                        </ul>
+
+                        <b>v1.6.0 <i>17.04.2018</i></b>
+                        <ul>
+                          <li><b>Add ability to build while paused</b></li>
+                          <li>Add animations when placing or upgrading buildings</li>
+                          <li>Improved ui</li>
+                          <li>Rebalance zombies</li>
+                          <li>Make zombies die slower during day</li>
+                          <li>Make buildings regenerate health slower</li>
+                          <li>Draw connections between transporters different to regular connections</li>
+                          <li>Make background on views more transparent</li>
+                          <li>Fix player name getting reset to 'Player'</li>
+                          <li>Decrease crystals dropped by zombies, increase crystal mine production</li>
+                          <li>Add new attack animation to zombie bosses</li>
+                          <li>Improve zombie target selection (Now they target buildings which block their way)</li>
+                          <li>Improve placement of walls and transporters, esp. on lower FPS</li>
+                        </ul>
+
+                        <b>v1.5.2 <i>15.04.2018</i></b>
+                        <ul>
+                          <li>Fix building tooltip shown on pause screen</li>
+                          <li>Show indicator when a building was destroyed</li>
+                        </ul>
+
+                        <b>v1.5.1 <i>14.04.2018</i></b>
+                        <ul>
+                          <li>Add fullscreen button</li>
+                          <li>Add keybindings dialog</li>
+                          <li>Add restart button</li>
+                          <li>Disable fast forward during bosses</li>
+                          <li>Improve cannon projectile speed</li>
+                          <li>Add description to all views</li>
+                          <li>Fix building tooltip closing when pressing shift</li>
+                          <li>Cleaned up welcome screen</li>
+                          <li>Rebalance towers</li>
+                          <li>Make it more clear whether the player is in the leaderboard or not</li>
+                          <li>Show pause overlay when leaving window</li>
+                          <li>Show time until zombie boss spawns</li>
+                        </ul>
+
+                        <b>v1.5.0 <i>12.04.2018</i></b>
+                        <ul>
+                          <li>Fix keyboard shortcuts not working sometimes</li>
+                          <li>Added new utilization view</li>
+                          <li>Fix zombies giving no gold when killed by lightning towers only</li>
+                          <li>Increased transporter amount on high levels</li>
+                          <li>Show on which level a building unlocks</li>
+                          <li>Make the day-night indicator more visible</li>
+                          <li>Stop placement when selecting the same building again or clicking on its icon</li>
+                          <li>Buildings now emit resources with the speed of the transporter (In case they are connected to one)</li>
+                          <li>Spawn initially at random position on the map</li>
+                          <li>Minor tutorial improvements</li>
+                        </ul>
+
+                        <b>v1.4.2 <i>11.04.2018</i></b>
+                        <ul>
+                          <li>Added interactive tutorial!</li>
+                        </ul>
+
+                        <b>v1.4.1 <i>10.04.2018</i></b>
+                        <ul>
+                          <li>Improve transport view (allow hovering buildings)</li>
+                          <li>Increase arrow factory limit</li>
+                          <li>Increase crystal mine limit on level 7 to 16</li>
+                          <li>Make lightning towers consume slightly more resources</li>
+                          <li>Add advertisements</li>
+                          <li>Disallow collecting gems with the mouse while paused</li>
+                        </ul>
+
+                        <b>v1.4.0 <i>09.04.2018</i></b>
+                        <ul>
+                          <li>Fix radius of towers being smaller than displayed</li>
+                          <li>Add new transport view</li>
+                          <li>Make arrow towers consume up to 30% less arrows</li>
+                          <li>New transporter icon</li>
+                          <li>Improve bug reporter</li>
+                          <li>Decrease crystal mine cost and increase throughput</li>
+                          <li>Allow toggling pause with the spacebar</li>
+                          <li>Fix ui bug</li>
+                        </ul>
+
+                        <b>v1.3.3 <i>08.04.2018</i></b>
+                        <ul>
+                          <li>Added Leaderboard</li>
+                          <li>Made Days longer, for example: 20s more on day 60, 50s on day 100</li>
+                          <li>Add defense view</li>
+                          <li>Show base in game over screen</li>
+                          <li>Only spawn collectable crystals when the placer base was placed</li>
+                          <li>Reduce panel alpha</li>
+                        </ul>
+
+                        <b>v1.3.2 <i>07.04.2018</i></b>
+                        <ul>
+                          <li>Fast forward now permanently unlocks on day 15</li>
+                          <li>Improve building tooltip</li>
+                          <li>Fix mines producing excess resources</li>
+                          <li>Cluster crystal particles to improve performance</li>
+                        </ul>
+
+                        <b>v1.3.1 <i>07.04.2018</i></b>
+                        <ul>
+                          <li>Don't spawn resources out of map bounds</li>
+                          <li>Improve storage display on defensive towers</li>
+                          <li>Make exploding zombies more visible</li>
+                        </ul>
+
+                        <b>v1.3.0 <i>06.04.2018</i></b>
+                        <ul>
+                          <li>Refactor transporter system to fix incorrect resource transport</li>
+                          <li>Reduce available transporter amount on higher levels</li>
+                        </ul>
+
+                        <b>v1.2.9 <i>04.04.2018</i></b>
+                        <ul>
+                          <li>New map generator</li>
+                          <li>Prevent cheats (most of them)</li>
+                          <li>Show circle around resources when placing mines</li>
+                          <li>Removed low resolution warning (caused confusion)</li>
+                        </ul>
+
+                        <b>v1.2.8 <i>04.04.2018</i></b>
+                        <ul>
+                          <li>Fix incorrect z-order or iron ores</li>
+                          <li>Fix crash on game over</li>
+                          <li>Make zombies die faster on days</li>
+                        </ul>
+
+                        <b>v1.2.7 <i>04.04.2018</i></b>
+                        <ul>
+                          <li>Fix numbers not being displayed in firefox</li>
+                          <li>Fix tooltip not hiding when dragging slowly</li>
+                          <li>Balancing improvements</li>
+                          <li>Huge performance improvements (esp. late game)</li>
+                        </ul>
+
+                        <b>v1.2.6 <i>03.04.2018</i></b>
+                        <ul>
+                          <li>Added changelog</li>
+                          <li>Improved balancing</li>
+                          <li>Improved placement of walls and transporters</li>
+                          <li>Added welcome screen</li>
+                          <li>Improved ui</li>
+                          <li>Added cursor key movement</li>
+                        </ul>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id=focus_lost_bg class='dialog_overlay_bg noselect'>
+    <div>
+        <h3 data-translate='out_of_focus'>Out of focus</h3>
+        <strong data-translate='click_to_resume'>Click to resume</strong>
+    </div>
+</div>
+
+<button onclick=window.showBugReporter&&window.showBugReporter()&&this.blur() class=noselect id=report_bug_button data-translate='report_bug_button'>Report Bug or Suggestion</button>
+
+<div id=save_game_dialog_bg class=dialog_overlay_bg>
+    <div id=save_game_dialog_inner class='dialog_box buttonless'>
+        <button onclick='window.closeDialog("save_game_dialog_bg"),this.blur()' class=header_button data-translate='close_dialog'>Close</button>
+        <h3 data-translate='save_game_dialog_title'>Save Game</h3>
+        <div class=dialog_content_section>
+            <span data-translate='save_game_dialog_desc'>This is your savegame. Copy and store it somewhere</span>
+            <div>
+                <textarea autocapitalize=off autocomplete=off autocorrect=off id=save_game_textarea onclick=this.select() readonly spellcheck=false>...</textarea>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id=load_game_dialog_bg class=dialog_overlay_bg>
+    <div id=load_game_dialog_inner class='dialog_box buttonless'>
+    <button onclick='window.closeDialog("load_game_dialog_bg"),this.blur()' class=header_button data-translate='close_dialog'>Close</button>
+        <h3 data-translate='load_game_dialog_title'>Load Game</h3>
+        <div class=dialog_content_section>
+            <span data-translate='load_game_dialog_desc_dragdrop'>Drag and drop your savegame file here to load it. This will make you lose your current progress.</span>
+            <div id=load_game_dragdrop_area class=dragdrop_area>
+                Drag your savegame here
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id=no_local_storage_bg class=dialog_overlay_bg>
+    <div id=no_local_storage_dialog_inner class='dialog_box warning_dialog_box'>
+        <h3>This game needs local storage</h3>
+        <div class=dialog_content_section>
+            This games requires your browser to support a feature called "local storage". There are
+            two possibilities why this is not the case:<br><br>
+            1. Your browser is outdated. Get a newer one!<br>
+            2. You have disabled thirdparty-cookies and site data. In chrome for example this setting is called "Block third-party cookies and site data".<br><br>
+            After you fixed this, please <b>reload the page</b>!
+        </div><br>
+    </div>
+</div>
+
+<div id=ie_warning_bg class=dialog_overlay_bg>
+    <div id=ie_warning_dialog_inner class='dialog_box warning_dialog_box'>
+        <h3>Your browser is outdated</h3>
+        <div class=dialog_content_section>
+            You are using an outdated browser. This game requires a recent browser, such as Google Chrome, Firefox or Microsoft Edge!
+            <br><br>
+            Please install a newer browser and revisit the page!
+        </div><br>
+    </div>
+</div>
+
+<div id=notifications_area class=noselect>
+    <div id=notifications_dynamic>
+    </div>
+</div>
+
+<div id=day_night_overlay></div>
+
+<div id=sandbox_overlay>
+
+    <div id=sandbox_controlls>
+        <span data-translate='sandbox_desc'>This is the sandbox mode. Try out new base layouts here, you can upgrade your base up to the maximum achieved level in other gamemodes.</span>
+        <br><br>
+        <select id=sandbox_waves></select>
+        <button onclick=window.spawnSandboxWave&&window.spawnSandboxWave() data-translate='sandbox_spawn'>Spawn</button><br><br>
+        <button onclick=window.sandboxHeal&&window.sandboxHeal() class=btn_heal data-translate='sandbox_heal'>Heal all</button>
+        <button onclick=window.sandboxFill&&window.sandboxFill() class=btn_fill data-translate='sandbox_fill'>Fill all</button>
+    </div>
+
+</div>
+
+<div id=savegame_bg class=dialog_overlay_bg>
+    <div id=savegame_dialog_inner class=dialog_box>
+        <button onclick='window.closeDialog("savegame_bg"),this.blur()' class=header_button data-translate='close_dialog'>Close</button>
+        <h3 data-translate='saved_games'>Saved Games</h3>
+        <div class=dialog_content_section>
+            <div id=savegames_list>
+            </div>
+        </div>
+        <br>
+        <button onclick=window.importSavegame() class='dialog_button import_savegame visit_external_button' data-translate='import_savegame'>Import</button>
+    </div>
+</div>
+
+<div id=sell_all_confirmation_bg class=dialog_overlay_bg>
+    <div class=dialog_box>
+        <h3 data-translate='sell_confirmation'>Confirm sell</h3>
+        <div id=sell_all_confirm_content class=dialog_content_section>
+            ...
+        </div><br>
+        <button onclick=window.onSellAllConfirmed() class='dialog_button cancel' data-translate='sell_all_for'>Sell all</button>
+        <button onclick='window.closeDialog("sell_all_confirmation_bg")' class=dialog_button data-translate='cancel'>Cancel</button>
+    </div>
+</div>
+
+<div id=ingame_chat></div>
+
+<div id=fontPreload>
+    <b style=font-family:Roboto;font-weight:300>300</b>
+    <b style=font-family:Roboto;font-weight:400>400</b>
+    <b style=font-family:Roboto;font-weight:700> 700</b>
+    <b style='font-family:Roboto Mono;font-weight:400'>mono 300</b>
+    <b style='font-family:Roboto Mono;font-weight:700'>mono 300</b>
+</div>
+
+
+
+    <div id=std_choose_name class=dialog_overlay_bg>
+        <div class='dialog_box buttonless'>
+            <h3 data-translate='std_choose_name_title'>Choose your player name</h3>
+            <div class=dialog_content_section>
+                <span data-translate='std_choose_name_desc'>Your name will be shown in the leaderboard. It must not contain abusive words. Choose wisely, you can not change it later!</span><br><br>
+
+                <form action=# onsubmit=window.stdSubmitName(event)>
+                    <input autocapitalize=off autocomplete=off autocorrect=off id=std_name_input maxlength=15 name=playerName placeholder='Nickname' spellcheck=false>
+                    <button class='dialog_button dg_tutorial_button' type=submit data-translate='std_choose_name_btn'>Start Playing</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+
+
+
+
+    <script src="./web.js"></script>
+    <script defer src="./bundle.js"></script>

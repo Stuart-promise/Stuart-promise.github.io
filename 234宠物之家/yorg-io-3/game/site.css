@@ -1,0 +1,19 @@
+@font-face{font-family:GameFont;src:url(res/fonts/ChelseaMarket-Regular.woff2) format('woff2');font-display:swap}
+@font-face{font-family:GameFontFallback;src:url(res/fonts/neucha-v10-latin_cyrillic-regular.woff2) format('woff2');font-display:swap}
+body{background:#222428}
+#ll_fp{font:14px GameFont;position:fixed;z-index:-1;opacity:0}
+#ll_p{color:white;position:fixed;inset:0;display:grid;place-items:center;z-index:99999}
+*{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;-webkit-user-drag:none}
+canvas{touch-action:none}
+input,textarea{-webkit-user-select:text;user-select:text}
+button.discord,button.translate,button.standaloneLink,button.iogLink,button.account,button.leaderboard,button.mods,button.multiplayer,button.perks,
+.diamondsIndicatorPlaceholder,.standaloneBadge,#rg_HUD_OfflineIndicator,.diamondReward,.offlineBadge{display:none!important}
+.syncErrorHint,.pastGamesHint,.syncActiveHint,.diamondsIndicatorParent,.standaloneHint,.achievement-id-link_email{display:none!important}
+#state_MainMenuState .mainContainer .sideButtons{display:flex;justify-content:center;gap:clamp(8px,5vw,64px)}
+#state_MainMenuState.offline button.achievements{opacity:1;pointer-events:auto;filter:none}
+html.h #rg_HUD_Stats{left:calc(212px * var(--ui-scale,1))}
+html.h #rg_HUD_NextWaveInfo{max-width:calc(120px * var(--ui-scale,1))}
+@media (pointer:coarse) {
+  #rg_HUD_GameSpeed{gap:3px}
+  #rg_HUD_GameSpeed button{min-width:34px;min-height:34px}
+}

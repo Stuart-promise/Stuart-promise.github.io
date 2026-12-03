@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="zh-CN" data-game="yorg-io">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#131c29">
+  <title>YORG.io · 234宠物之家</title>
+  <link rel="stylesheet" href="../game-touch.css?v=1">
+  <link rel="stylesheet" href="../yorg-shared/player.css">
+  <script defer src="../account.js?v=hall1" data-game-account></script>
+  <script defer src="../creative-save.js?v=1"></script>
+  <script defer src="../game-touch.js?v=1"></script>
+  <script type="module" src="../yorg-shared/player.mjs"></script>
+</head>
+<body>
+<main id="player">
+  <section id="intro">
+    <nav><a href="../games.html">‹ 游戏大厅</a><button data-guide>玩法指南</button></nav>
+    <div class="scene">
+      <img class="preview" src="./preview.jpg" alt="" draggable="false">
+      <div class="copy">
+        <span class="kicker">初代 · 生存塔防</span>
+        <h1><img src="./game/assets/logo.png" alt="YORG.io" draggable="false"></h1>
+        <p class="story">连接矿场，在日落前筑起防线。</p>
+        <button id="start" class="primary" disabled>开始游戏</button>
+        <progress id="progress" hidden aria-label="开局下载进度"></progress>
+        <p id="message" role="status">优先读取缓存，后续资源边玩边下载。</p>
+        <noscript>请开启浏览器脚本以运行游戏。</noscript>
+      </div>
+    </div>
+    <footer><span id="user">游客进度仅保存在本机</span><a id="login" href="../account.html">登录网站</a></footer>
+  </section>
+  <section id="board" hidden>
+    <nav id="tools">
+      <button id="leave" aria-label="保存并返回游戏大厅">‹ 大厅</button>
+      <b>YORG.io</b>
+      <button data-guide>指南</button>
+      <button id="status"><i></i>存档</button>
+      <button id="full">全屏</button>
+    </nav>
+    <iframe title="YORG.io 游戏" id="frame" allow="autoplay; fullscreen"></iframe>
+  </section>
+  <dialog id="panel">
+    <div class="panel-header"><h2 id="title"></h2><button id="close" aria-label="关闭">×</button></div>
+    <section id="guide" hidden>
+      <h3>第一天</h3>
+      <p>点底部白色房屋，在红水晶附近的空地建基地。紧挨水晶建矿场，再在灰色矿石旁建铁矿，用炮弹工厂给加农炮供弹。</p>
+      <p>夜间退出后会从当晚的袭击开始处继续。读档后点顶部的 ▶ 恢复时间。</p>
+      <h3>移动地图</h3>
+      <p>手机用单指拖动、双指缩放。电脑用鼠标拖动或 WASD 移动，滚轮缩放，空格暂停，Esc 取消放置。</p>
+      <h3>保存进度</h3>
+      <p>登录网站账号后，进度会自动同步到京东云。换设备前，点「存档」确认已同步。初代和三代分开保存。</p>
+      <small>原作 Tobias Springer · YORG.io</small>
+    </section>
+    <section id="details" hidden>
+      <h3 id="owner">当前玩家</h3>
+      <p id="save-state"></p>
+      <button id="save">立即保存</button>
+      <h3>游戏资源</h3>
+      <progress id="download" hidden aria-label="后台缓存进度"></progress>
+      <p id="cache-state">开局后继续缓存后续资源。</p>
+      <button id="retry" hidden>继续下载</button>
+    </section>
+    <section id="fatal" hidden>
+      <p id="error"></p>
+      <button id="restart">重新进入</button>
+      <a href="../games.html">返回大厅</a>
+    </section>
+  </dialog>
+</main>
+</body>
+</html>
