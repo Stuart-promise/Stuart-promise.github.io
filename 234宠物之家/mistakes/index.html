@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>错题本 · 234宠物之家</title>
+  <link rel="stylesheet" href="../account.css?v=forum1">
+  <link rel="stylesheet" href="./book.css?v=1">
+  <link rel="stylesheet" href="../solve/answer.css?v=1">
+  <script defer data-game-account src="../account.js?v=study2"></script>
+  <script type="module" src="./book.mjs?v=1"></script>
+</head>
+<body>
+  <header>
+    <nav>
+      <a class="brand" href="../"><span aria-hidden="true">🐾</span> 234宠物之家</a>
+      <a href="../study.html?v=book1">← 学习页面</a>
+    </nav>
+  </header>
+  <main>
+    <div class="heading">
+      <h1>错题本</h1>
+      <a href="../solve/?v=book1">智能解题 →</a>
+    </div>
+    <noscript>请开启浏览器的 JavaScript 后使用。</noscript>
+    <section id="welcome" hidden>
+      <svg aria-hidden="true" viewBox="0 0 128 100" fill="none">
+        <rect x="29" y="11" width="70" height="83" rx="7" fill="#e3efe7" transform="rotate(8 64 52)"/>
+        <g transform="rotate(-5 60 50)" stroke="#106557" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="26" y="8" width="68" height="82" rx="6" fill="#fdfbf2"/>
+          <path d="M40 9v80M20 22h13m-13 18h13m-13 18h13m-13 18h13"/>
+          <path d="M51 48h32M51 59h32M51 70h23" stroke="#acc6bc"/>
+          <path d="M69 8h13v25l-6.5-5-6.5 5Z" fill="#ecad60" stroke="#aa632c"/>
+        </g>
+      </svg>
+      <h2 id="welcome-title">登录查看错题本</h2>
+      <p id="welcome-note" hidden>解题后点「加入错题本」。</p>
+      <a id="login" class="primary" href="../account.html?v=book1&amp;from=mistakes">去登录</a>
+      <a id="start" class="primary" href="../solve/?v=book1" hidden>去智能解题</a>
+    </section>
+    <div id="book" hidden>
+      <form id="filters" role="search" autocomplete="off">
+        <select id="grade" aria-label="年级"><option value="">全部年级</option></select>
+        <select id="subject" aria-label="学科或考试"><option value="">学科或考试</option></select>
+        <select id="type" aria-label="题型"><option value="">题型</option></select>
+        <div class="search">
+          <input id="q" type="search" aria-label="搜索标签或解析" placeholder="搜索标签或解析" maxlength="120">
+          <button type="submit">搜索</button>
+        </div>
+      </form>
+      <div id="summary">
+        <span id="count" role="status"></span>
+        <button id="reset" class="quiet" hidden>重置筛选</button>
+        <button id="retry" class="quiet" hidden>重试</button>
+        <label id="page-pick" hidden><input type="checkbox" id="all">全选本页</label>
+      </div>
+      <div id="list"></div>
+      <nav id="pages" aria-label="翻页" hidden>
+        <button id="prev">上一页</button><span id="page-number"></span><button id="next">下一页</button>
+      </nav>
+      <div id="tools" hidden>
+        <div class="tools-row">
+          <div class="selection">
+            <strong id="selected-count" aria-live="polite"></strong>
+            <button id="clear" class="quiet" hidden>清空</button>
+          </div>
+          <button id="export" class="primary" disabled>导出 Word</button>
+          <a id="download" class="primary" download="错题练习.docx" hidden>重新下载</a>
+          <small>只导出题图，保留原有笔迹。</small>
+        </div>
+        <div id="progress" role="status" hidden></div>
+      </div>
+    </div>
+  </main>
+  <dialog id="detail" aria-labelledby="detail-title">
+    <div class="dialog-bar">
+      <h2 id="detail-title">题目与解析</h2>
+      <button id="close" autofocus>关闭</button>
+    </div>
+    <div id="body">
+      <p id="detail-status" role="status"></p>
+      <div id="saved" hidden>
+        <div id="tags" class="tags"></div>
+        <img id="image" alt="保存的题目">
+        <div id="answer"></div>
+        <footer><button id="remove" class="quiet">删除本题</button></footer>
+      </div>
+    </div>
+  </dialog>
+</body>
+</html>

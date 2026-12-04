@@ -161,6 +161,31 @@ main > h1 { margin:0 0 18px;font-size:clamp(24px,4vw,32px);line-height:1.3 }
 #crop { display:block;margin:16px auto;max-width:100%;max-height:36vh;object-fit:contain }
 #answer { border-top:1px solid var(--line);padding-top:20px }
 .caution { border-top:1px solid var(--line);padding-top:14px;margin-top:24px }
+.result-actions { gap:8px;flex-wrap:wrap;margin-bottom:6px }
+.result-actions h2 { margin-right:auto }
+.result-actions .small { padding-inline:10px }
+#add-book,#in-book { background:#edf7f2;border-color:#a6cabe }
+#tags {
+  box-sizing:border-box;width:min(460px,94vw);max-width:none;
+  border:1px solid var(--line);border-radius:18px;color:var(--ink);background:white;
+  padding:clamp(16px,4vw,28px);max-height:92vh;max-height:92dvh;overscroll-behavior:contain;
+}
+#tags::backdrop { background:#15292480 }
+html:has(#tags[open]) { overflow:hidden }
+#tags h2 { margin:0 0 4px;font-size:22px }
+#tag-form > label,#tags legend { display:block;font-weight:650;margin:14px 0 6px;padding:0 }
+#tags select,#custom-tag {
+  box-sizing:border-box;width:100%;font:inherit;padding:7px 10px;
+  min-height:44px;color:var(--ink);background:white;border:1px solid #b1c3bb;border-radius:9px;
+}
+#custom-tag { margin-top:8px }
+#tags fieldset { min-width:0;border:0;margin:14px 0 0;padding:0 }
+#types { display:grid;grid-template-columns:1fr 1fr;gap:8px }
+#types label { display:flex;align-items:center;justify-content:center;gap:8px;min-height:42px;border-radius:10px;border:1px solid var(--line);cursor:pointer }
+#types input { margin:0;accent-color:var(--pine);width:16px;height:16px }
+#types label:has(:checked) { background:#edf7f2;border-color:var(--pine);color:var(--pine) }
+#tag-error { color:#9b432c;margin:12px 0 0;font-size:14px }
+.tag-actions { margin-top:18px;display:grid;gap:10px;grid-template-columns:1fr 2fr }
 @media (max-width:680px) {
   .top nav { min-height:48px }
   main > h1 { margin-bottom:14px }

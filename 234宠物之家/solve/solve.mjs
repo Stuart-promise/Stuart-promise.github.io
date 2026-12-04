@@ -1,4 +1,5 @@
 import {renderAnswer} from './answer.mjs?v=2';
+import {grades, subjects, types} from '../mistakes/tags.mjs?v=1';
 
 const $ = id => document.getElementById(id);
 const account = window.PetAccount;
@@ -8,6 +9,73 @@ const solve = $('solve'), notice = $('notice');
 let imageURL, selection, drag, busy = false;
 const price = 5;
 let model, loadingModels = false, attempt, submittedBox;
+let question, saving = false;
+const tags = $('tags'), form = $('tag-form'), subject = $('subject'), custom = $('custom-tag');
+for (const name of grades) $('grade').add(new Option(name, name));
+for (const name of subjects) subject.add(new Option(name, name));
+subject.add(new Option('自定义标签…', 'custom'));
+for (const name of types) {
+  const label = document.createElement('label');
+  const input = Object.assign(document.createElement('input'), {type:'radio', name:'kind', value:name, required:true});
+  label.append(input, name);
+  $('types').append(label);
+}
+subject.onchange = () => {
+  custom.hidden = subject.value !== 'custom';
+  custom.required = !custom.hidden;
+  if (!custom.hidden) custom.focus();
+};
+
+function bookState(item) {
+  question = item;
+  $('add-book').hidden = !item;
+  $('in-book').hidden = true;
+  for (const input of $('types').querySelectorAll('input')) input.checked = false;
+  if (tags.open) tags.close();
+}
+
+$('add-book').onclick = () => {
+  if (!question || !account.session) return;
+  $('tag-error').hidden = true;
+  tags.showModal();
+};
+$('cancel-book').onclick = () => tags.close();
+tags.oncancel = e => {if (saving) e.preventDefault();};
+form.onsubmit = async e => {
+  e.preventDefault();
+  const current = question;
+  if (saving || !current) return;
+  const error = $('tag-error');
+  const label = custom.hidden ? subject.value : custom.value.trim();
+  if (!label) {
+    error.hidden = false;
+    error.textContent = '请填写标签名称。';
+    custom.focus();
+    return;
+  }
+  const body = {...current, grade:$('grade').value, subject:label, type:form.elements.kind.value};
+  saving = true;
+  error.hidden = true;
+  for (const field of form.elements) field.disabled = true;
+  $('save-book').textContent = '正在加入…';
+  try {
+    const saved = await account.request('/v1/solve/book', {method:'POST', body:JSON.stringify(body)});
+    if (current !== question || !account.session) return;
+    if (saved.id !== current.requestId) throw Error();
+    bookState(null);
+    $('in-book').hidden = false;
+    $('in-book').focus({preventScroll:true});
+  } catch (e) {
+    if (!account.session || e.identityChanged || e.status === 401) return expired();
+    error.hidden = false;
+    error.textContent = e.status === 413 ? '题图太大，暂时无法保存。' :
+      e.status ? e.message : '未确认保存，请联网后重试，不会重复添加。';
+  } finally {
+    for (const field of form.elements) field.disabled = false;
+    $('save-book').textContent = '确认加入';
+    saving = false;
+  }
+};
 
 function balance() {
   const points = account?.profile?.balance;
@@ -27,8 +95,7 @@ function submitState() {
 
 function selectModel(item) {
   model = item;
-  const service = item.id === 'deepseek' ? ' DeepSeek' : '第三方 '+(item.provider || 'GPT 服务');
-  $('privacy').textContent = `仅框内图片会发给${service}。请避开个人信息。解题失败不扣分。`;
+  $('privacy').textContent = '仅框内图片会发给 AI。请避开个人信息。解题失败不扣分。';
 }
 
 async function loadModels() {
@@ -78,7 +145,7 @@ function message(text = '', login = false) {
   if (login) {
     const link = document.createElement('a');
     link.textContent = '去登录';
-    link.href = '../account.html?from=solve';
+    link.href = '../account.html?v=book1&from=solve';
     notice.append(link);
   }
   notice.hidden = !text;
@@ -98,7 +165,8 @@ function clearPhoto() {
 }
 
 function start() {
-  if (busy) return;
+  if (busy || saving) return;
+  bookState(null);
   clearPhoto();
   $('crop').removeAttribute('src');
   $('answer').replaceChildren();
@@ -109,6 +177,16 @@ function start() {
 $('change').onclick = $('next').onclick = start;
 start();
 function expired() {
+  bookState(null);
+  form.reset();
+  custom.hidden = true;
+  custom.required = false;
+  attempt = null;
+  if (!result.hidden) {
+    $('answer').replaceChildren();
+    $('crop').removeAttribute('src');
+    show(picker);
+  }
   $('login').hidden = false;
   $('pick-buttons').hidden = true;
   balance();
@@ -288,7 +366,7 @@ solve.onclick = async () => {
     }
     submittedBox = selection;
     sent = true;
-    const {answer, profile} = await account.request('/v1/solve', {
+    const {answer, profile, proof} = await account.request('/v1/solve', {
       method:'POST',timeoutMs:155000,
       body:JSON.stringify(attempt)
     });
@@ -297,6 +375,7 @@ solve.onclick = async () => {
     renderAnswer($('answer'), answer);
     $('receipt').textContent = `${model.name} · 本题已扣 ${price} 积分`;
     $('crop').src = image;
+    bookState(proof ? {image:encoded, answer, proof, requestId:attempt.requestId} : null);
     show(result);
     clearPhoto();
     attempt = null;

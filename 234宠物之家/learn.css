@@ -6,8 +6,14 @@
 .course-card p {margin:8px 0}
 .course-card strong {display:inline-block;margin-top:12px}
 .study-index .resource-entry {margin-bottom:16px;background:#e4eeea;border-color:#afc8c0}
-.study-index .solve-entry {position:relative;margin-bottom:16px;padding-right:28%;background:#e6eaf6;border-color:#bdc9e1}
-.solve-entry svg {position:absolute;width:21%;max-width:145px;right:4%;top:50%;transform:translateY(-50%) rotate(-5deg);color:#465c94}
+.study-pair {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(265px,100%),1fr));gap:12px;margin-bottom:16px}
+.study-pair .course-card {position:relative;margin:0;padding:20px 25% 20px 20px}
+.study-pair h2 {margin:0;font-size:24px}
+.study-pair p {margin:6px 0 0;font-size:15px}
+.study-pair .solve-entry {background:#e6eaf6;border-color:#bdc9e1}
+.study-pair .book-entry {background:#f5eadf;border-color:#d8c1ae}
+.study-pair svg {position:absolute;width:20%;max-width:92px;right:4%;top:50%;transform:translateY(-50%) rotate(-5deg);color:#465c94}
+.study-pair .book-entry svg {color:#965039;transform:translateY(-50%) rotate(5deg)}
 .study-index .plot-entry {margin-top:16px;background:#e6eff0;border-color:#b9cdd0}
 
 .study-index .vocab-entry {margin-top:16px;background:#f5ecd9;border-color:#d9c9aa}
