@@ -1,6 +1,6 @@
 const A=window.PetAccount,$=id=>document.getElementById(id);
 const notice=t=>{$('profile-message').textContent=t;};
-let catalog=[],target=null,adminLoaded=false,historyCursor=null,historyBusy=false;
+let catalog=[],target=null,adminLoaded=false;
 function badge(title){const s=document.createElement('span');s.className='title-badge';s.dataset.color=title.color;s.textContent=title.name;return s;}
 function button(label,fn){const b=document.createElement('button');b.textContent=label;b.type='button';b.onclick=async()=>{b.disabled=true;try{await fn();}catch(e){notice(e.message);}finally{b.disabled=false;}};return b;}
 function paint(){
@@ -51,25 +51,90 @@ async function grant(id,action){
   paintTarget();$('admin-message').textContent=action==='grant'?'称号已授予。用户可在个人中心佩戴。':'称号已撤销。';
   if(target.user.id===A.session.user.id)A.updateProfile((await A.request('/v1/me')).profile);
 }
-async function history(reset=false){
-  if(historyBusy)return;historyBusy=true;$('history-more').disabled=true;
-  try{const result=await A.request('/v1/points/history'+(!reset&&historyCursor?'?before='+historyCursor:''));
-    if(reset)$('points-history').replaceChildren();
-    for(const r of result.entries){const item=document.createElement('div');item.className='point-entry';const desc=document.createElement('div'),small=document.createElement('small'),value=document.createElement('strong');desc.textContent=r.day+' · '+(r.source==='chinese_learning'?'古诗文默写达标':r.source==='vocab_learning'?'单词学习达标':'每日登录');small.textContent='连续第 '+r.streak+' 天 · 入账后余额 '+r.balance_after;desc.append(small);value.textContent='+'+r.amount;item.append(desc,value);$('points-history').append(item);}
-    if(!$('points-history').children.length)$('points-history').textContent='暂无积分记录。';
-    historyCursor=result.nextCursor;$('history-more').hidden=!historyCursor;
-  }catch(e){notice(e.message);}finally{historyBusy=false;$('history-more').disabled=false;}
+const journal=$('points-history'), more=$('history-more');
+const rewards={daily_login:'每日登录',vocab_learning:'单词学习达标',chinese_learning:'古诗文默写达标'};
+const models={deepseek:'DeepSeek Flash',gpt:'GPT-6.1 Sol',hard:'GPT-6.2 Astra'};
+const clock=new Intl.DateTimeFormat('zh-CN',{
+  timeZone:'Asia/Shanghai',hourCycle:'h23',hour:'2-digit',minute:'2-digit',second:'2-digit'
+});
+function pointEntry(r){
+  const row=document.createElement('div'), desc=document.createElement('div');
+  const meta=document.createElement('small'), stamp=document.createElement('time'), balance=document.createElement('span');
+  const value=document.createElement('strong');
+  row.className='point-entry';
+  if(r.source==='smart_solve'){
+    desc.textContent='智能解题'+(models[r.model]?' · '+models[r.model]:'');
+  }else if(r.source==='owner_grant'){
+    desc.textContent='站长授予';
+  }else if(rewards[r.source]){
+    desc.textContent=rewards[r.source]+(r.streak?' · 连续第 '+r.streak+' 天':'');
+  }else desc.textContent='积分变动';
+  const at=new Date(r.created*1000);
+  stamp.dateTime=at.toISOString();
+  stamp.textContent=r.day+' '+clock.format(at);
+  balance.textContent='余额 '+r.balance_after.toLocaleString('zh-CN');
+  meta.append(stamp,balance);
+  desc.append(meta);
+  if(r.amount<0)value.className='debit';
+  value.textContent=(r.amount>0?'+':'')+r.amount.toLocaleString('zh-CN');
+  row.append(desc,value);
+  return row;
+}
+
+let historyCursor=null, historyNo=0, refreshTimer;
+function clearHistory(){
+  clearTimeout(refreshTimer);
+  historyNo++;
+  historyCursor=null;
+  journal.replaceChildren();
+  more.hidden=true;
+}
+async function history(before){
+  if(!A.session)return clearHistory();
+  const run=++historyNo;
+  more.disabled=true;
+  try{
+    const data=await A.request('/v1/points/activity'+(before?'?before='+before:''));
+    if(run!==historyNo)return;
+    const entries=data.entries.map(pointEntry);
+    if(before)journal.append(...entries);
+    else journal.replaceChildren(...entries);
+    if(!journal.children.length)journal.textContent='暂无积分记录。';
+    historyCursor=data.nextCursor;
+    more.textContent='查看更多';
+    more.hidden=!historyCursor;
+  }catch(e){
+    if(run!==historyNo)return;
+    if(!A.session||e.identityChanged||e.status===401)return clearHistory();
+    historyCursor=before;
+    more.textContent='读取失败，点击重试';
+    more.hidden=false;
+  }finally{
+    if(run===historyNo)more.disabled=false;
+  }
+}
+function refreshHistory(){
+  // A balance change can arrive during pagination. Ignore stale pages and
+  // coalesce the grant and profile notifications into one refresh.
+  clearTimeout(refreshTimer);
+  historyNo++;
+  refreshTimer=setTimeout(()=>history(null),0);
 }
 async function formTask(form,fn,messageId='profile-message'){
   const b=form.querySelector('button[type="submit"]');b.disabled=true;
   try{await fn();}catch(e){$(messageId).textContent=e.message;}finally{b.disabled=false;}
 }
 $('nickname-form').onsubmit=e=>{e.preventDefault();formTask(e.currentTarget,async()=>{const name=$('nickname').value.trim();A.updateProfile((await A.request('/v1/profile/nickname',{method:'PUT',body:JSON.stringify({nickname:name})})).profile);notice('昵称已保存，登录用户名不变。');});};
-$('retry-checkin').onclick=async()=>{try{await A.checkIn();await history(true);}catch(e){notice(e.message);}};
+$('retry-checkin').onclick=async()=>{try{await A.checkIn();}catch(e){notice(e.message);}};
 $('create-title-form').onsubmit=e=>{e.preventDefault();formTask(e.currentTarget,async()=>{await A.request('/v1/admin/titles',{method:'POST',body:JSON.stringify({name:$('title-name').value.trim(),color:$('title-color').value})});$('title-name').value='';await loadCatalog();$('admin-message').textContent='新称号已创建，可以授予用户。';},'admin-message');};
 $('find-user-form').onsubmit=e=>{e.preventDefault();formTask(e.currentTarget,async()=>{target=null;paintTarget();target=await A.request('/v1/admin/user?username='+encodeURIComponent($('title-username').value.trim()));paintTarget();$('admin-message').textContent='';},'admin-message');};
 $('grant-title-form').onsubmit=e=>{e.preventDefault();formTask(e.currentTarget,()=>grant($('grant-title').value,'grant'),'admin-message');};
-$('history-more').onclick=()=>history();
-window.addEventListener('pet-account-profile',()=>{paint();history(true);});
+more.onclick=()=>history(historyCursor);
+window.addEventListener('pet-account-profile',()=>{paint();refreshHistory();});
+window.addEventListener('pet-points-granted',refreshHistory);
+window.addEventListener('pet-account-session',clearHistory);
+window.addEventListener('storage',e=>{
+  if(e.key===null||e.key==='pet234:session:v1')try{A.assertOwner();}catch{clearHistory();}
+});
 await A.ready;
-if(A.session){paint();await history(true);}
+if(A.session){paint();refreshHistory();}
