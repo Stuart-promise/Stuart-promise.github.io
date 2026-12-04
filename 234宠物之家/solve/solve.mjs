@@ -7,7 +7,8 @@ const picker = $('picker'), editor = $('editor'), result = $('result');
 const stage = $('stage'), frame = $('frame'), photo = $('photo');
 const solve = $('solve'), notice = $('notice');
 let imageURL, selection, drag, busy = false;
-const price = 5;
+const prices = {deepseek:5, gpt:5, hard:10};
+let preferred = 'deepseek';
 let model, loadingModels = false, attempt, submittedBox;
 let question, saving = false;
 let wordFragment, docURL;
@@ -90,35 +91,44 @@ function submitState() {
   for (const radio of $('models').querySelectorAll('input')) radio.disabled = submitting;
   $('change').disabled = submitting;
   solve.disabled = submitting || loadingModels || choose;
-  solve.textContent = submitting ? '正在解题…' : loadingModels ? '读取模型中…'
-    : choose ? '请先选择模型' : model ? `解答这道题 · ${price} 积分` : '重新读取模型';
+  const progress = model?.id === 'hard' ? '正在解答难题，请稍候…' : '正在解题…';
+  solve.textContent = submitting ? progress : loadingModels ? '读取模型中…'
+    : choose ? '请先选择模型' : model ? `解答这道题 · ${model.price} 积分` : '重新读取模型';
 }
 
 function selectModel(item) {
   model = item;
+  preferred = item.id;
   $('privacy').textContent = '仅框内图片会发给 AI。请避开个人信息。解题失败不扣分。';
 }
 
 async function loadModels() {
   if (loadingModels) return;
   loadingModels = true;
-  const previous = model?.id;
   model = null;
   $('models').replaceChildren();
   $('privacy').textContent = '';
   submitState();
   try {
     const data = await account.request('/v1/solve/models', {timeoutMs:10000});
-    if (data.price !== price) {
+    if (data.price !== prices.deepseek) {
       $('privacy').textContent = '解题费用已变更，请刷新页面后再试。';
       return;
     }
-    const items = data.models.filter(item => ['deepseek','gpt'].includes(item.id) && item.name);
+    // Older servers quote a single price for the two original models.
+    // A premium choice must always carry its own explicit price.
+    const items = [];
+    for (const [id, expected] of Object.entries(prices)) {
+      const item = data.models.find(v => v?.id === id);
+      if (!item || typeof item.name !== 'string' || !item.name.trim()) continue;
+      const price = item.price === undefined ? data.price : item.price;
+      if (price === expected) items.push({id, name:item.name, price});
+    }
     if (!items.length) {
       $('privacy').textContent = '暂时没有可用的解题模型，请稍后再试。';
       return;
     }
-    const selected = items.find(item => item.id === (previous || 'deepseek'));
+    const selected = items.find(item => item.id === preferred);
     if (selected) selectModel(selected);
     else $('privacy').textContent = '请从当前可用的模型中选择。';
     for (const item of items) {
@@ -129,7 +139,19 @@ async function loadModels() {
       radio.value = item.id;
       radio.checked = model === item;
       radio.onchange = () => { selectModel(item); submitState(); message(); };
-      label.append(radio, item.name);
+      const copy = document.createElement('span');
+      const fee = document.createElement('span');
+      fee.className = 'fee';
+      fee.textContent = item.price + ' 积分';
+      copy.append(item.name);
+      if (item.id === 'hard') {
+        label.className = 'hard';
+        const badge = document.createElement('span');
+        badge.className = 'badge';
+        badge.textContent = '难题专用';
+        copy.append(badge);
+      }
+      label.append(radio, copy, fee);
       $('models').append(label);
     }
   } catch (e) {
@@ -146,7 +168,7 @@ function message(text = '', login = false) {
   if (login) {
     const link = document.createElement('a');
     link.textContent = '去登录';
-    link.href = '../account.html?v=word1&from=solve';
+    link.href = '../account.html?v=hard1&from=solve';
     notice.append(link);
   }
   notice.hidden = !text;
@@ -387,6 +409,7 @@ solve.onclick = async () => {
   if (busy || drag || editor.hidden || loadingModels) return;
   if (!account?.session) return message('请登录后再解题。', true);
   if (!model) return loadModels();
+  const {id, name, price} = model;
   busy = true;
   editor.setAttribute('aria-busy','true');
   submitState();
@@ -399,20 +422,23 @@ solve.onclick = async () => {
     // the same ID on an explicit click only, even if the balance is now zero.
     const image = attempt && selection === submittedBox ? 'data:image/jpeg;base64,' + attempt.image : crop();
     const encoded = image.slice(image.indexOf(',')+1);
-    if (attempt?.model !== model.id || attempt.image !== encoded) {
+    if (attempt?.model !== id || attempt.image !== encoded || attempt.price !== price) {
       if (!crypto.randomUUID) throw Error('请在新版浏览器中通过 HTTPS 打开本站后再试。');
-      attempt = {format:'word1', model:model.id, price, requestId:crypto.randomUUID(), image:encoded};
+      attempt = {format:'word1', model:id, price, requestId:crypto.randomUUID(), image:encoded};
     }
     submittedBox = selection;
     sent = true;
-    const {answer, question:stem, word, profile, proof} = await account.request('/v1/solve', {
-      method:'POST',timeoutMs:155000,
+    const {answer, question:stem, word, profile, proof, price:charged, model:used} = await account.request('/v1/solve', {
+      method:'POST',timeoutMs:id === 'hard' ? 295000 : 155000,
       body:JSON.stringify(attempt)
     });
     if (typeof answer !== 'string' || !answer.trim()) throw Error();
     account.updateProfile(profile);
     renderAnswer($('answer'), answer);
-    $('receipt').textContent = `${model.name} · 本题已扣 ${price} 积分`;
+    const label = id === 'hard' ? `${name} · 难题专用` : name;
+    $('receipt').textContent = used === id && (charged === price || (charged === undefined && id !== 'hard'))
+      ? `${label} · 本题已扣 ${price} 积分`
+      : '扣分信息与提交时不符，请保留本页并联系站长。';
     $('crop').src = image;
     if (stem && word) {
       renderQuestion($('stem'), stem);
@@ -431,7 +457,7 @@ solve.onclick = async () => {
     if (!account.session || e.status === 401) expired();
     else if (e.status === 402 || e.status === 409) {
       if (e.status === 409) attempt = null;
-      message(e.status === 402 ? '积分不足，解答一道题需要 5 积分。' : e.message+' 再次提交将按新题计费。');
+      message(e.status === 402 ? `积分不足，所选模型每题需要 ${price} 积分。` : e.message+' 再次提交将按新题计费。');
       account.checkIn().catch(() => {});
     }
     else if (e.status === 413) message('图片太大，请缩小选区再试。');

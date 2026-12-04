@@ -136,20 +136,26 @@ main > h1 { margin:0 0 18px;font-size:clamp(24px,4vw,32px);line-height:1.3 }
   display:flex;align-items:baseline;justify-content:space-between;gap:4px 12px;flex-wrap:wrap;
 }
 #balance { font-variant-numeric:tabular-nums }
-#models { display:flex;gap:8px }
+#models { display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:8px }
 #models label {
-  display:flex;align-items:center;gap:8px;
-  min-height:46px;min-width:0;
+  display:grid;grid-template-columns:auto minmax(0,1fr);align-content:center;align-items:center;gap:4px 10px;
+  box-sizing:border-box;min-height:64px;
   cursor:pointer;
-  padding:0 15px;
+  padding:8px 12px;
   border:1px solid var(--line);
   border-radius:10px;
   font-size:14px;
   font-weight:600;
-  line-height:1.3;
+  line-height:1.4;
   overflow-wrap:anywhere;
 }
-#models input { width:17px;height:17px;flex:none;margin:0;accent-color:var(--pine) }
+#models input { grid-row:span 2;width:17px;height:17px;margin:0;accent-color:var(--pine) }
+#models .fee { color:var(--muted);font-size:13px;white-space:nowrap;font-variant-numeric:tabular-nums }
+#models .hard input + span { display:flex;align-items:center;flex-wrap:wrap;gap:3px 6px }
+#models .badge {
+  font-size:12px;white-space:nowrap;color:#815018;background:#feefd7;
+  padding:2px 5px;border-radius:5px;
+}
 #models label:has(:checked) { background:#edf7f2;border-color:var(--pine);color:var(--pine) }
 #models label:has(:focus-visible) { outline:3px solid #ba6833;outline-offset:2px }
 #models label:has(:disabled) { cursor:wait }
@@ -203,7 +209,9 @@ html:has(#tags[open]) { overflow:hidden }
   .intro p { margin-bottom:19px }
   #login,#solve { width:100% }
   .options button,#choose { flex:1;padding-inline:8px }
-  #models label { flex:1 1 auto;min-width:0;max-width:100%;padding:4px 9px;gap:6px;min-height:40px }
+  #models { grid-auto-flow:row;gap:6px }
+  #models label { grid-template-columns:auto minmax(0,1fr) auto;padding:7px 10px;gap:8px;min-height:44px }
+  #models input { grid-row:auto }
   .submit-row { margin-top:12px;gap:12px;flex-direction:column;align-items:stretch }
   #stage { width:min(100%,calc(44vh * var(--ratio)));width:min(100%,calc(44svh * var(--ratio))) }
 }

@@ -67,7 +67,7 @@ const signInSource=new URLSearchParams(location.search).get('from');
 const fromResourceShare=signInSource==='resources';
 function finishSignIn(){
   if(fromResourceShare) location.replace('./resources/#publish');
-  else if(signInSource==='solve') location.replace('./solve/?v=word1');
+  else if(signInSource==='solve') location.replace('./solve/?v=hard1');
   else if(signInSource==='mistakes') location.replace('./mistakes/?v=word1');
   else location.reload();
 }
