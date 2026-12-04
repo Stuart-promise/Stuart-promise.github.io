@@ -42,12 +42,13 @@ function formula(source, display, complete) {
 
 // Protect TeX (including newlines, * and _) before parsing prose. The marker
 // characters are private to this call and cannot be supplied by the model.
-function protect(source, tokens) {
+function protect(source, tokens, limit = Infinity, plain = false) {
   const open = /\\\$|\$\$?|\\\(|\\\[|\\begin\{(aligned|align\*?|gathered|gather\*?|equation\*?|cases|[pbvVB]?matrix)\}|\x60([^\x60\n]+)\x60/g;
   const end = { '$': '$', '$$': '$$', '\\(': '\\)', '\\[': '\\]' };
   const marker = el => '\uE000' + (tokens.push(el) - 1) + '\uE001';
   let result = '', start = 0, match;
   while ((match = open.exec(source))) {
+    if (match.index >= limit) break;
     const [delimiter, environment, code] = match;
     result += source.slice(start, match.index);
     start = open.lastIndex;
@@ -56,7 +57,7 @@ function protect(source, tokens) {
       continue;
     }
     if (code !== undefined) {
-      result += marker(node('code', code));
+      result += plain ? delimiter : marker(node('code', code));
       continue;
     }
     const display = delimiter !== '$' && delimiter !== '\\(';
@@ -79,26 +80,45 @@ function protect(source, tokens) {
     result += marker(formula(tex.trim(), display, complete));
     start = open.lastIndex = stop;
   }
-  return result + source.slice(start);
+  // End a preview between tokens, never in the middle of a formula or
+  // a UTF-16 surrogate pair.
+  let endAt = Math.max(start, limit);
+  if (endAt < source.length && /[\uDC00-\uDFFF]/.test(source[endAt])) endAt++;
+  return result + source.slice(start, endAt) + (endAt < source.length ? '…' : '');
+}
+
+function append(target, part, tokens) {
+  const segments = part.split(/\uE000(\d+)\uE001/);
+  for (let i = 0; i < segments.length; i++) {
+    if (i % 2) target.append(tokens[Number(segments[i])]);
+    else if (segments[i]) target.append(segments[i]);
+  }
+}
+
+// Preserve option numbers, blank lines and underscores literally in stems.
+export function renderQuestion(container, source, limit = Infinity) {
+  const root = node('div'), tokens = [];
+  root.className = 'solve-answer question';
+  const text = source.replace(/\r\n?/g, '\n').replace(/[\uE000\uE001]/g, '');
+  for (const line of protect(text, tokens, limit, true).split('\n')) {
+    const block = node('p');
+    append(block, line, tokens);
+    root.append(block);
+  }
+  container.replaceChildren(root);
+  return !root.querySelector('.answer-invalid');
 }
 
 function inline(el, text, tokens) {
-  function append(target, part) {
-    const segments = part.split(/\uE000(\d+)\uE001/);
-    for (let i = 0; i < segments.length; i++) {
-      if (i % 2) target.append(tokens[Number(segments[i])]);
-      else if (segments[i]) target.append(segments[i]);
-    }
-  }
   let pos = 0;
   for (const m of text.matchAll(/(\*\*|__)(.+?)\1/g)) {
-    append(el, text.slice(pos, m.index));
+    append(el, text.slice(pos, m.index), tokens);
     const strong = node('strong');
-    append(strong, m[2]);
+    append(strong, m[2], tokens);
     el.append(strong);
     pos = m.index + m[0].length;
   }
-  append(el, text.slice(pos));
+  append(el, text.slice(pos), tokens);
 }
 
 export function renderAnswer(container, markdownString) {

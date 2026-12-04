@@ -5,22 +5,22 @@
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <title>错题本 · 234宠物之家</title>
   <link rel="stylesheet" href="../account.css?v=forum1">
-  <link rel="stylesheet" href="./book.css?v=1">
-  <link rel="stylesheet" href="../solve/answer.css?v=1">
+  <link rel="stylesheet" href="./book.css?v=word1">
+  <link rel="stylesheet" href="../solve/answer.css?v=word1">
   <script defer data-game-account src="../account.js?v=study2"></script>
-  <script type="module" src="./book.mjs?v=1"></script>
+  <script type="module" src="./book.mjs?v=word1"></script>
 </head>
 <body>
   <header>
     <nav>
       <a class="brand" href="../"><span aria-hidden="true">🐾</span> 234宠物之家</a>
-      <a href="../study.html?v=book1">← 学习页面</a>
+      <a href="../study.html?v=word1">← 学习页面</a>
     </nav>
   </header>
   <main>
     <div class="heading">
       <h1>错题本</h1>
-      <a href="../solve/?v=book1">智能解题 →</a>
+      <a href="../solve/?v=word1">智能解题 →</a>
     </div>
     <noscript>请开启浏览器的 JavaScript 后使用。</noscript>
     <section id="welcome" hidden>
@@ -35,8 +35,8 @@
       </svg>
       <h2 id="welcome-title">登录查看错题本</h2>
       <p id="welcome-note" hidden>解题后点「加入错题本」。</p>
-      <a id="login" class="primary" href="../account.html?v=book1&amp;from=mistakes">去登录</a>
-      <a id="start" class="primary" href="../solve/?v=book1" hidden>去智能解题</a>
+      <a id="login" class="primary" href="../account.html?v=word1&amp;from=mistakes">去登录</a>
+      <a id="start" class="primary" href="../solve/?v=word1" hidden>去智能解题</a>
     </section>
     <div id="book" hidden>
       <form id="filters" role="search" autocomplete="off">
@@ -44,7 +44,7 @@
         <select id="subject" aria-label="学科或考试"><option value="">学科或考试</option></select>
         <select id="type" aria-label="题型"><option value="">题型</option></select>
         <div class="search">
-          <input id="q" type="search" aria-label="搜索标签或解析" placeholder="搜索标签或解析" maxlength="120">
+          <input id="q" type="search" aria-label="搜索题目、标签或解析" placeholder="搜索题目、标签或解析" maxlength="120">
           <button type="submit">搜索</button>
         </div>
       </form>
@@ -66,7 +66,7 @@
           </div>
           <button id="export" class="primary" disabled>导出 Word</button>
           <a id="download" class="primary" download="错题练习.docx" hidden>重新下载</a>
-          <small>只导出题图，保留原有笔迹。</small>
+          <small>只导出题目，旧题保留题图。</small>
         </div>
         <div id="progress" role="status" hidden></div>
       </div>
@@ -81,7 +81,8 @@
       <p id="detail-status" role="status"></p>
       <div id="saved" hidden>
         <div id="tags" class="tags"></div>
-        <img id="image" alt="保存的题目">
+        <div id="question" hidden></div>
+        <img id="image" alt="保存的题目" hidden>
         <div id="answer"></div>
         <footer><button id="remove" class="quiet">删除本题</button></footer>
       </div>

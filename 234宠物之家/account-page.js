@@ -67,8 +67,8 @@ const signInSource=new URLSearchParams(location.search).get('from');
 const fromResourceShare=signInSource==='resources';
 function finishSignIn(){
   if(fromResourceShare) location.replace('./resources/#publish');
-  else if(signInSource==='solve') location.replace('./solve/?v=book1');
-  else if(signInSource==='mistakes') location.replace('./mistakes/');
+  else if(signInSource==='solve') location.replace('./solve/?v=word1');
+  else if(signInSource==='mistakes') location.replace('./mistakes/?v=word1');
   else location.reload();
 }
 if(fromResourceShare) $('continue-account').textContent='我已保存，继续发布资源';

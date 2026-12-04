@@ -1,5 +1,5 @@
 import {grades, types, subjects} from './tags.mjs?v=1';
-import {renderAnswer} from '../solve/answer.mjs?v=2';
+import {renderAnswer, renderQuestion} from '../solve/answer.mjs?v=word1';
 
 const $ = id => document.getElementById(id);
 const account = window.PetAccount;
@@ -139,13 +139,22 @@ function card(item, i) {
   box.onchange = () => toggle([item.id], box.checked);
   label.append(box, number);
   title.append(label, element('time', '', new Date(item.created * 1000).toLocaleDateString('zh-CN')));
-  const view = element('button', 'view'), photo = element('img', 'thumb');
-  photo.alt = number;
-  photo.src = jpeg(item.thumb);
+  const view = element('button', 'view');
+  view.setAttribute('aria-label', number + '，查看题目与解析');
+  if (item.question) {
+    const preview = element('div', 'preview');
+    renderQuestion(preview, item.question, 240);
+    view.append(preview);
+  } else {
+    const photo = element('img', 'thumb');
+    photo.alt = number;
+    photo.src = jpeg(item.thumb);
+    view.append(photo);
+  }
   const meta = element('span', 'meta'), chips = element('span', 'tags');
   tags(chips, item);
   meta.append(chips, element('span', 'view-action', '查看解析 ›'));
-  view.append(photo, meta);
+  view.append(meta);
   view.onclick = () => review(item.id);
   article.append(title, view);
   return article;
@@ -206,6 +215,7 @@ function clearDetail() {
   $('saved').hidden = true;
   $('tags').replaceChildren();
   $('image').removeAttribute('src');
+  $('question').replaceChildren();
   $('answer').replaceChildren();
   $('detail-status').textContent = '';
 }
@@ -221,7 +231,10 @@ async function review(id) {
     const item = await request(byId(id));
     if (opened !== current || !detail.open) return;
     tags($('tags'), item);
-    $('image').src = jpeg(item.image);
+    $('question').hidden = !item.question;
+    $('image').hidden = Boolean(item.question);
+    if (item.question) renderQuestion($('question'), item.question);
+    else $('image').src = jpeg(item.image);
     renderAnswer($('answer'), item.answer);
     $('detail-status').textContent = '';
     $('saved').hidden = false;
@@ -250,7 +263,7 @@ $('remove').onclick = async () => {
   }
 };
 
-// Fetch the image-only endpoint one at a time. The exporter never sees an
+// Fetch the question-only endpoint one at a time. The exporter never sees an
 // answer, a tag or a question belonging to an unselected card.
 $('export').onclick = async () => {
   if (!ownsPage() || exporting || !ids.size) return;
@@ -260,14 +273,15 @@ $('export').onclick = async () => {
   const button = $('export');
   button.textContent = '准备中…';
   try {
-    const {createDocx} = await import('./docx.mjs?v=1');
+    const {createDocx} = await import('./docx.mjs?v=word1');
     const doc = createDocx();
     let i = 0;
     for (const id of ids) {
       button.textContent = '导出 ' + (++i) + '/' + ids.size;
       try {
-        const {image} = await request(byId(id) + '/image');
-        doc.add(image);
+        const item = await request(byId(id) + '/question');
+        if (item.word) doc.addWord(item.word);
+        else doc.add(item.image);
       } catch (err) {
         if (err.status !== 404) throw err;
         ids.delete(id);

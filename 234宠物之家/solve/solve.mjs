@@ -1,4 +1,4 @@
-import {renderAnswer} from './answer.mjs?v=2';
+import {renderAnswer, renderQuestion} from './answer.mjs?v=word1';
 import {grades, subjects, types} from '../mistakes/tags.mjs?v=1';
 
 const $ = id => document.getElementById(id);
@@ -10,6 +10,7 @@ let imageURL, selection, drag, busy = false;
 const price = 5;
 let model, loadingModels = false, attempt, submittedBox;
 let question, saving = false;
+let wordFragment, docURL;
 const tags = $('tags'), form = $('tag-form'), subject = $('subject'), custom = $('custom-tag');
 for (const name of grades) $('grade').add(new Option(name, name));
 for (const name of subjects) subject.add(new Option(name, name));
@@ -68,7 +69,7 @@ form.onsubmit = async e => {
   } catch (e) {
     if (!account.session || e.identityChanged || e.status === 401) return expired();
     error.hidden = false;
-    error.textContent = e.status === 413 ? '题图太大，暂时无法保存。' :
+    error.textContent = e.status === 413 ? '题目内容太长，暂时无法保存。' :
       e.status ? e.message : '未确认保存，请联网后重试，不会重复添加。';
   } finally {
     for (const field of form.elements) field.disabled = false;
@@ -145,7 +146,7 @@ function message(text = '', login = false) {
   if (login) {
     const link = document.createElement('a');
     link.textContent = '去登录';
-    link.href = '../account.html?v=book1&from=solve';
+    link.href = '../account.html?v=word1&from=solve';
     notice.append(link);
   }
   notice.hidden = !text;
@@ -164,12 +165,54 @@ function clearPhoto() {
   imageURL = null;
 }
 
-function start() {
-  if (busy || saving) return;
+function clearResult() {
   bookState(null);
-  clearPhoto();
+  wordFragment = null;
+  if (docURL) URL.revokeObjectURL(docURL);
+  docURL = null;
+  $('word-link').removeAttribute('href');
+  $('download-word').hidden = $('word-link').hidden = $('word-status').hidden = true;
+  $('original').open = false;
+  $('stem').replaceChildren();
   $('crop').removeAttribute('src');
   $('answer').replaceChildren();
+}
+
+// Prepare the Blob before the user taps the link so mobile browsers
+// can download on a direct user gesture. Only the question reaches the writer.
+async function prepareWord() {
+  const current = wordFragment;
+  if (!current) return;
+  const link = $('word-link'), retry = $('download-word'), status = $('word-status');
+  retry.disabled = true;
+  try {
+    const {createDocx} = await import('../mistakes/docx.mjs?v=word1');
+    if (wordFragment !== current || !account.session) return;
+    const doc = createDocx();
+    doc.addWord(current.xml);
+    docURL = URL.createObjectURL(doc.finish());
+    link.href = docURL;
+    link.hidden = false;
+    retry.hidden = status.hidden = true;
+  } catch {
+    if (wordFragment !== current) return;
+    status.textContent = 'Word 文件未生成。可重试或先加入错题本。';
+    status.hidden = retry.hidden = false;
+    retry.textContent = '重试生成 Word';
+  } finally {
+    retry.disabled = false;
+  }
+}
+$('download-word').onclick = prepareWord;
+$('word-link').onclick = e => {
+  try { account.assertOwner(); }
+  catch { e.preventDefault(); expired(); }
+};
+
+function start() {
+  if (busy || saving) return;
+  clearResult();
+  clearPhoto();
   $('login').hidden = Boolean(account?.session);
   $('pick-buttons').hidden = !$('login').hidden;
   show(picker);
@@ -177,16 +220,12 @@ function start() {
 $('change').onclick = $('next').onclick = start;
 start();
 function expired() {
-  bookState(null);
+  clearResult();
   form.reset();
   custom.hidden = true;
   custom.required = false;
   attempt = null;
-  if (!result.hidden) {
-    $('answer').replaceChildren();
-    $('crop').removeAttribute('src');
-    show(picker);
-  }
+  if (!result.hidden) show(picker);
   $('login').hidden = false;
   $('pick-buttons').hidden = true;
   balance();
@@ -362,11 +401,11 @@ solve.onclick = async () => {
     const encoded = image.slice(image.indexOf(',')+1);
     if (attempt?.model !== model.id || attempt.image !== encoded) {
       if (!crypto.randomUUID) throw Error('请在新版浏览器中通过 HTTPS 打开本站后再试。');
-      attempt = {model:model.id, price, requestId:crypto.randomUUID(), image:encoded};
+      attempt = {format:'word1', model:model.id, price, requestId:crypto.randomUUID(), image:encoded};
     }
     submittedBox = selection;
     sent = true;
-    const {answer, profile, proof} = await account.request('/v1/solve', {
+    const {answer, question:stem, word, profile, proof} = await account.request('/v1/solve', {
       method:'POST',timeoutMs:155000,
       body:JSON.stringify(attempt)
     });
@@ -375,7 +414,16 @@ solve.onclick = async () => {
     renderAnswer($('answer'), answer);
     $('receipt').textContent = `${model.name} · 本题已扣 ${price} 积分`;
     $('crop').src = image;
-    bookState(proof ? {image:encoded, answer, proof, requestId:attempt.requestId} : null);
+    if (stem && word) {
+      renderQuestion($('stem'), stem);
+      wordFragment = {xml:word};
+      prepareWord();
+      bookState(proof ? {question:stem, word, answer, proof, requestId:attempt.requestId} : null);
+    } else {
+      $('original').open = true;
+      $('word-status').textContent = '本次返回旧版解答，没有 Word 题目。';
+      $('word-status').hidden = false;
+    }
     show(result);
     clearPhoto();
     attempt = null;

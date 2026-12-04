@@ -5,16 +5,16 @@
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <title>智能解题 · 234宠物之家</title>
   <link rel="stylesheet" href="../account.css?v=forum1">
-  <link rel="stylesheet" href="./solve.css?v=book1">
-  <link rel="stylesheet" href="./answer.css?v=1">
+  <link rel="stylesheet" href="./solve.css?v=word1">
+  <link rel="stylesheet" href="./answer.css?v=word1">
   <script defer data-game-account src="../account.js?v=study2"></script>
-  <script type="module" src="./solve.mjs?v=book1"></script>
+  <script type="module" src="./solve.mjs?v=word1"></script>
 </head>
 <body>
   <header class="top">
     <nav>
       <a class="brand" href="../"><span aria-hidden="true">🐾</span> 234宠物之家</a>
-      <a href="../study.html?v=book1">← 学习页面</a>
+      <a href="../study.html?v=word1">← 学习页面</a>
     </nav>
   </header>
   <main>
@@ -40,7 +40,7 @@
       <div class="intro">
         <h2 id="pick-title">拍照或上传题目</h2>
         <p>每题 5 积分，解题失败不扣分。</p>
-        <a id="login" hidden class="primary" href="../account.html?v=book1&amp;from=solve">登录后解题</a>
+        <a id="login" hidden class="primary" href="../account.html?v=word1&amp;from=solve">登录后解题</a>
         <div class="options" id="pick-buttons" hidden>
           <button class="primary" id="take" type="button">
             <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M8 6l1.4-2h5.2L16 6h4a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2z"/><circle cx="12" cy="13" r="4"/></svg>拍照
@@ -88,19 +88,28 @@
     <section id="result" class="panel inset" hidden aria-label="解题结果">
       <div class="row result-actions">
         <h2>题目</h2>
-        <button type="button" class="small" id="add-book" hidden>加入错题本</button>
-        <a class="small" id="in-book" href="../mistakes/" hidden>已加入 · 查看</a>
         <button type="button" class="small" id="next">换一题</button>
       </div>
       <p id="receipt" class="hint"></p>
-      <img id="crop" alt="已提交的题目">
+      <div id="stem"></div>
+      <details id="original">
+        <summary>对照原图</summary>
+        <img id="crop" alt="本题原图">
+      </details>
+      <div class="question-actions">
+        <button type="button" class="small" id="add-book" hidden>加入错题本</button>
+        <a class="small" id="in-book" href="../mistakes/?v=word1" hidden>已加入 · 查看</a>
+        <button type="button" class="small" id="download-word" hidden>下载题目 Word</button>
+        <a class="small" id="word-link" download="题目.docx" hidden>下载题目 Word</a>
+      </div>
+      <p id="word-status" class="hint" role="status" hidden></p>
       <div id="answer"></div>
-      <p class="hint caution">AI 的解析可能有误，请核对题目与计算过程。</p>
+      <p class="hint caution">请核对 AI 识别的题目和计算过程。</p>
     </section>
     <dialog id="tags" aria-labelledby="tags-title">
       <form id="tag-form">
         <h2 id="tags-title">加入错题本</h2>
-        <p class="hint">题图与解析将存入你的云端错题本。</p>
+        <p class="hint">仅存 Word 题目和解析，不存原图。</p>
         <label for="grade">年级</label>
         <select id="grade"><option value="">不限年级</option></select>
         <label for="subject">学科或考试</label>
