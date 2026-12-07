@@ -1,28 +1,117 @@
 <!doctype html>
-<html lang="zh-CN"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>动态几何实验台 · 234宠物之家</title>
-<link rel="stylesheet" href="../style.css?v=peer1"><link rel="stylesheet" href="./geometry.css?v=1">
-<link rel="stylesheet" href="../account.css?v=history1"><script defer src="../account.js?v=history1"></script>
-<script type="module" src="./geometry.mjs?v=1"></script>
-</head><body>
-<header><a class="brand" href="../">🐾 234宠物之家</a><a href="../study.html">返回学习</a></header>
-<main class="geo">
-  <h1>动态几何实验台</h1>
-  <nav class="experiments" aria-label="选择实验"><a href="#circumcenter">三角形外心</a><a href="#bisector">角平分线</a><a href="#inscribed">圆周角</a></nav>
-  <section class="lab" aria-labelledby="question">
-    <h2 id="question">三角形的外心总在三角形里面吗？</h2>
-    <p id="instruction"></p>
-    <svg id="figure" viewBox="0 0 540 360" role="group" aria-label="可拖动的几何图" aria-describedby="move-tip">
-      <defs><pattern id="grid" width="30" height="30" patternUnits="userSpaceOnUse"><path d="M30 0H0V30" fill="none" stroke="#acbfb4" stroke-width=".65"/></pattern></defs>
-      <rect width="540" height="360" fill="url(#grid)" aria-hidden="true"/>
-      <g id="drawing" aria-hidden="true"></g><g id="handles"></g>
-    </svg>
-    <p id="move-tip">拖动实心点，或用 Tab 选中点后按方向键移动。</p>
-    <div class="settings"><label><input id="guides" type="checkbox" checked> <span id="guide-label">中垂线与外接圆</span></label>
-      <label><input id="measure" type="checkbox" checked> 显示测量</label><button type="button" id="right">试试直角三角形</button><button type="button" id="reset">重置图形</button></div>
-    <div id="readout" aria-live="off"></div><p id="warning" role="status" hidden></p>
-    <details><summary>查看规律</summary><p id="rule"></p></details>
-  </section>
-  <noscript>请启用 JavaScript 以拖动图形。</noscript>
-</main></body></html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#f6f5ee">
+  <title>动态几何实验台 · 234宠物之家</title>
+  <script>if (['#circumcenter', '#bisector', '#inscribed'].includes(location.hash)) location.replace('./experiments.html' + location.search + location.hash);</script>
+  <link rel="stylesheet" href="../account.css?v=history1">
+  <link rel="stylesheet" href="./vendor/jsxgraph.css?v=1.14.4">
+  <link rel="stylesheet" href="./studio.css?v=1">
+  <script defer src="../account.js?v=draw1"></script>
+  <script defer src="./vendor/jsxgraphcore.js?v=1.14.4"></script>
+  <script type="module" src="./studio.mjs?v=1"></script>
+</head>
+<body>
+  <svg class="icon-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <defs>
+      <symbol id="i-select" viewBox="0 0 24 24"><path d='m5 3 13.6 10.1-6.5.7-3.2 6.1Z'/></symbol>
+      <symbol id="i-point" viewBox="0 0 24 24"><circle cx='12' cy='12' r='3.4' class='solid'/></symbol>
+      <symbol id="i-line" viewBox="0 0 24 24"><path d='m2 19 20-14'/><circle cx='7' cy='15.5' r='1.8'/><circle cx='17' cy='8.5' r='1.8'/></symbol>
+      <symbol id="i-segment" viewBox="0 0 24 24"><path d='m5 17 14-10'/><circle cx='5' cy='17' r='2.1'/><circle cx='19' cy='7' r='2.1'/></symbol>
+      <symbol id="i-ray" viewBox="0 0 24 24"><path d='M5 17 21 5m-5 .5L21 5l-.8 5'/><circle cx='5' cy='17' r='2'/></symbol>
+      <symbol id="i-circle" viewBox="0 0 24 24"><circle cx='12' cy='12' r='8.2'/><circle cx='12' cy='12' r='1' class='solid'/></symbol>
+      <symbol id="i-polygon" viewBox="0 0 24 24"><path d='m4 16 3-10 10-2 4 11-9 5Z'/></symbol>
+      <symbol id="i-midpoint" viewBox="0 0 24 24"><path d='M3 15 21 9'/><circle cx='12' cy='12' r='2.8'/><path d='m3 13 1 4m16-10 1 4'/></symbol>
+      <symbol id="i-glider" viewBox="0 0 24 24"><path d="M2 19Q7 6 22 5"/><circle cx="11" cy="9" r="2.7"/></symbol>
+      <symbol id="i-intersection" viewBox="0 0 24 24"><path d='m2 17 20-10M5 3l14 18'/><circle cx='12' cy='12' r='2.4'/></symbol>
+      <symbol id="i-parallel" viewBox="0 0 24 24"><path d='M2 15 16 4m-8 16L22 9'/></symbol>
+      <symbol id="i-perpendicular" viewBox="0 0 24 24"><path d='M2 18h20M10 3v15m0-5h5v5'/></symbol>
+      <symbol id="i-length" viewBox="0 0 24 24"><path d='m3 16 14-12 4 5L7 21Zm4-3 2 2m2-5 2 2m2-5 2 2'/></symbol>
+      <symbol id="i-angle" viewBox="0 0 24 24"><path d='M21 18H3L17 5M9 12.5a9 9 0 0 1 2 5.5'/></symbol>
+      <symbol id="i-pencil" viewBox="0 0 24 24"><path d='M4 17.5 15.6 5.9l3.5 3.5L7.5 21l-4.5.5ZM14 7.5l3.5 3.5m.1-7 1-1a1.6 1.6 0 0 1 2.3 0l1.1 1.1a1.6 1.6 0 0 1 0 2.3l-1 1'/></symbol>
+      <symbol id="i-undo" viewBox="0 0 24 24"><path d='m9 5-5 5 5 5M5 10h9a6 6 0 0 1 6 6v2'/></symbol>
+      <symbol id="i-redo" viewBox="0 0 24 24"><path d='m15 5 5 5-5 5m4-5h-9a6 6 0 0 0-6 6v2'/></symbol>
+      <symbol id="i-home" viewBox="0 0 24 24"><path d='M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5'/><circle cx='12' cy='12' r='2'/></symbol>
+      <symbol id="i-minus" viewBox="0 0 24 24"><path d='M5 12h14'/></symbol>
+      <symbol id="i-plus" viewBox="0 0 24 24"><path d='M5 12h14m-7-7v14'/></symbol>
+      <symbol id="i-arrow" viewBox="0 0 24 24"><path d='M4 12h15m-6-6 6 6-6 6'/></symbol>
+      <symbol id="i-book" viewBox="0 0 24 24"><path d='M3 5c3-1 6-.6 9 1.2C15 4.4 18 4 21 5v14c-3-1-6-.6-9 1.2C9 18.4 6 18 3 19Zm9 1.2v14'/></symbol>
+      <symbol id="i-chevron" viewBox="0 0 24 24"><path d='m14 6-6 6 6 6'/></symbol>
+    </defs>
+  </svg>
+  <header class="site-bar"><a href="../" class="brand">🐾 234宠物之家</a><a href="../study.html" class="return"><svg class="icon" aria-hidden="true"><use href="#i-chevron"></use></svg>返回学习</a></header>
+  <main>
+    <div class="studio-heading">
+      <div class="heading-title"><span class="studio-mark" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-pencil"></use></svg></span><h1>动态几何实验台</h1></div>
+      <a class="experiments-link" href="./experiments.html"><svg class="icon" aria-hidden="true"><use href="#i-book"></use></svg>探究实验<svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg></a>
+    </div>
+    <div class="workspace">
+      <section class="toolbox panel" aria-labelledby="tools-title">
+        <h2 id="tools-title">作图工具</h2>
+        <div class="tool-group" role="group" aria-label="基本作图">
+          <h3>基本作图</h3><div class="tool-buttons">
+            <button type="button" data-tool="select" aria-pressed="true"><svg class="icon" aria-hidden="true"><use href="#i-select"></use></svg><span>选择</span></button>
+            <button type="button" data-tool="point" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#i-point"></use></svg><span>点</span></button>
+            <button type="button" data-tool="line" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#i-line"></use></svg><span>直线</span></button>
+            <button type="button" data-tool="segment" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#i-segment"></use></svg><span>线段</span></button>
+            <button type="button" data-tool="ray" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#i-ray"></use></svg><span>射线</span></button>
+            <button type="button" data-tool="circle" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#i-circle"></use></svg><span>圆</span></button>
+            <button type="button" data-tool="polygon" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#i-polygon"></use></svg><span>多边形</span></button>
+          </div>
+        </div>
+        <div class="tool-group" role="group" aria-label="辅助作图">
+          <h3>辅助作图</h3><div class="tool-buttons">
+            <button type="button" data-tool="glider" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#i-glider"></use></svg><span>图上点</span></button>
+            <button type="button" data-tool="midpoint" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#i-midpoint"></use></svg><span>中点</span></button>
+            <button type="button" data-tool="intersection" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#i-intersection"></use></svg><span>交点</span></button>
+            <button type="button" data-tool="parallel" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#i-parallel"></use></svg><span>平行线</span></button>
+            <button type="button" data-tool="perpendicular" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#i-perpendicular"></use></svg><span>垂线</span></button>
+          </div>
+        </div>
+        <div class="tool-group" role="group" aria-label="测量">
+          <h3>测量</h3><div class="tool-buttons">
+            <button type="button" data-tool="length" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#i-length"></use></svg><span>长度</span></button>
+            <button type="button" data-tool="angle" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#i-angle"></use></svg><span>角度</span></button>
+          </div>
+        </div>
+      </section>
+      <section class="drawing-panel panel" aria-labelledby="board-title">
+        <div class="panel-bar"><h2 id="board-title">自由画板</h2>
+          <div class="history"><button type="button" id="undo" title="撤销" aria-label="撤销" disabled><svg class="icon" aria-hidden="true"><use href="#i-undo"></use></svg></button><button type="button" id="redo" title="重做" aria-label="重做" disabled><svg class="icon" aria-hidden="true"><use href="#i-redo"></use></svg></button><button type="button" id="clear" disabled>清空</button></div>
+        </div>
+        <div class="hint-bar"><p id="hint" role="status">选择一种工具，在画板上开始作图。</p><div class="step-buttons"><button type="button" id="finish" hidden>完成多边形</button><button type="button" id="cancel" hidden>取消</button></div></div>
+        <div id="board" class="jxgbox" aria-label="平面几何作图区域" aria-describedby="hint"></div>
+        <div class="view-bar"><label class="grid-control"><input id="grid" type="checkbox" checked>网格</label>
+          <div class="view-actions"><button type="button" id="zoom-out" title="缩小" aria-label="缩小"><svg class="icon" aria-hidden="true"><use href="#i-minus"></use></svg></button><button type="button" id="zoom-in" title="放大" aria-label="放大"><svg class="icon" aria-hidden="true"><use href="#i-plus"></use></svg></button><button type="button" id="home" aria-label="恢复视图" title="恢复视图"><svg class="icon" aria-hidden="true"><use href="#i-home"></use></svg></button></div>
+        </div>
+      </section>
+      <aside class="inspector panel" aria-label="对象与属性">
+        <section class="appearance"><h2 id="palette-title">作图颜色</h2>
+          <div class="palette">
+            <button type="button" data-color="#24645a" style="--swatch:#24645a" title="墨绿" aria-label="墨绿" aria-pressed="true"></button>
+            <button type="button" data-color="#356caa" style="--swatch:#356caa" title="蓝色" aria-label="蓝色" aria-pressed="false"></button>
+            <button type="button" data-color="#b44640" style="--swatch:#b44640" title="红色" aria-label="红色" aria-pressed="false"></button>
+            <button type="button" data-color="#965aa2" style="--swatch:#965aa2" title="紫色" aria-label="紫色" aria-pressed="false"></button>
+            <button type="button" data-color="#bd6e16" style="--swatch:#bd6e16" title="橙色" aria-label="橙色" aria-pressed="false"></button>
+            <button type="button" data-color="#374151" style="--swatch:#374151" title="石墨灰" aria-label="石墨灰" aria-pressed="false"></button>
+            <label class="custom-color" title="自定义颜色"><span aria-hidden="true">＋</span><input id="color" type="color" aria-label="自定义颜色" value="#24645a"></label>
+          </div>
+        </section>
+        <section class="objects-panel"><div class="section-line"><h2>图形对象</h2><span id="selection-count">0</span></div>
+          <div id="objects" role="group" aria-label="按名称选择对象"></div>
+        </section>
+        <section class="properties"><h2>对象属性</h2><p id="selected-info">选择画板或列表中的对象。</p>
+          <div id="polygon-sides" hidden><p>单独标记边</p><div id="side-buttons" role="group" aria-label="选择要标记的边"></div></div>
+          <div class="rename-row"><input type="text" id="rename" placeholder="对象名称" aria-label="对象名称" maxlength="24" autocomplete="off" disabled><button type="button" id="apply-name" disabled>改名</button></div>
+          <button type="button" id="delete" disabled>删除对象</button>
+        </section>
+        <details class="coordinate-panel"><summary>精确坐标</summary><form id="coords-form"><div class="coordinates"><label>x<input id="point-x" type="number" step="any" required inputmode="decimal"></label><label>y<input id="point-y" type="number" step="any" required inputmode="decimal"></label></div><button id="coords-submit" type="submit">添加坐标点</button> <button type="button" id="coords-add" hidden>另建点</button></form></details>
+      </aside>
+    </div>
+    <footer><span id="save-status" role="status">草稿保存在当前浏览器</span><a href="https://github.com/jsxgraph/jsxgraph">几何引擎 · JSXGraph</a></footer>
+    <noscript>请启用 JavaScript 使用作图工具。</noscript>
+  </main>
+</body>
+</html>

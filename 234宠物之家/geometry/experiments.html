@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>几何探究实验 · 234宠物之家</title>
+<link rel="stylesheet" href="../style.css?v=peer1"><link rel="stylesheet" href="./geometry.css?v=1">
+<link rel="stylesheet" href="../account.css?v=history1"><script defer src="../account.js?v=history1"></script>
+<script type="module" src="./geometry.mjs?v=1"></script>
+</head><body>
+<header><a class="brand" href="../">🐾 234宠物之家</a><a href="./">返回自由作图</a><a href="../study.html">返回学习</a></header>
+<main class="geo">
+  <h1>几何探究实验</h1>
+  <nav class="experiments" aria-label="选择实验"><a href="#circumcenter">三角形外心</a><a href="#bisector">角平分线</a><a href="#inscribed">圆周角</a></nav>
+  <section class="lab" aria-labelledby="question">
+    <h2 id="question">三角形的外心总在三角形里面吗？</h2>
+    <p id="instruction"></p>
+    <svg id="figure" viewBox="0 0 540 360" role="group" aria-label="可拖动的几何图" aria-describedby="move-tip">
+      <defs><pattern id="grid" width="30" height="30" patternUnits="userSpaceOnUse"><path d="M30 0H0V30" fill="none" stroke="#acbfb4" stroke-width=".65"/></pattern></defs>
+      <rect width="540" height="360" fill="url(#grid)" aria-hidden="true"/>
+      <g id="drawing" aria-hidden="true"></g><g id="handles"></g>
+    </svg>
+    <p id="move-tip">拖动实心点，或用 Tab 选中点后按方向键移动。</p>
+    <div class="settings"><label><input id="guides" type="checkbox" checked> <span id="guide-label">中垂线与外接圆</span></label>
+      <label><input id="measure" type="checkbox" checked> 显示测量</label><button type="button" id="right">试试直角三角形</button><button type="button" id="reset">重置图形</button></div>
+    <div id="readout" aria-live="off"></div><p id="warning" role="status" hidden></p>
+    <details><summary>查看规律</summary><p id="rule"></p></details>
+  </section>
+  <noscript>请启用 JavaScript 以拖动图形。</noscript>
+</main></body></html>
