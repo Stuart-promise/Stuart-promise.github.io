@@ -14,8 +14,8 @@
   };
   const prefixes = {'chinese-changsha':'pet234:chinese:v1:changsha:', 'chinese-gaokao':'pet234:chinese:v1:gaokao:', 'vocab-cet4':'pet234:vocab:v1:cet4:', 'vocab-cet6':'pet234:vocab:v1:cet6:', 'vocab-zhongkao':'pet234:vocab:v1:zhongkao:', 'vocab-gaokao':'pet234:vocab:v1:gaokao:'};
   const singleKeys = {fishing:'pet234-fishing-v1','coin-tycoon':'pet234-coin-tycoon-v1',spider:'pet234-spider-v1',animal2048:'pet234-animal2048-v1',blocks:'pet234-blocks-best','animal-drop':'pet234-animal-drop-best'};
-  Object.assign(modules, {'mines':'扫雷','sudoku':'数独','seven-sins':'七宗罪测试','reader':'小说阅读','anjia-zufang':'安栖租房','arcade':'街机游戏厅','gold-miner':'黄金矿工','gomoku':'五子棋','xiangqi':'中国象棋','checkers':'跳棋','flight':'飞行棋'});
-  for (const game of ['mines', 'sudoku', 'seven-sins', 'reader', 'anjia-zufang', 'arcade', 'gold-miner', 'gomoku', 'xiangqi', 'checkers', 'flight']) prefixes[game] = 'pet234:game:' + game + ':';
+  Object.assign(modules, {'mines':'扫雷','sudoku':'数独','seven-sins':'七宗罪测试','reader':'小说阅读','anjia-zufang':'安栖租房','arcade':'街机游戏厅','gold-miner':'黄金矿工','fish-joy':'捕鱼达人','gomoku':'五子棋','xiangqi':'中国象棋','checkers':'跳棋','flight':'飞行棋'});
+  for (const game of ['mines', 'sudoku', 'seven-sins', 'reader', 'anjia-zufang', 'arcade', 'gold-miner', 'fish-joy', 'gomoku', 'xiangqi', 'checkers', 'flight']) prefixes[game] = 'pet234:game:' + game + ':';
   prefixes.reader = 'pet234:reader:';
   singleKeys['anjia-zufang'] = 'anjia_rent_v1';
   prefixes.spanish = 'pet234:spanish:v1:';
@@ -40,12 +40,12 @@
   session=storedSession();
   const pageIdentity=identity(session);
   const owner = session?.user?.id || 'guest';
-  // All 35 hall entries load this script, including direct links and room invitations.
+  // Record direct game links and room invitations as well as visits from the hall.
   // Keep device history independent of game saves and their sync versions.
   const gameEntries = new Set((
     'core-keeper exit-the-gungeon luck-be-a-landlord yorg-io-3 yorg-io plants-vs-zombies brotato balatro ' +
     'patricks-parabox zhaoyun-adou probably-stolen spider arcade slay-the-spire stardew-valley fantasy-map ' +
-    'ray-maze anjia-zufang wanjie fishing coin-tycoon gold-miner uno gomoku xiangqi mines sudoku blocks ' +
+    'ray-maze anjia-zufang wanjie fishing fish-joy coin-tycoon gold-miner uno gomoku xiangqi mines sudoku blocks ' +
     'word-match draw-guess flight checkers animal2048 animal-drop seven-sins reader'
   ).split(' '));
   if (window.top === window && location.pathname.startsWith(base.pathname)) {

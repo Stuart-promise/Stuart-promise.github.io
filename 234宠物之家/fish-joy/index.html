@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#092e38">
+  <title>捕鱼达人 · 234宠物之家</title>
+  <link rel="stylesheet" href="../game-touch.css?v=1">
+  <link rel="stylesheet" href="./game.css">
+  <script defer src="../game-touch.js?v=1"></script>
+  <script defer src="../account.js?v=fishjoy1" data-game-account></script>
+  <script defer src="./save.js?v=fishjoy1"></script>
+  <script defer src="./vendor/quark.base-1.0.0.alpha.min.js"></script>
+  <script defer src="./vendor/R.js"></script>
+  <script defer src="./game.js"></script>
+  <script defer src="./vendor/Utils.js"></script>
+  <script defer src="./vendor/FishGroup.js"></script>
+  <script defer src="./vendor/FishManager.js"></script>
+  <script defer src="./vendor/Fish.js"></script>
+  <script defer src="./vendor/Cannon.js"></script>
+  <script defer src="./vendor/Bullet.js"></script>
+  <script defer src="./vendor/Num.js"></script>
+  <script defer src="./vendor/Player.js"></script>
+</head>
+<body>
+  <main class="cabinet">
+    <header>
+      <a id="return-hall" href="../games.html?v=fishjoy1">‹ 游戏大厅</a>
+      <h1>捕鱼达人</h1>
+      <a href="../account.html" id="account-link">个人中心</a>
+    </header>
+    <section class="machine" aria-label="捕鱼游戏">
+      <div id="sea">
+        <canvas aria-label="海面，点击鱼群开炮。键盘可用方向键瞄准，空格开炮。" tabindex="0"></canvas>
+        <div id="panel">
+          <p id="message" role="status">正在载入海底渔场…</p>
+          <button id="continue" type="button" hidden>继续捕鱼</button>
+        </div>
+      </div>
+      <div class="controls">
+        <div class="wallet"><span class="coin" aria-hidden="true"></span><div><small>游戏币</small><strong id="balance">—</strong></div></div>
+        <div class="levels" role="group" aria-label="炮台档位">
+          <button id="down" disabled type="button" aria-label="降低炮台档位">−</button>
+          <div class="level"><small>炮台档位</small><strong><span id="power">—</span><span class="maximum"> / 7</span></strong></div>
+          <button id="up" disabled type="button" aria-label="提高炮台档位">＋</button>
+        </div>
+        <button id="pause" type="button" disabled>暂停</button>
+      </div>
+    </section>
+    <footer><span>点按鱼群开炮，命中后撒网。每炮消耗与档位相同的游戏币。</span><a href="./credits.html">游戏来源</a></footer>
+    <noscript>请启用 JavaScript 以进入渔场。</noscript>
+  </main>
+</body>
+</html>
