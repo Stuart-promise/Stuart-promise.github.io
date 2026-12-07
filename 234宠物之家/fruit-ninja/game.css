@@ -1,0 +1,47 @@
+:root{color-scheme:light;font-family:system-ui,"Microsoft YaHei",sans-serif;color:#402f2d;background:#ffe8ce}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;margin:0;overflow:hidden}
+body{background:#ffe8ce}
+#stage, #hud, #overlay{position:fixed;inset:0}
+canvas{display:block;width:100%;height:100%;touch-action:none}
+#hud{pointer-events:none;padding:max(12px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) 0 max(12px,env(safe-area-inset-left))}
+.row,.points,.actions,.health,.hearts{display:flex;align-items:center}
+.row{justify-content:space-between;gap:8px}
+.pill,.iconbtn{background:#fff9edeb;border:1px solid #fffdf6;box-shadow:0 3px 14px #6f36251a}
+.pill{border-radius:18px;gap:10px;padding:7px 14px}
+.label,#best{font-size:13px;color:#745c50;font-weight:650}
+#score{font-size:25px;line-height:1.05;color:#8e4227}
+.divider{width:1px;height:20px;background:#d9c7b6}
+#best,#score,.stat{font-variant-numeric:tabular-nums}
+.actions,.hearts{gap:7px}
+.health{padding:13px;gap:0}
+.heart{width:16px;height:16px;border-radius:50%;background:radial-gradient(at 30% 25%,#ffab9d,#f14b62 68%);box-shadow:inset 0 -1px 2px #98223e4a}
+.heart.lost{background:#d7c8bf;box-shadow:none;transform:scale(.75)}
+button,.btn,.panel-nav a{touch-action:manipulation}
+button{cursor:pointer;font:inherit}
+.iconbtn{pointer-events:auto;width:44px;height:44px;border-radius:50%;font-size:17px;color:#452536}
+#combo{position:fixed;left:50%;top:15%;transform:translateX(-50%) scale(.8);opacity:0;color:#9e593e;font-size:26px;font-weight:800;pointer-events:none;transition:opacity .12s,transform .18s}
+#combo.show{opacity:1;transform:translateX(-50%) scale(1)}
+#overlay{display:grid;place-items:safe center;overflow:auto;touch-action:pan-y;padding:max(10px,env(safe-area-inset-top)) max(10px,env(safe-area-inset-right)) max(10px,env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-left));background:#ffe9d43d;visibility:hidden;opacity:0;pointer-events:none}
+#overlay.show{visibility:visible;opacity:1;pointer-events:auto}
+.hidden{display:none!important}
+.panel{width:min(100%,370px);padding:24px;text-align:center;border:1px solid #fff9e8;border-radius:24px;background:#fffaf0;box-shadow:0 15px 50px #93583d28}
+.title-art{display:block;width:calc(100% + 48px);height:auto;max-height:160px;object-fit:cover;border-radius:23px 23px 0 0;margin:-24px -24px 18px}
+.title{margin:0;color:#7b3b35;font-size:clamp(27px,6vw,38px);line-height:1.15}
+.sub{color:#735546;line-height:1.6;font-size:15px;margin:12px 0 17px}
+.btn{margin:5px auto 0;border:1px solid #a0333e;border-radius:14px;background:linear-gradient(#bd4756,#a33447);color:#fff;font-weight:750;padding:12px 27px;min-height:46px;min-width:150px;box-shadow:0 3px #792d3a}
+.btn:active{transform:translateY(2px);box-shadow:0 1px #792d3a}
+.panel-nav{display:flex;justify-content:center;gap:24px;margin-top:13px}
+.panel-nav a{display:inline-flex;align-items:center;min-height:36px;color:#77503e;text-underline-offset:3px;font-weight:600;font-size:13px}
+.stats{display:flex;gap:8px;margin:15px 0}
+.stat{flex:1;background:#f8ebdd;border-radius:12px;padding:10px 2px}
+.stat b{display:block;font-size:22px}
+.stat span{font-size:12px;color:#765b50}
+.sw{display:flex;align-items:center;justify-content:center;gap:8px;font-weight:600;font-size:14px;margin:18px 0}
+.sw .track{display:none}
+.sw input{accent-color:#ac394a;width:18px;height:18px}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #25605c;outline-offset:2px}
+#save-status:not(:empty){position:fixed;bottom:9px;left:50%;transform:translateX(-50%);padding:5px 8px;color:#562c26;background:#fff4df;font-size:13px;border-radius:8px}
+@media(max-width:430px){.points{gap:6px;padding:7px 9px}.health{padding:10px 8px}.hearts{gap:3px}.heart{width:12px;height:12px}.actions{gap:4px}#hud{padding-left:7px;padding-right:7px}.title-art{max-height:135px}}
+@media(max-height:515px) and (orientation:landscape){.title-art{display:none}.panel{width:min(100%,420px);padding:12px 22px}.title{font-size:25px}.panel-nav,.sub,.stats,.sw{margin:6px auto}.panel-nav a{min-height:32px}.stat{padding:5px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important}}

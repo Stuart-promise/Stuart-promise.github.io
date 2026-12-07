@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#ffe9d6">
+  <title>水果忍者 · 234宠物之家</title>
+  <link rel="stylesheet" href="../game-touch.css?v=1">
+  <link rel="stylesheet" href="./game.css">
+  <script defer src="../account.js?v=arcade2" data-game-account></script>
+  <script defer src="../game-progress.js?v=1"></script>
+  <script defer src="../game-touch.js?v=1"></script>
+  <script defer src="./game.js"></script>
+</head>
+<body>
+  <main id="stage" aria-label="水果忍者游戏"><canvas id="game" aria-label="按住鼠标或手指，划过抛起的水果。"></canvas></main>
+  <div id="hud">
+    <div class="row">
+      <div class="pill points"><span class="label">得分</span><strong id="score">0</strong><span class="divider"></span><span id="best">最佳 0</span></div>
+      <div class="actions">
+        <div class="pill health"><div class="hearts" id="hearts" aria-label="剩余三次机会"></div></div>
+        <button class="iconbtn" id="btnSound" type="button" aria-label="声音" aria-pressed="true" title="声音">🔊</button>
+        <button class="iconbtn" id="btnPause" type="button" aria-label="暂停" title="暂停">⏸</button>
+      </div>
+    </div>
+  </div>
+  <div id="combo" aria-live="polite"></div>
+  <div id="overlay" class="show">
+    <section class="panel" id="panelStart" aria-labelledby="startTitle">
+      <img class="title-art" src="./cover.webp" alt="" width="560" height="244" draggable="false">
+      <h1 id="startTitle" class="title">水果忍者</h1>
+      <p class="sub">划过抛起的水果，一刀切中三个就能连击加分。避开炸弹，漏掉三个水果就会结束。</p>
+      <button class="btn" id="btnStart" type="button">开始切水果</button>
+      <nav class="panel-nav"><a href="../games.html?v=arcade2">返回游戏大厅</a><a href="./credits.html">游戏来源</a></nav>
+    </section>
+    <section class="panel hidden" id="panelPause" aria-labelledby="pauseTitle">
+      <h2 class="title" id="pauseTitle">已暂停</h2>
+      <label class="sw"><input type="checkbox" data-cfg="enhanced"><span class="track"><span class="knob"></span></span><span>连斩慢动作与刀光</span></label>
+      <button class="btn" id="btnResume" type="button">继续游戏</button>
+      <nav class="panel-nav"><a href="../games.html?v=arcade2">返回游戏大厅</a></nav>
+    </section>
+    <section class="panel hidden" id="panelOver" aria-labelledby="overTitle">
+      <h2 class="title" id="overTitle">本局结束</h2>
+      <p class="sub" id="overSub"></p>
+      <div class="stats">
+        <div class="stat"><b id="fScore">0</b><span>本局得分</span></div>
+        <div class="stat"><b id="fBest">0</b><span>历史最佳</span></div>
+        <div class="stat"><b id="fCombo">0</b><span>最高连击</span></div>
+      </div>
+      <button class="btn" id="btnRetry" type="button">再玩一局</button>
+      <nav class="panel-nav"><a href="../games.html?v=arcade2">返回游戏大厅</a></nav>
+    </section>
+  </div>
+  <div id="save-status" role="status"></div>
+  <noscript>请启用 JavaScript 以开始游戏。</noscript>
+</body>
+</html>

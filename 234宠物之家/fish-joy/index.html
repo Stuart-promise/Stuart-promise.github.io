@@ -6,13 +6,14 @@
   <meta name="theme-color" content="#092e38">
   <title>捕鱼达人 · 234宠物之家</title>
   <link rel="stylesheet" href="../game-touch.css?v=1">
-  <link rel="stylesheet" href="./game.css">
+  <link rel="stylesheet" href="./game.css?v=crew1">
   <script defer src="../game-touch.js?v=1"></script>
   <script defer src="../account.js?v=fishjoy1" data-game-account></script>
   <script defer src="./save.js?v=fishjoy1"></script>
   <script defer src="./vendor/quark.base-1.0.0.alpha.min.js"></script>
   <script defer src="./vendor/R.js"></script>
-  <script defer src="./game.js"></script>
+  <script defer src="./music.js?v=1"></script>
+  <script defer src="./game.js?v=crew1"></script>
   <script defer src="./vendor/Utils.js"></script>
   <script defer src="./vendor/FishGroup.js"></script>
   <script defer src="./vendor/FishManager.js"></script>
@@ -29,6 +30,8 @@
       <h1>捕鱼达人</h1>
       <a href="../account.html" id="account-link">个人中心</a>
     </header>
+    <nav class="mode-bar" aria-label="捕鱼模式"><div><span aria-current="page">单人捕鱼</span><a href="./duo.html">双人渔场</a></div><button id="music-toggle" type="button" aria-label="背景音乐" aria-pressed="true">音乐开</button></nav>
+    <audio id="sea-music" src="./tide.m4a" loop preload="none"></audio>
     <section class="machine" aria-label="捕鱼游戏">
       <div id="sea">
         <canvas aria-label="海面，点击鱼群开炮。键盘可用方向键瞄准，空格开炮。" tabindex="0"></canvas>

@@ -16,6 +16,7 @@
 
   function setPhase(next, message = '') {
     phase = next;
+    window.FishJoyMusic.setPlaying(next === 'playing');
     byId('panel').hidden = next === 'playing';
     byId('message').textContent = message;
     const paused = next === 'paused';

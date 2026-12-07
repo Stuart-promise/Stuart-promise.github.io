@@ -21,7 +21,7 @@ function row(title,subtitle) {
   const label=document.createElement('div'),small=document.createElement('small');label.textContent=title;small.textContent=subtitle;label.append(small);node.append(label);return node;
 }
 const historyGames=new Set(['fishing','coin-tycoon','zhaoyun-adou','spider','animal2048','blocks','animal-drop',
-  'mines','sudoku','seven-sins','anjia-zufang','arcade','gold-miner','fish-joy','gomoku','xiangqi','checkers','flight']);
+  'mines','sudoku','seven-sins','anjia-zufang','arcade','gold-miner','fish-joy','fruit-ninja','angry-birds','gomoku','xiangqi','checkers','flight']);
 const historyDialog=$('save-history');
 const historyTime=new Intl.DateTimeFormat('zh-CN',{dateStyle:'medium',timeStyle:'medium',timeZone:'Asia/Shanghai'});
 let historyRequest=0;

@@ -1,0 +1,23 @@
+.dock { padding:clamp(18px,4vw,40px); border-radius:16px; border:1px solid #52747a; background:#103640; max-width:760px; margin:auto; }
+.dock h2,.dock h3 { margin:0 0 12px; }
+.dock h3 { margin-top:26px; }
+.dock p,.dock label,#inbox { color:#c4dad6; line-height:1.65; }
+.dock label { display:block; margin-bottom:6px; }
+.dock select { color:#f2fbf6; background:#092935; border:1px solid #65858a; border-radius:8px; padding:8px; font:inherit; min-height:44px; max-width:100%; }
+.dock-actions,.invite-row { display:flex; flex-wrap:wrap; gap:8px; align-items:center; }
+.invite-row { padding:6px 0; }
+.invite-row span { flex:1 1 160px; }
+.primary { display:inline-flex; align-items:center; justify-content:center; background:#f0cf82; color:#193337; border:1px solid #f4dfa1; font-weight:700; border-radius:8px; padding:0 14px; text-decoration:none; min-height:44px; }
+.primary:hover:enabled,.primary[href]:hover { background:#ffdda0; color:#193337; }
+#notice { color:#f9dd9a; text-align:center; }
+#notice:empty { margin:0; }
+.score-strip { display:grid; grid-template-columns:minmax(0,1fr) auto minmax(0,1fr); align-items:center; padding:8px 16px; gap:8px; }
+.score { min-width:0; }.score span { display:block; overflow:hidden; white-space:nowrap; text-overflow:ellipsis; font-weight:700; }
+.score strong { font-size:14px; color:#d3ece6; margin-top:3px; }
+.seat-one span { color:#ffda71; }.seat-two span { color:#7fe6ff; }.seat-two { text-align:right; }
+.timer { text-align:center; }.timer strong { font-size:20px; }
+.water { width:100%; aspect-ratio:5/3; max-height: min(65svh,650px); background:#072533; display:flex; justify-content:center; }
+#pool { width:auto; height:100%; max-width:100%; aspect-ratio:5/3; object-fit:contain; }
+#my-seat { font-size:14px; }
+@media(max-width:560px){ .score-strip { padding:8px; }.score strong,#my-seat { font-size:12px; }.dock { padding:16px; } }
+@media(orientation:landscape) and (max-height:550px){ .water { max-height: max(145px,calc(100svh - 186px)); }.score-strip { padding:2px 10px; }.score strong { font-size:12px; } }
