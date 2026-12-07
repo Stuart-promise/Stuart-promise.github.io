@@ -31,6 +31,10 @@ button{cursor:pointer;font:inherit}
 .sub{color:#735546;line-height:1.6;font-size:15px;margin:12px 0 17px}
 .btn{margin:5px auto 0;border:1px solid #a0333e;border-radius:14px;background:linear-gradient(#bd4756,#a33447);color:#fff;font-weight:750;padding:12px 27px;min-height:46px;min-width:150px;box-shadow:0 3px #792d3a}
 .btn:active{transform:translateY(2px);box-shadow:0 1px #792d3a}
+.mode-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.mode-actions .btn,.duel-entry{margin:0;min-width:0;padding:10px 8px}
+.duel-entry{display:inline-flex;align-items:center;justify-content:center;min-height:46px;border:1px solid #8a554b;border-radius:14px;background:#fff3df;color:#743c39;font-weight:750;text-decoration:none;touch-action:manipulation}
+.duel-entry:hover{background:#f8e3c8}
 .panel-nav{display:flex;justify-content:center;gap:24px;margin-top:13px}
 .panel-nav a{display:inline-flex;align-items:center;min-height:36px;color:#77503e;text-underline-offset:3px;font-weight:600;font-size:13px}
 .stats{display:flex;gap:8px;margin:15px 0}

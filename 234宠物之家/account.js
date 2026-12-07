@@ -50,7 +50,7 @@
   ).split(' '));
   if (window.top === window && location.pathname.startsWith(base.pathname)) {
     const path = location.pathname.slice(base.pathname.length);
-    const id = path.match(/^([a-z0-9-]+)(?:\.html|\/(?:index\.html)?)?$/)?.[1];
+    const id = path === 'fruit-ninja/duel.html' ? 'fruit-ninja' : path.match(/^([a-z0-9-]+)(?:\.html|\/(?:index\.html)?)?$/)?.[1];
     if (gameEntries.has(id)) {
       try {
         const recentKey = 'pet234:hall:recent:' + owner;

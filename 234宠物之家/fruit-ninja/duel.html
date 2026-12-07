@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#fff4df">
+  <title>好友切果对战 · 水果忍者</title>
+  <link rel="stylesheet" href="./duel.css?v=1">
+  <link rel="stylesheet" href="../game-touch.css?v=1">
+  <script src="../account.js?v=fruitduel1" data-game-account></script>
+  <script defer src="../game-touch.js?v=1"></script>
+  <script type="module" src="./duel.mjs?v=1"></script>
+</head>
+<body><main class="shell">
+  <nav class="top" aria-label="游戏导航"><a href="../games.html?v=fruitduel1">‹ 游戏大厅</a><div><a href="./?v=fruitduel1">单人切果</a><a href="../friends.html?v=fruitduel1">好友小院</a></div></nav>
+  <h1>好友切果对战</h1>
+  <p role="status" aria-live="polite" id="notice">正在进入大厅…</p>
+  <section id="guest" class="card" hidden><h2>和好友一起切水果</h2><p>登录后，邀请一位站内好友来比一局。</p><a class="primary" href="../account.html">登录 / 注册</a></section>
+  <div id="lobby" hidden>
+    <div class="lobby-grid">
+      <section class="card challenge" aria-labelledby="challenge-title"><div class="banner" aria-hidden="true"></div>
+        <div class="inside"><h2 id="challenge-title">发起对战</h2><p>60 秒内得分高者胜。你们看到相同的水果，每人都可以切一次。水果加 1 分，炸弹扣 3 分，最低 0 分。</p>
+          <form id="invite-form"><label for="friend">选择好友</label><div class="form-row"><select id="friend" required disabled><option value="">正在读取好友…</option></select><button type="submit" class="primary" id="invite" disabled>发送邀请</button></div></form>
+          <a class="text-link" href="../friends.html?v=fruitduel1">管理好友</a>
+        </div>
+      </section>
+      <section class="card invitations"><h2>收到的邀请</h2><div id="inbox" aria-live="polite">正在读取邀请…</div></section>
+    </div>
+  </div>
+  <section id="waiting" class="card" hidden><h2>等待好友接受</h2><p id="wait-copy"></p><button type="button" id="cancel-invite">取消邀请</button></section>
+  <section id="match" hidden aria-label="切果对战">
+    <div class="scorebar">
+      <div class="player left"><span id="name-0"></span><strong id="score-0">0</strong></div>
+      <div class="time"><span id="time-label">剩余时间</span><strong id="clock">1:00</strong></div>
+      <div class="player right"><span id="name-1"></span><strong id="score-1">0</strong></div>
+    </div>
+    <div class="arena"><canvas id="court" width="1000" height="600" tabindex="0" aria-label="切果场。用手指或鼠标划过水果，也可以使用方向键移动准星，按空格划切。"></canvas>
+      <div id="countdown" hidden><strong id="count"></strong><span>准备切果</span></div>
+    </div>
+    <div class="match-tools"><span>水果 +1 · 炸弹 −3</span><div><button id="sound" type="button" aria-label="切水果音效" aria-pressed="true">音效开</button><button id="leave" type="button">退出本局</button></div></div>
+  </section>
+  <section id="result" class="card result" aria-labelledby="end-title" hidden><h2 id="end-title"></h2><p id="end-copy"></p>
+    <div class="final-scores" id="final-scores" hidden><div class="player left"><span id="final-name-0"></span><strong id="final-score-0"></strong></div><div class="player right"><span id="final-name-1"></span><strong id="final-score-1"></strong></div></div>
+    <button id="back" type="button" class="primary">返回对战大厅</button>
+  </section>
+  <noscript>请启用 JavaScript 以进入对战。</noscript>
+</main></body></html>
