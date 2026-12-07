@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>探究影响光合作用的因素 · 生物实验室</title>
+  <link rel="stylesheet" href="./plant.css"><script type="module" src="./plant.mjs"></script>
+</head><body><main>
+  <header><h1>探究影响光合作用的因素</h1><p>先设一组对照，再只改变一个条件，观察叶片制造有机物的相对速率。</p></header>
+  <div class="experiment">
+    <section class="scene" aria-label="植物光合作用示意图">
+      <canvas width="600" height="450" aria-label="叶片吸收二氧化碳，根部吸收的水向叶片输送。叶片释放氧气，合成的有机物可输往其他部位。"></canvas>
+      <p class="equation">二氧化碳 ＋ 水 <span>光能<br>⟶</span> 有机物 ＋ 氧气</p>
+      <p class="legend">光合作用在叶绿体中进行。图中彩点表示物质流向。</p>
+      <button type="button" id="pause">暂停动画</button>
+    </section>
+    <section class="controls" aria-label="调节实验条件">
+      <div class="meter"><label for="rate">相对总光合速率</label><output id="rateText"></output><progress id="rate" max="100" value="0"></progress></div>
+      <label class="control" for="lightSlider">相对光照强度 <output id="lightVal" for="lightSlider"></output><input type="range" id="lightSlider" min="0" max="100" step="1" value="60"></label>
+      <label class="control" for="co2Slider">空气中 CO₂ 浓度 <output id="co2Val" for="co2Slider"></output><input type="range" id="co2Slider" min="0" max="1200" step="10" value="420"></label>
+      <label class="control" for="tempSlider">温度 <output id="tempVal" for="tempSlider"></output><input type="range" id="tempSlider" min="5" max="45" step="1" value="25"></label>
+      <div class="actions"><button id="setBaseline" type="button">设为对照组</button><button id="reset" type="button">恢复初始条件</button></div>
+      <p id="comparison" role="status">设定对照组后，可比较两组的速率差。</p>
+    </section>
+  </div>
+  <p class="note">模型假设水分充足，25 °C 时温度条件最适。速率按模型最大值归一化，不含呼吸作用的消耗。1 ppm 表示气体体积分数的百万分之一。</p>
+  <a href="../../#catalog" target="_top">← 生物实验目录</a>
+</main></body></html>

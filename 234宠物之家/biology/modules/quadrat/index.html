@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>用样方法估算草地植物密度 · 生物实验室</title><link rel="stylesheet" href="./survey.css"><script type="module" src="./survey.mjs"></script></head>
+<body><main>
+  <header><h1>用样方法估算草地植物密度</h1><p>这块模拟草地有 36 平方米。每次随机抽取一个不重复的 1 平方米样方，数一数车前草，再估算整块草地的株数。</p></header>
+  <div class="plots">
+    <section><h2>草地样方图</h2><div id="field" aria-label="六行六列的草地"></div><p id="covered">已记录 0 / 36 个样方</p></section>
+    <section><h2 id="sample-title">样方观察窗</h2><canvas id="zoom" width="480" height="300" role="img" aria-label="尚未选择样方"></canvas>
+      <button id="draw" type="button">随机抽取样方</button>
+      <form id="record" hidden><label>数到的株数 <input id="number" required type="number" inputmode="numeric" min="0" max="20" step="1"></label><button>记录</button></form>
+      <p id="feedback" role="status">点击「随机抽取样方」开始调查。</p></section>
+  </div>
+  <section class="results"><h2>调查记录</h2><p id="history">尚无记录。</p><p id="estimate"></p>
+    <div class="actions"><button type="button" id="check" disabled>对照全草地清点结果</button><button type="button" id="new">换一块草地</button></div>
+    <p id="actual" role="status"></p></section>
+  <a href="../../#catalog" target="_top">← 生物实验目录</a>
+</main></body></html>

@@ -1,0 +1,27 @@
+:root { color-scheme:light; font-family:"Source Sans 3","PingFang SC","Microsoft YaHei",system-ui,sans-serif; color:#193a32; background:#f2f5ec; }
+* { box-sizing:border-box; }
+body { margin:0; }
+main { max-width:1080px; margin:auto; padding:clamp(14px,3.2vw,36px); }
+h1 { margin:0; font-size:clamp(23px,3.5vw,36px); }
+p { line-height:1.6; }
+header p { margin:6px 0 16px; }
+.experiment { display:grid; grid-template-columns:1.15fr 1fr; gap:16px; align-items:start; }
+.scene, .controls { padding:18px; border:1px solid #b9cbbf; border-radius:14px; background:#fffcf6; }
+.scene { text-align:center; }
+canvas { width:100%; display:block; background:#ddf2f5; border-radius:8px; }
+.equation { margin:9px 0 0; color:#225a42; line-height:1; font-weight:650; }
+.equation span { display:inline-block; font-size:.82rem; vertical-align:middle; }
+.legend,.note { font-size:.88rem; color:#456056; }
+.legend { margin:8px 0; }
+.meter,.control { display:grid; grid-template-columns:1fr auto; align-items:center; gap:6px 8px; margin-bottom:18px; }
+output { font-weight:650; font-variant-numeric:tabular-nums; }
+progress,input[type=range] { width:100%; grid-column:1/-1; accent-color:#287553; }
+progress { height:13px; }
+input[type=range] { height:28px; margin:0; cursor:pointer; }
+.actions { display:flex; flex-wrap:wrap; gap:8px; }
+button { font:inherit; cursor:pointer; padding:8px 13px; min-height:40px; border:1px solid #9eb9aa; color:inherit; border-radius:7px; background:#f4f7ed; }
+#setBaseline { color:white; background:#22583f; }
+#comparison { margin:12px 0 0; font-size:.9rem; }
+a { color:#285d49; }
+:focus-visible { outline:3px solid #aa792f; outline-offset:3px; }
+@media (max-width:680px) { .experiment { grid-template-columns:1fr; } .scene,.controls { padding:12px; } canvas { max-height:240px; object-fit:contain; } }

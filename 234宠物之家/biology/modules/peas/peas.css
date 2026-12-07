@@ -1,0 +1,30 @@
+pea-cross { display:block; color:#f3f4e8; font:1rem/1.5 "Source Sans 3","PingFang SC","Microsoft YaHei",system-ui,sans-serif; font-variant-numeric:tabular-nums; }
+pea-cross * { box-sizing:border-box; }
+pea-cross .cross-box { background:#253d31; border-radius:15px; padding:clamp(16px,3.5vw,34px); }
+pea-cross[compact] .cross-box { padding:0; }
+pea-cross .parents { display:flex; align-items:center; justify-content:center; gap:10px; flex-wrap:wrap; }
+pea-cross label { display:inline-flex; align-items:center; gap:6px; font-size:.87rem; }
+pea-cross select,pea-cross button { font:inherit; cursor:pointer; }
+pea-cross select { min-height:40px; border:1px solid #8a9d83; border-radius:6px; padding:3px 6px; background:#f5f5e8; color:#23372b; }
+pea-cross select:focus-visible,pea-cross button:focus-visible { outline:3px solid #efc263; outline-offset:3px; }
+pea-cross table { border-collapse:separate; border-spacing:5px 4px; margin:8px auto; }
+pea-cross caption { caption-side:bottom; font-size:.84rem; color:#d7e5c9; padding-top:4px; }
+pea-cross th { font-size:.86rem; font-weight:500; color:#d7e5c9; }
+pea-cross th[scope=row] { min-width:18px; }
+pea-cross td { min-width:90px; padding:9px 14px; border:1px solid #5f7663; border-radius:7px; text-align:center; background:#314b3c; font-family:Georgia,"Songti SC",serif; }
+pea-cross .seed { display:inline-block; width:1.05em; height:1em; border-radius:50% 49% 46% 52%; margin-right:6px; vertical-align:middle; background:radial-gradient(circle at 34% 27%,#ffeb99,#dcae37 67%,#977021); box-shadow:inset -1px -1px 1px #4c482d; }
+pea-cross .green { background:radial-gradient(circle at 36% 26%,#dbeda4,#7da24f 66%,#577244); }
+pea-cross .prediction { display:flex; justify-content:center; gap:6px 16px; flex-wrap:wrap; color:#f0f3df; font-size:.92rem; }
+pea-cross .sampling { border-top:1px solid #637566; margin-top:15px; padding-top:15px; }
+pea-cross .sampling h2 { font-size:1.15rem; margin:0 0 8px; }
+pea-cross .sample-controls { display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
+pea-cross button { min-height:42px; border:1px solid #c0d3a1; border-radius:7px; background:#e5edcb; color:#263e2b; font-weight:650; padding:6px 13px; }
+pea-cross button[data-reset] { color:#eff3df; border-color:#839880; background:transparent; }
+pea-cross button:disabled { opacity:.55; cursor:default; }
+pea-cross .counts { color:#f3f1d4; margin:12px 0 0; line-height:1.6; }
+.pea-page { margin:0; background:#f7f6ed; color:#253b2e; font:1rem/1.6 "Source Sans 3","PingFang SC","Microsoft YaHei",system-ui,sans-serif; }
+.pea-page main { max-width:800px; padding:clamp(15px,4vw,34px); margin:auto; }
+.pea-page h1 { margin:0; font-size:clamp(1.5rem,4vw,2.2rem); }
+.pea-page header p { margin:6px 0 15px; }
+.pea-page .back-link { display:inline-block; margin-top:16px; color:#355737; }
+@media(max-width:420px) { pea-cross .parents { gap:5px; } pea-cross td { min-width:75px; padding:7px 10px; } }
