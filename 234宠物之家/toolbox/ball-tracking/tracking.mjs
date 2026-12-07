@@ -1,4 +1,4 @@
-import {WIDTH, HEIGHT, createField, advance} from './motion.mjs?v=ball1';
+import {WIDTH, HEIGHT, createField, advance} from './motion.mjs?v=ball2';
 
 const $ = id => document.getElementById(id);
 const api = '/v1/ball-tracking/';
@@ -13,12 +13,23 @@ let elapsed = 0;
 let previousFrame = null;
 let frame = 0;
 let rankingRequest = 0;
+let overlapSource = null;
 
 function settings() {
+  const targetCount = Number($('target-count').value);
   const count = Number($('count').value);
   const speed = Number($('speed').value);
   const duration = Number($('duration').value);
-  return {count, speed, duration, coefficient: Math.round(count * speed * duration / 220)};
+  return {count, speed, duration, targetCount, coefficient: Math.round(count * speed * duration / 220) * targetCount};
+}
+
+function practiceTargets(count, targetCount) {
+  const choices = Array.from({length: count}, (_, i) => i);
+  const targets = [];
+  while (targets.length < targetCount) {
+    targets.push(choices.splice(Math.floor(Math.random() * choices.length), 1)[0]);
+  }
+  return targets;
 }
 
 function positionBalls() {
@@ -36,6 +47,7 @@ function drawField(options) {
     button.className = 'ball';
     button.disabled = true;
     button.dataset.index = i;
+    button.dataset.number = i + 1;
     button.setAttribute('aria-label', '球 ' + (i + 1));
     return button;
   });
@@ -79,8 +91,8 @@ function tick(now) {
     elapsed += delta;
     updateClock(3 - elapsed);
     if (elapsed >= 3) {
-      buttons[round.target].classList.remove('target');
-      setStage('moving', '追踪中', '继续盯住刚才的黄球，停下后再选。');
+      for (const i of round.targets) buttons[i].classList.remove('target');
+      setStage('moving', '追踪中', round.targetCount === 2 ? '同时盯住刚才的两个黄球，停下后再选。' : '继续盯住刚才的黄球，停下后再选。');
       elapsed = 0;
       updateClock(round.duration);
     }
@@ -92,8 +104,15 @@ function tick(now) {
     updateClock(round.duration - elapsed);
     if (elapsed >= round.duration) {
       hideClock();
-      setStage('choose', '选出原来的黄球', '球已停稳。请选择一个球，每轮只能选一次。');
-      for (const button of buttons) button.disabled = false;
+      if (round.targetCount === 2) {
+        setStage('choose', '选出两个黄球 · 0/2', '球已停稳。依次点出两个黄球，选满后揭晓。');
+      } else {
+        setStage('choose', '选出原来的黄球', '球已停稳。请选择一个球，每轮只能选一次。');
+      }
+      for (const button of buttons) {
+        button.disabled = false;
+        button.setAttribute('aria-pressed', 'false');
+      }
       if (round.keyboard) buttons[0].focus({preventScroll: true});
       return;
     }
@@ -115,6 +134,7 @@ async function begin(keyboard, practice = false) {
   const options = settings();
   const ranked = signedIn() && !practice;
   round = null;
+  closeOverlap();
   setStage('starting', '准备场地', '正在准备本轮挑战…');
   $('settings').disabled = true;
   $('start').hidden = true;
@@ -123,24 +143,25 @@ async function begin(keyboard, practice = false) {
   $('score').hidden = true;
   hideClock();
   try {
-    let target, runId = null;
+    let targets, runId = null;
     if (ranked) {
       const response = await account.request(api + 'start', {
         method: 'POST', timeoutMs: 10000,
-        body: JSON.stringify({count: options.count, speed: options.speed, duration: options.duration})
+        body: JSON.stringify({count: options.count, speed: options.speed, duration: options.duration, targetCount: options.targetCount})
       });
-      if (!response?.runId || !Number.isInteger(response.targetIndex) || response.targetIndex < 0 ||
-          response.targetIndex >= options.count || response.coefficient !== options.coefficient) throw new Error('挑战配置无效');
+      targets = response?.targetIndices ?? [response?.targetIndex];
+      if (!response?.runId || !Array.isArray(targets) || targets.length !== options.targetCount ||
+          new Set(targets).size !== targets.length || targets.some(i => !Number.isInteger(i) || i < 0 || i >= options.count) ||
+          response.coefficient !== options.coefficient) throw new Error('挑战配置无效');
       runId = response.runId;
-      target = response.targetIndex;
     } else {
-      target = Math.floor(Math.random() * options.count);
+      targets = practiceTargets(options.count, options.targetCount);
     }
-    round = {...options, runId, target, keyboard, selected: null};
+    round = {...options, runId, targets, keyboard, selected: []};
     drawField(options);
     $('coefficient').textContent = format(options.coefficient);
-    buttons[target].classList.add('target');
-    setStage('preview', '记住黄球', '记住黄色球的位置。3 秒后，所有球都会变成同色并开始运动。');
+    for (const i of targets) buttons[i].classList.add('target');
+    setStage('preview', options.targetCount === 2 ? '记住两个黄球' : '记住黄球', '3 秒后，所有球都会变成同色并开始运动。');
     elapsed = 0;
     updateClock(3);
     const panel = $('run-panel');
@@ -164,7 +185,7 @@ function enableNextRound() {
 }
 
 async function submit() {
-  if (!round?.runId || round.selected === null || arena.dataset.phase !== 'result') return;
+  if (!round?.runId || round.selected.length !== round.targetCount || arena.dataset.phase !== 'result') return;
   arena.dataset.phase = 'posting';
   $('settings').disabled = true;
   $('start').hidden = true;
@@ -173,7 +194,7 @@ async function submit() {
   try {
     const result = await account.request(api + 'finish', {
       method: 'POST', timeoutMs: 10000,
-      body: JSON.stringify({runId: round.runId, selectedIndex: round.selected})
+      body: JSON.stringify({runId: round.runId, selectedIndices: round.selected})
     });
     $('message').textContent = result.correct ? '本轮挑战已计入排名。' : '黄色标出原来的球，本轮未上榜。';
     if (Number.isInteger(result.bestCoefficient) && Number.isInteger(result.rank)) {
@@ -191,22 +212,92 @@ async function submit() {
   }
 }
 
-function choose(event) {
-  const button = event.target.closest('.ball');
-  if (arena.dataset.phase !== 'choose' || !button || !round) return;
-  const index = Number(button.dataset.index);
-  round.selected = index;
-  const correct = index === round.target;
-  for (const b of buttons) b.disabled = true;
-  buttons[round.target].classList.add('target');
-  if (!correct) {
-    button.classList.add('wrong-choice');
-    button.textContent = '×';
+function closeOverlap(restoreFocus = false) {
+  if ($('overlap-picker').hidden) return;
+  $('overlap-picker').hidden = true;
+  $('overlap-options').replaceChildren();
+  for (const button of buttons) button.classList.remove('candidate', 'inspect');
+  if (restoreFocus) overlapSource?.focus({preventScroll: true});
+  overlapSource = null;
+}
+
+function openOverlap(candidates, source) {
+  closeOverlap();
+  overlapSource = source;
+  const directions = ['→ 右', '↘ 右下', '↓ 下', '↙ 左下', '← 左', '↖ 左上', '↑ 上', '↗ 右上'];
+  for (const button of candidates) {
+    const i = Number(button.dataset.index);
+    const option = document.createElement('button');
+    const sector = Math.round(Math.atan2(balls[i].dy, balls[i].dx) * 4 / Math.PI);
+    const picked = round.selected.includes(i);
+    option.type = 'button';
+    option.dataset.index = i;
+    option.textContent = (i + 1) + ' 号 · ' + directions[(sector + 8) % 8] + (picked ? '（已选）' : '');
+    option.disabled = picked;
+    button.classList.add('candidate');
+    const inspect = () => {
+      for (const candidate of candidates) candidate.classList.toggle('inspect', candidate === button);
+    };
+    option.addEventListener('focus', inspect);
+    option.addEventListener('pointerenter', inspect);
+    option.addEventListener('click', () => selectBall(i, true));
+    $('overlap-options').append(option);
   }
-  setStage('result', correct ? '找对了！' : '这次选错了', correct ? '黄色球已标出。' : '黄色标出原来的球，× 是你的选择。');
+  $('overlap-picker').hidden = false;
+  $('overlap-options').querySelector('button:not(:disabled)').focus({preventScroll: true});
+  $('overlap-picker').scrollIntoView({block: 'nearest'});
+}
+
+function choose(event) {
+  if (arena.dataset.phase !== 'choose' || !round) return;
+  const button = event.target.closest('.ball');
+  // Keyboard activation identifies a particular button. Pointer hits may cover several circles.
+  if (event.detail > 0) {
+    const hits = buttons.filter(candidate => {
+      const rect = candidate.getBoundingClientRect();
+      const x = event.clientX - (rect.left + rect.width / 2);
+      const y = event.clientY - (rect.top + rect.height / 2);
+      return Math.hypot(x, y) <= rect.width / 2 + 2;
+    });
+    if (hits.length > 1) return openOverlap(hits, button || hits[0]);
+    if (hits.length === 1) return selectBall(Number(hits[0].dataset.index));
+    closeOverlap();
+  } else if (button) {
+    selectBall(Number(button.dataset.index), true);
+  }
+}
+
+function selectBall(index, keyboard = false) {
+  if (arena.dataset.phase !== 'choose') return;
+  closeOverlap();
+  if (round.selected.includes(index)) {
+    $('message').textContent = '这个球已经选过，请点另一个球。';
+    return;
+  }
+  round.selected.push(index);
+  const chosen = buttons[index];
+  chosen.classList.add('picked');
+  chosen.setAttribute('aria-pressed', 'true');
+  if (round.selected.length < round.targetCount) {
+    setStage('choose', '再选一个黄球 · 1/2', '圆环标出你的第一个选择。再选一个球即可揭晓。');
+    if (keyboard) chosen.focus({preventScroll: true});
+    return;
+  }
+  for (const button of buttons) button.disabled = true;
+  for (const i of round.targets) buttons[i].classList.add('target');
+  const matches = round.selected.filter(i => round.targets.includes(i)).length;
+  for (const i of round.selected) {
+    if (round.targets.includes(i)) continue;
+    buttons[i].classList.add('wrong-choice');
+    buttons[i].textContent = '×';
+  }
+  const correct = matches === round.targetCount;
+  const title = round.targetCount === 1 ? (correct ? '找对了！' : '这次选错了') :
+    (correct ? '两个都找对了！' : '找对了 ' + matches + ' / 2 个');
+  setStage('result', title, correct ? '黄色球已标出。' : '黄色标出原来的球，× 是选错的球。');
   if (round.runId) submit();
   else enableNextRound();
-  if (round.keyboard) $('stage').focus({preventScroll: true});
+  if (keyboard || round.keyboard) $('stage').focus({preventScroll: true});
 }
 
 async function loadRanks() {
@@ -220,7 +311,7 @@ async function loadRanks() {
     const fragment = document.createDocumentFragment();
     for (const entry of result.entries) {
       const row = document.createElement('tr');
-      for (const value of [entry.rank, entry.nickname, format(entry.coefficient)]) {
+      for (const value of [entry.rank, entry.nickname, entry.targetCount === 2 ? '双球' : '单球', format(entry.coefficient)]) {
         const cell = document.createElement('td');
         cell.textContent = value;
         row.append(cell);
@@ -252,6 +343,10 @@ $('practice').addEventListener('click', event => begin(event.detail === 0, true)
 $('retry-score').addEventListener('click', submit);
 $('refresh').addEventListener('click', loadRanks);
 arena.addEventListener('click', choose);
+$('overlap-cancel').addEventListener('click', () => closeOverlap(true));
+$('overlap-picker').addEventListener('keydown', event => {
+  if (event.key === 'Escape') closeOverlap(true);
+});
 $('stage').tabIndex = -1;
 document.addEventListener('visibilitychange', resumeClock);
 window.addEventListener('pageshow', event => { if (event.persisted) { resumeClock(); loadRanks(); } });

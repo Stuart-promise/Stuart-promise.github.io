@@ -2,8 +2,6 @@
 export const WIDTH = 1000;
 export const HEIGHT = 800;
 const RADIUS = 55;
-const GAP = 12;
-const SEPARATION = RADIUS * 2 + GAP;
 const EDGE = RADIUS + 5;
 const TAU = 2 * Math.PI;
 const clamp = (n, low, high) => Math.max(low, Math.min(n, high));
@@ -20,7 +18,7 @@ export function createField(count, speed) {
       x: (slot % 4 + .5) * 250 + (Math.random() - .5) * 100,
       y: (Math.floor(slot / 4) + .5) * 200 + (Math.random() - .5) * 70,
       dx: Math.cos(angle), dy: Math.sin(angle),
-      speed: (175 + Math.random() * 35) * speed / 100,
+      speed: (262.5 + Math.random() * 52.5) * speed / 100,
       turn: .8 + Math.random() * 1.5,
       phase: Math.random() * TAU
     };
@@ -36,31 +34,8 @@ function reflectAtEdges(ball) {
   ball.y = clamp(ball.y, EDGE, HEIGHT - EDGE);
 }
 
-function separate(a, b) {
-  const x = b.x - a.x, y = b.y - a.y;
-  const distance = Math.hypot(x, y);
-  if (distance >= SEPARATION) return;
-  const nx = distance ? x / distance : 1, ny = distance ? y / distance : 0;
-  const correction = (SEPARATION - distance) / 2;
-  a.x -= nx * correction;
-  a.y -= ny * correction;
-  b.x += nx * correction;
-  b.y += ny * correction;
-  // Keep identities on their respective sides of a collision.
-  const aNormal = a.dx * nx + a.dy * ny;
-  const bNormal = b.dx * nx + b.dy * ny;
-  if (aNormal > 0) {
-    a.dx -= 2 * aNormal * nx;
-    a.dy -= 2 * aNormal * ny;
-  }
-  if (bNormal < 0) {
-    b.dx -= 2 * bNormal * nx;
-    b.dy -= 2 * bNormal * ny;
-  }
-}
-
 export function advance(balls, elapsed, delta) {
-  // Small, fixed-size upper bound on substeps also keeps slow touch devices from tunneling through a ball.
+  // Short substeps keep turns and wall reflections smooth across frame rates.
   const steps = Math.max(1, Math.ceil(delta * 90));
   const dt = delta / steps;
   for (let step = 0; step < steps; step++) {
@@ -75,9 +50,5 @@ export function advance(balls, elapsed, delta) {
       b.y += b.dy * b.speed * dt;
       reflectAtEdges(b);
     }
-    for (let i = 0; i < balls.length; i++) {
-      for (let j = i + 1; j < balls.length; j++) separate(balls[i], balls[j]);
-    }
-    for (const b of balls) reflectAtEdges(b);
   }
 }
