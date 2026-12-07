@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#f7f8f2">
+  <title>化学实验室 · 234宠物之家</title>
+  <link rel="stylesheet" href="./lab.css">
+  <script type="module" src="./directory.mjs"></script>
+</head>
+<body>
+  <main class="shell">
+    <nav class="breadcrumbs" aria-label="导航"><a href="../study.html">← 学习首页</a><span aria-hidden="true">/</span><span>化学实验室</span></nav>
+    <header class="hero">
+      <div class="hero-copy">
+        <h1>化学实验室</h1>
+        <p>在天平上验证质量守恒，在溶液中观察离子。选择一节课，也可以自己搭配试剂做实验。</p>
+        <div class="hero-actions"><a class="action" href="./experiment.html?id=workbench">打开自由实验台 <span aria-hidden="true">↗</span></a><a class="text-link" href="#catalog">浏览实验目录 ↓</a></div>
+      </div>
+      <img class="hero-photo" src="./glassware.webp" width="1080" height="720" alt="" fetchpriority="high">
+    </header>
+    <section id="catalog" aria-labelledby="catalog-heading">
+      <div class="catalog-head"><h2 id="catalog-heading">实验目录</h2><span id="count" role="status"></span></div>
+      <div class="filters">
+        <div id="levels" class="level-tabs" role="group" aria-label="学段">
+          <button type="button" data-level="all" aria-pressed="true">全部</button><button type="button" data-level="junior" aria-pressed="false">初中</button><button type="button" data-level="senior" aria-pressed="false">高中</button>
+        </div>
+        <label><span class="sr">课件来源</span><select id="source"><option value="all">全部来源</option></select></label>
+        <label class="search"><span class="sr">搜索实验或知识点</span><input id="query" type="search" maxlength="70" placeholder="搜索实验或知识点" autocomplete="off"></label>
+      </div>
+      <div id="results"></div>
+      <p class="empty" id="empty" hidden>没有匹配的实验。<button type="button" id="clear">清除筛选</button></p>
+      <noscript>请开启 JavaScript 以加载互动实验目录。</noscript>
+    </section>
+    <footer><details id="credits"><summary>课件来源与许可</summary><ul>
+      <li><a href="https://github.com/talkincode/kidslab">KidsLab</a> · 程序采用 MIT，教学内容采用 <a href="https://creativecommons.org/licenses/by/4.0/deed.zh-hans">CC BY 4.0</a>。</li>
+      <li><a href="https://github.com/xmmmymm/electrolyte-ionization">《电解质的电离》</a> · xmmmymm，MIT。</li>
+      <li><a href="https://github.com/TAT007312/virtual-chemistry-lab">虚拟化学实验室</a> · TAT007312，经授权收录。</li>
+      <li><a href="https://github.com/sdvch/tongjiang-lab">铜匠实验室</a> · 铜匠十点睡觉，<a href="https://creativecommons.org/licenses/by-nc/4.0/deed.zh-hans">CC BY-NC 4.0</a>。</li>
+    </ul><p>本站整合了中文目录和站内导航，并对部分课件的交互、资源加载及课堂演示作了适配。</p></details></footer>
+  </main>
+</body>
+</html>

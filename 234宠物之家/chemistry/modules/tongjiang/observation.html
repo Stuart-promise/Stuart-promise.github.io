@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>现象观察 · 铜匠实验室</title>
+  <link rel="stylesheet" href="observation.css">
+</head>
+<body>
+  <main>
+    <header><h1 id="title">现象观察</h1><p id="question"></p></header>
+    <section aria-label="选择观察状态"><div id="states" class="choices"></div></section>
+    <div class="layout">
+      <section class="scene" aria-labelledby="stage-title">
+        <h2 id="stage-title"></h2>
+        <div id="figure" aria-hidden="true"></div>
+        <p class="caption" id="caption"></p>
+      </section>
+      <section class="reading" aria-live="polite">
+        <h2>观察记录</h2>
+        <p id="reading"></p>
+        <div class="notation" id="notation"></div>
+        <details><summary>想一想</summary><p id="prompt"></p><button type="button" id="answer-button" aria-expanded="false" aria-controls="answer">查看解释</button><p id="answer" hidden></p></details>
+      </section>
+    </div>
+    <footer>据铜匠十点睡觉《铜匠实验室》相关课题改编 · <a href="https://creativecommons.org/licenses/by-nc/4.0/" rel="license" target="_blank">CC BY-NC 4.0</a></footer>
+  </main>
+  <script type="module" src="observation.mjs"></script>
+</body>
+</html>
