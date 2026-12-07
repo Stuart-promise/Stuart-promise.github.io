@@ -1,8 +1,8 @@
-import {cutSolid} from './math.mjs?v=1';
+import {cutSolid} from './math.mjs?v=round2';
 
 const NS = 'http://www.w3.org/2000/svg';
 const TEAL = '#235d59', ORANGE = '#a74616', BLUE = '#215f95', VIOLET = '#74529a';
-const INSERT = '#ac3f68';
+const CIRCUM = '#4856a0';
 const ZERO = [0, 0, 0], DEG = Math.PI / 180;
 const add = (a, b, t = 1) => a.map((x, i) => x + t * b[i]);
 const dot = (a, b) => window.JXG.Math.innerProduct(a, b);
@@ -12,7 +12,7 @@ const norm = a => Math.hypot(...a);
 const round = n => Math.round(n * 100) / 100;
 const mean = a => a[0].map((_, i) => a.reduce((s, p) => s + p[i], 0) / a.length);
 const clamp = (x, lo, hi) => Math.max(lo, Math.min(hi, x));
-const vertexName = i => 'P' + '₁₂₃₄₅₆₇₈₉'[i];
+const vertexName = i => 'P' + String(i+1).replace(/\d/g,d=>'₀₁₂₃₄₅₆₇₈₉'[d]);
 
 function el(parent, tag, attrs, text) {
   const node = document.createElementNS(NS, tag);
@@ -55,9 +55,12 @@ function tags(group, items, center, bounds) {
     let spot;
     for (const delta of [0, .85, -.85, 1.65, -1.65, Math.PI]) {
       const dx = Math.cos(angle + delta), dy = Math.sin(angle + delta);
-      spot = [clamp(p[0] + 12 * dx, 12, bounds.w - 14), clamp(p[1] + 11 * dy + 4, 14, bounds.h - 5)];
-      if (!occupied.some(other => Math.abs(spot[0] - other[0]) < 20 && Math.abs(spot[1] - other[1]) < 13)) break;
+      const candidate = [clamp(p[0] + 12 * dx, 12, bounds.w - 14), clamp(p[1] + 11 * dy + 4, 14, bounds.h - 5)];
+      if (!occupied.some(other => Math.abs(candidate[0] - other[0]) < 20 && Math.abs(candidate[1] - other[1]) < 13)) {
+        spot=candidate; break;
+      }
     }
+    if(!spot)continue;
     occupied.push(spot);
     label(group, spot, name, color, {'text-anchor':'middle'});
   }
@@ -94,7 +97,7 @@ function drawFlat(svg, solid, section, opts) {
     if (opts.showIncircle && section.incircle) {
       const circle=section.incircle, c=toScreen(circle.flat), r=circle.radius*sc;
       el(g,'circle',{'data-shape':'incircle',cx:c[0],cy:c[1],r,fill:'#dfebf7','fill-opacity':.64,stroke:BLUE,'stroke-width':1.9});
-      pts.forEach((a,i)=>{
+      if (!section.curved) pts.forEach((a,i)=>{
         const b=pts[(i+1)%pts.length], dx=b[0]-a[0],dy=b[1]-a[1], len=dx*dx+dy*dy;
         if (!len) return;
         const t=clamp(((c[0]-a[0])*dx+(c[1]-a[1])*dy)/len,0,1);
@@ -105,20 +108,26 @@ function drawFlat(svg, solid, section, opts) {
       dotMark(g,c,BLUE,2.8);
       if (opts.showLabels && r>14) label(g,[c[0]+5,c[1]-5],'I',BLUE);
     }
-    pts.forEach(p=>dotMark(g,p,ORANGE,3.1));
-    if (opts.showLabels) tags(g,pts.map((p,i)=>({p,name:vertexName(i),color:ORANGE})),mean(pts),f);
+    if (!section.curved) {
+      pts.forEach(p=>dotMark(g,p,ORANGE,3.1));
+      if (opts.showLabels) tags(g,pts.map((p,i)=>({p,name:vertexName(i),color:ORANGE})),mean(pts),f);
+    }
   }
-  const inner = opts.insertedBall && opts.insertedSection;
-  if (inner && inner.kind !== 'empty') {
+  for (const ball of opts.insertedBalls || []) {
+    const inner = ball.section;
+    if (!inner || inner.kind==='empty') continue;
     const relative = sub(inner.center, section.origin);
     const [sx,sy] = toScreen([dot(relative,section.u), dot(relative,section.v)]);
+    const attrs = {'data-shape':'inserted-section','data-ball-id':ball.id,'data-selected':!!ball.selected,'data-kind':inner.kind};
     if (inner.kind === 'circle') {
-      el(g,'circle',{'data-shape':'inserted-section','data-kind':'circle',cx:sx,cy:sy,r:inner.radius*sc,
-        fill:'none',stroke:INSERT,'stroke-width':2.3,'stroke-dasharray':'7 4'});
-      drawPath(g,[[sx-3.5,sy],[sx+3.5,sy]],{stroke:INSERT,'stroke-width':1.3},false);
-      drawPath(g,[[sx,sy-3.5],[sx,sy+3.5]],{stroke:INSERT,'stroke-width':1.3},false);
+      const ring=el(g,'circle',{...attrs,cx:sx,cy:sy,r:inner.radius*sc,
+        fill:'none',stroke:ball.color,'stroke-width':ball.selected?2.6:1.7,'stroke-dasharray':'7 4'});
+      el(ring,'title',{},'球 '+ball.id+' 的截圆');
+      drawPath(g,[[sx-3.5,sy],[sx+3.5,sy]],{stroke:ball.color,'stroke-width':1.3},false);
+      drawPath(g,[[sx,sy-3.5],[sx,sy+3.5]],{stroke:ball.color,'stroke-width':1.3},false);
+      if (opts.showLabels && inner.radius*sc>16) label(g,[sx+6,sy-4],String(ball.id),ball.color);
     } else if (inner.kind === 'point') {
-      el(g,'circle',{'data-shape':'inserted-section','data-kind':'point',cx:sx,cy:sy,r:3.6,fill:INSERT,stroke:'#fff','stroke-width':1.4});
+      el(g,'circle',{...attrs,cx:sx,cy:sy,r:ball.selected?4:3,fill:ball.color,stroke:'#fff','stroke-width':1.4});
     }
   }
   const maxUnits = Math.min(w*.27,110)/sc, power = 10**Math.floor(Math.log10(maxUnits));
@@ -130,13 +139,15 @@ function drawFlat(svg, solid, section, opts) {
   f.finish();
 }
 
-function camera(yaw,pitch,w,h,solid,display) {
+function camera(yaw,pitch,w,h,solid,display,outer) {
   const az=yaw*DEG, el=pitch*DEG, ca=Math.cos(az), sa=Math.sin(az), ce=Math.cos(el), se=Math.sin(el);
   const right=[-sa,ca,0], up=[-se*ca,-se*sa,ce], eye=[ce*ca,ce*sa,se];
   const matrix=[right,up,eye], span=Math.min(w-38,h-28);
-  const scale=Math.max(1,span)/((display==='split'?2.84:2.19)*solid.size);
+  const focus=outer?.center || ZERO;
+  const extent=outer ? outer.radius+(display==='split'?.34*solid.size:0) : solid.size;
+  const scale=Math.max(1,span)/((!outer && display==='split'?2.84:2.19)*extent);
   function project(world) {
-    const [x,y,z]=window.JXG.Math.matVecMult(matrix,world);
+    const [x,y,z]=window.JXG.Math.matVecMult(matrix,sub(world,focus));
     return [w/2+scale*x,h/2-scale*y,z];
   }
   return {scale, eye, right, up, project};
@@ -189,12 +200,98 @@ function drawWholePoly(group,solid,cam) {
       {fill:'none',stroke:'#5e8176','stroke-dasharray':'4 4','stroke-width':1.15},false);
   }
 }
-function drawBall(group, ball, cam, color) {
-  const outer=color===TEAL, inserted=color===INSERT;
+function hull(points) {
+  const ordered=points.slice().sort((a,b)=>a[0]-b[0]||a[1]-b[1]);
+  function border(list) {
+    const result=[];
+    for(const p of list) {
+      while(result.length>=2){
+        const a=result.at(-2),b=result.at(-1);
+        if((b[0]-a[0])*(p[1]-a[1])>(b[1]-a[1])*(p[0]-a[0])) break;
+        result.pop();
+      }
+      result.push(p);
+    }
+    result.pop();
+    return result;
+  }
+  return [...border(ordered),...border(ordered.reverse())];
+}
+function rimPoints(center,radius) {return pointsOnCircle(center,[1,0,0],[0,1,0],radius,96);}
+function drawRoundSolid(g,solid,cam) {
+  const {radius,lower,upper,height}=solid.round, cone=solid.kind==='cone';
+  drawPath(g,hull(solid.vertices.map(cam.project)),{'data-shape':'round-solid',fill:'#c3d8c8',stroke:TEAL,'stroke-width':1.5});
+  for(const z of cone?[lower]:[lower,upper]) {
+    const pts=rimPoints([0,0,z],radius), screen=pts.map(cam.project);
+    const capFacesViewer=(z===lower?-1:1)*cam.eye[2]>0;
+    if(capFacesViewer) drawPath(g,screen,{fill:'#e0ecdc',stroke:'none'});
+    let front='',back='';
+    pts.forEach((a,i)=>{
+      const normal=[a[0]/radius,a[1]/radius,cone?radius/height:0];
+      const edge=path([screen[i],screen[(i+1)%screen.length]],false);
+      if(capFacesViewer || dot(normal,cam.eye)>=0) front+=edge;
+      else if(i%4<2)back+=edge;
+    });
+    el(g,'path',{d:front,fill:'none',stroke:TEAL,'stroke-width':1.45});
+    el(g,'path',{d:back,fill:'none',stroke:'#718b7f','stroke-width':1.1});
+  }
+}
+function shell(group,outer,cam){
+  const [cx,cy]=cam.project(outer.center);
+  el(group,'circle',{'data-shape':'circumsphere',cx,cy,r:cam.scale*outer.radius,fill:CIRCUM,
+    'fill-opacity':.045,stroke:CIRCUM,'stroke-width':1.9});
+  drawPath(group,rimPoints(outer.center,outer.radius).map(cam.project),
+    {fill:'none',stroke:CIRCUM,'stroke-width':1,'stroke-dasharray':'3 5',opacity:.47});
+}
+function contacts(g,solid,outer,cam,mode,showLabels,allTags) {
+  if(mode!=='whole'){
+    const reference={stroke:CIRCUM,'stroke-width':1,'stroke-dasharray':'2 4',opacity:.55,fill:'none'};
+    for(const [i,j] of solid.edges) drawPath(g,[solid.vertices[i],solid.vertices[j]].map(cam.project),reference,false);
+    if(solid.round) drawPath(g,hull(solid.vertices.map(cam.project)),reference);
+  }
+  const center=cam.project(outer.center);
+  const selected=outer.selectedIndex;
+  const rings=outer.contactRings || [];
+  const index=Number.isInteger(outer.selectedRing)?outer.selectedRing:null;
+  let end;
+  if(index!==null && rings[index]) end=add(rings[index].center,cam.right,rings[index].radius);
+  else end=solid.vertices[selected] || add(outer.center,cam.right,outer.radius);
+  drawPath(g,[center,cam.project(end)],{'data-shape':'circumradius',fill:'none',stroke:CIRCUM,'stroke-width':1.8,'stroke-dasharray':'6 3'},false);
+  dotMark(g,center,CIRCUM,3.6);
+  if(showLabels)allTags.push({p:center,name:'O外',color:CIRCUM});
+  for(const [i,ring] of rings.entries()){
+    drawPath(g,rimPoints(ring.center,ring.radius).map(cam.project),
+      {'data-shape':'surface-ring','data-index':i,'data-selected':i===index,fill:'none',stroke:CIRCUM,'stroke-width':i===index?2.6:1.75});
+  }
+  if(index!==null || !outer.surfaceIndices.length) dotMark(g,cam.project(end),CIRCUM,3.5);
+  const clustered=[];
+  for(const i of outer.surfaceIndices){
+    const p=cam.project(solid.vertices[i]), chosen=i===selected;
+    el(g,'circle',{'data-shape':'surface-vertex','data-index':i,'data-selected':chosen,cx:p[0],cy:p[1],r:chosen?5.2:3.8,
+      fill:chosen?CIRCUM:'#fffdf8','fill-opacity':chosen?1:.75,stroke:CIRCUM,'stroke-width':chosen?2.2:1.8});
+    if(showLabels||chosen){
+      const nearby=clustered.find(x=>Math.hypot(x.p[0]-p[0],x.p[1]-p[1])<6);
+      if(nearby) nearby.name+='·'+solid.labels[i];
+      else clustered.push({p,name:solid.labels[i],color:CIRCUM});
+    }
+  }
+  allTags.unshift(...clustered);
+}
+function sphereMark(ball,type) {
+  const attrs={'data-shape':type};
+  if(type==='inserted-ball') {
+    attrs['data-ball-id']=ball.id;
+    attrs['data-selected']=!!ball.selected;
+  }
+  return attrs;
+}
+function drawBall(group,ball,cam,color,type) {
+  const outer=type==='solid-ball', inserted=type==='inserted-ball';
   const {center,radius}=ball, pos=cam.project(center), r=cam.scale*radius;
-  el(group,'circle',{'data-shape':inserted?'inserted-ball':outer?'solid-ball':'insphere',cx:pos[0],cy:pos[1],r,
-    fill:inserted?'#f4b4c8':outer?'#bbd6c7':'#d9c9e9',
-    'fill-opacity':outer?.9:.38,stroke:color,'stroke-width':inserted?2:1.6,'stroke-dasharray':inserted?'8 3':'none'});
+  const body=el(group,'circle',{...sphereMark(ball,type),cx:pos[0],cy:pos[1],r,
+    fill:inserted?color:outer?'#bbd6c7':'#d9c9e9',
+    'fill-opacity':outer?.9:inserted?.21:.38,stroke:color,'stroke-width':ball.selected?2.5:1.6,'stroke-dasharray':inserted?'8 3':'none'});
+  if(inserted)el(body,'title',{},'球 '+ball.id);
   for(const [u,v] of [[[1,0,0],[0,1,0]],[[0,1,0],[0,0,1]]]){
     const ring=pointsOnCircle(center,u,v,radius,64);
     let front='', back='';
@@ -208,7 +305,7 @@ function drawBall(group, ball, cam, color) {
   }
   if(!outer) dotMark(group,pos,color,2.8);
 }
-function renderInsidePiece(group,piece,shift,cam,color) {
+function renderInsidePiece(group,piece,shift,cam,ball,color,type) {
   // Paint just the visible envelope, keeping the original solid's edges readable through the cut ball.
   const paths=[];
   for(const face of piece) {
@@ -217,13 +314,13 @@ function renderInsidePiece(group,piece,shift,cam,color) {
     if(dot(normal,cam.eye)<=0)continue;
     paths.push(path(face.map(p=>cam.project(add(p,shift)))));
   }
-  if(paths.length)el(group,'path',{'data-shape':color===INSERT?'inserted-ball':'insphere',
-    d:paths.join(''),fill:color,opacity:color===INSERT?.38:.26,stroke:color,'stroke-width':.55});
+  if(paths.length)el(group,'path',{...sphereMark(ball,type),
+    d:paths.join(''),fill:color,opacity:ball.selected?.45:.3,stroke:color,'stroke-width':.55});
 }
 
 function drawSolid(svg,solid,section,opts,angles,interiors) {
   const f=frame(svg),{g,w,h}=f;
-  const mode=section?opts.display:'whole', cam=camera(...angles,w,h,solid,mode);
+  const mode=section?opts.display:'whole', cam=camera(...angles,w,h,solid,mode,opts.circumsphere);
   const n=section?.normal || [0,0,1], both=!!(section?.positive?.length && section?.negative?.length);
   const separation=both && mode==='split' ? solid.size*.34 : 0;
   const shifted=sign=>n.map(a=>a*separation*sign);
@@ -232,24 +329,32 @@ function drawSolid(svg,solid,section,opts,angles,interiors) {
   const capSide=mode==='positive'?1:mode==='negative'?-1:mode==='split' && both?(range>0?-1:1):0;
   const tags3d=[];
   let sectionLayer=g;
+  if(opts.circumsphere)shell(g,opts.circumsphere,cam);
+  const ballsByDepth=interiors.slice().sort((a,b)=>dot(sub(a.ball.center,b.ball.center),cam.eye));
   if(mode==='whole'){
-    if(solid.sphere)drawBall(g,solid.sphere,cam,TEAL);
+    if(solid.sphere)drawBall(g,solid.sphere,cam,TEAL,'solid-ball');
+    else if(solid.round)drawRoundSolid(g,solid,cam);
     else drawWholePoly(g,solid,cam);
     if(section){
       const r=solid.size*.94;
       const plane=[[-1,-1],[1,-1],[1,1],[-1,1]].map(([x,y])=>screen(add(add(section.origin,section.u,x*r),section.v,y*r)));
       drawPath(g,plane,{fill:'#efb96b','fill-opacity':.12,stroke:'#bd845a','stroke-dasharray':'5 4','stroke-width':.92});
     }
-    if(opts.showInsphere && solid.insphere)drawBall(g,solid.insphere,cam,VIOLET);
-    if(opts.insertedBall)drawBall(g,opts.insertedBall,cam,INSERT);
+    for(const {ball,color,type} of ballsByDepth)drawBall(g,ball,cam,color,type);
   }else{
     const order=range>=0?[-1,1]:[1,-1];
     const halves=mode==='split'?order:[mode==='positive'?1:-1];
     for(const sign of halves){
       const index=sign===1?'positive':'negative', faces=section[index];
       if(!faces.length)continue;
-      paintFaces(g,faces,shifted(sign),cam,section,!!solid.sphere);
-      for(const {slice,color} of interiors)renderInsidePiece(g,slice[index],shifted(sign),cam,color);
+      const shift=shifted(sign);
+      paintFaces(g,faces,shift,cam,section,!!(solid.sphere||solid.round));
+      if(solid.round)drawPath(g,hull(faces.flat().map(p=>cam.project(add(p,shift)))),
+        {fill:'none',stroke:TEAL,'stroke-width':1.3});
+      for(const {ball,color,type,slice,side} of ballsByDepth) {
+        if(slice)renderInsidePiece(g,slice[index],shift,cam,ball,color,type);
+        else if(side===sign)drawBall(g,{...ball,center:add(ball.center,shift)},cam,color,type);
+      }
       // The near half must occlude the far half's section outline as well as its cap.
       if(mode==='split' && sign===capSide) sectionLayer=el(g,'g',{});
     }
@@ -268,22 +373,27 @@ function drawSolid(svg,solid,section,opts,angles,interiors) {
       drawPath(sectionLayer,ring,{fill:'none',stroke:BLUE,'stroke-width':1.7,'stroke-dasharray':facing?'none':'3 3'});
       dotMark(sectionLayer,screen(section.incircle.center,capSide),BLUE,2.6);
     }
-    const inner=opts.insertedBall && opts.insertedSection;
-    if(inner?.kind==='circle'){
-      const ring=pointsOnCircle(inner.center,section.u,section.v,inner.radius).map(p=>screen(p,capSide));
-      drawPath(sectionLayer,ring,{fill:'none',stroke:INSERT,'stroke-width':2.1,'stroke-dasharray':'7 4'});
-    }else if(inner?.kind==='point'){
-      dotMark(sectionLayer,screen(inner.center,capSide),INSERT,3.6);
+    for(const ball of opts.insertedBalls||[]){
+      const inner=ball.section;
+      if(inner?.kind==='circle'){
+        const ring=pointsOnCircle(inner.center,section.u,section.v,inner.radius).map(p=>screen(p,capSide));
+        drawPath(sectionLayer,ring,{'data-ball-id':ball.id,fill:'none',stroke:ball.color,'stroke-width':ball.selected?2.4:1.6,'stroke-dasharray':'7 4'});
+      }else if(inner?.kind==='point'){
+        dotMark(sectionLayer,screen(inner.center,capSide),ball.color,3.6);
+      }
     }
-    if(section.kind!=='circle'){
+    if(section.kind!=='circle' && !section.curved){
+      const distinguishable=pts.length<2 || pts.some(p=>Math.hypot(p[0]-pts[0][0],p[1]-pts[0][1])>8);
       pts.forEach((p,i)=>{
         dotMark(sectionLayer,p,ORANGE,2.8);
-        if(opts.showLabels)tags3d.push({p,name:vertexName(i),color:ORANGE});
+        if(opts.showLabels&&distinguishable)tags3d.push({p,name:vertexName(i),color:ORANGE});
       });
     }
   }
-  if(opts.showLabels){
-    solid.vertices.forEach((p,i)=>{
+  if(opts.showLabels && !opts.circumsphere){
+    const features=solid.featureIndices || solid.vertices.map((_,i)=>i);
+    features.forEach(i=>{
+      const p=solid.vertices[i];
       const t=section?dot(p,n)-section.offset:0;
       if((mode==='positive'&&t< -1e-7)||(mode==='negative'&&t>1e-7))return;
       const pos=screen(p,Math.abs(t)<1e-7?capSide:Math.sign(t));
@@ -291,6 +401,7 @@ function drawSolid(svg,solid,section,opts,angles,interiors) {
         tags3d.push({p:pos,name:solid.labels[i],color:TEAL});
     });
   }
+  if(opts.circumsphere)contacts(g,solid,opts.circumsphere,cam,mode,opts.showLabels,tags3d);
   (opts.definingPoints||[]).forEach((p,i)=>{
     const at=screen(p,capSide);
     dotMark(g,at,VIOLET,4);
@@ -333,12 +444,13 @@ export function createViews(svg3d,svg2d) {
   }).observe(svg3d);
   new ResizeObserver(()=>{if(scene)drawFlat(svg2d,scene.solid,scene.section,scene.opts);}).observe(svg2d);
   return {render(solid,section,opts){
-    const interiors=[];
+    const interiors=(opts.insertedBalls||[]).map(ball=>({ball,color:ball.color,type:'inserted-ball'}));
+    if(opts.showInsphere && solid.insphere)interiors.unshift({ball:solid.insphere,color:VIOLET,type:'insphere'});
     if(section && opts.display!=='whole'){
-      for(const [sphere,color] of [[opts.showInsphere && solid.insphere,VIOLET],[opts.insertedBall,INSERT]]){
-        if(!sphere)continue;
-        const slice=cutSolid({sphere,volume:4*Math.PI*sphere.radius**3/3},section.normal,section.offset);
-        interiors.push({slice,color});
+      for(const item of interiors){
+        const sphere=item.ball, distance=dot(sphere.center,section.normal)-section.offset;
+        if(Math.abs(distance)>=sphere.radius)item.side=distance>=0?1:-1;
+        else item.slice=cutSolid({sphere,volume:4*Math.PI*sphere.radius**3/3},section.normal,section.offset);
       }
     }
     scene={solid,section,opts,interiors};repaint();drawFlat(svg2d,solid,section,opts);

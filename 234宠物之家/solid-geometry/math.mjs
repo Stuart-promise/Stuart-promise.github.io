@@ -1,4 +1,5 @@
 // Distances, areas and volumes use the same Cartesian coordinate units.
+import {makeRoundSolid, roundSupport, cutRound} from './round-sections.mjs?v=1';
 const EPS = 1e-9;
 const add = (a,b) => a.map((x,i) => x + b[i]);
 const sub = (a,b) => a.map((x,i) => x - b[i]);
@@ -48,6 +49,9 @@ export function makeSolid(kind,dimensions={}) {
   // Only round-off in the dimensions counts as equality for simultaneous tangency.
   const equalSize=(a,b)=>Math.abs(a-b)<=32*Number.EPSILON*Math.max(a,b);
   const centeredBall = radius => ({center:[0,0,0],radius});
+  if (kind === 'cone' || kind === 'cylinder') {
+    return makeRoundSolid(kind,dimension('radius',1),dimension('height',2));
+  }
   if (kind === 'sphere') {
     const radius=dimension('radius',1);
     return {kind,name:'球',vertices:[],labels:[],faces:[],edges:[],size:radius,volume:4*Math.PI*radius**3/3,
@@ -101,6 +105,7 @@ export function makeSolid(kind,dimensions={}) {
 }
 
 export function supportRange(solid,n) {
+  if (solid.round) return roundSupport(solid,n);
   if (solid.sphere) {
     const c=dot(solid.sphere.center,n), r=length(n)*solid.sphere.radius;
     return [c-r,c+r];
@@ -303,6 +308,7 @@ export function cutSolid(solid,normal,offset) {
   const cut={kind:'empty',name:'无交集',normal:n,offset:d,origin:scale(n,d),u,v,points:[],flat:[],
     area:0,perimeter:0,incircle:null,circle:null,positive:[],negative:[],positiveVolume:0,negativeVolume:0};
   if (solid.sphere) cutSphere(solid,cut);
+  else if (solid.round) cutRound(solid,cut);
   else cutPolyhedron(solid,cut);
   return cut;
 }

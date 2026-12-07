@@ -24,6 +24,13 @@ function clearance(plane,center) {
 // Signed inward clearance: negative if the center itself is outside.
 export function maxRadiusAt(solid,center) {
   if (solid.sphere) return solid.sphere.radius-Math.hypot(...difference(center,solid.sphere.center));
+  if (solid.round) {
+    const {lower,upper,height,radius}=solid.round;
+    const [x,y,z]=center, radial=Math.hypot(x,y);
+    if (solid.kind==='cylinder') return Math.min(z-lower,upper-z,radius-radial);
+    const side=(radius*(upper-z)-height*radial)/Math.hypot(radius,height);
+    return Math.min(z-lower,side);
+  }
   return Math.min(...facePlanes(solid).map(plane=>clearance(plane,center)));
 }
 
@@ -42,6 +49,24 @@ export function axisRange(solid,ball,axisIndex) {
   const {center,radius}=ball;
   if (!Number.isFinite(radius) || radius<0 || !center.every(Number.isFinite)) return null;
   const tol=numericalTolerance(Math.max(solid.size,Math.hypot(...center),radius));
+  if (solid.round) {
+    const {radius:R,height:H,lower,upper}=solid.round;
+    const [x,y,z]=center, slopeLength=Math.hypot(R,H);
+    if (axisIndex===2) {
+      const radial=Math.hypot(x,y);
+      if (solid.kind==='cylinder' && radial>R-radius+tol) return null;
+      const low=lower+radius, high=solid.kind==='cylinder' ? upper-radius :
+        upper-(H*radial+radius*slopeLength)/R;
+      return high<low-tol ? null : [low,Math.max(low,high)];
+    }
+    if (z<lower+radius-tol || (solid.kind==='cylinder' && z>upper-radius+tol)) return null;
+    let available=solid.kind==='cylinder' ? R-radius : (R*(upper-z)-radius*slopeLength)/H;
+    const across=Math.abs(center[1-axisIndex]);
+    if (available<across-tol) return null;
+    available=Math.max(across,available);
+    const reach=Math.sqrt((available-across)*(available+across));
+    return [-reach,reach];
+  }
   if (solid.sphere) {
     const {center:origin,radius:outer}=solid.sphere;
     const available=outer-radius;
