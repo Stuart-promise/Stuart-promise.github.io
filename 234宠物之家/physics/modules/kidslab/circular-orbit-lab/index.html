@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>🛰️ 圆周与卫星实验室 · KidsLab</title>
+  <!--
+    THESIS: A 3D Earth-and-satellite bench, not an orbit quiz.
+    OWN-WORLD: KidsLab chunky pills, fullscreen Three.js stage, right-hand instrument panel.
+    STORY: Dial height and sideways speed, watch fall-back, ellipse, circle, escape.
+    FIRST VIEWPORT: Earth + orbit path; HUD chips; collapsible panel.
+  -->
+  <link rel="stylesheet" href="style.css" />
+  <script src="../core.js" data-kidslab-sdk></script>
+  <script type="importmap">
+    { "imports": { "three": "../../../../chemistry/modules/kidslab/vendor/three.module.min.js" } }
+  </script>
+  <link rel="icon" href="../../../../chemistry/modules/kidslab/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+  <canvas id="scene" aria-label="3D Earth and satellite orbit"></canvas>
+  <p class="nogl" id="nogl" hidden data-t="nogl">本机无法显示 3D 地球，仍可调节高度和速度，观察轨道类型与周期。</p>
+
+  <header class="bar">
+    <a class="pill" href="../../../" target="_top">← <span data-t="back">返回物理实验室</span></a>
+    <h1 class="bar__title">🛰️ <span data-t="title">圆周与卫星实验室</span></h1>
+    <div class="bar__actions">
+      <button class="pill pill--icon" id="musicBtn" type="button" aria-pressed="true">♫</button>
+      <button class="pill pill--icon" id="soundBtn" type="button" aria-pressed="true">🔊</button>
+      <button class="pill pill--icon" id="themeBtn" type="button">🌙</button>
+      <button class="pill" id="langBtn" type="button">EN</button>
+    </div>
+  </header>
+
+  <section class="hud" aria-label="live instruments">
+    <div class="hud__chip"><span class="hud__label" data-t="hudAlt">高度</span><b id="altHud">400 km</b></div>
+    <div class="hud__chip"><span class="hud__label" data-t="hudSpeed">速度</span><b id="speedHud">7.67 km/s</b></div>
+    <div class="hud__chip"><span class="hud__label" data-t="hudTime">时钟</span><b id="timeVal">0.0 min</b></div>
+    <div class="hud__chip"><span class="hud__label" data-t="hudStatus">状态</span><b id="statusVal">待发射</b></div>
+  </section>
+
+  <p class="coach" id="coach" data-t="tip0">拧速度再发射，看它掉回来、绕圈还是飞走</p>
+  <p class="rate-chip" id="rateChip">×1</p>
+
+  <aside class="panel" id="panel">
+    <div class="panel__quick">
+      <button class="btn btn--big" id="launchBtn" type="button">🚀 <span data-t="btnLaunch">发射</span></button>
+      <div class="btnrow">
+        <button class="btn btn--ghost btn--sm" id="abortBtn" type="button" data-t="btnAbort">收回</button>
+        <button class="btn btn--ghost btn--sm" id="vectorBtn" type="button" aria-pressed="true" data-t="btnVectors">受力箭头</button>
+      </div>
+      <div class="btnrow">
+        <button class="btn btn--ghost btn--sm" id="recordBtn" type="button" data-t="btnRecord">记下这次</button>
+        <button class="btn btn--ghost btn--sm" id="resetBtn" type="button" data-t="btnReset">重新实验</button>
+      </div>
+      <p class="panel__note" id="feedback" data-t="feedbackIdle">先对准「环绕」那个数，看卫星画圆。</p>
+    </div>
+    <button class="panel__handle" id="panelHandle" type="button" aria-expanded="true">
+      <span data-t="panelTitle">发射台</span><i id="panelArrow">▾</i>
+    </button>
+    <div class="panel__body" id="panelBody">
+      <section class="panel__group">
+        <p class="panel__label"><span id="altitudeRangeLabel" data-t="labH">发射高度</span><b id="altitudeVal" class="panel__val">400 km</b></p>
+        <input type="range" id="altitudeRange" aria-labelledby="altitudeRangeLabel" min="200" max="40000" step="100" value="400" />
+        <div class="seg" role="group" aria-label="altitude presets" id="presetRow">
+          <button class="seg__btn is-on" type="button" data-altitude="400">400 km</button>
+          <button class="seg__btn" type="button" data-altitude="2000">2,000 km</button>
+          <button class="seg__btn" type="button" data-altitude="8000">8,000 km</button>
+        </div>
+      </section>
+      <section class="panel__group">
+        <p class="panel__label"><span id="speedRangeLabel" data-t="labV">水平速度</span><b id="speedVal" class="panel__val">7.67 km/s</b></p>
+        <input type="range" id="speedRange" aria-labelledby="speedRangeLabel" min="600" max="1600" step="2" value="1000" />
+        <p class="speed-marks">
+          <span data-t="markCircular">环绕</span><b id="markCircular">7.67</b>
+          <span data-t="markEscape">逃逸</span><b id="markEscape">10.85</b>
+          <small>km/s</small>
+        </p>
+      </section>
+      <section class="panel__group">
+        <p class="panel__label" data-t="labNow">这一次读数</p>
+        <p class="panel__note"><span data-t="colKind">轨道</span> <b id="kindVal">—</b> · <span data-t="colPeriod">周期</span> <b id="periodVal">—</b></p>
+        <p class="panel__note"><span data-t="colPerigee">近地点</span> <b id="perigeeVal">—</b></p>
+      </section>
+      <section class="panel__group">
+        <p class="panel__label" data-t="bandTitle">速度带</p>
+        <svg class="band-chart" id="bandChart" viewBox="0 0 300 200" role="img" aria-labelledby="bandChartTitle">
+          <title id="bandChartTitle" data-t="bandChartTitle">高度与速度的轨道分区图</title>
+          <g id="bandFills"></g>
+          <path class="band-line band-line--circular" id="circularCurve" d=""></path>
+          <path class="band-line band-line--escape" id="escapeCurve" d=""></path>
+          <g class="band-axes" aria-hidden="true">
+            <path d="M40 12V168H288"></path>
+          </g>
+          <g id="bandPoints"></g>
+          <text class="axis-title axis-title--y" x="13" y="90" transform="rotate(-90 13 90)" data-t="axisSpeed">v / km·s⁻¹</text>
+          <text class="axis-title" x="222" y="192" data-t="axisAltitude">高度 / 千 km</text>
+        </svg>
+        <p class="panel__hint" data-t="bandNote">上边那条是逃逸，中间是环绕。越高，两条线都往下走。</p>
+      </section>
+      <section class="panel__group">
+        <p class="panel__label" data-t="logTitle">观测记录</p>
+        <table class="log-table">
+          <thead>
+            <tr>
+              <th data-t="colAltitude">高度</th>
+              <th data-t="colSpeed">速度</th>
+              <th data-t="colKind">轨道</th>
+              <th data-t="colPeriod">周期</th>
+            </tr>
+          </thead>
+          <tbody id="trialRows"></tbody>
+        </table>
+      </section>
+      <section class="panel__group" id="completeCard" hidden>
+        <p class="panel__note" id="conclusionStatus">同一个高度：慢了坠回，快了飞走，中间那一档才留得住。</p>
+      </section>
+      <section class="panel__group">
+        <button class="lesson__toggle" id="lessonBtn" type="button">
+          <span data-t="lessonTitle">小课堂：卫星为什么不掉下来？</span><i id="lessonArrow">▸</i>
+        </button>
+        <div class="lesson" id="lessonBody" hidden>
+          <p class="lesson__intro" data-t="lessonText">引力把它往地球拉，速度让它往旁边冲。两个刚好抵上，就画圆。慢了最低点会擦进大气，快了变成椭圆，再快就一去不回。一圈的时间和地球自转一样时，它会停在同一片天空上方。</p>
+        </div>
+      </section>
+    </div>
+  </aside>
+
+  <p class="foot-tip" id="footTip" data-t="footTip">拖空白转视角 · 右侧拧旋钮，左侧看轨道</p>
+
+  <script type="module" src="main.js"></script>
+</body>
+</html>

@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>初中物理实验</title>
+  <link rel="stylesheet" href="./inquiry.css">
+  <script type="module" src="./inquiry.mjs"></script>
+</head>
+<body>
+<main>
+  <header><h1 id="title">初中物理实验</h1><p id="question"></p></header>
+  <div id="experiment" hidden>
+    <div class="workspace">
+      <div class="instrument"><svg id="diagram" role="img" viewBox="0 0 640 300"></svg></div>
+      <section class="control-panel" aria-label="实验设置">
+        <div id="controls"></div>
+        <div class="actions"><button id="action" type="button" hidden></button><button id="reset" type="button">复位</button></div>
+      </section>
+    </div>
+    <div id="readout" class="readout" aria-label="实验读数"></div>
+    <p id="result" role="status"></p><p class="note" id="model"></p>
+    <section class="record"><h2>观察记录</h2><button id="record" type="button">记录当前读数</button><p id="record-status" class="status" role="status"></p><ol id="records"></ol></section>
+  </div>
+</main>
+</body></html>

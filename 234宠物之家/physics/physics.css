@@ -1,0 +1,11 @@
+:root { --paper:#f5f6f4; --ink:#182f44; --muted:#4e6272; --line:#c5d0d5; --accent:#285a76; }
+.hero { grid-template-columns:.9fr 1.15fr; background:#e7eef0; border-color:#b9cacf; }
+.hero-copy { padding:clamp(24px,3.8vw,48px); }
+.hero p { color:#3c5364; }
+.hero .action:hover { background:#203e56; }
+.live-preview { display:grid; align-items:center; padding:12px clamp(14px,2.3vw,26px); min-width:0; background:#122938; color:#e6f1ef; }
+.level-tabs { background:#e8eef1; }
+.lesson:hover,.lesson:focus-visible { background:#eaf1f5; border-color:#839cab; }
+.arrow { color:#53758a; }
+.player-bar { background:#eaf0f1; }
+@media(max-width:700px) { .hero { grid-template-columns:1fr; } .live-preview { padding:10px 16px; } }

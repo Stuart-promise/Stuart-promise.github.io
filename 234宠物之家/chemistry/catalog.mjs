@@ -1,3 +1,5 @@
+import {readFilters as readLabFilters} from '../lab-ui/filters.mjs';
+export {filterParams, levelNames} from '../lab-ui/filters.mjs';
 import {tongjiangLessons} from './modules/tongjiang/catalog.mjs';
 
 export const sources = {
@@ -6,7 +8,6 @@ export const sources = {
   workbench: '虚拟化学实验室',
   tongjiang: '铜匠实验室'
 };
-export const levelNames = {junior: '初中', senior: '高中', both: '初高中'};
 export const sections = ['基础探究', '自由操作与分步演示', '高中专题'];
 
 const kids = [
@@ -35,18 +36,4 @@ export const lessons = [
   ...tongjiangLessons.map(lesson => ({...lesson,level:'senior',group:2,source:'tongjiang'}))
 ];
 
-export function readFilters(params) {
-  const level = params.get('level'), source = params.get('source');
-  return {
-    level: ['junior','senior'].includes(level) ? level : 'all',
-    source: Object.hasOwn(sources, source) ? source : 'all',
-    query: (params.get('q') || '').slice(0,70)
-  };
-}
-export function filterParams({level,source,query}) {
-  const params = new URLSearchParams();
-  if (level !== 'all') params.set('level',level);
-  if (source !== 'all') params.set('source',source);
-  if (query) params.set('q',query);
-  return params;
-}
+export const readFilters = params => readLabFilters(params, sources);

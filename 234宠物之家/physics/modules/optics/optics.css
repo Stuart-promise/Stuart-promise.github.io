@@ -1,0 +1,29 @@
+lens-bench { display:block; min-width:0; color:#edf5f6; font-family:"Source Sans 3","PingFang SC","Microsoft YaHei",system-ui,sans-serif; font-variant-numeric:tabular-nums; }
+lens-bench * { box-sizing:border-box; }
+lens-bench .bench-box { background:#122938; border-radius:14px; padding:clamp(14px,2.5vw,30px); }
+lens-bench[compact] .bench-box { padding:4px 0 8px; }
+lens-bench .bench-caption { display:flex; justify-content:space-between; gap:10px; align-items:baseline; min-height:25px; color:#bbced7; font-size:.82rem; }
+lens-bench .bench-caption strong { color:#f3bc77; font-weight:650; }
+lens-bench canvas { display:block; width:100%; height:clamp(240px,37vh,390px); }
+lens-bench[compact] canvas { height:clamp(150px,17vw,205px); }
+lens-bench .knobs { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px 24px; }
+lens-bench .knobs label { display:flex; align-items:center; gap:10px; min-height:44px; font-size:.92rem; }
+lens-bench .knobs input { flex:1; min-width:25px; height:30px; cursor:pointer; accent-color:#e6a95c; }
+lens-bench .knobs output { text-align:right; min-width:53px; font-size:.85rem; }
+lens-bench[compact] .knobs { grid-template-columns:1fr; border-top:1px solid #35505f; }
+lens-bench .presets { display:flex; flex-wrap:wrap; gap:8px; padding:8px 0 18px; }
+lens-bench button { color:#eaf2f6; background:#213e4f; border:1px solid #547181; border-radius:6px; font:inherit; padding:7px 11px; min-height:40px; cursor:pointer; }
+lens-bench button:focus-visible, lens-bench input:focus-visible { outline:2px solid #ffd396; outline-offset:2px; }
+lens-bench .readings { display:flex; gap:12px 28px; flex-wrap:wrap; margin:0; border-top:1px solid #466170; padding-top:15px; }
+lens-bench .readings dt { font-size:.85rem; color:#bfd0d8; }
+lens-bench .readings dd { margin:4px 0; font-size:1.1rem; }
+.bench-page { margin:0; background:#eff3f4; color:#172e43; font-family:"Source Sans 3","PingFang SC","Microsoft YaHei",system-ui,sans-serif; }
+.bench-page main { max-width:990px; margin:auto; padding:clamp(14px,3vw,34px); }
+.bench-page h1 { font-size:clamp(23px,3.8vw,36px); margin:0; }
+.bench-page header p,.model-note { font-size:.93rem; line-height:1.7; margin:8px 0 14px; }
+.back-link { color:#234c68; }
+@media (max-width:600px) {
+  lens-bench .knobs { grid-template-columns:1fr; gap:0; }
+  lens-bench .bench-box { border-radius:9px; }
+  lens-bench[compact] canvas { height:155px; }
+}
