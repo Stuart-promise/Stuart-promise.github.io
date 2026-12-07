@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#f6f5ef">
+  <title>立体几何实验台 · 234宠物之家</title>
+  <link rel="stylesheet" href="../account.css?v=history1">
+  <link rel="stylesheet" href="./solid.css?v=1">
+  <script defer src="../account.js?v=draw1"></script>
+  <script defer src="../geometry/vendor/jsxgraphcore.js?v=1.14.4"></script>
+  <script type="module" src="./lab.mjs?v=1"></script>
+</head>
+<body>
+  <header class="site-bar"><a class="brand" href="../">🐾 234宠物之家</a><a href="../study.html">‹ 返回学习</a></header>
+  <main>
+    <div class="page-title">
+      <div class="title-name"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="m20 4 13.5 7.5v16L20 36 6.5 27.5v-16Z M6.5 11.5 20 20l13.5-8.5M20 20v16"/><path class="cross" d="m6.5 20 9-3.6 18 3.2-10 5Z"/></svg><h1>立体几何实验台</h1></div>
+      <a href="../geometry/?v=plane3">平面几何实验台 ↗</a>
+    </div>
+    <noscript>启用 JavaScript 后可以移动切面和旋转图形。</noscript>
+    <div class="workspace" inert>
+      <div class="controls panel">
+        <div class="setup">
+        <div class="control-head"><h2>设置切面</h2><p id="dimensions">正在加载几何体…</p></div>
+        <div class="field"><label for="solid">几何体</label><select id="solid"><option value="cube">正方体</option><option value="box">长方体</option><option value="tetra">正四面体</option><option value="pyramid">正四棱锥</option><option value="prism">正三棱柱</option><option value="sphere">球</option></select></div>
+        <div class="field"><label for="preset">典型截面</label><select id="preset"></select></div>
+        <details id="dimensions-panel"><summary>按题目设置尺寸</summary><form id="dimensions-form"><div id="size-fields"></div><div class="size-actions"><button id="apply-dimensions" type="submit">应用尺寸</button><button id="default-dimensions" type="button">默认尺寸</button></div></form></details>
+        </div>
+        <div class="cut-settings">
+        <div class="field"><label for="mode">定面方式</label><select id="mode"><option value="angle">调整方向与位置</option><option value="points">取棱上三点</option></select></div>
+        <div id="angle-controls">
+          <label class="slider" for="azimuth"><span>方位角</span><output id="azimuth-value" for="azimuth"></output><input id="azimuth" type="range" min="-180" max="180" step="0.1"></label>
+          <label class="slider" for="tilt"><span>与水平面的夹角</span><output id="tilt-value" for="tilt"></output><input id="tilt" type="range" min="0" max="90" step="0.1"></label>
+          <label class="slider" for="offset"><span>沿法向移动</span><output id="offset-value" for="offset"></output><input id="offset" type="range" min="-2" max="2" step="0.01"></label>
+        </div>
+        <div id="point-controls" hidden>
+          <p class="helper">在三条棱上取点，百分比从棱名的第一个顶点起算。</p>
+          <div class="edge-control"><label for="edge-0">M 所在棱</label><select id="edge-0"></select><label class="slider" for="fraction-0"><span>沿棱位置</span><output id="fraction-value-0" for="fraction-0">50%</output><input type="range" id="fraction-0" min="0" max="100" step="1" value="50"></label></div>
+          <div class="edge-control"><label for="edge-1">N 所在棱</label><select id="edge-1"></select><label class="slider" for="fraction-1"><span>沿棱位置</span><output id="fraction-value-1" for="fraction-1">50%</output><input type="range" id="fraction-1" min="0" max="100" step="1" value="50"></label></div>
+          <div class="edge-control"><label for="edge-2">Q 所在棱</label><select id="edge-2"></select><label class="slider" for="fraction-2"><span>沿棱位置</span><output id="fraction-value-2" for="fraction-2">50%</output><input type="range" id="fraction-2" min="0" max="100" step="1" value="50"></label></div>
+        </div>
+        <p class="warning" id="warning" role="status" hidden></p>
+        <p class="equation" id="equation"></p>
+        </div>
+      </div>
+      <section class="model panel" aria-labelledby="model-title">
+        <div class="panel-head"><h2 id="model-title">立体视图</h2><select id="display" aria-label="切割显示"><option value="whole">完整几何体</option><option value="split">分开两块</option><option value="positive">只看正侧</option><option value="negative">只看负侧</option></select></div>
+        <svg id="scene" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="可旋转的立体图与切面" tabindex="0"></svg>
+        <div class="view-controls"><span>拖动旋转 · 方向键微调</span><div><button type="button" id="rotate-left" aria-label="向左旋转" title="向左旋转">↶</button><button type="button" id="rotate-right" aria-label="向右旋转" title="向右旋转">↷</button><button type="button" id="reset-view">复位</button></div></div>
+        <div class="checks"><label><input id="incircle" type="checkbox" checked><i class="key blue"></i>截面内切圆</label><label><input id="insphere" type="checkbox"><i class="key purple"></i>立体内切球</label><label><input id="labels" type="checkbox" checked>顶点标记</label></div>
+      </section>
+      <section class="result panel" aria-labelledby="result-title">
+        <div class="panel-head"><h2 id="result-title">截面正视图</h2><span id="shape" role="status">加载中</span></div>
+        <svg id="section" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="沿切面法向观察的真实截面"></svg>
+        <div class="readings">
+          <div><span>面积</span><strong id="area">—</strong></div><div><span>周长</span><strong id="perimeter">—</strong></div>
+          <div><span id="radius-name">截面内切圆半径</span><strong id="inradius">—</strong></div><div><span>立体内切球半径</span><strong id="ball-radius">—</strong></div>
+        </div>
+        <p id="tangency" class="explanation"></p>
+      </section>
+      <section class="cut-data panel" aria-labelledby="volume-title"><h2 id="volume-title">切块体积</h2><div class="volumes"><div><span>正侧</span><strong id="positive-volume">—</strong></div><div><span>负侧</span><strong id="negative-volume">—</strong></div><div><span>原几何体</span><strong id="total-volume">—</strong></div></div><p>正侧沿切面法向，体积均以立方单位计。</p></section>
+    </div>
+  </main>
+</body>
+</html>
