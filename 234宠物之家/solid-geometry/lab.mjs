@@ -1,5 +1,6 @@
 import {makeSolid, cutSolid, planeThrough, supportRange} from './math.mjs?v=1';
-import {createViews} from './view.mjs?v=1';
+import {createViews} from './view.mjs?v=ball1';
+import {createBallControls} from './ball-controls.mjs?v=1';
 
 const $ = id => document.getElementById(id);
 const defaults = {
@@ -13,6 +14,7 @@ const presetNames = {
   pentagon:'斜切五边形', vertical:'竖直截面', oblique:'倾斜截面', smallcircle:'偏心圆截面', custom:'自定切面'
 };
 const views = createViews($('scene'),$('section'));
+const ballControls = createBallControls(render);
 const degrees = 180/Math.PI;
 const unit = v => v.map(x=>x/Math.hypot(...v));
 const format = (value, digits=3) => Number(value.toFixed(digits)).toString();
@@ -48,6 +50,7 @@ function fillEdges() {
 }
 function setModel(kind) {
   solid=makeSolid(kind,savedDimensions[kind]);
+  ballControls.setSolid(solid);
   $('mode').querySelector('[value="points"]').disabled=kind==='sphere';
   const presets = kind==='cube' ? ['hexagon','horizontal','rectangle','corner','pentagon','vertical','oblique'] :
     kind==='sphere' ? ['horizontal','smallcircle','vertical','oblique'] : ['horizontal','vertical','oblique'];
@@ -59,6 +62,7 @@ function changeDimensions(dims) {
   const which=$('preset').value;
   savedDimensions[solid.kind]=dims;
   solid=makeSolid(solid.kind,dims);
+  ballControls.setSolid(solid);
   updateSizeForm();
   if (which!=='custom') setPreset(which);
   else if (mode()==='points') updateThreePoints();
@@ -180,7 +184,7 @@ function render() {
   $('incircle').disabled=!section?.incircle; $('insphere').disabled=!solid.insphere;
   for(const id of ['incircle','insphere']) $(id).checked=!$(id).disabled && checked[id];
   $('display').disabled=!section; $('display').value=section?display:'whole';
-  views.render(solid,section,{display:$('display').value,showIncircle:$('incircle').checked,showInsphere:$('insphere').checked,
+  views.render(solid,section,{...ballControls.refreshPlane(section),display:$('display').value,showIncircle:$('incircle').checked,showInsphere:$('insphere').checked,
     showLabels:$('labels').checked,definingPoints:definedBy});
 }
 
