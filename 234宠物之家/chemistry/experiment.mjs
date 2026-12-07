@@ -13,18 +13,25 @@ if (lesson) {
   const standalone = document.getElementById('standalone');
   standalone.href = lesson.path;
   standalone.hidden = false;
+  const loading = document.createElement('p');
+  loading.className = 'loading';
+  loading.setAttribute('role','status');
+  loading.textContent = '正在打开实验…';
   const frame = document.createElement('iframe');
   frame.title = lesson.title;
-  frame.allow = 'fullscreen';
   frame.allowFullscreen = true;
+  // Keep the iframe laid out while its scripts load. Early taps otherwise reach inert controls.
+  frame.style.visibility = 'hidden';
   frame.addEventListener('load',() => {
+    frame.style.visibility = '';
+    loading.remove();
     const directory = new URL('./',location.href).href;
     for (const link of frame.contentDocument?.querySelectorAll('a[target="_top"]') || []) {
       if (link.href === directory) link.href = back.href;
     }
   });
   frame.src = lesson.path;
-  stage.append(frame);
+  stage.append(loading,frame);
 } else {
   back.href = catalog+'#catalog';
   document.getElementById('title').textContent = '未找到实验';
