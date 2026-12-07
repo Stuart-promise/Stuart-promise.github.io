@@ -367,3 +367,4 @@ window.addEventListener('storage',event=>{
     board.setGrid(grid);refresh();$('save-status').textContent='已同步此浏览器的草稿';
   } catch { $('save-status').textContent='未能读取其他标签页的草稿'; }
 });
+document.querySelector('.workspace').inert=false;

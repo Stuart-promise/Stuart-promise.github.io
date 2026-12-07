@@ -8,10 +8,10 @@
   <script>if (['#circumcenter', '#bisector', '#inscribed'].includes(location.hash)) location.replace('./experiments.html' + location.search + location.hash);</script>
   <link rel="stylesheet" href="../account.css?v=history1">
   <link rel="stylesheet" href="./vendor/jsxgraph.css?v=1.14.4">
-  <link rel="stylesheet" href="./studio.css?v=1">
+  <link rel="stylesheet" href="./studio.css?v=ready2">
   <script defer src="../account.js?v=draw1"></script>
   <script defer src="./vendor/jsxgraphcore.js?v=1.14.4"></script>
-  <script type="module" src="./studio.mjs?v=1"></script>
+  <script type="module" src="./studio.mjs?v=ready2"></script>
 </head>
 <body>
   <svg class="icon-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -47,7 +47,7 @@
       <div class="heading-title"><span class="studio-mark" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-pencil"></use></svg></span><h1>动态几何实验台</h1></div>
       <a class="experiments-link" href="./experiments.html"><svg class="icon" aria-hidden="true"><use href="#i-book"></use></svg>探究实验<svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg></a>
     </div>
-    <div class="workspace">
+    <div class="workspace" inert>
       <section class="toolbox panel" aria-labelledby="tools-title">
         <h2 id="tools-title">作图工具</h2>
         <div class="tool-group" role="group" aria-label="基本作图">
@@ -81,7 +81,7 @@
         <div class="panel-bar"><h2 id="board-title">自由画板</h2>
           <div class="history"><button type="button" id="undo" title="撤销" aria-label="撤销" disabled><svg class="icon" aria-hidden="true"><use href="#i-undo"></use></svg></button><button type="button" id="redo" title="重做" aria-label="重做" disabled><svg class="icon" aria-hidden="true"><use href="#i-redo"></use></svg></button><button type="button" id="clear" disabled>清空</button></div>
         </div>
-        <div class="hint-bar"><p id="hint" role="status">选择一种工具，在画板上开始作图。</p><div class="step-buttons"><button type="button" id="finish" hidden>完成多边形</button><button type="button" id="cancel" hidden>取消</button></div></div>
+        <div class="hint-bar"><p id="hint" role="status">正在加载作图工具…</p><div class="step-buttons"><button type="button" id="finish" hidden>完成多边形</button><button type="button" id="cancel" hidden>取消</button></div></div>
         <div id="board" class="jxgbox" aria-label="平面几何作图区域" aria-describedby="hint"></div>
         <div class="view-bar"><label class="grid-control"><input id="grid" type="checkbox" checked>网格</label>
           <div class="view-actions"><button type="button" id="zoom-out" title="缩小" aria-label="缩小"><svg class="icon" aria-hidden="true"><use href="#i-minus"></use></svg></button><button type="button" id="zoom-in" title="放大" aria-label="放大"><svg class="icon" aria-hidden="true"><use href="#i-plus"></use></svg></button><button type="button" id="home" aria-label="恢复视图" title="恢复视图"><svg class="icon" aria-hidden="true"><use href="#i-home"></use></svg></button></div>

@@ -17,6 +17,7 @@ button { color: var(--ink); cursor: pointer; }
 button, .experiments-link { border: 1px solid var(--line); background: var(--paper); border-radius: 7px; }
 button:hover:enabled, .experiments-link:hover { background: var(--tint); border-color: #9bb5aa; }
 button:disabled { opacity: .45; cursor: default; }
+.workspace[inert] { opacity: .65; }
 :where(button, summary, input, a):focus-visible { outline: 3px solid #ba671f; outline-offset: 2px; }
 [hidden] { display: none !important; }
 .icon-library { position: absolute; width: 0; height: 0; overflow: hidden; pointer-events: none; }

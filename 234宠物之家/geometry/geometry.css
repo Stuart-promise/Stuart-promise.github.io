@@ -5,6 +5,7 @@
 .experiments a,.settings label,.settings button { min-height: 44px; display: inline-flex; align-items: center; gap: 5px; padding: 7px 13px; background: #fafaf4; border: 1px solid #bfcaba; border-radius: 12px; color: var(--ink); text-decoration: none; cursor: pointer; }
 .experiments [aria-current="page"] { color: #fff; background: #345746; border-color: #345746; }
 .lab { background: #fffdf7; border: 1px solid #d1d7c9; border-radius: 18px; padding: clamp(12px,3vw,22px); }
+.lab[inert] .settings { opacity: .5; }
 .lab h2 { font-size: clamp(19px,3.5vw,25px); line-height: 1.4; margin: 0; }
 .lab p { margin: 6px 0 12px; }
 #figure { display: block; width: 100%; max-height: 52vh; min-height: 170px; border: 1px solid #c9d7d1; border-radius: 12px; background: #edf4f1; color: #29483b; }

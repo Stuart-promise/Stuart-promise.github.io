@@ -170,3 +170,4 @@ $('reset').onclick=()=>{state.delete(mode);activate();};
 $('right').onclick=()=>{points.splice(0,3,{x:125,y:82},{x:125,y:270},{x:386,y:270});render();};
 window.addEventListener('hashchange',activate);
 activate();
+document.querySelector('.lab').inert=false;
