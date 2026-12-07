@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#164535">
+  <title>前额叶训练 · 百宝箱 · 234宠物之家</title>
+  <link rel="stylesheet" href="../../account.css?v=forum1">
+  <link rel="stylesheet" href="./training.css?v=grid1">
+  <link rel="stylesheet" href="../../site-nav.css?v=toolbox1">
+  <link rel="preconnect" href="https://111.228.4.20" crossorigin>
+  <script src="../../account.js?v=session2"></script>
+  <script defer src="../../site-nav.js?v=portal2"></script>
+  <script type="module" src="./training.mjs?v=grid1"></script>
+</head>
+<body>
+  <a class="skip" href="#main">跳到训练区</a>
+  <header class="hub-head" data-hub-page="number-grid">
+    <a class="brand hub-brand" href="../../?v=toolbox1" aria-label="234宠物之家首页"><span class="hub-mark" aria-hidden="true"></span>234宠物之家</a>
+    <nav class="hub-links" aria-label="全站导航">
+      <a href="../../?v=toolbox1">首页</a>
+      <a href="../../study.html?v=portal2">学习</a>
+      <a href="../../games.html?v=portal2">游戏</a>
+      <a href="../" aria-current="location">百宝箱</a>
+      <a class="pet-forum-nav" href="../../forum.html?v=portal2">论坛</a>
+      <a href="../../friends.html?v=portal2">好友</a>
+      <a href="../../pets.html?v=portal2">宠物</a>
+    </nav>
+    <div class="hub-account"><a class="hub-account-fallback" href="../../account.html?from=number-grid">个人中心</a></div>
+  </header>
+  <main id="main" tabindex="-1">
+    <a class="back" href="../">‹ 返回百宝箱</a>
+    <div class="intro">
+      <div><h1>前额叶训练</h1><p>在 6 × 6 的方格中按顺序找到 1 至 36。点错可以继续，用时照常累积。</p></div>
+      <a class="rank-link" href="#leaderboard">查看全站排行 ↓</a>
+    </div>
+    <div class="layout">
+      <section class="challenge" aria-label="数字顺序挑战">
+        <div class="metrics">
+          <div><span>下一个数字</span><strong id="target" aria-live="polite" aria-atomic="true">1</strong></div>
+          <div><span>用时</span><strong class="clock"><span id="timer">0.000</span><small>秒</small></strong></div>
+          <div class="progress"><span>已找到</span><strong><span id="progress">0</span><small> / 36</small></strong></div>
+        </div>
+        <div class="board-wrap">
+          <div id="board" role="group" aria-label="6 乘 6 数字方格"></div>
+          <div class="board-cover" id="cover">
+            <div class="prompt">
+              <h2 id="prompt-title" tabindex="-1">准备开始</h2>
+              <p id="prompt-note" role="status">方格出现时开始计时，点到 36 时结束。</p>
+              <p id="round-detail" hidden></p>
+              <div class="actions">
+                <button type="button" class="primary" id="start">开始训练</button>
+                <button type="button" class="secondary" id="practice" hidden>仅本机练习</button>
+                <button type="button" class="secondary" id="retry-score" hidden>重试提交</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="board-footer">
+          <span id="mode">游客练习</span><span id="hint" role="status"></span>
+          <button type="button" class="text-button" id="restart" hidden>重新开局</button>
+        </div>
+      </section>
+      <section id="leaderboard" class="leaderboard" aria-labelledby="ranking-title">
+        <div class="ranking-head"><h2 id="ranking-title">全站排行榜</h2><button type="button" id="refresh">刷新</button></div>
+        <p>登录挑战会公开昵称和个人最快用时。展示最快的 50 位，同用时并列。</p>
+        <a class="sign-in" id="login" href="../../account.html?from=number-grid">登录后挑战 →</a>
+        <div id="ranking-status" role="status">正在读取排行榜…</div>
+        <div class="table-wrap" id="table-wrap" hidden>
+          <table><thead><tr><th scope="col">名次</th><th scope="col">昵称</th><th scope="col">最快用时</th></tr></thead><tbody id="ranking-rows"></tbody></table>
+        </div>
+      </section>
+    </div>
+    <noscript>请启用 JavaScript 以开始训练和查看成绩。</noscript>
+  </main>
+</body>
+</html>

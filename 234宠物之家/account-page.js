@@ -115,6 +115,8 @@ const destinations = new Map([
   ['home', ['./', '返回主界面']],
   ['study', ['./study.html', '返回学习空间']],
   ['games', ['./games.html', '返回游戏大厅']],
+  ['toolbox', ['./toolbox/', '返回百宝箱']],
+  ['number-grid', ['./toolbox/number-grid/', '返回前额叶训练']],
   ['forum', ['./forum.html', '返回小院论坛']],
   ['friends', ['./friends.html', '返回好友小院']],
   ['pets', ['./pets.html', '返回宠物小屋']],

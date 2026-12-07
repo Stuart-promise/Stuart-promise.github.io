@@ -68,7 +68,7 @@ header.hub-head {
   text-decoration: none;
   white-space: nowrap;
 }
-.hub-head .hub-links a[aria-current="page"] {
+.hub-head .hub-links a[aria-current="page"], .hub-head .hub-links a[aria-current="location"] {
   color: var(--nav-green);
   background: #eaf2e9;
   font-weight: 700;
@@ -154,6 +154,6 @@ header.hub-head {
   header.hub-head { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .hub-head .hub-mark { width: 30px; height: 30px; border-radius: 9px; background-size: 20px; }
   .hub-head .hub-brand { gap: 7px; font-size: 16px; }
-  .hub-head .hub-links { display: grid; grid-template-columns: repeat(6, minmax(0,1fr)); gap: 2px; }
+  .hub-head .hub-links { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)) minmax(3.5em,1.25fr) repeat(3,minmax(0,1fr)); gap: 0; }
   .hub-head .hub-links a { min-width: 0; min-height: 44px; padding: 4px; }
 }
