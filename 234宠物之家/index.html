@@ -1,47 +1,108 @@
 <!doctype html>
 <html lang="zh-CN">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>234宠物之家</title>
-<link rel="stylesheet" href="./style.css?v=peer1"><link rel="stylesheet" href="./portal.css?v=social1">
-<script defer src="./home.js?v=peer1"></script>
-<link rel="stylesheet" href="./account.css?v=forum1"><script src="./account.js?v=session2"></script><link rel="preconnect" href="https://111.228.4.20" crossorigin></head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#184d3c">
+  <title>234宠物之家 · 小院首页</title>
+  <link rel="preconnect" href="https://111.228.4.20" crossorigin>
+  <link rel="stylesheet" href="./account.css?v=forum1">
+  <link rel="stylesheet" href="./portal.css?v=portal2">
+  <link rel="stylesheet" href="./site-nav.css?v=portal2">
+  <script src="./account.js?v=session2"></script>
+  <script defer src="./home.js?v=peer1"></script>
+  <script defer src="./site-nav.js?v=portal2"></script>
+  <script defer src="./portal-search.js?v=portal2"></script>
+</head>
 <body class="portal-page">
-<header><a class="brand" href="./?v=portal1"><span class="paw" aria-hidden="true">🐾</span>234宠物之家</a><span class="room">主界面</span></header>
-<main class="portal-main">
-<div class="portal-intro"><span class="eyebrow">欢迎回来 <i></i> WELCOME</span><h1>今天，去哪个空间？</h1></div>
-<nav class="portal-cards" aria-label="选择学习、游戏或论坛">
-<a class="portal-card study-entry" href="./study.html?v=studio1">
-<span class="portal-number">01 / LEARN</span>
-<svg viewBox="0 0 240 160" class="portal-art" aria-hidden="true">
-<circle cx="120" cy="80" r="67" fill="#dce7d2"/>
-<path d="M41 44Q77 30 120 51Q158 30 199 44V124Q161 110 120 130Q79 110 41 124Z" fill="#fffbed" stroke="#69825e" stroke-width="3" stroke-linejoin="round"/>
-<path d="M120 51V130M56 59Q82 52 104 64M56 75Q82 68 104 80M56 91Q82 84 104 96M137 64Q161 52 185 59M137 80Q161 68 185 75M137 96Q161 84 185 91" fill="none" stroke="#9eaf8c" stroke-width="3" stroke-linecap="round"/>
-<path d="M173 36V88L161 78 150 88V38" fill="#c7aa73"/>
-</svg>
-<div class="portal-label"><h2>学习空间</h2><span aria-hidden="true">↗</span></div>
-</a>
-<a class="portal-card games-entry" href="./games.html?v=fruitduel1">
-<span class="portal-number">02 / PLAY</span>
-<svg viewBox="0 0 240 160" class="portal-art" aria-hidden="true">
-<circle cx="120" cy="80" r="67" fill="#e4deee"/>
-<path d="M79 49H162Q181 49 188 69L202 112Q207 137 187 137Q178 137 163 116H77Q64 137 54 137Q33 137 39 112L52 69Q59 49 79 49Z" fill="#faf7ff" stroke="#7b7190" stroke-width="3"/>
-<path d="M80 70V102M64 86H96" stroke="#859681" stroke-width="10" stroke-linecap="round"/>
-<circle cx="160" cy="75" r="8" fill="#b0a3c2"/><circle cx="179" cy="94" r="8" fill="#c5ae82"/>
-<path d="M120 49V30H145" stroke="#9f96ae" stroke-width="3" stroke-linecap="round" fill="none"/>
-<rect x="112" y="83" width="10" height="5" rx="2" fill="#b4aec0"/><rect x="128" y="83" width="10" height="5" rx="2" fill="#b4aec0"/>
-</svg>
-<div class="portal-label"><h2>游戏页面</h2><span aria-hidden="true">↗</span></div>
-</a>
-<a class="portal-card forum-entry" href="./forum.html">
-<span class="portal-number">03 / COMMUNITY</span>
-<svg viewBox="0 0 240 160" class="portal-art" aria-hidden="true">
-<circle cx="120" cy="80" r="67" fill="#ebdfc9"/>
-<path d="M87 53H185Q199 53 199 67V111Q199 125 185 125H171L179 143 149 125H87Q73 125 73 111V67Q73 53 87 53Z" fill="#d1ddbd" stroke="#82976d" stroke-width="3" stroke-linejoin="round"/>
-<path d="M49 32H149Q163 32 163 46V90Q163 104 149 104H81L57 122 60 104H49Q35 104 35 90V46Q35 32 49 32Z" fill="#fffaf0" stroke="#a8936b" stroke-width="3" stroke-linejoin="round"/>
-<circle cx="74" cy="68" r="6" fill="#b0bc94"/><circle cx="99" cy="68" r="6" fill="#b0bc94"/><circle cx="124" cy="68" r="6" fill="#b0bc94"/>
-</svg>
-<div class="portal-label"><h2>小院论坛</h2><span aria-hidden="true">↗</span></div>
-</a>
-<a class="portal-card friends-entry" href="./friends.html?v=fruitduel1"><span class="portal-number">04 / FRIENDS</span><div class="friends-portal-art" aria-hidden="true"><span>🐾</span><span>✉</span><span>🐾</span></div><div class="portal-label"><h2>好友小院</h2><span aria-hidden="true">↗</span></div><p>和朋友聊聊天，让宠物切磋一场。</p></a></nav>
-</main></body></html>
+  <a class="portal-skip" href="#main">跳到首页内容</a>
+  <svg class="portal-symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><defs>
+    <symbol id="p-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4.5 4.5"/></symbol>
+    <symbol id="p-arrow" viewBox="0 0 24 24"><path d="M4.5 12h14m-6-6 6 6-6 6"/></symbol>
+    <symbol id="p-chevron" viewBox="0 0 24 24"><path d="m9.5 6 6 6-6 6"/></symbol>
+    <symbol id="p-forum" viewBox="0 0 24 24"><path d="M4 4.5h13a2 2 0 0 1 2 2v6.7a2 2 0 0 1-2 2h-6L6.5 19v-3.8H4a2 2 0 0 1-2-2V6.5a2 2 0 0 1 2-2Z"/><path d="M22 9v8a2 2 0 0 1-2 2h-1v2.5l-3.7-2.5H12M6 9h9"/></symbol>
+    <symbol id="p-friends" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M2.5 19v-1.4A5.6 5.6 0 0 1 8.1 12h1.8a5.6 5.6 0 0 1 5.6 5.6V19m-.3-13.9a3 3 0 0 1 0 5.8m2.6 2.3a5 5 0 0 1 3.4 4.8v1"/></symbol>
+    <symbol id="p-pet" viewBox="0 0 24 24"><path d="M4 4.5 9 8a11 11 0 0 1 6 0l5-3.5.4 8.2a8.4 7.2 0 1 1-16.8 0L4 4.5Z"/><path d="M8 12v1m8-1v1m-5.5 2 1.5 1.4 1.5-1.4"/></symbol>
+    <symbol id="p-account" viewBox="0 0 24 24"><circle cx="12" cy="8.3" r="3.5"/><path d="M4 20v-1a7.1 7.1 0 0 1 7.1-7h1.8a7.1 7.1 0 0 1 7.1 7v1"/></symbol>
+    <symbol id="p-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+  </defs></svg>
+  <header class="hub-head" data-hub-page="home">
+  <a class="brand hub-brand" href="./?v=portal2" aria-label="234宠物之家首页"><span class="hub-mark" aria-hidden="true"></span>234宠物之家</a>
+  <nav class="hub-links" aria-label="全站导航">
+    <a href="./?v=portal2" aria-current="page">首页</a>
+    <a href="./study.html?v=portal2">学习</a>
+    <a href="./games.html?v=portal2">游戏</a>
+    <a class="pet-forum-nav" href="./forum.html?v=portal2">论坛</a>
+    <a href="./friends.html?v=portal2">好友</a>
+    <a href="./pets.html?v=portal2">宠物</a>
+  </nav>
+  <div class="hub-account"><a class="hub-account-fallback" href="./account.html">个人中心</a></div>
+</header>
+
+  <main id="main" class="portal-main" tabindex="-1">
+    <section class="welcome" aria-labelledby="welcome-title">
+      <div class="welcome-copy">
+        <h1 id="welcome-title">今天，去哪里？</h1>
+        <button id="open-search" class="search-launch" type="button" aria-label="站内搜索" aria-haspopup="dialog" hidden>
+          <svg class="portal-icon" aria-hidden="true" focusable="false"><use href="#p-search"/></svg><span>搜索游戏、学习工具和小院功能</span><kbd id="search-shortcut">Ctrl K</kbd>
+        </button>
+        <noscript><a class="no-script-link" href="#spaces-title">浏览空间入口 →</a></noscript>
+      </div>
+      <img class="courtyard" src="./portal-assets/courtyard.webp" width="1320" height="440" fetchpriority="high" alt="">
+    </section>
+
+    <section class="destinations" aria-labelledby="spaces-title">
+      <h2 id="spaces-title">空间入口</h2>
+      <div class="space-grid">
+        <article class="space space-study">
+          <a class="portal-card study-entry" href="./study.html?v=portal2" data-destination="学习空间" data-group="学习空间" data-keywords="拍照解题、动手做实验，继续上次的学习。">
+            <div class="space-copy"><h3>学习空间</h3><p>拍照解题、动手做实验，继续上次的学习。</p><span class="enter-arrow"><svg class="portal-icon" aria-hidden="true" focusable="false"><use href="#p-arrow"/></svg></span></div>
+            <div class="space-art"><img src="./study-assets/workbench.webp" alt="" width="420" height="260"></div>
+          </a>
+          <nav class="shortcuts" aria-label="学习空间快捷入口">
+            <a href="./solve/?v=hard1" data-destination="智能解题" data-group="学习空间" data-keywords="AI 拍照解题 题目 解答过程">智能解题<svg class="portal-icon" aria-hidden="true" focusable="false"><use href="#p-chevron"/></svg></a>
+            <a href="./mistakes/?v=practice1" data-destination="错题本" data-group="学习空间" data-keywords="收题 错题重做 复习">错题本<svg class="portal-icon" aria-hidden="true" focusable="false"><use href="#p-chevron"/></svg></a>
+            <a href="./study.html?v=portal2#labs-title" data-destination="学科实验室" data-group="学习空间" data-keywords="数学 理化生 实验台">学科实验室<svg class="portal-icon" aria-hidden="true" focusable="false"><use href="#p-chevron"/></svg></a>
+          </nav>
+        </article>
+        <article class="space space-games">
+          <a class="portal-card games-entry" href="./games.html?v=portal2" data-destination="游戏大厅" data-group="游戏大厅" data-keywords="找一款单人游戏，或与好友开一局。">
+            <div class="space-copy"><h3>游戏大厅</h3><p>找一款单人游戏，或与好友开一局。</p><span class="enter-arrow"><svg class="portal-icon" aria-hidden="true" focusable="false"><use href="#p-arrow"/></svg></span></div>
+            <div class="space-art"><img src="./portal-assets/handheld.webp" alt="" width="420" height="260"></div>
+          </a>
+          <nav class="shortcuts" aria-label="游戏大厅快捷入口">
+            <a href="./games.html?v=portal2#ported" data-destination="移植游戏" data-group="游戏大厅" data-keywords="移植 作品">移植游戏<svg class="portal-icon" aria-hidden="true" focusable="false"><use href="#p-chevron"/></svg></a>
+            <a href="./draw-guess/" data-destination="你画我猜" data-group="游戏大厅" data-keywords="好友 联机 绘画 画画">你画我猜<svg class="portal-icon" aria-hidden="true" focusable="false"><use href="#p-chevron"/></svg></a>
+            <a href="./reader/" data-destination="小说阅读" data-group="游戏大厅" data-keywords="书架 书源 阅读器 电子书">小说阅读<svg class="portal-icon" aria-hidden="true" focusable="false"><use href="#p-chevron"/></svg></a>
+          </nav>
+        </article>
+      </div>
+    </section>
+
+    <section class="community" aria-labelledby="community-title">
+      <h2 id="community-title">小院生活</h2>
+      <div class="community-grid">
+        <a class="community-link forum-entry" href="./forum.html?v=portal2" data-destination="小院论坛" data-group="小院生活" data-keywords="帖子 发帖 论坛">
+          <span class="community-icon"><svg class="portal-icon" aria-hidden="true" focusable="false"><use href="#p-forum"/></svg></span><span class="community-copy"><strong>小院论坛</strong><small>浏览帖子，参与讨论</small></span><svg class="portal-icon" aria-hidden="true" focusable="false"><use href="#p-chevron"/></svg>
+        </a>
+        <a class="community-link friends-entry" href="./friends.html?v=portal2" data-destination="好友小院" data-group="小院生活" data-keywords="好友 聊天 邀请">
+          <span class="community-icon"><svg class="portal-icon" aria-hidden="true" focusable="false"><use href="#p-friends"/></svg></span><span class="community-copy"><strong>好友小院</strong><small>私信、游戏邀请与对战</small></span><svg class="portal-icon" aria-hidden="true" focusable="false"><use href="#p-chevron"/></svg>
+        </a>
+        <a class="community-link pets-entry" href="./pets.html?v=portal2" data-destination="宠物小屋" data-group="小院生活" data-keywords="宠物 领养 喂养">
+          <span class="community-icon"><svg class="portal-icon" aria-hidden="true" focusable="false"><use href="#p-pet"/></svg></span><span class="community-copy"><strong>宠物小屋</strong><small>领养和培养宠物</small></span><svg class="portal-icon" aria-hidden="true" focusable="false"><use href="#p-chevron"/></svg>
+        </a>
+        <a class="community-link account-entry" href="./account.html" data-destination="个人中心" data-group="小院生活" data-keywords="账号 登录 注册 积分 存档">
+          <span class="community-icon"><svg class="portal-icon" aria-hidden="true" focusable="false"><use href="#p-account"/></svg></span><span class="community-copy"><strong>个人中心</strong><small>账号、积分与云存档</small></span><svg class="portal-icon" aria-hidden="true" focusable="false"><use href="#p-chevron"/></svg>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="portal-search" aria-labelledby="search-title">
+    <div class="dialog-head"><h2 id="search-title">站内搜索</h2><button type="button" id="close-search" aria-label="关闭搜索"><svg class="portal-icon" aria-hidden="true" focusable="false"><use href="#p-close"/></svg></button></div>
+    <label class="query-field"><svg class="portal-icon" aria-hidden="true" focusable="false"><use href="#p-search"/></svg><input id="portal-query" type="search" placeholder="输入名称或关键词" aria-label="搜索游戏、学习工具和小院功能" autocomplete="off" enterkeyhint="go"></label>
+    <div class="search-meta"><span id="search-status" role="status"></span><button type="button" id="retry-search" hidden>重新加载目录</button></div>
+    <ul id="search-results" aria-label="搜索结果"></ul>
+  </dialog>
+</body>
+</html>

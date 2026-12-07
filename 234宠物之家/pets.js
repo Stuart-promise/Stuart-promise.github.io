@@ -104,7 +104,7 @@
     if(s&&p&&state.profile.balance<cost)$('pet-selection').textContent='可用积分不足 500，可先欣赏伙伴立绘。';
   }
   $('pet-adopt').onclick=()=>{
-    if(!A.session){location.href='./account.html';return;}
+    if(!A.session){location.assign('./account.html?from=pets&section=pet-adopt');return;}
     selected=null;category=find(state?.pet?.species)?.category||'land';preview=state?.pet?.stage||'baby';
     $('pet-picker-note').textContent=state?.pet?'更换花费 500 积分，等级、属性、经验、未分配点数全部保留。':'第一次相遇，免费领养。所有动物初始属性相同。';
     syncTabs();pickerGrid();updateSelection();$('pet-picker').showModal();

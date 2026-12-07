@@ -7,17 +7,18 @@
   <title>学习空间 · 234宠物之家</title>
   <link rel="preconnect" href="https://111.228.4.20" crossorigin>
   <link rel="stylesheet" href="./account.css?v=forum1">
-  <link rel="stylesheet" href="./learn.css?v=studio1">
+  <link rel="stylesheet" href="./learn.css?v=portal2">
   <script src="./account.js?v=study2"></script>
   <script defer src="./pets-data.js?v=pets1"></script>
   <script defer src="./pets.js?v=pets1"></script>
-  <script defer src="./study-home.js?v=studio1"></script>
+  <script defer src="./study-home.js?v=portal2"></script>
   <script type="module" src="./study-resume.mjs?v=1"></script>
+<link rel="stylesheet" href="./site-nav.css?v=portal2"><script defer src="./site-nav.js?v=portal2"></script>
 </head>
 <body class="study-page">
   <svg class="icon-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
     <defs>
-      <symbol id="s-paw" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 10.2c-1.9 0-3 1.6-4.2 3.1-1.2 1.5-3.3 2.5-3.2 4.6.1 2.2 2.3 3.4 4.2 2.4 1.4-.7 2.3-1.1 3.2-1.1s1.8.4 3.2 1.1c1.9 1 4.1-.2 4.2-2.4.1-2.1-2-3.1-3.2-4.6-1.2-1.5-2.3-3.1-4.2-3.1Z"/><g fill="currentColor" stroke="none"><ellipse cx="4.1" cy="10.1" rx="2" ry="3" transform="rotate(-26 4.1 10.1)"/><ellipse cx="9.2" cy="6" rx="2.1" ry="3.2" transform="rotate(-8 9.2 6)"/><ellipse cx="14.9" cy="6" rx="2.1" ry="3.2" transform="rotate(8 14.9 6)"/><ellipse cx="20" cy="10.1" rx="2" ry="3" transform="rotate(26 20 10.1)"/></g></symbol>
+
       <symbol id="s-scan" viewBox="0 0 24 24"><path d="M8 3H4a1 1 0 0 0-1 1v4m13-5h4a1 1 0 0 1 1 1v4M3 16v4a1 1 0 0 0 1 1h4m13-5v4a1 1 0 0 1-1 1h-4M6 12h12"/></symbol>
       <symbol id="s-book" viewBox="0 0 24 24"><path d="M6 3h12a1 1 0 0 1 1 1v16H7.5A2.5 2.5 0 0 1 5 17.5v-13A1.5 1.5 0 0 1 6.5 3ZM5 17.5A2.5 2.5 0 0 1 7.5 15H19M9 7h6"/></symbol>
       <symbol id="s-chevron" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
@@ -27,15 +28,18 @@
     </defs>
   </svg>
   <a class="skip" href="#main">跳到学习内容</a>
-  <header class="site-head">
-    <a class="brand" href="./?v=portal1"><span class="brand-mark"><svg class="icon" aria-hidden="true" focusable="false"><use href="#s-paw"/></svg></span>234宠物之家</a>
-    <nav class="site-nav" aria-label="站内导航">
-      <a class="back-home" href="./?v=portal1">主界面</a>
-      <a href="#main" aria-current="page">学习</a>
-      <a class="pet-forum-nav" href="./forum.html">论坛</a>
-    </nav>
-    <div id="study-account"></div>
-  </header>
+  <header class="hub-head" data-hub-page="study">
+  <a class="brand hub-brand" href="./?v=portal2" aria-label="234宠物之家首页"><span class="hub-mark" aria-hidden="true"></span>234宠物之家</a>
+  <nav class="hub-links" aria-label="全站导航">
+    <a href="./?v=portal2">首页</a>
+    <a href="./study.html?v=portal2" aria-current="page">学习</a>
+    <a href="./games.html?v=portal2">游戏</a>
+    <a class="pet-forum-nav" href="./forum.html?v=portal2">论坛</a>
+    <a href="./friends.html?v=portal2">好友</a>
+    <a href="./pets.html?v=portal2">宠物</a>
+  </nav>
+  <div class="hub-account"><a class="hub-account-fallback" href="./account.html">个人中心</a></div>
+</header>
 
   <main id="main" class="study-index" tabindex="-1">
     <section class="hero" aria-labelledby="study-title">
@@ -66,15 +70,15 @@
           </div>
         </div>
         <div class="lab-grid">
-          <a class="lab-card plot-entry lab-function" data-subject="math" href="./plot.html?v=desmos1">
+          <a class="lab-card plot-entry lab-function" data-subject="math" data-keywords="Desmos 数学 函数图像 坐标系" href="./plot.html?v=desmos1">
             <svg class="lab-picture" viewBox="0 0 240 96" aria-hidden="true" focusable="false"><use href="./study-assets/diagrams.svg#function"/></svg>
             <div class="lab-info"><h3>函数绘制器</h3><svg class="icon" aria-hidden="true" focusable="false"><use href="#s-arrow"/></svg><p>绘制函数，拖动参数看曲线变化。</p></div>
           </a>
-          <a class="lab-card plot-entry lab-plane" data-subject="math" href="./geometry/?v=plane3">
+          <a class="lab-card plot-entry lab-plane" data-subject="math" data-keywords="数学 动态几何 作图" href="./geometry/?v=plane3">
             <svg class="lab-picture" viewBox="0 0 240 96" aria-hidden="true" focusable="false"><use href="./study-assets/diagrams.svg#plane"/></svg>
             <div class="lab-info"><h3>平面几何实验台</h3><svg class="icon" aria-hidden="true" focusable="false"><use href="#s-arrow"/></svg><p>尺规作图，测量边长与角度。</p></div>
           </a>
-          <a class="lab-card plot-entry lab-solid" data-subject="math" href="./solid-geometry/?v=round2">
+          <a class="lab-card plot-entry lab-solid" data-subject="math" data-keywords="数学 三维 3D 截面 圆柱 圆锥" href="./solid-geometry/?v=round2">
             <svg class="lab-picture" viewBox="0 0 240 96" aria-hidden="true" focusable="false"><use href="./study-assets/diagrams.svg#solid"/></svg>
             <div class="lab-info"><h3>立体几何实验台</h3><svg class="icon" aria-hidden="true" focusable="false"><use href="#s-arrow"/></svg><p>旋转几何体，探索截面与内外接球。</p></div>
           </a>
@@ -97,15 +101,15 @@
         <section class="languages" aria-labelledby="languages-title">
           <h2 id="languages-title">语言学习</h2>
           <div class="language-list">
-            <a class="language lang-en" href="./vocabulary.html?v=book-switch1">
+            <a class="language lang-en" data-keywords="英语 背单词 英文 四级 六级 中考 高考 CET4 CET6" href="./vocabulary.html?v=book-switch1">
               <span class="language-mark" aria-hidden="true">Aa</span>
               <span class="row-copy"><strong>狂背单词一百天</strong><small>中高考、四六级词库</small></span><svg class="icon" aria-hidden="true" focusable="false"><use href="#s-chevron"/></svg>
             </a>
-            <a class="language lang-cn" href="./chinese.html">
+            <a class="language lang-cn" data-keywords="语文 古诗词 背诵 文言文" href="./chinese.html">
               <span class="language-mark" aria-hidden="true">文</span>
               <span class="row-copy"><strong>古诗文默写</strong><small>长沙中考、高考篇目</small></span><svg class="icon" aria-hidden="true" focusable="false"><use href="#s-chevron"/></svg>
             </a>
-            <a class="language lang-es" href="./spanish/">
+            <a class="language lang-es" data-keywords="西班牙语 Español Spanish" href="./spanish/">
               <span class="language-mark" aria-hidden="true">¡!</span>
               <span class="row-copy"><strong>西语学习 · ¡Vamos!</strong><small>26 周课程与主题练习</small></span><svg class="icon" aria-hidden="true" focusable="false"><use href="#s-chevron"/></svg>
             </a>

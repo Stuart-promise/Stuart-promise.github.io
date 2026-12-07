@@ -3,10 +3,22 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>游戏大厅 · 234宠物之家</title>
 <link rel="stylesheet" href="./account.css?v=forum1"><link rel="stylesheet" href="./games-hall.css?v=library1">
-<script src="./account.js?v=arcade2"></script><script defer src="./home.js?v=peer1"></script><script defer src="./games-hall.js?v=library1"></script>
+<script src="./account.js?v=arcade2"></script><script defer src="./home.js?v=peer1"></script><script defer src="./games-hall.js?v=portal2"></script>
 <link rel="stylesheet" href="./game-touch.css?v=1"><script defer src="./game-touch.js?v=1"></script>
+<link rel="stylesheet" href="./site-nav.css?v=portal2"><script defer src="./site-nav.js?v=portal2"></script>
 </head><body>
-<header><a class="brand" href="./"><span aria-hidden="true">🐾</span>234宠物之家</a><a class="home-link" href="./">返回首页</a></header>
+<header class="hub-head" data-hub-page="games">
+  <a class="brand hub-brand" href="./?v=portal2" aria-label="234宠物之家首页"><span class="hub-mark" aria-hidden="true"></span>234宠物之家</a>
+  <nav class="hub-links" aria-label="全站导航">
+    <a href="./?v=portal2">首页</a>
+    <a href="./study.html?v=portal2">学习</a>
+    <a href="./games.html?v=portal2" aria-current="page">游戏</a>
+    <a class="pet-forum-nav" href="./forum.html?v=portal2">论坛</a>
+    <a href="./friends.html?v=portal2">好友</a>
+    <a href="./pets.html?v=portal2">宠物</a>
+  </nav>
+  <div class="hub-account"><a class="hub-account-fallback" href="./account.html">个人中心</a></div>
+</header>
 <main>
 <section id="my-games" class="my-games" aria-label="本机游戏快捷入口" hidden>
   <div id="recent-row" hidden><h2>最近玩过</h2><div id="recent-games" class="game-shortcuts"></div></div>
@@ -14,7 +26,7 @@
 </section>
 <p id="library-notice" role="status" hidden></p>
 <section aria-labelledby="library"><div class="library-head"><h1 id="library">全部游戏</h1><label class="search"><span aria-hidden="true">⌕</span><input type="search" id="search" placeholder="搜索游戏名称" aria-label="搜索游戏名称"></label></div>
-<div class="filters" role="group" aria-label="游戏分类"><button type="button" aria-pressed="true" data-filter="">全部</button><button type="button" aria-pressed="false" data-filter="移植游戏">移植游戏</button><button type="button" aria-pressed="false" data-filter="冒险经营">冒险经营</button><button type="button" aria-pressed="false" data-filter="卡牌棋类">卡牌棋类</button><button type="button" aria-pressed="false" data-filter="益智街机">益智街机</button><button type="button" aria-pressed="false" data-filter="创作故事">创作故事</button></div>
+<div class="filters" role="group" aria-label="游戏分类"><button type="button" aria-pressed="true" data-filter="" data-section="all">全部</button><button type="button" aria-pressed="false" data-filter="移植游戏" data-section="ported">移植游戏</button><button type="button" aria-pressed="false" data-filter="冒险经营" data-section="adventure">冒险经营</button><button type="button" aria-pressed="false" data-filter="卡牌棋类" data-section="tabletop">卡牌棋类</button><button type="button" aria-pressed="false" data-filter="益智街机" data-section="arcade">益智街机</button><button type="button" aria-pressed="false" data-filter="创作故事" data-section="stories">创作故事</button></div>
 <div class="results" role="status" aria-live="polite" id="count">共 39 款</div>
 <nav class="game-grid" aria-label="游戏列表">
       <a class="game-tile" data-collection="移植游戏" data-category="益智街机" data-alias="Fish Joy 街机捕鱼 炮台 撒网 双人 联机 好友" href="./fish-joy/?v=crew1">

@@ -109,22 +109,42 @@ document.querySelectorAll('[data-mode]').forEach(button=>button.onclick=()=>{
   $('password').autocomplete=mode==='login'?'current-password':'new-password';
   $('recovery-label').hidden=mode!=='recover';$('recovery').required=mode==='recover';
 });
-const signInSource=new URLSearchParams(location.search).get('from');
-const fromResourceShare=signInSource==='resources';
-function finishSignIn(){
-  if(fromResourceShare) location.replace('./resources/#publish');
-  else if(signInSource==='solve') location.replace('./solve/?v=hard1');
-  else if(signInSource==='mistakes') location.replace('./mistakes/?v=word1');
-  else if(signInSource==='draw-guess') {
-    const friend = new URLSearchParams(location.search).get('friend') || '';
-    location.replace('./draw-guess/' + (/^[1-9]\d{0,14}$/.test(friend) ? '?friend='+friend : ''));
+const signInParams = new URLSearchParams(location.search);
+const signInSource = signInParams.get('from');
+const destinations = new Map([
+  ['home', ['./', '返回主界面']],
+  ['study', ['./study.html', '返回学习空间']],
+  ['games', ['./games.html', '返回游戏大厅']],
+  ['forum', ['./forum.html', '返回小院论坛']],
+  ['friends', ['./friends.html', '返回好友小院']],
+  ['pets', ['./pets.html', '返回宠物小屋']],
+  ['resources', ['./resources/#publish', '继续发布资源']],
+  ['solve', ['./solve/?v=hard1', '继续解题']],
+  ['mistakes', ['./mistakes/?v=word1', '打开错题本']],
+  ['draw-guess', ['./draw-guess/', '进入你画我猜']]
+]);
+const destination = destinations.get(signInSource);
+function finishSignIn() {
+  if (!destination) { location.reload(); return; }
+  const target = new URL(destination[0], location.href);
+  const section = signInParams.get('section') || '';
+  if (signInSource === 'forum' && section) {
+    const state = new URLSearchParams(section);
+    const route = new URLSearchParams();
+    if (/^[1-9]\d{0,15}$/.test(state.get('post') || '')) route.set('post', state.get('post'));
+    if (['all', 'study', 'games', 'chat'].includes(state.get('category'))) route.set('category', state.get('category'));
+    const query = state.get('q')?.slice(0, 100);
+    if (query) route.set('q', query);
+    target.hash = route.toString();
+  } else if (signInSource === 'draw-guess') {
+    const friend = signInParams.get('friend') || '';
+    if (/^[1-9]\d{0,14}$/.test(friend)) target.searchParams.set('friend', friend);
+  } else if (['home', 'study', 'games', 'friends', 'pets'].includes(signInSource) && /^[a-z][\w-]{0,63}$/.test(section)) {
+    target.hash = section;
   }
-  else location.reload();
+  location.replace(target.href);
 }
-if(fromResourceShare) $('continue-account').textContent='我已保存，继续发布资源';
-if(signInSource==='solve') $('continue-account').textContent='我已保存，继续解题';
-if(signInSource==='mistakes') $('continue-account').textContent='我已保存，打开错题本';
-if(signInSource==='draw-guess') $('continue-account').textContent='我已保存，进入你画我猜';
+if (destination) $('continue-account').textContent = '我已保存，' + destination[1];
 $('auth-form').onsubmit=async e=>{
   e.preventDefault();$('auth-submit').disabled=true;message('正在连接…');
   try {

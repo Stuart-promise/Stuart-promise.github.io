@@ -30,7 +30,7 @@ function saveDraft(kind,value){try{localStorage.setItem(draftKey(kind),JSON.stri
 function clearDraft(kind){try{localStorage.removeItem(draftKey(kind));}catch{}}
 function savePostDraft(){saveDraft('post',{title:$('post-title').value,body:$('post-body').value,category:$('post-category').value,requestId:postRequestId});}
 function openComposer(){
-  if(!A.session){location.href='./account.html';return;}
+  if(!A.session){location.assign($('forum-account-link').href);return;}
   const saved=draft('post');$('post-title').value=typeof saved.title==='string'?saved.title:'';$('post-body').value=typeof saved.body==='string'?saved.body:'';
   $('post-category').value=categories[saved.category]?saved.category:category==='all'?'chat':category;
   postRequestId=saved.requestId||crypto.randomUUID();$('post-feedback').textContent='';identity();$('post-dialog').showModal();$('post-title').focus();

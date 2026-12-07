@@ -14,12 +14,4 @@
     }
   });
   filters.hidden = false;
-
-  // account.js creates the controls when the DOM is ready and keeps these nodes updated.
-  document.addEventListener('DOMContentLoaded', () => {
-    const account = document.getElementById('study-account');
-    const link = document.querySelector('.site-head .pet-account-link');
-    const status = document.querySelector('.pet-account-bar');
-    if (link && status) account.append(status, link);
-  }, {once: true});
 })();

@@ -1,6 +1,18 @@
 <!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>我的账号 · 234宠物之家</title>
-<link rel="stylesheet" href="./style.css?v=peer1"><link rel="stylesheet" href="./account.css?v=history1"><script src="./account.js?v=arcade2"></script><script src="./creative-save.js?v=1"></script><script type="module" src="./account-page.js?v=arcade2"></script><script type="module" src="./profile-page.js?v=points1"></script><link rel="stylesheet" href="./admin-users.css?v=points1"><script type="module" src="./admin-users.js?v=points1"></script><link rel="preconnect" href="https://111.228.4.20" crossorigin></head>
-<body><header><a class="brand" href="./">🐾 234宠物之家</a><a href="./study.html">学习</a><a href="./games.html">游戏</a></header>
+<link rel="stylesheet" href="./style.css?v=peer1"><link rel="stylesheet" href="./account.css?v=history1"><script src="./account.js?v=arcade2"></script><script src="./creative-save.js?v=1"></script><script type="module" src="./account-page.js?v=portal2"></script><script type="module" src="./profile-page.js?v=points1"></script><link rel="stylesheet" href="./admin-users.css?v=points1"><script type="module" src="./admin-users.js?v=points1"></script><link rel="preconnect" href="https://111.228.4.20" crossorigin><link rel="stylesheet" href="./site-nav.css?v=portal2"><script defer src="./site-nav.js?v=portal2"></script>
+</head>
+<body><header class="hub-head" data-hub-page="account">
+  <a class="brand hub-brand" href="./?v=portal2" aria-label="234宠物之家首页"><span class="hub-mark" aria-hidden="true"></span>234宠物之家</a>
+  <nav class="hub-links" aria-label="全站导航">
+    <a href="./?v=portal2">首页</a>
+    <a href="./study.html?v=portal2">学习</a>
+    <a href="./games.html?v=portal2">游戏</a>
+    <a class="pet-forum-nav" href="./forum.html?v=portal2">论坛</a>
+    <a href="./friends.html?v=portal2">好友</a>
+    <a href="./pets.html?v=portal2">宠物</a>
+  </nav>
+  <div class="hub-account"><a class="hub-account-fallback" href="./account.html" aria-current="page">个人中心</a></div>
+</header>
 <main class="pet-account-main"><div class="profile-heading"><span>MY LITTLE HOME / 个人中心</span><h1>每一天，都有一点成长。</h1><p>收藏学习与游戏的足迹，慢慢养成属于你的小院。</p></div><p id="account-message" class="pet-account-notice" role="status"></p>
 <section id="auth-panel" class="pet-account-panel"><div class="pet-account-tabs" role="tablist" aria-label="账号操作"><button data-mode="login" role="tab" aria-selected="true">登录</button><button data-mode="register" role="tab" aria-selected="false">注册</button><button data-mode="recover" role="tab" aria-selected="false">找回密码</button></div>
 <form id="auth-form"><label>用户名<input id="username" name="username" autocomplete="username" pattern="[A-Za-z0-9_]{3,24}" minlength="3" maxlength="24" required placeholder="3–24 位字母、数字或下划线"></label><label><span id="password-label">密码</span><input id="password" name="password" type="password" autocomplete="current-password" minlength="8" maxlength="128" required placeholder="至少 8 个字符"></label><label id="recovery-label" hidden>恢复码<input id="recovery" autocomplete="off" maxlength="100"></label><button type="submit" id="auth-submit">登录</button></form>

@@ -3,12 +3,24 @@
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>我的宠物 · 234宠物之家</title>
 <link rel="stylesheet" href="./style.css?v=peer1"><link rel="stylesheet" href="./account.css?v=forum1"><link rel="stylesheet" href="./pets.css?v=pets1">
-<script src="./account.js?v=session2"></script><script defer src="./pets-data.js?v=pets1"></script><script defer src="./pets.js?v=social1"></script>
-<link rel="preconnect" href="https://111.228.4.20" crossorigin></head>
+<script src="./account.js?v=session2"></script><script defer src="./pets-data.js?v=pets1"></script><script defer src="./pets.js?v=portal2"></script>
+<link rel="preconnect" href="https://111.228.4.20" crossorigin><link rel="stylesheet" href="./site-nav.css?v=portal2"><script defer src="./site-nav.js?v=portal2"></script>
+</head>
 <body class="pet-page">
-<header><a class="brand" href="./"><span class="paw" aria-hidden="true">🐾</span>234宠物之家</a><a class="back-home" href="./study.html">← 学习页面</a></header>
+<header class="hub-head" data-hub-page="pets">
+  <a class="brand hub-brand" href="./?v=portal2" aria-label="234宠物之家首页"><span class="hub-mark" aria-hidden="true"></span>234宠物之家</a>
+  <nav class="hub-links" aria-label="全站导航">
+    <a href="./?v=portal2">首页</a>
+    <a href="./study.html?v=portal2">学习</a>
+    <a href="./games.html?v=portal2">游戏</a>
+    <a class="pet-forum-nav" href="./forum.html?v=portal2">论坛</a>
+    <a href="./friends.html?v=portal2">好友</a>
+    <a href="./pets.html?v=portal2" aria-current="page">宠物</a>
+  </nav>
+  <div class="hub-account"><a class="hub-account-fallback" href="./account.html">个人中心</a></div>
+</header>
 <main class="pet-main">
-<div class="pet-heading"><div><div class="pet-kicker">A LITTLE FRIEND / 我的宠物</div><h1><span>陪你一起，</span><span>慢慢长大。</span></h1><p>学习的间隙，来陪陪你的小伙伴。</p></div><div class="pet-wallet"><span>可用积分</span><strong id="pet-balance">—</strong><a href="./account.html">每日登录攒积分 ↗</a></div></div>
+<div class="pet-heading"><div><div class="pet-kicker">A LITTLE FRIEND / 我的宠物</div><h1><span>陪你一起，</span><span>慢慢长大。</span></h1><p>学习的间隙，来陪陪你的小伙伴。</p></div><div class="pet-wallet"><span>可用积分</span><strong id="pet-balance">—</strong><a data-hub-sign-in href="./account.html?from=pets">每日登录攒积分 ↗</a></div></div>
 <div id="pet-notice" class="pet-notice" role="status" aria-live="polite">正在连接宠物小屋…</div>
 <div class="pet-recovery"><button id="pet-refresh" type="button">刷新状态</button><button id="pet-retry" type="button" hidden>重试上次操作</button></div>
 <div class="pet-layout">

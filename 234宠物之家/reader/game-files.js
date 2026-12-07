@@ -825,7 +825,7 @@ self.gameFiles = [
 ["books/xiyou/099.json", "a0380629bdee9aff2e642a153e14fd0ab27de86e2b6f49cc17835d1d49078037"],
 ["books/xiyou/100.json", "9440ec9ea5c84383652d3970ba0a69bff2c7ff004b548932f2340e8f35caf536"],
 ["books/xiyou/source-notice.txt", "e3524280ac478ee49ad7e2236e34f45bdad4d86ad5c182639b9b200f6221a632"],
-["index.html", "b70d5b1b606b1fd37ba65f65e00deba90f6ea5ea328e88aafc568ab5ecc2033a"],
+["index.html", "5886bc743c5396e620d4961edaedd55a5a272c18960e20b3d77eb75bdbea7f0e"],
 ["reader-motion.css", "f724ac3166880f89c792f12d33eee60e0cb6ac5660d244123d9dad3aaa2a2b2c"],
 ["reader-motion.mjs", "3912f3cd65d8626c73b11d160dd2cced5448c0b7f872cead5d7152d39e0f1463"],
 ["reader.mjs", "48498ae18bc2685bfa35b1658aac758fa25c0f2cc4ffa9242346e8339098c576"],

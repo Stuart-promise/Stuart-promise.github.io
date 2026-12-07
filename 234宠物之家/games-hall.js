@@ -84,7 +84,7 @@
   window.addEventListener('pet-account-session', renderShelf);
   window.addEventListener('pageshow', renderShelf);
   renderShelf();
-  const fromLink = () => location.hash === '#ported' ? '移植游戏' : '';
+  const fromLink = () => filters.find(button => button.dataset.section === location.hash.slice(1))?.dataset.filter || '';
   let category = fromLink();
   const normalize = text => text.normalize('NFKC').toLowerCase().replace(/[’'\s·-]/g, '');
   function show() {
@@ -102,18 +102,14 @@
     document.getElementById('count').textContent = '共 ' + matches + ' 款';
     document.getElementById('empty').hidden = matches !== 0;
   }
-  function select(value) {
-    category = value;
-    if (category === '移植游戏' || fromLink()) {
-      const url = new URL(location.href);
-      url.hash = category === '移植游戏' ? 'ported' : '';
-      history.replaceState(history.state, '', url);
-    }
-    show();
-  }
-  for (const button of filters) button.onclick = () => select(button.dataset.filter);
+  for (const button of filters) button.onclick = () => { location.hash = button.dataset.section; };
   search.addEventListener('input', show);
-  document.getElementById('reset').onclick = () => { search.value = ''; select(''); search.focus(); };
+  document.getElementById('reset').onclick = () => {
+    search.value = '';
+    location.hash = 'all';
+    show();
+    search.focus();
+  };
   window.addEventListener('hashchange', () => { category = fromLink(); show(); });
   window.addEventListener('pageshow', show);
   show();

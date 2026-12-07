@@ -1,0 +1,159 @@
+/* Top-level destinations. Each hub keeps its primary links available without JavaScript. */
+header.hub-head {
+  --nav-green: #174e40;
+  --nav-ink: #20382e;
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: auto auto minmax(0, 1fr);
+  align-items: center;
+  justify-content: normal;
+  column-gap: clamp(16px, 3.1vw, 48px);
+  row-gap: 0;
+  min-height: 68px;
+  margin: 0;
+  padding: 8px max(clamp(16px, 4vw, 56px), calc((100% - 1240px) / 2));
+  color: var(--nav-ink);
+  background: #fff;
+  border-bottom: 1px solid #dce2d9;
+  font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+  line-height: 1.35;
+}
+.hub-head a:focus-visible {
+  outline: 3px solid #137259;
+  outline-offset: 2px;
+  z-index: 1;
+}
+.hub-head .hub-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  justify-self: start;
+  color: var(--nav-ink);
+  font-family: inherit;
+  font-size: 17px;
+  font-weight: 730;
+  letter-spacing: -.35px;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.hub-head .hub-mark {
+  display: block;
+  flex: none;
+  width: 34px;
+  height: 34px;
+  border-radius: 11px;
+  background: var(--nav-green) url("./site-mark.svg") center / 22px no-repeat;
+}
+.hub-head .hub-links {
+  display: flex;
+  align-items: center;
+  flex-wrap: nowrap;
+  gap: 2px;
+}
+.hub-head .hub-links a {
+  box-sizing: border-box;
+  display: grid;
+  place-items: center;
+  min-width: 44px;
+  min-height: 40px;
+  margin: 0;
+  padding: 6px clamp(8px, 1.1vw, 17px);
+  border-radius: 8px;
+  color: #52645b;
+  background: transparent;
+  font-family: inherit;
+  font-weight: 540;
+  font-size: 14px;
+  line-height: 1.35;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.hub-head .hub-links a[aria-current="page"] {
+  color: var(--nav-green);
+  background: #eaf2e9;
+  font-weight: 700;
+}
+.hub-head .hub-account {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  justify-content: flex-end;
+  justify-self: stretch;
+  min-width: 0;
+}
+.hub-head .hub-account .pet-account-bar {
+  width: auto;
+  min-width: 0;
+  max-width: 22em;
+  margin: 0;
+  padding: 0;
+  color: #596b60;
+  font-family: inherit;
+  font-size: 12px;
+  line-height: 1.4;
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+.hub-head .hub-account .pet-account-link, .hub-head .hub-account-fallback {
+  box-sizing: border-box;
+  display: inline-block;
+  flex: none;
+  max-width: min(19em, 100%);
+  margin: 0;
+  padding: 8px 13px;
+  border: 1px solid #c5d3c7;
+  border-radius: 9px;
+  background: #fff;
+  color: var(--nav-green) !important;
+  font: inherit;
+  font-size: 14px !important;
+  line-height: 1.35;
+  font-weight: 650;
+  text-align: center;
+  text-decoration: none;
+  white-space: normal;
+  overflow: visible;
+  overflow-wrap: anywhere;
+}
+.hub-head .hub-account .pet-account-link[data-level] {
+  background: var(--rank-bg);
+  color: var(--rank-ink) !important;
+  border-color: var(--rank-border);
+}
+.hub-head .hub-account a[aria-current="page"] {
+  outline: 2px solid #547d65;
+  outline-offset: 2px;
+}
+.hub-head .hub-account a:focus-visible { outline: 3px solid #137259; }
+@media (hover: hover) {
+  .hub-head .hub-links a:hover { color: var(--nav-green); background: #eef4ed; }
+  .hub-head .hub-account a:hover { border-color: #799780; }
+}
+@media (min-width: 881px) and (max-width: 1150px) {
+  .hub-head .hub-account { flex-direction: column-reverse; align-items: flex-end; gap: 3px; }
+}
+@media (max-width: 880px) {
+  header.hub-head {
+    grid-template-columns: minmax(max-content, 1fr) minmax(0, 1fr);
+    grid-template-areas: "logo account" "navigation navigation";
+    gap: 5px 12px;
+    padding-block: 8px 6px;
+  }
+  .hub-head .hub-brand { grid-area: logo; }
+  .hub-head .hub-links { grid-area: navigation; }
+  .hub-head .hub-account {
+    grid-area: account;
+    flex-direction: column-reverse;
+    align-items: flex-end;
+    gap: 2px;
+  }
+  .hub-head .hub-account .pet-account-bar { font-size: 11px; }
+  .hub-head .hub-account .pet-account-link, .hub-head .hub-account-fallback { padding-block: 6px; }
+}
+@media (max-width: 600px) {
+  header.hub-head { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .hub-head .hub-mark { width: 30px; height: 30px; border-radius: 9px; background-size: 20px; }
+  .hub-head .hub-brand { gap: 7px; font-size: 16px; }
+  .hub-head .hub-links { display: grid; grid-template-columns: repeat(6, minmax(0,1fr)); gap: 2px; }
+  .hub-head .hub-links a { min-width: 0; min-height: 44px; padding: 4px; }
+}
