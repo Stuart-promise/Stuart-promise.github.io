@@ -149,3 +149,4 @@ document.addEventListener('visibilitychange', syncClock);
 window.addEventListener('pagehide', stopClock);
 window.addEventListener('pageshow', syncClock);
 prepare();
+start.disabled = false;
