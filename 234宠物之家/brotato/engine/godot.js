@@ -41,8 +41,11 @@ const Preloader = /** @constructor */ function () { // eslint-disable-line no-un
 		const reader = response.body.getReader();
 		return new Response(new ReadableStream({
 			start: function (controller) {
-				onloadprogress(reader, controller).then(function () {
+				return onloadprogress(reader, controller).then(function () {
 					controller.close();
+				}, function (error) {
+					load_status.done = true;
+					controller.error(error);
 				});
 			},
 		}), { headers: response.headers });
@@ -123,7 +126,10 @@ const Preloader = /** @constructor */ function () { // eslint-disable-line no-un
 	};
 
 	this.loadPromise = function (file, fileSize, raw = false) {
-		return retry(loadFetch.bind(null, file, loadingFiles, fileSize, raw), DOWNLOAD_ATTEMPTS_MAX);
+		return retry(loadFetch.bind(null, file, loadingFiles, fileSize, raw), DOWNLOAD_ATTEMPTS_MAX).catch(function (error) {
+			loadingFiles[file].done = true;
+			throw error;
+		});
 	};
 
 	this.preloadedFiles = [];
@@ -425,8 +431,7 @@ const InternalConfig = function (initConfig) { // eslint-disable-line no-unused-
 	 * @param {string} loadPath
 	 * @param {Response} response
 	 */
-	Config.prototype.getModuleConfig = function (loadPath, response) {
-		let r = response;
+	Config.prototype.getModuleConfig = function (loadPath, response, onError) {
 		return {
 			'print': this.onPrint,
 			'printErr': this.onPrintError,
@@ -434,17 +439,22 @@ const InternalConfig = function (initConfig) { // eslint-disable-line no-unused-
 			'noExitRuntime': true,
 			'dynamicLibraries': [`${loadPath}.side.wasm`],
 			'instantiateWasm': function (imports, onSuccess) {
-				function done(result) {
-					onSuccess(result['instance'], result['module']);
+				const wasm = response;
+				response = null;
+				async function compile() {
+					if (typeof WebAssembly.instantiateStreaming === 'function') {
+						try {
+							const stream = new Response(wasm.clone().body, { headers: { 'Content-Type': 'application/wasm' } });
+							return await WebAssembly.instantiateStreaming(stream, imports);
+						} catch {
+							// Some WebKit versions reject streamed WASM. Reuse the downloaded bytes.
+						}
+					}
+					return WebAssembly.instantiate(await wasm.clone().arrayBuffer(), imports);
 				}
-				if (typeof (WebAssembly.instantiateStreaming) !== 'undefined') {
-					WebAssembly.instantiateStreaming(Promise.resolve(r), imports).then(done);
-				} else {
-					r.arrayBuffer().then(function (buffer) {
-						WebAssembly.instantiate(buffer, imports).then(done);
-					});
-				}
-				r = null;
+				compile().then(function (result) {
+					onSuccess(result.instance, result.module);
+				}).catch(onError);
 				return {};
 			},
 			'locateFile': function (path) {
@@ -616,27 +626,26 @@ const Engine = (function () {
 				}
 				const me = this;
 				function doInit(promise) {
-					// Care! Promise chaining is bogus with old emscripten versions.
-					// This caused a regression with the Mono build (which uses an older emscripten version).
-					// Make sure to test that when refactoring.
 					return new Promise(function (resolve, reject) {
 						promise.then(function (response) {
-							const cloned = new Response(response.clone().body, { 'headers': [['content-type', 'application/wasm']] });
-							Godot(me.config.getModuleConfig(loadPath, cloned)).then(function (module) {
-								const paths = me.config.persistentPaths;
-								module['initFS'](paths).then(function (err) {
-									me.rtenv = module;
-									if (me.config.unloadAfterInit) {
-										Engine.unload();
-									}
-									resolve();
-								});
+							return Godot(me.config.getModuleConfig(loadPath, response, reject));
+						}).then(function (module) {
+							return module['initFS'](me.config.persistentPaths).then(function () {
+								me.rtenv = module;
+								if (me.config.unloadAfterInit) {
+									Engine.unload();
+								}
+								resolve();
 							});
-						});
+						}).catch(reject);
 					});
 				}
 				preloader.setProgressFunc(this.config.onProgress);
-				initPromise = doInit(loadPromise);
+				initPromise = doInit(loadPromise).catch(function (error) {
+					initPromise = null;
+					Engine.unload();
+					throw error;
+				});
 				return initPromise;
 			},
 
@@ -657,7 +666,8 @@ const Engine = (function () {
 			 * @returns {Promise} A Promise that resolves once the file is loaded.
 			 */
 			preloadFile: function (file, path) {
-				return preloader.preload(file, path, this.config.fileSizes[file]);
+				const size = typeof file === 'string' ? this.config.fileSizes[file] : undefined;
+				return preloader.preload(file, path, size);
 			},
 
 			/**

@@ -1,11 +1,11 @@
 export const shellFiles = [
  [
   "../account.css",
-  "78734c2aad4fa4a10161363e"
+  "15f8524211aec13ea41c0eb7"
  ],
  [
   "../account.js",
-  "8d6bfc8ce7c2485c87857e2f"
+  "a19a3593ac96189a8c36d3e7"
  ],
  [
   "../creative-codec/fflate-0.8.2.js",
@@ -53,11 +53,11 @@ export const shellFiles = [
  ],
  [
   "engine/godot.js",
-  "d59778b317bf65be91000934"
+  "36669820009931be3ac9f968"
  ],
  [
   "engine/launch.mjs",
-  "7c82a028cf0d4c61ce971b7c"
+  "261578eeaf20a17ae2037e57"
  ],
  [
   "engine/touch_view.gd",

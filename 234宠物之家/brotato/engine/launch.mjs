@@ -41,10 +41,9 @@ BrotatoTouchView="*/brotato_touch_view.gd"
   filesystem.mkdirTree('/userfs');
   await cloud.attachFS(filesystem);
   filesystem.mkdirTree('/userfs/logs');
-  await Promise.all([
-    engine.preloadFile(bytes, 'Brotato.pck'),
-    engine.preloadFile(touchView, '/brotato_touch_view.gd')
-  ]);
+  // The pack already has a dedicated buffer. Let MEMFS keep it for the lifetime of the game.
+  filesystem.writeFile('/Brotato.pck', bytes, {canOwn:true});
+  await engine.preloadFile(touchView, '/brotato_touch_view.gd');
   window.addEventListener('brotato-menu-ready', () => {
     Promise.resolve(startBrotatoBackground(engine, onProgress)).catch(error => console.warn(error));
   }, {once:true});
