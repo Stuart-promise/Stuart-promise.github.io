@@ -17,3 +17,10 @@
 .study-index .plot-entry {margin-top:16px;background:#e6eff0;border-color:#b9cdd0}
 
 .study-index .vocab-entry {margin-top:16px;background:#f5ecd9;border-color:#d9c9aa}
+.study-resume {padding:18px 20px 8px;margin:0 0 16px;background:#fffdf7;border:1px solid #c7c9b7;border-radius:16px;color:#303d30}
+.study-resume h2 {font-size:21px;margin:0 0 5px}
+.study-resume ul {list-style:none;margin:0;padding:0}
+.study-resume li+li {border-top:1px solid #e3e3d6}
+.study-resume a {display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:48px;padding:7px 2px;color:inherit;text-decoration:none;flex-wrap:wrap}
+.study-resume a:hover strong,.study-resume a:focus-visible strong {text-decoration:underline}
+.study-resume a span {color:#536149;font-size:14px}

@@ -271,6 +271,11 @@ try{
  if(!navigating){
   delete main.dataset.loadingBook;
   rememberBook();
+  const task=url.searchParams.get('practice');
+  if(task==='review'||task==='new'){
+   url.searchParams.delete('practice');history.replaceState(history.state,'',url);
+   if(task==='review'||parse(get('session-v3:new')))await act(()=>begin(task));
+  }
  }
  fetchCalendar();flushRewards();
 }catch(e){

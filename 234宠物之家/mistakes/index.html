@@ -5,10 +5,10 @@
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <title>错题本 · 234宠物之家</title>
   <link rel="stylesheet" href="../account.css?v=forum1">
-  <link rel="stylesheet" href="./book.css?v=word1">
+  <link rel="stylesheet" href="./book.css?v=practice1">
   <link rel="stylesheet" href="../solve/answer.css?v=word1">
   <script defer data-game-account src="../account.js?v=study2"></script>
-  <script type="module" src="./book.mjs?v=word1"></script>
+  <script type="module" src="./book.mjs?v=practice1"></script>
 </head>
 <body>
   <header>
@@ -23,6 +23,11 @@
       <a href="../solve/?v=hard1">智能解题 →</a>
     </div>
     <noscript>请开启浏览器的 JavaScript 后使用。</noscript>
+    <div id="notebook-actions" hidden>
+      <button id="do-today" class="primary">今天重做</button>
+      <button id="add-manual">手动收题</button>
+      <span id="action-status" role="status"></span>
+    </div>
     <section id="welcome" hidden>
       <svg aria-hidden="true" viewBox="0 0 128 100" fill="none">
         <rect x="29" y="11" width="70" height="83" rx="7" fill="#e3efe7" transform="rotate(8 64 52)"/>
@@ -34,7 +39,7 @@
         </g>
       </svg>
       <h2 id="welcome-title">登录查看错题本</h2>
-      <p id="welcome-note" hidden>解题后点「加入错题本」。</p>
+      <p id="welcome-note" hidden>可以手动收题，也可以在智能解题后点「加入错题本」。</p>
       <a id="login" class="primary" href="../account.html?v=word1&amp;from=mistakes">去登录</a>
       <a id="start" class="primary" href="../solve/?v=hard1" hidden>去智能解题</a>
     </section>
@@ -66,12 +71,51 @@
           </div>
           <button id="export" class="primary" disabled>导出 Word</button>
           <a id="download" class="primary" download="错题练习.docx" hidden>重新下载</a>
-          <small>只导出题目，旧题保留题图。</small>
+          <small>只导出题干，图片题保留原图中的内容。</small>
         </div>
         <div id="progress" role="status" hidden></div>
       </div>
     </div>
   </main>
+  <dialog id="manual-dialog" aria-labelledby="manual-title">
+    <div class="dialog-bar"><h2 id="manual-title">手动收题</h2><button type="button" id="manual-close">关闭</button></div>
+    <form id="manual-form" class="practice-body" autocomplete="off">
+      <div class="manual-format">
+        <label><input type="radio" name="format" value="text" checked> 文字题干</label>
+        <label><input type="radio" name="format" value="photo"> 题目照片</label>
+      </div>
+      <label id="manual-text-label">题干<textarea id="manual-question" rows="4" maxlength="10000" required></textarea></label>
+      <label id="manual-image-label" hidden>仅选题目部分，纸上的答案也会出现在导出文件中。
+        <input type="file" id="manual-image" accept="image/*" disabled>
+        <img id="manual-preview" alt="待保存的题图" hidden>
+      </label>
+      <div class="manual-tags">
+        <label>学科或考试<input id="manual-subject" list="manual-subject-list" value="数学" maxlength="24" required></label>
+        <datalist id="manual-subject-list"></datalist>
+        <label>年级<select id="manual-grade"><option value="">不限年级</option></select></label>
+        <label>题型<select id="manual-type"></select></label>
+      </div>
+      <label>参考解法（选填）<textarea id="manual-answer" rows="3" maxlength="24000"></textarea></label>
+      <label>我的错因（选填）<textarea id="manual-note" rows="2" maxlength="3000"></textarea></label>
+      <p id="manual-status" role="status"></p>
+      <button type="submit" class="primary" id="manual-save">保存到错题本</button>
+    </form>
+  </dialog>
+  <dialog id="practice-dialog" aria-labelledby="practice-title">
+    <div class="dialog-bar"><h2 id="practice-title">今天重做</h2><button type="button" id="practice-close">关闭</button></div>
+    <div class="practice-body">
+      <p id="practice-status" role="status"></p>
+      <div id="practice-question"></div>
+      <img id="practice-image" alt="本次重做的题目" hidden>
+      <button id="practice-reveal" hidden>查看参考解法</button>
+      <div id="practice-answer" hidden></div>
+      <div id="practice-ratings" hidden>
+        <p>这次做得怎么样？</p>
+        <div class="rating-options"><button data-rating="again">仍不会</button><button data-rating="hint">看提示才做出</button><button class="primary" data-rating="independent">独立做出</button></div>
+      </div>
+      <button id="practice-retry" hidden>重新读取</button>
+    </div>
+  </dialog>
   <dialog id="detail" aria-labelledby="detail-title">
     <div class="dialog-bar">
       <h2 id="detail-title">题目与解析</h2>

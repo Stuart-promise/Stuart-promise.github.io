@@ -1,5 +1,6 @@
 import {grades, types, subjects} from './tags.mjs?v=1';
-import {renderAnswer, renderQuestion} from '../solve/answer.mjs?v=word1';
+import {renderQuestion} from '../solve/answer.mjs?v=word1';
+import {setupPractice, showSolution} from './practice.mjs?v=1';
 
 const $ = id => document.getElementById(id);
 const account = window.PetAccount;
@@ -40,6 +41,7 @@ function welcome(guest) {
 
 function lock() {
   locked = true;
+  notebook.clear();
   searchNo++;
   detail.close();
   clearDetail();
@@ -235,7 +237,7 @@ async function review(id) {
     $('image').hidden = Boolean(item.question);
     if (item.question) renderQuestion($('question'), item.question);
     else $('image').src = jpeg(item.image);
-    renderAnswer($('answer'), item.answer);
+    showSolution($('answer'), item);
     $('detail-status').textContent = '';
     $('saved').hidden = false;
     $('remove').disabled = exporting || deleting;
@@ -253,6 +255,7 @@ $('remove').onclick = async () => {
     if (ids.delete(current.id)) selectionChanged();
     if (opened?.id === current.id) detail.close();
     search(offset);
+    notebook.refresh();
   } catch (err) {
     if (opened !== current) return;
     $('detail-status').textContent = err.message;
@@ -307,4 +310,11 @@ $('export').onclick = async () => {
 };
 $('download').onclick = e => { if (!ownsPage()) e.preventDefault(); };
 
-if (ownsPage()) applyFilters();
+const notebook = setupPractice(request, ownsPage, () => {
+  $('filters').reset();
+  applyFilters();
+});
+if (ownsPage()) {
+  applyFilters();
+  notebook.start();
+}

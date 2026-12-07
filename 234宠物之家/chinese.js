@@ -25,11 +25,14 @@ function render(){
   for(const [id,item] of errors){const s=flat.find(s=>s.id===id);if(!s)continue;const row=document.createElement('div');row.className='work';const text=document.createElement('span'),b=document.createElement('button');text.textContent=s.title+' · '+item.items.join('；')+(item.fixed?'（已改正）':'');b.textContent='再练';b.onclick=()=>begin([id],'易错回顾');row.append(text,b);$('mistakes').append(row);}
   if(!errors.length)$('mistakes').textContent='认真写下每个字。出现的错字、漏字和多字会记录在这里。';renderCalendar();
 }
-async function loadBook(value){const load=++opening;book=value;visibleWorks=12;note('正在打开背诵册…');$('book').disabled=true;$('dashboard').inert=true;try{
+async function loadBook(value,practice=null){const load=++opening;book=value;visibleWorks=12;note('正在打开背诵册…');$('book').disabled=true;$('dashboard').inert=true;try{
   const [data,storage]=await Promise.all([fetch('./assets/chinese/'+book+'.json').then(r=>{if(!r.ok)throw Error('篇目加载失败');return r.json();}),A.open('chinese-'+book)]);if(load!==opening)return;
   catalog=data;store=storage;prefix='pet234:chinese:v1:'+book+':';let saved;try{saved=JSON.parse(store.getItem(prefix+'state'));}catch{}state={records:{},errors:{},activity:{},goal:3,...saved};flat=catalog.articles.flatMap(a=>a.segments.map(s=>({...s,title:a.title,author:a.author,source:a.source,total:a.segments.length})));
   $('goal').value=state.goal;$('scope').textContent=catalog.scope+' '+catalog.notice;render();note('原文已就绪，学习记录自动保存。');
-  document.querySelector('.resume')?.remove();if(state.session?.ids?.length){const b=document.createElement('button');b.className='resume';b.textContent='继续上次未完成的练习 →';b.onclick=()=>{if(state.session)begin(state.session.ids,state.session.mode,state.session.cursor);else b.remove();};$('dashboard').prepend(b);}await refreshCalendar();
+  document.querySelector('.resume')?.remove();if(state.session?.ids?.length){const b=document.createElement('button');b.className='resume';b.textContent='继续上次未完成的练习 →';b.onclick=()=>{if(state.session)begin(state.session.ids,state.session.mode,state.session.cursor);else b.remove();};$('dashboard').prepend(b);}
+  if(practice&&state.session?.ids?.length)begin(state.session.ids,state.session.mode,state.session.cursor);
+  else if(practice==='review')$('review').click();
+  await refreshCalendar();
 }catch(e){note('打开失败：'+e.message+'，请刷新重试。');}finally{$('book').disabled=false;$('dashboard').inert=false;}}
 function begin(ids,mode,start=0){if(busy)return;queue=ids.filter(id=>flat.some(s=>s.id===id));if(!queue.length){note(mode==='今日复习'?'今天没有到期段落，可以自由选择篇目温习。':'今日新学目标已完成，可调整目标或从书架自由练习。');return;}cursor=Math.min(start,queue.length-1);$('segment-select').replaceChildren();queue.forEach((id,i)=>{const item=flat.find(s=>s.id===id),o=document.createElement('option');o.value=i;o.textContent=(i+1)+'. '+item.title+' · 第 '+item.number+' 段';$('segment-select').append(o);});$('mode').textContent=mode;$('dashboard').hidden=true;$('practice').hidden=false;openSegment();$('practice').scrollIntoView({behavior:'smooth',block:'start'});}
 function saveSession(){state.session={ids:queue,cursor,mode:$('mode').textContent,draft:$('answer').value,segment:current.id,hadErrors};persist();}
@@ -55,4 +58,9 @@ function changeMonth(delta){const [y,m]=month.split('-').map(Number),date=new Da
 $('prev-month').onclick=()=>changeMonth(-1);$('next-month').onclick=()=>changeMonth(1);
 $('typo-mode').onclick=()=>{typo=challenge(current.text);if(!typo){note('本段暂不适合生成错字题，请继续默写。');return;}selected=-1;$('original').hidden=true;$('toggle-original').textContent='显示原文';$('dictation').hidden=true;$('typo').hidden=false;$('replacement').value='';$('typo-feedback').textContent='';$('typo-text').replaceChildren();typo.chars.forEach((c,i)=>{const b=document.createElement('button');b.textContent=c;b.setAttribute('aria-label','第 '+(i+1)+' 字 '+c);b.onclick=()=>{selected=i;for(const button of $('typo-text').children)button.classList.remove('selected');b.classList.add('selected');$('replacement').focus();};$('typo-text').append(b);});};
 $('typo-check').onclick=()=>{$('typo-feedback').textContent=selected===typo.index&&normalize($('replacement').value)===normalize(typo.expected)?'找对了！回到默写，完整写下本段即可参加打卡。':'还不正确，请检查选中的字和修改后的字。';};$('back-dictation').onclick=()=>{$('typo').hidden=true;$('dictation').hidden=false;};
-await A.ready;await loadBook(book);
+const entry=new URL(location.href), entryBook=entry.searchParams.get('book'), task=entry.searchParams.get('practice');
+if(['changsha','gaokao'].includes(entryBook))book=entryBook;
+$('book').value=book;
+const practice=['draft','review'].includes(task)?task:null;
+if(practice){entry.searchParams.delete('practice');history.replaceState(history.state,'',entry);}
+await A.ready;await loadBook(book,practice);

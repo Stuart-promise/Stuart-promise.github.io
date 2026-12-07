@@ -23,3 +23,14 @@ main{width:min(1220px,92%);margin:28px auto 64px}h1,h2,h3,p{margin:0}
 .art-xtg img{width:92%;height:86%;object-fit:contain;image-rendering:pixelated;filter:drop-shadow(0 4px 0 #0b111f)}
 .art-luck span{width:70%;display:grid;grid-template-columns:repeat(3,1fr);gap:4px;background:#f8b446;border:4px solid #f8b446;box-shadow:0 4px #ae545b;transform:rotate(-5deg)}
 .art-luck img{aspect-ratio:1;image-rendering:pixelated;object-fit:contain;background:#251e37;padding:8%}
+
+.my-games { display: grid; gap: 14px; margin-bottom: 24px; padding: 16px; background: #edf2e8; border-radius: 14px; }
+.my-games h2 { color: #32493d; font-size: 15px; margin-bottom: 7px; }
+.game-shortcuts { display: flex; flex-wrap: wrap; gap: 7px; }
+.game-shortcuts a { display: inline-flex; align-items: center; min-height: 40px; padding: 6px 13px; border: 1px solid #bfccbb; border-radius: 20px; background: #fffdf7; font-size: 14px; }
+.game-shortcuts a:hover { border-color: #45654b; }
+.game-entry { position: relative; min-width: 0; }
+.game-entry .game-tile { height: 100%; }
+.favorite-star { position: absolute; top: 4px; right: 4px; display: grid; place-items: center; width: 44px; height: 44px; border: 0; padding: 0; background: transparent; color: #34483a; font-size: 23px; line-height: 1; cursor: pointer; isolation: isolate; }
+.favorite-star::before { content: ''; position: absolute; inset: 5px; z-index: -1; border-radius: 50%; background: #fffdf7; box-shadow: 0 1px 5px #1c2f3540; }
+.favorite-star[aria-pressed="true"] { color: #85531c; }

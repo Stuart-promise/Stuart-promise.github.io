@@ -20,6 +20,47 @@ function row(title,subtitle) {
   const node=document.createElement('div');node.className='pet-account-record';
   const label=document.createElement('div'),small=document.createElement('small');label.textContent=title;small.textContent=subtitle;label.append(small);node.append(label);return node;
 }
+const historyGames=new Set(['fishing','coin-tycoon','zhaoyun-adou','spider','animal2048','blocks','animal-drop',
+  'mines','sudoku','seven-sins','anjia-zufang','arcade','gold-miner','gomoku','xiangqi','checkers','flight']);
+const historyDialog=$('save-history');
+const historyTime=new Intl.DateTimeFormat('zh-CN',{dateStyle:'medium',timeStyle:'medium',timeZone:'Asia/Shanghai'});
+let historyRequest=0;
+
+async function showSaveHistory(module,title,notice=''){
+  const request=++historyRequest;
+  const list=$('save-history-list'),status=$('save-history-status');
+  $('save-history-title').textContent=title+' · 云存档历史';
+  list.replaceChildren();
+  status.textContent=notice||'正在读取历史版本…';
+  if(!historyDialog.open)historyDialog.showModal();
+  try{
+    const {current,versions}=await A.request('/v1/data/'+module+'/history');
+    if(request!==historyRequest||!historyDialog.open)return;
+    const label=v=>'版本 '+v.version+' · '+historyTime.format(v.updated*1000)+'（北京时间）';
+    status.textContent=[notice,current?'当前云端'+label(current):'暂无云存档。',versions.length?'':'暂无更早版本。'].filter(Boolean).join(' ');
+    for(const snapshot of versions){
+      const entry=row('版本 '+snapshot.version,historyTime.format(snapshot.updated*1000)+'（北京时间）');
+      const restore=document.createElement('button');
+      restore.type='button';restore.textContent='恢复此版本';
+      restore.onclick=async()=>{
+        if(!confirm('请先保存并关闭「'+title+'」游戏页面。将'+label(snapshot)+'恢复为新的云存档？当前版本也会保留在历史中。'))return;
+        list.querySelectorAll('button').forEach(button=>button.disabled=true);
+        status.textContent='正在恢复…';
+        let result;
+        try{result=await A.restoreGameVersion(module,current.version,snapshot.version);}
+        catch(error){result=error.message;}
+        if(request===historyRequest && historyDialog.open)await showSaveHistory(module,title,result);
+        renderIdentity();
+      };
+      entry.append(restore);list.append(entry);
+    }
+  }catch(error){
+    if(request===historyRequest && historyDialog.open)status.textContent=[notice,error.message].filter(Boolean).join(' ');
+  }
+}
+$('save-history-close').onclick=()=>historyDialog.close();
+historyDialog.addEventListener('close',()=>{historyRequest++;$('save-history-list').replaceChildren();});
+window.addEventListener('pet-account-session',()=>{if(historyDialog.open)historyDialog.close();});
 function render() {
   if(!A.session)return;
   $('records').replaceChildren();$('guest-records').replaceChildren();
@@ -30,6 +71,11 @@ function render() {
     if(state.conflict) {
       r.append(action('保留云端版本',async()=>{if(confirm('使用云端记录替换本机这项记录？本机旧版会保留备份。'))await A.resolve(m,'cloud');}),
         action('使用本机版本',async()=>{if(confirm('将本机这项记录上传为新版本？'))await A.resolve(m,'local');}));
+    }
+    if(historyGames.has(m) && state.version>1){
+      const history=document.createElement('button');
+      history.type='button';history.textContent='历史版本';history.onclick=()=>showSaveHistory(m,title);
+      r.append(history);
     }
     $('records').append(r);
     const count=Object.keys(A.guestData(m)).length;

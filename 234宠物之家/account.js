@@ -40,6 +40,26 @@
   session=storedSession();
   const pageIdentity=identity(session);
   const owner = session?.user?.id || 'guest';
+  // All 35 hall entries load this script, including direct links and room invitations.
+  // Keep device history independent of game saves and their sync versions.
+  const gameEntries = new Set((
+    'core-keeper exit-the-gungeon luck-be-a-landlord yorg-io-3 yorg-io plants-vs-zombies brotato balatro ' +
+    'patricks-parabox zhaoyun-adou probably-stolen spider arcade slay-the-spire stardew-valley fantasy-map ' +
+    'ray-maze anjia-zufang wanjie fishing coin-tycoon gold-miner uno gomoku xiangqi mines sudoku blocks ' +
+    'word-match flight checkers animal2048 animal-drop seven-sins reader'
+  ).split(' '));
+  if (window.top === window && location.pathname.startsWith(base.pathname)) {
+    const path = location.pathname.slice(base.pathname.length);
+    const id = path.match(/^([a-z0-9-]+)(?:\.html|\/(?:index\.html)?)?$/)?.[1];
+    if (gameEntries.has(id)) {
+      try {
+        const recentKey = 'pet234:hall:recent:' + owner;
+        const previous = JSON.parse(localStorage.getItem(recentKey) || '[]');
+        const rest = Array.isArray(previous) ? previous.filter(game => game !== id && gameEntries.has(game)) : [];
+        localStorage.setItem(recentKey, JSON.stringify([id, ...rest].slice(0, 3)));
+      } catch { /* A browser with storage disabled can still open the game. */ }
+    }
+  }
   const profileKey='pet234:profile:v1:'+owner;
   let profile=null,checkInRunning,lastActivityCheck=0;
   try { if(session)profile=JSON.parse(localStorage.getItem(profileKey)); } catch {}
@@ -157,6 +177,7 @@
     await locked(m,async()=>{
       assertOwner();
       const cloud=await request('/v1/data/'+m), state=read(m);
+      if(cloud.version<state.version)return;
       if (state.dirty) {
         const same=sameData(state.data,cloud.data);
         if (same) {
@@ -180,6 +201,15 @@
     }
     schedule();
     let cachedRaw, cachedData;
+    const restoreKey='pet234:restore:'+owner+':'+m;
+    const openedGeneration=session?localStorage.getItem(restoreKey):null;
+    function assertWritable(){
+      assertOwner();
+      if(session && openedGeneration!==localStorage.getItem(restoreKey)){
+        const text='此游戏已恢复历史存档，请重新打开游戏后再保存。';
+        notify(text);throw Error(text);
+      }
+    }
     return {
       getItem(k) {
         assertOwner();
@@ -190,14 +220,14 @@
         return cachedData[k]??null;
       },
       setItem(k,v) {
-        assertOwner();
+        assertWritable();
         if (!session) { localStorage.setItem(k,String(v)); return; }
         const state=read(m);if(state.data[k]===String(v))return;
         state.data[k]=String(v); state.dirty=true; state.revision++;
         write(m,state); notify('已存本机 · 等待云同步'); schedule();
       },
       removeItem(k) {
-        assertOwner();
+        assertWritable();
         if (!session) { localStorage.removeItem(k); return; }
         const state=read(m);
         if (!Object.hasOwn(state.data,k)) return;
@@ -238,6 +268,7 @@
       try {
         const result=await request('/v1/data/'+m,{method:'PUT',body:JSON.stringify({baseVersion:state.version,data:state.data})});
         const latest=read(m);
+        if(latest.version>result.version||latest.conflict)return;
         // Edits made during the upload stay dirty; the confirmed cloud version advances.
         latest.version=result.version; latest.updated=result.updated;
         if (latest.revision===revision) latest.dirty=false;
@@ -289,6 +320,32 @@
     if(!session)return 'guest';
     const state=read(m);
     return state.conflict?'conflict':memory.has(m)?'storage-error':m==='spanish'&&state.dirty&&state.tooLargeRevision===state.revision?'too-large':connection==='offline'?'offline':state.dirty?'pending':loaded.has(m)?'synced':'checking';
+  }
+  async function restoreGameVersion(m,baseVersion,sourceVersion) {
+    return locked(m,async()=>{
+      assertOwner();
+      if(!session || !Object.hasOwn(modules,m))throw Error('请登录后重新查看游戏存档。');
+      const before=read(m);
+      if(before.dirty || before.conflict || memory.has(m))throw Error('本机有待同步或有冲突的存档，请先处理后再恢复。');
+      const restored=await request('/v1/data/'+m+'/restore',{
+        method:'POST',body:JSON.stringify({baseVersion,sourceVersion})
+      });
+      const after=read(m);
+      // A different tab can edit local storage even while our HTTP request is in flight.
+      if(after.dirty || after.conflict || memory.has(m)){
+        if(after.version<restored.version)write(m,{...after,conflict:restored});
+        return '云端已恢复。本机在恢复期间产生了修改，已保留，请核对同步状态。';
+      }
+      if(after.version>restored.version)return '其他设备已再次更新，请查看最新云存档。';
+      try {
+        localStorage.setItem('pet234:restore:'+owner+':'+m,String(restored.version));
+        write(m,{...restored,dirty:false,revision:after.revision+1});
+      }catch(error){
+        return '云端已恢复。请重新打开账号页，确认本机副本已同步。';
+      }
+      loaded.add(m);
+      return '已恢复为云端版本 '+restored.version+'，重新打开游戏即可继续。';
+    });
   }
   async function ensureGameClosed() {
     let lease;try{lease=JSON.parse(localStorage.getItem('pet234:unity-lease')||'null');}catch{}
@@ -456,6 +513,6 @@
     if(event.persisted&&identity(storedSession())!==pageIdentity){stale=true;stopRequests();location.reload();}
   });
   window.PetAccount={ready,open,flush,flushBeforeExit,sync,syncState,request,authenticate,logout,modules,read,resolve,guestData,importGuest,
-    notify,locked,ensureGameClosed,assertOwner,owner,base,checkIn,updateProfile,get session(){return session;},get profile(){return profile;},get status(){return message;}};
+    notify,locked,ensureGameClosed,assertOwner,owner,base,checkIn,updateProfile,restoreGameVersion,get session(){return session;},get profile(){return profile;},get status(){return message;}};
   revokePending().catch(()=>{});
 })();
