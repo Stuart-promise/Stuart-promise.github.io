@@ -39,6 +39,10 @@
     {
       path: './games.html?v=portal2', selector: 'a.game-tile', group: '游戏大厅',
       title: 'h3', description: 'p'
+    },
+    {
+      path: './toolbox/training/', selector: 'a.exercise', group: '前额叶训练',
+      title: 'h2', description: 'p'
     }
   ];
   const loaded = new Set();
@@ -59,7 +63,7 @@
         const title = card.querySelector(directory.title)?.textContent.trim();
         const description = card.querySelector(directory.description)?.textContent || '';
         const keywords = [description, card.dataset.keywords, card.dataset.alias, card.dataset.category, card.dataset.collection].filter(Boolean).join(' ');
-        add(card.getAttribute('href'), title, directory.group, keywords);
+        add(new URL(card.getAttribute('href'), response.url).href, title, directory.group, keywords);
       }
       loaded.add(directory);
       if (dialog.open) render();

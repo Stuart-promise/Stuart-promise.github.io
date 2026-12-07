@@ -27,6 +27,15 @@ h1 { font-size: clamp(30px, 4vw, 43px); font-weight: 740; letter-spacing: -.035e
 .intro p, .leaderboard > p { color: var(--muted); font-size: 14px; line-height: 1.65; }
 .intro p { margin-top: 7px; }
 .rank-link { flex: none; padding: 6px 0; }
+.difficulty { margin: 0 0 16px; padding: 0; border: 0; }
+.difficulty legend { margin-bottom: 5px; padding: 0; font-size: 14px; font-weight: 650; }
+.difficulty > div { display: inline-flex; padding: 3px; border: 1px solid var(--line); border-radius: 10px; background: #edf2ea; }
+.difficulty label { position: relative; }
+.difficulty input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.difficulty label span { display: grid; place-items: center; min-width: 66px; min-height: 36px; border-radius: 7px; font-size: 15px; font-weight: 620; font-variant-numeric: tabular-nums; cursor: pointer; }
+.difficulty input:checked + span { background: #fff; color: var(--green); box-shadow: 0 1px 4px #27462c24; }
+.difficulty input:focus-visible + span { outline: 3px solid #137858; outline-offset: 1px; }
+.difficulty:disabled label span { cursor: default; }
 .layout { display: grid; grid-template-columns: minmax(0, 1.62fr) minmax(260px, 1fr); gap: clamp(16px, 2.8vw, 32px); align-items: start; }
 .challenge, .leaderboard { border-radius: 18px; border: 1px solid var(--line); background: white; }
 .challenge { min-width: 0; overflow: hidden; }
@@ -44,18 +53,19 @@ h1 { font-size: clamp(30px, 4vw, 43px); font-weight: 740; letter-spacing: -.035e
   max-width: max(282px, calc(100svh - 138px));
   margin: clamp(8px, 1.5vw, 15px) auto;
 }
-#board { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: clamp(3px, .7vw, 7px); user-select: none; -webkit-user-select: none; }
+#board { display: grid; grid-template-columns: repeat(var(--side, 6), minmax(0, 1fr)); gap: clamp(3px, .7vw, 7px); user-select: none; -webkit-user-select: none; }
 .cell {
   display: grid; place-items: center; width: 100%; aspect-ratio: 1; padding: 0;
-  border: 1px solid #cbd7cb; border-radius: clamp(5px, .9vw, 10px); background: #f7f9f4;
-  color: #203d2f; font-size: clamp(18px, 3vw, 30px); font-weight: 620;
+  appearance: none; -webkit-appearance: none; border: 1px solid #cbd7cb; border-radius: clamp(5px, .9vw, 10px); background: #f7f9f4;
+  color: #203d2f; -webkit-text-fill-color: currentColor; font-size: clamp(18px, 2.6vw, 28px); font-weight: 620;
   font-variant-numeric: tabular-nums; line-height: 1; touch-action: manipulation; -webkit-tap-highlight-color: transparent;
 }
 .cell:focus-visible { position: relative; z-index: 1; outline-offset: -3px; }
 .cell:disabled { opacity: 1; cursor: default; }
 .cell:empty::before { content: ""; width: 5px; height: 5px; border-radius: 50%; background: #dce3d7; }
-.cell.picked { border-color: #91b49b; background: #deeade; color: #476d55; }
-.cell.missed { border-color: #b75f39; box-shadow: inset 0 0 0 2px #b75f39; background: #f9eadf; }
+.cell[data-tone="0"] { background: #e0eadb; }
+.cell[data-tone="1"] { background: #e9eddd; }
+.cell[data-tone="2"] { background: #dee9e3; }
 .board-cover { position: absolute; inset: 0; display: grid; place-items: center; border-radius: 9px; background: rgba(244,247,237,.65); }
 .prompt { width: min(334px, 90%); padding: clamp(15px, 3vw, 26px); border: 1px solid #cdd9c9; border-radius: 14px; background: #fffffa; box-shadow: 0 7px 24px #2e4b3515; text-align: center; }
 .prompt h2 { font-size: clamp(20px, 3vw, 28px); font-variant-numeric: tabular-nums; line-height: 1.3; letter-spacing: -.025em; }
@@ -72,6 +82,7 @@ button:disabled { cursor: default; }
 #mode { white-space: nowrap; }
 #hint { color: #8f4b30; }
 .text-button { margin-left: auto; flex: none; padding: 6px 2px; border: 0; background: transparent; font-size: 13px; }
+.text-button + .text-button { margin-left: 0; }
 
 .leaderboard { min-width: 0; padding: clamp(16px, 2.4vw, 25px); scroll-margin-top: 12px; }
 .ranking-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 9px; }
@@ -89,7 +100,6 @@ td:nth-child(2) { overflow-wrap: anywhere; }
 td:last-child { font-weight: 650; }
 tr:first-child td { color: #205139; }
 @media (hover: hover) {
-  .cell:not(:disabled):not(.picked):not(.missed):hover { border-color: #7e9e86; background: #edf3e9; }
   .primary:hover:not(:disabled) { background: #286145; }
   .back:hover, .rank-link:hover, .text-button:hover { text-decoration: underline; text-underline-offset: 3px; }
 }

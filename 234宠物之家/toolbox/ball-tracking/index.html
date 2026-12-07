@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#184c3a">
+  <title>盯住黄色球 · 前额叶训练 · 234宠物之家</title>
+  <link rel="stylesheet" href="../../account.css?v=forum1">
+  <link rel="stylesheet" href="../toolbox.css?v=1">
+  <link rel="stylesheet" href="./tracking.css?v=ball1">
+  <link rel="stylesheet" href="../../site-nav.css?v=toolbox1">
+  <link rel="preconnect" href="https://111.228.4.20" crossorigin>
+  <script src="../../account.js?v=session2"></script>
+  <script defer src="../../site-nav.js?v=portal2"></script>
+  <script type="module" src="./tracking.mjs?v=ball1"></script>
+</head>
+<body>
+  <a class="skip" href="#main">跳到训练区</a>
+  <header class="hub-head" data-hub-page="ball-tracking">
+    <a class="brand hub-brand" href="../../?v=toolbox1" aria-label="234宠物之家首页"><span class="hub-mark" aria-hidden="true"></span>234宠物之家</a>
+    <nav class="hub-links" aria-label="全站导航">
+      <a href="../../?v=toolbox1">首页</a>
+      <a href="../../study.html?v=portal2">学习</a>
+      <a href="../../games.html?v=portal2">游戏</a>
+      <a href="../" aria-current="location">百宝箱</a>
+      <a class="pet-forum-nav" href="../../forum.html?v=portal2">论坛</a>
+      <a href="../../friends.html?v=portal2">好友</a>
+      <a href="../../pets.html?v=portal2">宠物</a>
+    </nav>
+    <div class="hub-account"><a class="hub-account-fallback" href="../../account.html?from=ball-tracking">个人中心</a></div>
+  </header>
+  <main id="main" tabindex="-1">
+    <a class="back" href="../training/">‹ 返回前额叶训练</a>
+    <div class="intro"><div><h1>盯住黄色球</h1><p>先用 3 秒记住黄球。球变成同色后继续追踪，等它们停下，点出最初的黄球。</p></div><a href="#leaderboard">查看全站排行 ↓</a></div>
+    <div class="layout">
+      <section class="challenge" aria-label="黄球追踪挑战">
+        <fieldset id="settings">
+          <legend>挑战难度</legend>
+          <div class="settings-grid">
+            <label>总球数<select id="count"><option value="8">8 个</option><option value="11" selected>11 个</option><option value="15">15 个</option></select></label>
+            <label>速度<select id="speed"><option value="75">慢速 · 75%</option><option value="100" selected>标准 · 100%</option><option value="140">快速 · 140%</option></select></label>
+            <label>运动时长<select id="duration"><option value="12">12 秒</option><option value="20" selected>20 秒</option><option value="30">30 秒</option></select></label>
+          </div>
+        </fieldset>
+        <div class="run-panel" id="run-panel">
+          <div class="round-head">
+            <strong id="stage" aria-live="polite">准备开始</strong>
+            <span id="remaining" aria-label="剩余时间"></span>
+            <span class="factor">难度系数 <strong id="coefficient">1.00×</strong></span>
+          </div>
+          <div id="arena" data-phase="idle" role="group" aria-label="追踪场地"></div>
+        </div>
+        <div class="action-panel">
+          <p id="message" role="status"></p>
+          <p id="score" hidden></p>
+          <div class="buttons">
+            <button id="start" class="primary" type="button">开始挑战</button>
+            <button id="practice" type="button" hidden>仅本机练习</button>
+            <button id="retry-score" type="button" hidden>重试提交</button>
+          </div>
+        </div>
+      </section>
+      <section id="leaderboard" class="leaderboard" aria-labelledby="ranking-title">
+        <div class="ranking-head"><h2 id="ranking-title">全站排行榜</h2><button id="refresh" type="button">刷新</button></div>
+        <p>球越多、速度越快、运动越久，系数越高。榜单取每人答对的最高系数，展示前 50 人，同系数并列。</p>
+        <a id="login" href="../../account.html?from=ball-tracking">登录后挑战 →</a>
+        <p id="ranking-status" role="status">正在读取排行榜…</p>
+        <div class="table-wrap" id="table-wrap" hidden>
+          <table><thead><tr><th scope="col">名次</th><th scope="col">昵称</th><th scope="col">难度系数</th></tr></thead><tbody id="ranking-rows"></tbody></table>
+        </div>
+      </section>
+    </div>
+    <noscript>请启用 JavaScript 以开始挑战和查看排行榜。</noscript>
+  </main>
+</body>
+</html>
