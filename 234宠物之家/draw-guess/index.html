@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#f7f5ee">
+  <title>你画我猜 · 234宠物之家</title>
+  <link rel="stylesheet" href="../account.css?v=history1">
+  <link rel="stylesheet" href="./style.css?v=1">
+  <script data-game-account src="../account.js?v=draw1"></script>
+  <script type="module" src="./game.mjs?v=1"></script>
+</head>
+<body>
+  <header class="site-head"><nav aria-label="导航"><a class="brand" href="../games.html?v=draw1">← 游戏大厅</a><a href="../friends.html?v=draw1">好友小院</a></nav></header>
+  <main>
+    <div class="mast"><div><h1>你画我猜</h1><p id="intro">双人轮换，共 4 轮。60 秒内猜中，猜词者得 2 分、画手得 1 分；超时换手。</p></div><span class="pencil" aria-hidden="true"></span></div>
+    <div id="notice" role="status" aria-live="polite"></div>
+    <section id="guest" class="panel" hidden><h2>和好友一起玩</h2><p>登录后就能邀请站内好友，或者接受对方的邀请。</p><a href="../account.html?from=draw-guess" class="button primary">登录 / 注册</a></section>
+    <div id="lobby" hidden>
+      <div class="lobby-grid">
+        <section class="panel"><h2>邀请好友</h2><form id="invite-form">
+          <label for="friend">选择对手</label><select id="friend" required disabled><option value="">正在读取好友…</option></select>
+          <div class="actions"><button class="primary" id="invite" type="submit" disabled>发送邀请</button><a href="../friends.html?v=draw1">管理好友</a></div>
+        </form></section>
+        <section class="panel" id="invites" tabindex="-1"><h2>收到的邀请</h2><div id="incoming" aria-live="polite">正在读取邀请…</div></section>
+      </div>
+    </div>
+    <section id="waiting" class="panel" hidden><h2>已发出邀请</h2><p id="waiting-text"></p><button id="cancel-invite" type="button">取消邀请</button></section>
+    <section id="game" hidden>
+      <div class="game-head">
+        <div><p id="round"></p><h2 id="turn" aria-live="polite"></h2></div>
+        <div class="clock" id="clock" aria-label="剩余时间"></div>
+      </div>
+      <div class="game-grid">
+        <div class="drawing">
+          <div class="prompt" id="prompt" aria-live="polite"></div>
+          <canvas id="canvas" width="960" height="720" aria-label="你画我猜的画板">这个浏览器无法显示画板。</canvas>
+          <div id="tools" class="tools" hidden>
+            <fieldset><legend>笔色</legend><div id="colors"></div></fieldset>
+            <label class="size-label">粗细<select id="width"><option value="4">细</option><option value="8" selected>中</option><option value="16">粗</option></select></label>
+            <button id="clear" type="button">清屏</button>
+          </div>
+        </div>
+        <aside class="side">
+          <section class="panel"><h3>本局比分</h3><ul id="scores"></ul></section>
+          <section class="panel"><h3>本轮猜词</h3><ul id="guesses" role="log" aria-live="polite"></ul>
+            <form id="guess-form" hidden><label class="sr-only" for="answer">输入猜测</label><div class="guess-line"><input id="answer" placeholder="输入你的猜测" autocomplete="off" enterkeyhint="send" maxlength="32" required><button id="submit-guess" class="primary" type="submit">猜</button></div></form>
+          </section>
+        </aside>
+      </div>
+      <div class="bottom"><p id="result" role="status"></p><div class="actions"><button class="primary" id="rematch" type="button" hidden>再玩一局</button><button id="leave" type="button">退出本局</button></div></div>
+    </section>
+  </main>
+</body>
+</html>

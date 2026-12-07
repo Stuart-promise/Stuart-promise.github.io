@@ -115,11 +115,16 @@ function finishSignIn(){
   if(fromResourceShare) location.replace('./resources/#publish');
   else if(signInSource==='solve') location.replace('./solve/?v=hard1');
   else if(signInSource==='mistakes') location.replace('./mistakes/?v=word1');
+  else if(signInSource==='draw-guess') {
+    const friend = new URLSearchParams(location.search).get('friend') || '';
+    location.replace('./draw-guess/' + (/^[1-9]\d{0,14}$/.test(friend) ? '?friend='+friend : ''));
+  }
   else location.reload();
 }
 if(fromResourceShare) $('continue-account').textContent='我已保存，继续发布资源';
 if(signInSource==='solve') $('continue-account').textContent='我已保存，继续解题';
 if(signInSource==='mistakes') $('continue-account').textContent='我已保存，打开错题本';
+if(signInSource==='draw-guess') $('continue-account').textContent='我已保存，进入你画我猜';
 $('auth-form').onsubmit=async e=>{
   e.preventDefault();$('auth-submit').disabled=true;message('正在连接…');
   try {

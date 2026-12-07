@@ -1,6 +1,6 @@
 self.gameFiles = [
 ["../account.css", "15f8524211aec13ea41c0eb719034892f9f480046c0e9f3de37221c2f7f057a9"],
-["../account.js", "0b2e79a2f8fdfd79a74306fabd68e7da921319d3d2c0a5f0c67a9d05a4d02002"],
+["../account.js", "5a4bfcd72988953cce232c4f143a73d7fb2e72c0a8458f99236b3d88c52f870e"],
 ["../creative-codec/fflate-0.8.2.js", "c3b34f2e9f5e74d4d7d64e01cac7a0c01954c6c406414d42185c7b53d6875ddf"],
 ["../creative-save.js", "9db3ac6d795df49dab2488ece4015536708118a41491c23568cc0e37dc28e46b"],
 ["../game-assets.js", "1a50df83450c74b2cc770b9441cb472028e61940c66715101e8886c378d36e1b"],

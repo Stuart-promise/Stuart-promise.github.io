@@ -1,0 +1,53 @@
+:root{color-scheme:light;--ink:#23382f;--muted:#53665a;--green:#225a49;--line:#cbd4c7;--paper:#fffef9;--bg:#f7f5ee;font-family:"Microsoft YaHei",system-ui,sans-serif;color:var(--ink);background:var(--bg)}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh}
+[hidden]{display:none!important}
+h1,h2,h3,p,ul,fieldset{margin:0}
+a{color:var(--green);text-underline-offset:3px}
+button,input,select,.button{font:inherit;line-height:1.4}
+button,.button,select,input{border:1px solid #9eada0;border-radius:9px;min-height:43px}
+button,.button{display:inline-flex;align-items:center;justify-content:center;padding:8px 15px;font-weight:650;background:#fffef9;color:var(--ink);cursor:pointer;text-decoration:none}
+button:hover,.button:hover{border-color:var(--green);background:#edf4eb}
+button:disabled,select:disabled{opacity:.6;cursor:default}
+.primary{background:var(--green);color:white;border-color:var(--green)}
+.primary:hover{background:#184939;color:white}
+:is(a,button,input,select):focus-visible{outline:3px solid #52866e;outline-offset:2px}
+.site-head{padding:12px max(4vw,calc((100vw - 1080px)/2));border-bottom:1px solid var(--line);background:var(--paper)}
+.site-head nav{display:flex;align-items:center;justify-content:space-between;gap:12px}.site-head a{text-decoration:none;font-size:14px}.brand{font-weight:750}
+main{width:min(1080px,92vw);margin:30px auto 60px}
+.mast{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:clamp(18px,4vw,38px);background:#dfebe0;border:1px solid #b6c7b7;border-radius:18px;overflow:hidden}
+.mast h1{font-size:clamp(28px,6vw,48px);letter-spacing:.02em;margin-bottom:5px}
+.mast p,.panel p,.bottom p{line-height:1.6;color:var(--muted)}
+.pencil{position:relative;width:clamp(46px,10vw,109px);height:18px;flex:none;margin:0 12px;background:linear-gradient(to bottom,#e3ab51 0 33%,#f0c57b 33% 70%,#c78c3a 70%);transform:rotate(-28deg);border-radius:1px 5px 5px 1px;border-right:12px solid #a16d67}
+.pencil:before{content:"";position:absolute;right:100%;width:17px;height:18px;background:linear-gradient(90deg,#293b31 0 23%,#d2b27f 23%);clip-path:polygon(100% 0,100% 100%,0 50%)}
+#notice{line-height:1.5;min-height:12px}#notice:not(:empty){margin:10px 0;padding:8px 12px;border-left:3px solid #a16d3d;background:#fff1dc}
+.lobby-grid,.game-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:16px}
+.panel,.drawing{background:var(--paper);border:1px solid var(--line);border-radius:15px}
+.panel{padding:clamp(15px,2vw,23px)}.panel h2,.panel h3{margin-bottom:12px}
+.panel h2,.game-head h2{font-size:clamp(20px,4vw,26px)}
+.panel h3{font-size:17px}
+#invite-form label{display:block;margin-bottom:6px;color:var(--muted)}
+select,input{padding:7px 10px;color:var(--ink);background:white;max-width:100%}
+#friend{width:100%}
+.actions,.guess-line{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.actions{margin-top:12px}.actions a{font-size:14px}.invite-card+.invite-card{border-top:1px solid var(--line);margin-top:12px;padding-top:12px}
+.invite-card strong{overflow-wrap:anywhere}.invite-card small{display:block;color:var(--muted);margin-top:4px}
+#guest .button,#waiting button{margin-top:12px}
+.game-head,.bottom{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:9px 0 12px}
+#round,.clock{font-weight:700;color:var(--green)}#round{font-size:13px;margin-bottom:3px}.clock{font-size:17px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.game-grid{grid-template-columns:minmax(0,2.3fr) minmax(230px,1fr);align-items:start}
+.drawing{overflow:hidden}.prompt{padding:10px 14px;background:#edf3e9;font-size:15px;font-weight:650}
+#canvas{display:block;background:white;width:100%;height:auto;aspect-ratio:4/3;touch-action:pan-y}
+#canvas.draw{touch-action:none;cursor:crosshair}
+.tools{border-top:1px solid var(--line);display:flex;flex-wrap:wrap;align-items:flex-end;gap:8px 12px;padding:8px 12px 12px}
+fieldset{min-width:0;border:none;padding:0}legend,.size-label{padding:0;color:var(--muted);font-size:12px;font-weight:650}
+#colors{display:flex;flex-wrap:wrap;gap:2px}.swatch{position:relative;padding:0;width:40px;height:42px;border:0;background:transparent}.swatch:before{content:"";width:24px;height:24px;border:1px solid #0003;border-radius:50%;background:var(--color)}
+.swatch[aria-pressed="true"]:after{content:"";position:absolute;width:30px;height:30px;border:2px solid var(--ink);border-radius:50%}
+.size-label select{display:block;font-size:14px}.tools #clear{margin-left:auto}
+.side{display:grid;gap:12px}.side ul{padding:0;list-style:none}
+#scores li{display:flex;justify-content:space-between;gap:10px;padding:6px 0;overflow-wrap:anywhere}#scores small{color:var(--muted)}
+#guesses{max-height:200px;overflow:auto;line-height:1.6}#guesses li{overflow-wrap:anywhere}#guesses:empty:before{content:"还没有猜词";color:var(--muted);font-size:14px}
+.guess-line{flex-wrap:nowrap;margin-top:12px}.guess-line input{flex:1;min-width:0;width:100%}
+.bottom .actions{margin:0}.bottom{flex-wrap:wrap}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media(max-width:720px){main{width:94vw;margin-top:14px}.lobby-grid,.game-grid{grid-template-columns:1fr}.side{display:flex;flex-direction:column-reverse}.mast{padding:17px 20px}.game-head{margin-top:3px}.tools{gap:8px}.side .panel{padding:13px 15px}.side h3{margin-bottom:4px}#scores{display:flex;gap:12px;flex-wrap:wrap}#scores li{gap:5px}#guesses{max-height:105px}.bottom{margin:14px 0 0}}

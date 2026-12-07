@@ -1,6 +1,6 @@
 self.gameFiles = [
 ["../account.css", "15f8524211aec13ea41c0eb719034892f9f480046c0e9f3de37221c2f7f057a9"],
-["../account.js", "0b2e79a2f8fdfd79a74306fabd68e7da921319d3d2c0a5f0c67a9d05a4d02002"],
+["../account.js", "5a4bfcd72988953cce232c4f143a73d7fb2e72c0a8458f99236b3d88c52f870e"],
 ["audio.mjs", "bf95eb357529ff793b2e495a0475deaa1ce39f6c7eccebcf396047a6f5dbd11a"],
 ["fish-art.mjs", "e371c601c79d683ec2faa020d2bcfebd005a61c693fe103f06ef25c79f61acb6"],
 ["game.mjs", "04feb0b948a20ddf2c401947b254116d474eb0fd6c88264d402e6b3f027ca816"],

@@ -6,6 +6,22 @@ const button=(text,fn,cls='')=>{const b=el('button',text,cls);b.type='button';b.
 const when=value=>new Date(value*1000).toLocaleString('zh-CN',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'});
 let data=null,selected=null,refreshing=false,chatVersion=0,chatBusy=false,messages=new Map(),oldest=0,last=0,tab='chat',report=null,replayTimer;
 const drafts=new Map();let searchPeople=[],renderedKey="",lastRead=0;
+let drawInboxBusy=false,lastDrawInboxCheck=0;
+async function refreshDrawInbox(force=false){
+ if(drawInboxBusy || !A.session || document.hidden || (!force && Date.now()-lastDrawInboxCheck<10000))return;
+ drawInboxBusy=true;
+ lastDrawInboxCheck=Date.now();
+ try{
+  const {invites}=await A.request('/v1/draw-guess/lobby',{timeoutMs:6000});
+  const count=invites.length;
+  $('draw-inbox').hidden=!count;
+  if(count)$('draw-inbox-link').textContent=count===1
+    ? (invites[0].from.nickname+' 邀你玩你画我猜 · 查看邀请')
+    : ('查看 '+count+' 个你画我猜邀请');
+ }catch{$('draw-inbox').hidden=true;}
+ finally{drawInboxBusy=false;}
+}
+window.addEventListener('pet-account-session',()=>{$('draw-inbox').hidden=true;});
 const display=f=>f.remark||f.nickname;
 const peer=()=>data?.friends.find(f=>f.uid===selected);
 function badges(p){const box=el('div',undefined,'identity-badges');box.append(el('span','Lv.'+p.level,'social-level'));if(p.title)box.append(el('span',p.title.name,'social-title'));return box;}
@@ -25,6 +41,7 @@ function render(){
  if(data.requests.some(r=>r.incoming))$('request-section').open=true;
  const f=peer();$('empty-conversation').hidden=!!f;$('friend-detail').hidden=!f;
  if(!f)return;
+ $('draw-with-friend').href='./draw-guess/?friend='+encodeURIComponent(f.uid);
  $('chat-name').textContent=display(f);$('chat-identity').textContent=`昵称：${f.nickname} · UID ${f.uid}`;$('chat-badges').replaceChildren(badges(f));
  if(document.activeElement!==$('friend-remark'))$('friend-remark').value=f.remark;
  $('battle-preview').replaceChildren(portrait(data.me.pet),el('span','VS','versus'),portrait(f.pet));$('invite-battle').disabled=!data.me.pet||!f.pet;
@@ -54,7 +71,7 @@ $('message-form').onsubmit=async e=>{e.preventDefault();if(!peer())return;const 
 $('message-body').onkeydown=e=>{if(e.key==='Enter'&&(e.ctrlKey||e.metaKey)){e.preventDefault();$('message-form').requestSubmit();}};
 $('invite-battle').onclick=async()=>{if(!peer())return;const uid=selected,b=$('invite-battle');b.disabled=true;const key=`pet234:battle-pending:${A.owner}:${uid}`;let id=sessionStorage.getItem(key)||crypto.randomUUID();sessionStorage.setItem(key,id);try{await call('/battles',{uid,requestId:id});sessionStorage.removeItem(key);notice('对战邀请已发送，等待好友接受。');await refresh();}catch(error){notice(error.message);}finally{b.disabled=!data?.me.pet||!peer()?.pet;}};
 $('copy-uid').onclick=async()=>{if(!data)return;try{await navigator.clipboard.writeText(String(data.me.uid));notice('UID 已复制：'+data.me.uid);}catch{notice('你的 UID：'+data.me.uid+'，可以长按选择后复制。');}};
-$('refresh-social').onclick=async()=>{await refresh();await loadMessages();};
+$('refresh-social').onclick=async()=>{refreshDrawInbox(true);await refresh();await loadMessages();};
 function openReport(b){clearInterval(replayTimer);report=b;paintReport(b.result.events.length);$('battle-dialog').showModal();}
 function paintReport(count){const r=report.result,done=count>=r.events.length,hp=count?r.events[count-1].hp:r.fighters.map(f=>f.maxHp);$('battle-result').textContent=done?(r.winner===null?'旗鼓相当，这次是平局。':`${r.players[r.winner].nickname}的${r.fighters[r.winner].name}获胜！`):'正在回放这场切磋…';
  $('battle-fighters').replaceChildren(...r.fighters.map((f,i)=>{const card=portrait(f,'fighter');card.prepend(el('h3',r.players[i].nickname+' · UID '+r.players[i].uid));const bar=el('progress');bar.max=f.maxHp;bar.value=hp[i];bar.setAttribute('aria-label',r.players[i].nickname+'的宠物血量');card.append(bar,el('b',`${hp[i]} / ${f.maxHp} HP`));return card;}));
@@ -67,7 +84,7 @@ if(A.session){
  let pollTimer,polling=false;
  async function poll(){
   clearTimeout(pollTimer);if(polling||document.hidden||!navigator.onLine)return;polling=true;
-  try{await refresh();await loadMessages();}finally{polling=false;if(!document.hidden)pollTimer=setTimeout(poll,4000);}
+  try{refreshDrawInbox();await refresh();await loadMessages();}finally{polling=false;if(!document.hidden)pollTimer=setTimeout(poll,4000);}
  }
  document.addEventListener('visibilitychange',()=>{if(document.hidden){clearTimeout(pollTimer);clearInterval(replayTimer);}else poll();});
  window.addEventListener('online',poll);window.addEventListener('offline',()=>clearTimeout(pollTimer));
