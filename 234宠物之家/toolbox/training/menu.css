@@ -20,6 +20,13 @@ h1 { margin: 9px 0 22px; font-size: clamp(32px,4vw,48px); letter-spacing: -.04em
 .tiles i { display: grid; place-items: center; aspect-ratio: 1; border: 1px solid #a6b6a3; border-radius: 5px; background: #e1e9d8; color: #344f42; font-style: normal; font-weight: 650; }
 .tiles i:nth-child(3n) { background: #d2dfd1; }
 .tiles i:nth-child(3n+1) { background: #ebe7d8; }
+.circle-art { background: #f6f1df; }
+.circle-art::before { content: ""; position: absolute; left: 50%; top: 50%; width: 88px; aspect-ratio: 1; transform: translate(-50%,-50%); border: 2px solid #ac6927; border-radius: 50%; background: #f6e6c3; }
+.circle-art i { position: absolute; display: grid; place-items: center; width: 31px; aspect-ratio: 1; transform: translate(-50%,-50%); border-radius: 50%; background: #26645e; color: white; font: 650 14px/1 Inter, sans-serif; font-variant-numeric: tabular-nums; }
+.circle-art i:nth-child(1) { left: 23%; top: 28%; }
+.circle-art i:nth-child(2) { left: 51%; top: 53%; }
+.circle-art i:nth-child(3) { left: 77%; top: 69%; }
+.circle-art i:nth-child(4) { left: 83%; top: 18%; }
 .copy { display: flex; flex: 1; flex-direction: column; align-items: flex-start; padding: clamp(16px,2.5vw,26px); }
 .copy h2, section h2 { font-size: clamp(21px,2.4vw,28px); letter-spacing: -.035em; }
 .copy p { margin: 7px 0 18px; color: #536358; line-height: 1.7; font-size: 15px; }
@@ -31,4 +38,5 @@ section { margin-top: 28px; scroll-margin-top: 12px; }
 .rank-list nav { display: flex; gap: 4px; flex-wrap: wrap; }
 .rank-list a { display: inline-flex; align-items: center; padding: 6px; min-height: 42px; color: #2e624c; font-size: 14px; text-decoration: underline; text-underline-offset: 3px; }
 @media (hover:hover) { .exercise:hover { border-color: #829e8a; } .exercise:hover .copy span { text-decoration: underline; text-underline-offset: 3px; } }
+@media (min-width: 840px) { .exercises { grid-template-columns: repeat(3,minmax(0,1fr)); } }
 @media (max-width: 680px) { main { margin-top: 13px; } .exercises, .rank-list { grid-template-columns: 1fr; gap: 10px; } .art { height: 100px; } .tiles div { width: 126px; } .copy p { margin-bottom: 9px; } }

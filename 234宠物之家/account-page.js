@@ -119,6 +119,7 @@ const destinations = new Map([
   ['training', ['./toolbox/training/', '返回前额叶训练']],
   ['number-grid', ['./toolbox/number-grid/', '返回依次数数']],
   ['ball-tracking', ['./toolbox/ball-tracking/', '返回盯住黄色球']],
+  ['circle-memory', ['./toolbox/circle-memory/', '返回谁从未进过圆圈']],
   ['forum', ['./forum.html', '返回小院论坛']],
   ['friends', ['./friends.html', '返回好友小院']],
   ['pets', ['./pets.html', '返回宠物小屋']],

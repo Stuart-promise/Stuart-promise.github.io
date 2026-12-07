@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#184c3a">
+  <title>谁从未进过圆圈 · 前额叶训练 · 234宠物之家</title>
+  <link rel="stylesheet" href="../../account.css?v=forum1">
+  <link rel="stylesheet" href="../toolbox.css?v=1">
+  <link rel="stylesheet" href="./circle.css?v=circle1">
+  <link rel="stylesheet" href="../../site-nav.css?v=toolbox1">
+  <script src="../../account.js?v=session2"></script>
+  <script defer src="../../site-nav.js?v=portal2"></script>
+  <script type="module" src="./circle.mjs?v=circle1"></script>
+</head>
+<body>
+  <a class="skip" href="#main">跳到训练区</a>
+  <header class="hub-head" data-hub-page="circle-memory">
+    <a class="brand hub-brand" href="../../?v=toolbox1" aria-label="234宠物之家首页"><span class="hub-mark" aria-hidden="true"></span>234宠物之家</a>
+    <nav class="hub-links" aria-label="全站导航">
+      <a href="../../?v=toolbox1">首页</a>
+      <a href="../../study.html?v=portal2">学习</a>
+      <a href="../../games.html?v=portal2">游戏</a>
+      <a href="../" aria-current="location">百宝箱</a>
+      <a class="pet-forum-nav" href="../../forum.html?v=portal2">论坛</a>
+      <a href="../../friends.html?v=portal2">好友</a>
+      <a href="../../pets.html?v=portal2">宠物</a>
+    </nav>
+    <div class="hub-account"><a class="hub-account-fallback" href="../../account.html?from=circle-memory">个人中心</a></div>
+  </header>
+  <main id="main" tabindex="-1">
+    <a class="back" href="../training/">‹ 返回前额叶训练</a>
+    <h1>谁从未进过圆圈</h1>
+    <p class="intro">数字球会一个接一个进入圆圈再出来。记住进过圈的号码，最后找出唯一一直留在圈外的球。</p>
+    <div class="layout">
+      <section class="settings card" aria-labelledby="settings-heading">
+        <h2 id="settings-heading">选择难度</h2>
+        <div class="levels" role="radiogroup" aria-labelledby="settings-heading">
+          <label><input name="count" type="radio" value="9" checked><span>入门<strong>9 球</strong></span></label>
+          <label><input name="count" type="radio" value="16"><span>进阶<strong>16 球</strong></span></label>
+          <label><input name="count" type="radio" value="25"><span>挑战<strong>25 球</strong></span></label>
+        </div>
+        <p id="summary"></p>
+        <button id="start" class="primary" type="button">开始观察</button>
+      </section>
+      <section id="field" class="field" aria-label="数字球观察区">
+        <div class="field-bar"><h2 id="stage" aria-live="polite">准备观察</h2><span id="time"></span></div>
+        <div id="arena" data-phase="idle" role="img" aria-label="数字球在圆圈周围的观察场">
+          <div id="ring" aria-hidden="true"></div>
+          <div id="balls" aria-hidden="true"></div>
+        </div>
+        <progress id="progress" max="100" value="0" aria-label="观察进度"></progress>
+      </section>
+      <section id="response" class="response card" aria-labelledby="question" hidden>
+        <h2 id="question" tabindex="-1">哪个号码从未进过圈？</h2>
+        <div id="answers" role="group" aria-labelledby="question"></div>
+        <p id="feedback" tabindex="-1" role="status"></p>
+      </section>
+    </div>
+    <noscript>请启用 JavaScript 以开始观察。</noscript>
+  </main>
+</body>
+</html>
