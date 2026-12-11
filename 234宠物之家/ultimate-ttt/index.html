@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>终极井字棋 · 234宠物之家</title>
+  <link rel="stylesheet" href="../duo-arena.css?v=1">
+  <link rel="stylesheet" href="../friend-invite.css?v=1">
+  <script src="../account.js?v=hall1"></script>
+  <script defer src="../room-config.js?v=cloud1"></script>
+  <script defer src="../relay.js?v=crossplay2"></script>
+  <script defer src="../friend-invite.js?v=1"></script>
+  <script defer src="../duo-arena.js?v=1"></script>
+  <script defer src="./game.js?v=1"></script>
+  <style>
+    .ut-board{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;width:min(100%,460px);aspect-ratio:1;padding:8px;border-radius:14px;background:#e6decb}
+    .ut-sub{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;padding:5px;border-radius:10px;background:#fffaf0;border:2px solid transparent;position:relative}
+    .ut-sub.active{border-color:var(--accent);box-shadow:0 0 0 2px #2d6a4f33}
+    .ut-sub.won-0{background:#f9e6df}.ut-sub.won-1{background:#dfeaf6}
+    .ut-sub.won-0::after,.ut-sub.won-1::after{position:absolute;inset:0;display:grid;place-items:center;font:800 clamp(2.4rem,7vw,4rem)/1 system-ui;pointer-events:none;opacity:.82}
+    .ut-sub.won-0::after{content:"X";color:var(--p1)}.ut-sub.won-1::after{content:"O";color:var(--p2)}
+    .ut-cell{border:1px solid #dfd6c3;border-radius:6px;background:#fffdf8;font:700 clamp(1rem,3vw,1.35rem)/1 system-ui;cursor:pointer;padding:0;color:var(--ink)}
+    .ut-cell.x{color:var(--p1)}.ut-cell.o{color:var(--p2)}
+    .ut-cell:disabled{cursor:default}
+  </style>
+</head>
+<body>
+  <header class="da-head">
+    <a class="da-brand" href="../?v=portal1">🐾 234宠物之家</a>
+    <nav class="da-nav"><a href="../games.html?v=portal1">← 游戏大厅</a><a href="../friends.html?v=invite1">好友小院</a></nav>
+  </header>
+  <main class="da-main">
+    <div class="da-intro"><h1>终极井字棋</h1><p>你在小棋盘落子的位置，决定对手下一步必须去哪个小棋盘！先在大棋盘连成三格获胜。</p></div>
+    <div class="da-grid">
+      <section class="da-panel da-stage-wrap">
+        <div class="da-status-bar"><span id="status">准备开始</span><div class="da-scores"><span class="s1">1P：X</span><span class="s2">2P：O</span></div></div>
+        <div id="ut-board" class="ut-board" role="group" aria-label="终极井字棋 9x9 棋盘"></div>
+        <div class="da-actions"><button type="button" class="da-btn" id="da-restart">重新开局</button></div>
+      </section>
+      <aside class="da-side">
+        <section class="da-panel">
+          <div class="da-modes" role="group" aria-label="对战模式">
+            <button type="button" id="mode-online" aria-pressed="true">在线双人</button>
+            <button type="button" id="mode-local" aria-pressed="false">双人同屏</button>
+            <button type="button" id="mode-cpu" aria-pressed="false">人机对弈</button>
+          </div>
+          <div id="da-online-box">
+            <div id="da-entry">
+              <div class="da-row" style="margin-bottom:8px"><button type="button" class="da-btn primary" id="da-create">创建房间</button></div>
+              <form id="da-join-form" class="da-row">
+                <input id="da-code-input" inputmode="numeric" maxlength="7" pattern="[Rr]?[0-9]{6}" placeholder="6 位房间码" autocomplete="off" required>
+                <button type="submit" class="da-btn">加入房间</button>
+              </form>
+            </div>
+            <div id="da-tools" hidden>
+              <div class="da-row"><strong id="da-code-display" class="da-code"></strong><button type="button" class="da-btn primary" id="da-copy" hidden>复制邀请链接</button><button type="button" class="da-btn" id="da-leave">退出房间</button></div>
+            </div>
+          </div>
+          <p id="da-room-note" class="da-note" role="status"></p>
+          <details class="da-rules"><summary>玩法规则</summary><p>绿色高亮的小棋盘为当前可落子区域。如果你把对手送进已分胜负或已下满的小棋盘，对手可在任意未结束的小棋盘自由落子。</p></details>
+        </section>
+      </aside>
+    </div>
+  </main>
+</body>
+</html>

@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>四子棋 · 234宠物之家</title>
+  <link rel="stylesheet" href="../duo-arena.css?v=1">
+  <link rel="stylesheet" href="../friend-invite.css?v=1">
+  <script src="../account.js?v=hall1"></script>
+  <script defer src="../room-config.js?v=cloud1"></script>
+  <script defer src="../relay.js?v=crossplay2"></script>
+  <script defer src="../friend-invite.js?v=1"></script>
+  <script defer src="../duo-arena.js?v=1"></script>
+  <script defer src="./game.js?v=1"></script>
+  <style>
+    .c4-board{display:grid;grid-template-columns:repeat(7,1fr);gap:7px;width:min(100%,460px);padding:12px;border-radius:16px;background:#2b5973;box-shadow:inset 0 2px 10px #0003}
+    .c4-cell{aspect-ratio:1;border-radius:50%;border:0;background:#f6f2e8;cursor:pointer;position:relative;transition:transform .12s}
+    .c4-cell.p0{background:radial-gradient(circle at 35% 30%,#f08c69,#c75d38 70%)}
+    .c4-cell.p1{background:radial-gradient(circle at 35% 30%,#ffe27a,#d99a1e 70%)}
+    .c4-cell.win{box-shadow:0 0 0 4px #fff,0 0 12px #fff}
+    .c4-cell:disabled{cursor:default}
+  </style>
+</head>
+<body>
+  <header class="da-head">
+    <a class="da-brand" href="../?v=portal1">🐾 234宠物之家</a>
+    <nav class="da-nav"><a href="../games.html?v=portal1">← 游戏大厅</a><a href="../friends.html?v=invite1">好友小院</a></nav>
+  </header>
+  <main class="da-main">
+    <div class="da-intro"><h1>四子棋（Connect Four）</h1><p>点击任意一列投入棋子，棋子受重力落底，先横、竖或斜连成四子即胜！</p></div>
+    <div class="da-grid">
+      <section class="da-panel da-stage-wrap">
+        <div class="da-status-bar"><span id="status">准备开始</span><div class="da-scores"><span class="s1">1P：红子</span><span style="color:#b87e11">2P：黄子</span></div></div>
+        <div id="c4-board" class="c4-board" role="group" aria-label="四子棋 7列6行棋盘"></div>
+        <div class="da-actions"><button type="button" class="da-btn" id="da-restart">重新开局</button></div>
+      </section>
+      <aside class="da-side">
+        <section class="da-panel">
+          <div class="da-modes" role="group" aria-label="对战模式">
+            <button type="button" id="mode-online" aria-pressed="true">在线双人</button>
+            <button type="button" id="mode-local" aria-pressed="false">双人同屏</button>
+            <button type="button" id="mode-cpu" aria-pressed="false">人机对弈</button>
+          </div>
+          <div id="da-online-box">
+            <div id="da-entry">
+              <div class="da-row" style="margin-bottom:8px"><button type="button" class="da-btn primary" id="da-create">创建房间</button></div>
+              <form id="da-join-form" class="da-row">
+                <input id="da-code-input" inputmode="numeric" maxlength="7" pattern="[Rr]?[0-9]{6}" placeholder="6 位房间码" autocomplete="off" required>
+                <button type="submit" class="da-btn">加入房间</button>
+              </form>
+            </div>
+            <div id="da-tools" hidden>
+              <div class="da-row"><strong id="da-code-display" class="da-code"></strong><button type="button" class="da-btn primary" id="da-copy" hidden>复制邀请链接</button><button type="button" class="da-btn" id="da-leave">退出房间</button></div>
+            </div>
+          </div>
+          <p id="da-room-note" class="da-note" role="status"></p>
+          <details class="da-rules"><summary>玩法规则</summary><p>双方轮流选择 7 列中的一列投下棋子，棋子会落到该列最下方空位。率先在横、竖或对角线连成 4 颗同色棋子者获胜。</p></details>
+        </section>
+      </aside>
+    </div>
+  </main>
+</body>
+</html>

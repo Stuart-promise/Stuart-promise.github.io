@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>皮卡丘打排球 · 234宠物之家</title>
+  <link rel="stylesheet" href="../duo-arena.css?v=1">
+  <link rel="stylesheet" href="../friend-invite.css?v=1">
+  <script src="../account.js?v=hall1"></script>
+  <script defer src="../room-config.js?v=cloud1"></script>
+  <script defer src="../relay.js?v=crossplay2"></script>
+  <script defer src="../friend-invite.js?v=1"></script>
+  <script defer src="../duo-arena.js?v=1"></script>
+  <script defer src="./game.js?v=1"></script>
+  <style>
+    #pv-canvas{width:100%;max-width:680px;aspect-ratio:16/10;border-radius:14px;border:1px solid var(--line);background:#8ed8f8;display:block;touch-action:none}
+  </style>
+</head>
+<body>
+  <header class="da-head">
+    <a class="da-brand" href="../?v=portal1">🐾 234宠物之家</a>
+    <nav class="da-nav"><a href="../games.html?v=portal1">← 游戏大厅</a><a href="../friends.html?v=invite1">好友小院</a></nav>
+  </header>
+  <main class="da-main">
+    <div class="da-intro"><h1>皮卡丘打排球</h1><p>经典横版沙滩排球对决！跳跃、扑救、重扣，先得 7 分获胜，一局 2 分钟！</p></div>
+    <div class="da-grid">
+      <section class="da-panel da-stage-wrap">
+        <div class="da-status-bar">
+          <span id="status">准备开始</span>
+          <div class="da-scores"><span class="s1" id="s1">1P：0</span><span class="s2" id="s2">2P：0</span></div>
+        </div>
+        <canvas id="pv-canvas" width="640" height="400" aria-label="皮卡丘打排球赛场"></canvas>
+        <div class="da-touch enabled" aria-label="触屏控制">
+          <div class="da-pad">
+            <button type="button" data-key="left">◀</button>
+            <button type="button" data-key="right">▶</button>
+          </div>
+          <div class="da-pad">
+            <button type="button" data-key="jump">跳</button>
+            <button type="button" data-key="spike">扣球</button>
+          </div>
+        </div>
+        <div class="da-actions"><button type="button" class="da-btn" id="da-restart">重新开局</button></div>
+      </section>
+      <aside class="da-side">
+        <section class="da-panel">
+          <div class="da-modes" role="group" aria-label="对战模式">
+            <button type="button" id="mode-online" aria-pressed="true">在线双人</button>
+            <button type="button" id="mode-local" aria-pressed="false">双人同屏</button>
+            <button type="button" id="mode-cpu" aria-pressed="false">人机对弈</button>
+          </div>
+          <div id="da-online-box">
+            <div id="da-entry">
+              <div class="da-row" style="margin-bottom:8px"><button type="button" class="da-btn primary" id="da-create">创建房间</button></div>
+              <form id="da-join-form" class="da-row">
+                <input id="da-code-input" inputmode="numeric" maxlength="7" pattern="[Rr]?[0-9]{6}" placeholder="6 位房间码" autocomplete="off" required>
+                <button type="submit" class="da-btn">加入房间</button>
+              </form>
+            </div>
+            <div id="da-tools" hidden>
+              <div class="da-row"><strong id="da-code-display" class="da-code"></strong><button type="button" class="da-btn primary" id="da-copy" hidden>复制邀请链接</button><button type="button" class="da-btn" id="da-leave">退出房间</button></div>
+            </div>
+          </div>
+          <p id="da-room-note" class="da-note" role="status"></p>
+          <details class="da-rules"><summary>操作说明</summary><p>在线 / 人机模式：A / D 或 ← / → 移动，W / ↑ 跳跃，空格键扣球或飞扑；手机与 iPad 可直接使用下方触屏按键。<br>双人同屏：1P 用 A/D/W/空格，2P 用 ←/→/↑/Enter。</p></details>
+        </section>
+      </aside>
+    </div>
+  </main>
+</body>
+</html>
