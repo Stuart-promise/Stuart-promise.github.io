@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 720" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1080" y2="720" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#173a32"/>
+      <stop offset="55%" stop-color="#224e48"/>
+      <stop offset="100%" stop-color="#2d3b54"/>
+    </linearGradient>
+    <radialGradient id="glow1" cx="0.28" cy="0.32" r="0.5">
+      <stop offset="0%" stop-color="#58c7a3" stop-opacity=".35"/>
+      <stop offset="100%" stop-color="#58c7a3" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glow2" cx="0.78" cy="0.68" r="0.45">
+      <stop offset="0%" stop-color="#f0b67f" stop-opacity=".28"/>
+      <stop offset="100%" stop-color="#f0b67f" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1080" height="720" fill="url(#bg)"/>
+  <rect width="1080" height="720" fill="url(#glow1)"/>
+  <rect width="1080" height="720" fill="url(#glow2)"/>
+  <g opacity=".22" stroke="#eef6f2" stroke-width="2">
+    <circle cx="290" cy="360" r="170"/>
+    <circle cx="290" cy="360" r="120"/>
+    <circle cx="290" cy="360" r="68"/>
+  </g>
+  <circle cx="290" cy="360" r="136" fill="#0f241f" stroke="#8ad3b9" stroke-opacity=".45" stroke-width="3"/>
+  <circle cx="290" cy="360" r="46" fill="#e6b97a"/>
+  <circle cx="290" cy="360" r="12" fill="#173a32"/>
+  <g fill="#f5f8f5">
+    <text x="500" y="255" font-family="Inter,system-ui,sans-serif" font-size="76" font-weight="700" letter-spacing="-2">Folia</text>
+    <text x="502" y="308" font-family="Inter,PingFang SC,Microsoft YaHei,sans-serif" font-size="26" fill="#b7ddd0">Lyrics Reimagined // 辞曲新境</text>
+    <rect x="502" y="362" width="380" height="16" rx="8" fill="#ffffff" fill-opacity=".88"/>
+    <rect x="502" y="400" width="310" height="14" rx="7" fill="#bfe3d6" fill-opacity=".55"/>
+    <rect x="502" y="434" width="240" height="14" rx="7" fill="#bfe3d6" fill-opacity=".35"/>
+    <rect x="502" y="492" width="420" height="6" rx="3" fill="#ffffff" fill-opacity=".2"/>
+    <rect x="502" y="492" width="185" height="6" rx="3" fill="#6ad4ad"/>
+    <circle cx="687" cy="495" r="9" fill="#fffdf5"/>
+  </g>
+</svg>
