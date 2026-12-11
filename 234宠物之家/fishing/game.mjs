@@ -83,6 +83,17 @@ function hit(){if(!duel||blocked||Date.now()>=duel.end||Date.now()-lastHit<70)re
 function abortDuel(){duel=null;cancelCast();$('#duel-banner').hidden=true;render();broadcast();notify('双方未能同步进入抢鱼，本次取消，请重新抛竿。');}
 function finishDuel(winner){if(!duel)return;const event=duel;duel=null;duelCooldown=Date.now()+20000;cancelCast();$('#duel-banner').hidden=true;const won=winner===(role==='host'?0:1);if(won)award(event.fish,true);else{popupFish='';popup='这次让好友钓走了';popupUntil=Date.now()+5000;notify('好友抢到了这条鱼！再抛一竿。');render();broadcast();}chatLine('',`抢鱼结束 · 左侧 ${event.counts[0]} : ${event.counts[1]} 右侧 · ${winner===0?'左侧':'右侧'}获胜`,true);}
 $('#cast').onclick=cast;$('#close-modal').onclick=closeDialog;$('#help').onclick=help;$('#friend-button').onclick=()=>{if(s)friendPanel();};$('#map-button').onclick=()=>{if(s)mapsPanel();};
+if(window.PetFriendInvite && document.querySelector('.side-card.together')){
+  window.PetFriendInvite.mount({
+    game:'fishing',
+    container:document.querySelector('.side-card.together'),
+    basePath:'../',
+    getActiveCode:()=>role==='host'&&!paired&&roomCode?'R'+roomCode:'',
+    hostWithCode:c=>{if(s)connect(c.replace(/^R/i,''),'host');},
+    joinWithCode:c=>{if(s)connect(c.replace(/^R/i,''),'guest');},
+    isBusy:()=>paired,
+  });
+}
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!s||blocked)return;if(b.dataset.panel){({gear:gearPanel,inventory:inventoryPanel,catalog:catalogPanel,maps:mapsPanel,friends:friendPanel,chat:chatPanel,help})[b.dataset.panel]();}else if(b.dataset.depth!==undefined&&idleRequired()){s.depth=Number(b.dataset.depth);save();render();broadcast();}else if(b.dataset.inventoryPage!==undefined)inventoryPanel(b.dataset.inventoryPage);else if(b.dataset.tab)gearPanel(b.dataset.tab);else if(b.dataset.book)catalogPanel(b.dataset.book);else if(b.dataset.gear&&idleRequired()){const [kind,id]=b.dataset.gear.split(':');if(s.owned[kind].includes(id)||buy(s,kind,id)){equip(s,kind,id);save();render();broadcast();gearPanel(kind);}}else if(b.dataset.buyBait&&idleRequired()){if(buy(s,'bait',b.dataset.buyBait)){save();render();gearPanel('bait');}}else if(b.dataset.sell){const gain=sell(s,b.dataset.sell);save();render();inventoryPanel();notify(`鱼获已售出，收入 ¥${fmt(gain)}`);}else if(b.dataset.map&&idleRequired()&&role==='solo'&&unlocked(s,b.dataset.map)){s.map=b.dataset.map;s.depth=0;save();render();closeDialog();notify('来到'+map().name+'，准备好新的钓具了吗？');}else if(b.dataset.action==='host'){connect(String(100000+crypto.getRandomValues(new Uint32Array(1))[0]%900000),'host');}else if(b.dataset.action==='copy-room'){const url=new URL('./',location.href);url.searchParams.set('room',roomCode);url.searchParams.set('v','crossplay2');navigator.clipboard?.writeText(url.href).then(()=>notify('邀请链接已复制，发给好友即可加入。')).catch(()=>prompt('复制邀请链接',url.href));if(!navigator.clipboard)prompt('复制邀请链接',url.href);}else if(b.dataset.action==='leave'){leave();friendPanel();}});
 modal.addEventListener('click',e=>{if(e.target.closest('[data-action="reload"]'))location.reload();});modal.addEventListener('submit',e=>{if(e.target.id!=='join-form')return;e.preventDefault();const code=normalizeCode($('#room-input').value);if(/^\d{6}$/.test(code))connect(code,'guest');});modal.addEventListener('cancel',()=>panel='');
 $('#chat-form').onsubmit=e=>{e.preventDefault();const text=$('#chat-input').value.trim();if(!text||!paired||blocked||Date.now()-lastChat<700)return;lastChat=Date.now();send({type:'chat',text:text.slice(0,120)});chatLine(me(),text.slice(0,120));$('#chat-input').value='';};

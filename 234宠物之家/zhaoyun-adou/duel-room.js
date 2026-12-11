@@ -192,6 +192,18 @@
     if (!code) { notice = '请输入好友分享的 6 位数字房间码。'; render(); $('room-input').focus(); return; }
     connect(false, code);
   };
+  if (window.PetFriendInvite && $('room-entry')) {
+    window.PetFriendInvite.mount({
+      game: 'zhaoyun-adou',
+      container: $('room-entry'),
+      basePath: '../',
+      getActiveCode: () => room && !room.matchId ? room.code : '',
+      hostWithCode: c => connect(true, c),
+      joinWithCode: c => { $('room-input').value = c; connect(false, c); },
+      isBusy: () => !!room?.matchId,
+    });
+    if (new URLSearchParams(location.search).has('friend')) { game('probe'); history(); show(); }
+  }
   $('leave-room').onclick = () => {
     if (room?.matchId && !confirm('退出后双方的本局对战都会结束，确定退出？')) return;
     end('已退出房间。');

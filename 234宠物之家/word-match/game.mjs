@@ -160,6 +160,17 @@ async function copy(value,success){
 $('nickname').addEventListener('input',()=>nicknameEdited=true);
 $('create-room').onclick=()=>connect(true,createRoomCode(true).slice(1));
 $('join-form').onsubmit=event=>{event.preventDefault();connect(false,$('room-input').value);};
+if(window.PetFriendInvite && $('lobby')){
+  window.PetFriendInvite.mount({
+    game:'word-match',
+    container:$('lobby'),
+    basePath:'../',
+    getActiveCode:()=>roomState==='waiting'||roomState==='connecting'?'R'+code:'',
+    hostWithCode:c=>connect(true,c.replace(/^R/i,'')),
+    joinWithCode:c=>{$('room-input').value=c.replace(/^R/i,'');connect(false,c.replace(/^R/i,''));},
+    isBusy:()=>roomState==='playing',
+  });
+}
 $('room-input').addEventListener('input',()=>{$('room-input').value=roomCode($('room-input').value).replace(/[^0-9]/g,'').slice(0,6);});
 $('copy-invite').onclick=()=>copy(invitation(),'邀请链接已复制，发给好友就能加入。');
 $('copy-code').onclick=()=>copy(code,'房间码已复制：'+code);

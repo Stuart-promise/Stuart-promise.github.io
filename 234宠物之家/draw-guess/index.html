@@ -8,7 +8,7 @@
   <link rel="stylesheet" href="../account.css?v=history1">
   <link rel="stylesheet" href="./style.css?v=1">
   <script data-game-account src="../account.js?v=draw1"></script>
-  <script type="module" src="./game.mjs?v=1"></script>
+  <script type="module" src="./game.mjs?v=code1"></script>
 </head>
 <body>
   <header class="site-head"><nav aria-label="导航"><a class="brand" href="../games.html?v=draw1">← 游戏大厅</a><a href="../friends.html?v=draw1">好友小院</a></nav></header>
@@ -22,10 +22,18 @@
           <label for="friend">选择对手</label><select id="friend" required disabled><option value="">正在读取好友…</option></select>
           <div class="actions"><button class="primary" id="invite" type="submit" disabled>发送邀请</button><a href="../friends.html?v=draw1">管理好友</a></div>
         </form></section>
+        <section class="panel"><h2>房间码联机</h2>
+          <p>无需先加好友，创建房间把 6 位房间码或链接发给对方即可开局。</p>
+          <div class="actions"><button class="primary" id="create-code-room" type="button">创建房间</button></div>
+          <form id="join-code-form" style="margin-top:.75rem">
+            <label for="room-code-input">输入好友房间码</label>
+            <div class="actions"><input id="room-code-input" inputmode="numeric" maxlength="7" pattern="[Rr]?[0-9]{6}" placeholder="6 位房间码" autocomplete="off" required><button id="join-code-btn" type="submit">加入房间</button></div>
+          </form>
+        </section>
         <section class="panel" id="invites" tabindex="-1"><h2>收到的邀请</h2><div id="incoming" aria-live="polite">正在读取邀请…</div></section>
       </div>
     </div>
-    <section id="waiting" class="panel" hidden><h2>已发出邀请</h2><p id="waiting-text"></p><button id="cancel-invite" type="button">取消邀请</button></section>
+    <section id="waiting" class="panel" hidden><h2 id="waiting-title">已发出邀请</h2><p id="waiting-text"></p><div class="actions"><button id="copy-room-link" class="primary" type="button" hidden>复制邀请链接</button><button id="cancel-invite" type="button">取消邀请</button></div></section>
     <section id="game" hidden>
       <div class="game-head">
         <div><p id="round"></p><h2 id="turn" aria-live="polite"></h2></div>

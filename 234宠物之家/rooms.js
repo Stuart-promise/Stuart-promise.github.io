@@ -3,7 +3,8 @@
 const byId = id => document.getElementById(id);
 const room = {
   phase: "idle", code: "", color: "", peer: null, link: null, timer: null,
-  round: 1, mineAgain: false, theirAgain: false
+  round: 1, mineAgain: false, theirAgain: false,
+  mineUndo: false, theirUndo: false, undoSteps: 0
 };
 const chessRoom = document.body.dataset.game === "xiangqi";
 const checkersRoom = document.body.dataset.game === "checkers";
@@ -14,7 +15,7 @@ const seatingNote = `房主执${firstColor}，好友执${secondColor}。`;
 const validCode = code => /^R?[0-9]{6}$/.test(code);
 const note = message => { byId("room-note").textContent = message; };
 
-let boardProgress, restoringBoard=false;
+let boardProgress, restoringBoard=false, friendInviteWidget=null;
 const boardSlot=()=>cpu.level?'cpu-'+cpu.level:'table';
 function saveLocalBoard(){
   if(localMode&&boardProgress&&!restoringBoard)boardProgress.write(moves.map(m=>typeof m==='number'?m:{from:m.from,to:m.to}),boardSlot());
@@ -39,6 +40,7 @@ function refreshLobby() {
   byId("invite").hidden = room.phase !== "waiting";
   byId("leave").textContent = room.phase === "closed" ? "返回大厅" : "退出房间";
   byId("code-display").textContent = room.code ? `房间 ${room.code}` : "";
+  if (typeof friendInviteWidget !== "undefined" && friendInviteWidget) friendInviteWidget.refresh();
   render();
 }
 
@@ -72,15 +74,52 @@ function transmit(data) {
   }
 }
 
+function clearUndoState() {
+  room.mineUndo = false;
+  room.theirUndo = false;
+  room.undoSteps = 0;
+}
+
 function sendMove(i) {
   if (room.phase !== "playing" || room.color !== nextColor()) return false;
+  clearUndoState();
   return transmit({type: "move", round: room.round, ply: moves.length, i});
+}
+
+function requestUndo() {
+  if (!chessRoom || room.phase !== "playing" || !moves.length || room.mineUndo || room.theirUndo) return;
+  const steps = nextColor() === room.color && moves.length >= 2 ? 2 : 1;
+  if (transmit({type: "undo-request", round: room.round, ply: moves.length, steps})) {
+    room.mineUndo = true;
+    room.undoSteps = steps;
+    note("已向对方申请悔棋，等待对方同意…");
+    render();
+  }
+}
+
+function acceptUndo() {
+  if (!chessRoom || room.phase !== "playing" || !room.theirUndo || !moves.length) return;
+  const steps = Math.min(room.undoSteps || 1, moves.length);
+  if (transmit({type: "undo-accept", round: room.round, ply: moves.length, steps})) {
+    clearUndoState();
+    note("已同意对方悔棋。");
+    if (typeof applyUndo === "function") applyUndo(steps);
+  }
+}
+
+function declineUndo() {
+  if (!chessRoom || room.phase !== "playing" || !room.theirUndo) return;
+  transmit({type: "undo-decline", round: room.round, ply: moves.length});
+  clearUndoState();
+  note("已拒绝对方的悔棋申请。");
+  render();
 }
 
 function newRoundIfAgreed() {
   if (room.mineAgain && room.theirAgain) {
     room.round++;
     room.mineAgain = room.theirAgain = false;
+    clearUndoState();
     clearBoard();
     note(`新一局开始，你执${room.color}棋。`);
   }
@@ -111,10 +150,27 @@ function receive(data) {
   if (data.type === "again" && moves.length) {
     room.theirAgain = true;
     newRoundIfAgreed();
+  } else if (chessRoom && data.type === "undo-request" && moves.length && data.ply === moves.length) {
+    const steps = data.steps === 2 && moves.length >= 2 ? 2 : 1;
+    room.theirUndo = true;
+    room.mineUndo = false;
+    room.undoSteps = steps;
+    note(`对方申请悔棋（撤回${steps === 2 ? "两步" : "一步"}），请点击「同意悔棋」或「拒绝悔棋」。`);
+    render();
+  } else if (chessRoom && data.type === "undo-accept" && room.mineUndo && data.ply === moves.length) {
+    const steps = Math.min(data.steps === 2 ? 2 : 1, moves.length);
+    clearUndoState();
+    note("对方同意了悔棋，已撤回棋步。");
+    if (typeof applyUndo === "function") applyUndo(steps);
+  } else if (chessRoom && data.type === "undo-decline" && room.mineUndo) {
+    clearUndoState();
+    note("对方拒绝了本次悔棋申请，请继续对弈。");
+    render();
   } else if (data.type === "move") {
     if (nextColor() === room.color || data.ply !== moves.length || !legalMove(data.i)) {
       stopRoom("closed", "双方棋盘状态不一致，请返回大厅重新开房。");
     } else {
+      clearUndoState();
       place(data.i);
     }
   }
@@ -142,6 +198,7 @@ function openRoom(host, code) {
   code=room.code;
   room.round = 1;
   room.mineAgain = room.theirAgain = false;
+  clearUndoState();
   room.phase = "connecting";
   clearBoard();
   refreshLobby();
@@ -240,6 +297,26 @@ if(cpu.level){
   });
 }
 refreshLobby();
+
+if (!cpu.level && window.PetFriendInvite && document.querySelector(".lobby")) {
+  friendInviteWidget = window.PetFriendInvite.mount({
+    game: document.body.dataset.game,
+    container: document.querySelector(".lobby"),
+    basePath: "./",
+    getActiveCode: () => (room.phase === "waiting" || room.phase === "connecting") ? room.code : "",
+    hostWithCode: code => {
+      if (localMode) { localMode = false; clearBoard(); }
+      openRoom(true, code);
+    },
+    joinWithCode: code => {
+      if (localMode) { localMode = false; clearBoard(); }
+      if (room.phase !== "idle") stopRoom("idle", "");
+      byId("room-code").value = code;
+      openRoom(false, code);
+    },
+    isBusy: () => room.phase === "playing",
+  });
+}
 
 document.querySelectorAll("[data-home]").forEach(link => {
   link.addEventListener("click", event => {

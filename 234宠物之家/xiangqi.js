@@ -4,6 +4,7 @@ const chess = new Xiangqi();
 const board = document.getElementById("board");
 const statusLine = document.getElementById("status");
 const undo = document.getElementById("undo");
+const undoDecline = document.getElementById("undo-decline");
 const restart = document.getElementById("restart");
 const hint = document.getElementById("move-hint");
 const points = [];
@@ -60,8 +61,24 @@ function render() {
   }
   if(cpu.level && !chess.result)statusLine.textContent=(active?"轮到你走红方":"电脑正在思考…")+(checked?" · 将军！":"");
   if (online && room.pending) statusLine.textContent = "正在同步棋步…";
-  undo.hidden = online;
-  undo.disabled = !moves.length;
+  undo.hidden = online && !ready;
+  if (online) {
+    if (room.theirUndo) {
+      undo.textContent = "同意悔棋";
+      undo.disabled = !ready || room.pending;
+    } else if (room.mineUndo) {
+      undo.textContent = "等待对方同意悔棋";
+      undo.disabled = true;
+    } else {
+      undo.textContent = "↶ 申请悔棋";
+      undo.disabled = !ready || !moves.length || room.pending;
+    }
+    if (undoDecline) undoDecline.hidden = !ready || !room.theirUndo;
+  } else {
+    undo.textContent = "↶ 悔棋";
+    undo.disabled = !moves.length;
+    if (undoDecline) undoDecline.hidden = true;
+  }
   restart.disabled = online ? !ready || !moves.length || room.mineAgain || room.pending : !moves.length;
   restart.textContent = online ? (room.mineAgain ? "等待对方同意" : room.theirAgain ? "同意重新开局" : "申请重新开局") : "重新开局";
   const targets = selected === null ? [] : chess.targets(selected);
@@ -120,6 +137,15 @@ function choose(i) {
   place(move);
 }
 
+function applyUndo(steps) {
+  const count = Math.min(Math.max(1, Number(steps) || 1), moves.length);
+  for (let k = 0; k < count; k++) chess.undo();
+  selected = null;
+  focusCell = moves.at(-1)?.to ?? 85;
+  hint.textContent = count > 1 ? "已撤回两步。" : "已撤回一步。";
+  render();
+}
+
 function clearBoard() {
   chess.reset();
   moves = chess.history;
@@ -157,11 +183,20 @@ board.addEventListener("keydown", event => {
   points[focusCell].focus();
 });
 undo.onclick = () => {
-  if (!localMode || !moves.length) return;
+  if (!localMode) {
+    if (room.theirUndo) return acceptUndo();
+    return requestUndo();
+  }
+  if (!moves.length) return;
+  cpu.cancel();
   do {chess.undo();} while(cpu.level && chess.turn==="b" && moves.length);
   selected = null;
+  focusCell = moves.at(-1)?.to ?? 85;
   hint.textContent = "已撤回一步。";
   render();
+};
+if (undoDecline) undoDecline.onclick = () => {
+  if (!localMode && room.theirUndo) declineUndo();
 };
 restart.onclick = () => {
   if (!localMode) return voteAgain();

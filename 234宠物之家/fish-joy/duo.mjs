@@ -4,6 +4,10 @@ const A = window.PetAccount, $ = id => document.getElementById(id);
 const board = new SharedSea($('pool'));
 const panels = ['guest', 'lobby', 'waiting', 'match', 'result'];
 const chosen = new URLSearchParams(location.search).get('friend');
+const requestedCode = (new URLSearchParams(location.search).get('code') || new URLSearchParams(location.search).get('room') || '').trim();
+if (/^[Rr]?[0-9]{6}$/.test(requestedCode)) {
+  $('room-code-input').value = requestedCode.toUpperCase().startsWith('R') ? requestedCode.toUpperCase() : 'R' + requestedCode;
+}
 const api = '/v1/fish-joy';
 let room = null, timer, animation, polling = false, epoch = 0, acting = false, firing = false;
 let friendsAt = -Infinity, inboxKey = null, nextShot = 0, power = 1, stopped = false;
@@ -47,9 +51,15 @@ function apply(next) {
   room = next;
   const phaseChanged = prev?.phase !== next.phase || prev?.roomId !== next.roomId;
   const seat = next.players.findIndex(p => p.uid === next.you);
-  if (next.phase === 'invited') {
+  if (next.phase === 'invited' || next.phase === 'waiting_code') {
     show('waiting');
-    $('wait-copy').textContent = '已邀请'+next.players[1].nickname+'。对方可以在好友小院或双人大厅接受。';
+    const byCode = next.phase === 'waiting_code';
+    $('wait-title').textContent = byCode ? '房间码：' + (next.roomCode || '') : '等待好友进场';
+    $('wait-copy').textContent = byCode
+      ? '把房间码 ' + (next.roomCode || '') + ' 或邀请链接发给好友，对方加入后立即开渔。'
+      : '已邀请' + next.players[1].nickname + '。对方可以在好友小院或双人大厅接受。';
+    $('copy-room-link').hidden = !byCode;
+    $('cancel-invite').textContent = byCode ? '退出房间' : '取消邀请';
   } else if (next.phase === 'playing') {
     board.setRoom(next);
     if (phaseChanged) {
@@ -182,6 +192,19 @@ for (const [id,delta] of [['up',1],['down',-1]]) $(id).onclick=()=>{
 };
 $('friend').onchange=()=>{ $('invite').disabled=!$('friend').value; };
 $('invite-form').onsubmit=event=>{event.preventDefault(); if ($('friend').value) act('/rooms',{uid:Number($('friend').value)});};
+$('create-code-room').onclick=()=>act('/code-rooms',{});
+$('join-code-form').onsubmit=event=>{
+  event.preventDefault();
+  const code=$('room-code-input').value.trim();
+  if(code)act('/code-rooms/join',{code});
+};
+$('copy-room-link').onclick=async()=>{
+  if(!room?.roomCode)return;
+  const url=new URL(location.pathname,location.href);
+  url.searchParams.set('code',room.roomCode);
+  try{await navigator.clipboard.writeText(url.href);actionError('房间码邀请链接已复制，可以发给好友了。');}
+  catch{window.prompt('复制以下邀请链接发给好友',url.href);}
+};
 function leave() { if (room) act('/rooms/'+room.roomId+'/action',{type:'leave'},true); }
 $('cancel-invite').onclick=leave;
 $('back').onclick=()=>{ if(room?.phase==='finished') leave(); else reset(); };

@@ -11,19 +11,37 @@ async function refreshGameInvites(force=false){
  if(inboxBusy||!A.session||document.hidden||(!force&&Date.now()-lastInboxCheck<10000))return;
  inboxBusy=true;lastInboxCheck=Date.now();
  try{
-  await Promise.all([['draw','draw-guess','你画我猜',''],['fish','fish-joy','双人捕鱼','回到双人渔场'],['fruit','fruit-duel','水果忍者','回到切果对战']].map(async ([id,api,label,resumeLabel])=>{
-   const item=$(id+'-inbox'),link=$(id+'-inbox-link');
-   try{
-    const {invites,roomId}=await A.request('/v1/'+api+'/lobby',{timeoutMs:6000});
-    if(!A.session){item.hidden=true;return;}
-    const resume=resumeLabel&&roomId;
-    item.hidden=!invites.length&&!resume;
-    if(!item.hidden)link.textContent=resume?resumeLabel:invites.length===1?invites[0].from.nickname+' 邀你玩'+label+' · 查看邀请':'查看 '+invites.length+' 个'+label+'邀请';
-   }catch{item.hidden=true;}
-  }));
+  await Promise.all([
+   ...[['draw','draw-guess','你画我猜',''],['fish','fish-joy','双人捕鱼','回到双人渔场'],['fruit','fruit-duel','水果忍者','回到切果对战']].map(async ([id,api,label,resumeLabel])=>{
+    const item=$(id+'-inbox'),link=$(id+'-inbox-link');
+    try{
+     const {invites,roomId}=await A.request('/v1/'+api+'/lobby',{timeoutMs:6000});
+     if(!A.session){item.hidden=true;return;}
+     const resume=resumeLabel&&roomId;
+     item.hidden=!invites.length&&!resume;
+     if(!item.hidden)link.textContent=resume?resumeLabel:invites.length===1?invites[0].from.nickname+' 邀你玩'+label+' · 查看邀请':'查看 '+invites.length+' 个'+label+'邀请';
+    }catch{item.hidden=true;}
+   }),
+   (async()=>{
+    const box=$('relay-inbox');
+    if(!box)return;
+    try{
+     const {invites}=await A.request('/v1/relay-invites/lobby',{timeoutMs:6000});
+     if(!A.session||!Array.isArray(invites)||!invites.length){box.hidden=true;box.replaceChildren();return;}
+     box.hidden=false;
+     box.replaceChildren(...invites.map(inv=>{
+      const p=document.createElement('p');
+      const a=el('a',`${inv.from.nickname} 邀你玩${inv.gameName}（${inv.code}）· 进入游戏`,'button primary');
+      a.href=inv.path+'?room='+encodeURIComponent(inv.code);
+      p.append(a);
+      return p;
+     }));
+    }catch{box.hidden=true;}
+   })()
+  ]);
  }finally{inboxBusy=false;}
 }
-window.addEventListener('pet-account-session',()=>{for(const id of ['draw','fish','fruit'])$(id+'-inbox').hidden=true;});
+window.addEventListener('pet-account-session',()=>{for(const id of ['draw','fish','fruit'])$(id+'-inbox').hidden=true;if($('relay-inbox')){$('relay-inbox').hidden=true;$('relay-inbox').replaceChildren();}});
 const display=f=>f.remark||f.nickname;
 const peer=()=>data?.friends.find(f=>f.uid===selected);
 function badges(p){const box=el('div',undefined,'identity-badges');box.append(el('span','Lv.'+p.level,'social-level'));if(p.title)box.append(el('span',p.title.name,'social-title'));return box;}
@@ -46,6 +64,9 @@ function render(){
  $('draw-with-friend').href='./draw-guess/?friend='+encodeURIComponent(f.uid);
  $('fish-with-friend').href='./fish-joy/duo.html?friend='+encodeURIComponent(f.uid);
  $('fruit-with-friend').href='./fruit-ninja/duel.html?friend='+encodeURIComponent(f.uid);
+ const syncMoreGames=()=>{if($('more-games-select')&&$('more-games-go'))$('more-games-go').href=$('more-games-select').value+'?friend='+encodeURIComponent(f.uid);};
+ syncMoreGames();
+ if($('more-games-select'))$('more-games-select').onchange=syncMoreGames;
  $('chat-name').textContent=display(f);$('chat-identity').textContent=`昵称：${f.nickname} · UID ${f.uid}`;$('chat-badges').replaceChildren(badges(f));
  if(document.activeElement!==$('friend-remark'))$('friend-remark').value=f.remark;
  $('battle-preview').replaceChildren(portrait(data.me.pet),el('span','VS','versus'),portrait(f.pet));$('invite-battle').disabled=!data.me.pet||!f.pet;

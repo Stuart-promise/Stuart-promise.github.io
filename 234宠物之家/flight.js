@@ -228,10 +228,10 @@ function bindConnection(connection) {
   connection.on("close",disconnected);
   connection.on("error",disconnected);
 }
-function enter(host) {
+function enter(host, forcedCode) {
   if(busy||room)return;
   isHost=host;
-  code=host?createRoomCode():normalizeRoomCode($("code").value);
+  code=forcedCode?normalizeRoomCode(forcedCode):(host?createRoomCode():normalizeRoomCode($("code").value));
   if(!code){note("请输入六位数字房间码，可以带 R 前缀。");return;}
   room={seat:host?0:1,phase:"connecting",version:0,players:host?[true,false]:[false,true],flight:null};
   render();note(host?"正在创建房间…":"正在连接房主…");
@@ -264,8 +264,19 @@ function enter(host) {
     });
   } catch { closeRoom("当前浏览器无法连接，请使用新版浏览器。"); }
 }
-$("create").onclick=()=>enter(true,true);
+$("create").onclick=()=>enter(true);
 $("entry").onsubmit=event=>{event.preventDefault();enter(false);};
+if(!cpu.level && window.PetFriendInvite && document.querySelector(".lobby")){
+  window.PetFriendInvite.mount({
+    game:"flight",
+    container:document.querySelector(".lobby"),
+    basePath:"./",
+    getActiveCode:()=>room && (room.phase==="waiting"||room.phase==="connecting") ? code : "",
+    hostWithCode:c=>enter(true,c),
+    joinWithCode:c=>{if(room)closeRoom("");$("code").value=c;enter(false,c);},
+    isBusy:()=>room?.phase==="playing",
+  });
+}
 $("start").onclick=()=>command("start");
 $("roll").onclick=()=>command("roll");
 $("invite").onclick=async()=>{

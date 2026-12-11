@@ -9,8 +9,10 @@
 
   <script defer src="./room-config.js?v=cloud1"></script><script defer src="./relay.js?v=crossplay2"></script>
   <script defer src="./xiangqi-engine.js?v=peer1"></script>
-  <script defer src="./xiangqi.js?v=hall1"></script>
-  <script defer src="./rooms.js?v=hall1"></script>
+  <link rel="stylesheet" href="./friend-invite.css?v=1">
+  <script defer src="./friend-invite.js?v=1"></script>
+  <script defer src="./xiangqi.js?v=invite1"></script>
+  <script defer src="./rooms.js?v=invite1"></script>
 <link rel="stylesheet" href="./computer.css?v=1">
 <link rel="stylesheet" href="./account.css?v=forum1"><script src="./account.js?v=hall1"></script><link rel="preconnect" href="https://111.228.4.20" crossorigin><link rel="stylesheet" href="./game-touch.css?v=1"><script defer src="./game-touch.js?v=1"></script><script src="./game-progress.js?v=1"></script>
 </head>
@@ -44,7 +46,7 @@
         <p class="status" id="status" role="status"></p>
         <div class="players"><div><i class="chess-sample red-side">帅</i>红方 <small>先手</small></div><div><i class="chess-sample black-side">将</i>黑方 <small>后手</small></div></div>
         <div class="detail">已走步数 <strong id="count">0</strong></div>
-        <div class="controls"><button id="undo" type="button">↶ 悔棋</button><button id="restart" type="button">重新开局</button></div>
+        <div class="controls"><button id="undo" type="button">↶ 悔棋</button><button id="undo-decline" type="button" hidden>拒绝悔棋</button><button id="restart" type="button">重新开局</button></div>
         <section class="rules"><h2>玩法</h2><p>红方先行。先点己方棋子，再点标出的可走位置。被将军时须应将，无合法走法的一方判负。</p></section>
         <p id="move-hint" role="status">点击己方棋子查看可走位置。</p>
         <details class="rules"><summary>棋子走法与休闲规则</summary><p>车走直线，马走日并受蹩腿限制。相象走田、不能过河且受塞眼限制。士仕沿九宫斜行，将帅在九宫内直走一格，双方将帅不能照面。炮吃子须隔一个棋子。兵卒过河前只向前，过河后也可横走。<br>休闲规则：同一局面及行棋方第三次出现判和，长将长捉按这一规则处理。</p></details>

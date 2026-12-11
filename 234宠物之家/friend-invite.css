@@ -1,0 +1,13 @@
+.pet-fi{margin-top:.85rem;padding:.75rem .85rem;border:1px solid color-mix(in srgb,currentColor 20%,transparent);border-radius:12px;background:color-mix(in srgb,currentColor 5%,transparent);font-size:.9rem;line-height:1.45}
+.pet-fi-head{display:flex;align-items:center;justify-content:space-between;gap:.5rem;margin-bottom:.45rem}
+.pet-fi-head strong{font-size:.92rem}
+.pet-fi-head a{font-size:.82rem;opacity:.85;color:inherit}
+.pet-fi-row{display:flex;flex-wrap:wrap;gap:.45rem;align-items:center}
+.pet-fi-row select{flex:1 1 150px;min-width:0;padding:.4rem .55rem;border-radius:8px;border:1px solid color-mix(in srgb,currentColor 26%,transparent);background:color-mix(in srgb,Canvas 85%,transparent);color:CanvasText;font:inherit}
+.pet-fi-row button,.pet-fi-item button,.pet-fi-login{padding:.4rem .75rem;border-radius:8px;border:1px solid color-mix(in srgb,currentColor 28%,transparent);background:color-mix(in srgb,currentColor 10%,transparent);color:inherit;font:inherit;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+.pet-fi-row button.primary,.pet-fi-item button.primary,.pet-fi-login{background:#2d6a4f;border-color:#2d6a4f;color:#fff}
+.pet-fi-row button:disabled,.pet-fi-item button:disabled{opacity:.5;cursor:not-allowed}
+.pet-fi-status{margin:.45rem 0 0;font-size:.84rem;opacity:.9}
+.pet-fi-inbox{margin-top:.55rem;display:grid;gap:.45rem}
+.pet-fi-item{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.45rem;padding:.45rem .6rem;border-radius:9px;border:1px solid color-mix(in srgb,currentColor 18%,transparent);background:color-mix(in srgb,currentColor 6%,transparent)}
+.pet-fi-item-actions{display:flex;gap:.35rem}

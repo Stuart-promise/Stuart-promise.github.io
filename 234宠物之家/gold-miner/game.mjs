@@ -182,8 +182,8 @@ function roomStatus(status, detail, host) {
   if (status === "waiting" && host) el("invitation").hidden = false;
   if (status === "paired") el("invitation").hidden = true;
 }
-async function connectRoom(host) {
-  const entered = el("room-input").value.normalize("NFKC").trim().replace(/^R/i, "");
+async function connectRoom(host, forcedCode) {
+  const entered = (forcedCode ? String(forcedCode) : el("room-input").value).normalize("NFKC").trim().replace(/^R/i, "");
   if (!host && !/^\d{6}$/.test(entered)) {
     if (isHandheld()) openRoomPad();
     else {
@@ -203,7 +203,7 @@ async function connectRoom(host) {
     const { openMinerRoom } = await import("./network.mjs");
     if (generation !== roomGeneration) return;
     room = openMinerRoom({
-      host, code: host ? undefined : entered,
+      host, code: forcedCode ? entered : (host ? undefined : entered),
       onStatus(status, detail) {
         queueMicrotask(() => { if (generation === roomGeneration) roomStatus(status, detail, host); });
       },
@@ -357,6 +357,18 @@ el("duo").onclick = () => choose(2);
 el("online").onclick = () => { if (!online) choose(2, true); };
 el("create-room").onclick = () => connectRoom(true);
 el("join-form").onsubmit = event => { event.preventDefault(); connectRoom(false); };
+if (window.PetFriendInvite && el("room-setup")) {
+  window.PetFriendInvite.mount({
+    game: "gold-miner",
+    container: el("room-setup"),
+    basePath: "../",
+    getActiveCode: () => room && view === "lobby" ? room.code : "",
+    hostWithCode: c => { if (!online) choose(2, true); return connectRoom(true, c); },
+    joinWithCode: c => { if (!online) choose(2, true); el("room-input").value = c.replace(/^R/i, ""); return connectRoom(false, c); },
+    isBusy: () => online && view !== "lobby",
+  });
+  if (new URLSearchParams(location.search).has("friend") && !online) choose(2, true);
+}
 el("leave-room").onclick = () => choose(2, true);
 el("copy-room").onclick = async () => {
   const generation = roomGeneration;

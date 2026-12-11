@@ -5,7 +5,7 @@
   <link rel="stylesheet" href="../game-touch.css?v=1"><link rel="stylesheet" href="./game.css?v=crew1"><link rel="stylesheet" href="./duo.css?v=1">
   <script defer src="../game-touch.js?v=1"></script><script defer src="../account.js?v=arcade2" data-game-account></script>
   <script defer src="./vendor/quark.base-1.0.0.alpha.min.js"></script><script defer src="./vendor/R.js"></script>
-  <script defer src="./music.js?v=1"></script><script type="module" src="./duo.mjs?v=1"></script>
+  <script defer src="./music.js?v=1"></script><script type="module" src="./duo.mjs?v=code1"></script>
 </head><body><main class="cabinet">
   <header><a href="../games.html?v=arcade2">‹ 游戏大厅</a><h1>捕鱼达人</h1><a href="../friends.html?v=crew1">好友小院</a></header>
   <nav class="mode-bar" aria-label="捕鱼模式"><div><a href="./">单人捕鱼</a><span aria-current="page">双人渔场</span></div><button id="music-toggle" type="button" aria-pressed="true" aria-label="背景音乐">音乐开</button></nav>
@@ -16,9 +16,12 @@
     <h2>双人渔场</h2><p>每人一座炮台、1,000 枚渔场币。三分钟内一起捕鱼，得币和捕获数分别计算。</p>
     <form id="invite-form"><label for="friend">邀请好友</label><div class="dock-actions"><select id="friend" required><option value="">读取好友中…</option></select><button class="primary" id="invite" type="submit" disabled>发送邀请</button></div></form>
     <p><a href="../friends.html?v=crew1">管理好友</a></p>
+    <h3>房间码联机</h3><p>无需先加好友，创建 6 位房间码发给对方即可同场捕鱼。</p>
+    <div class="dock-actions"><button class="primary" id="create-code-room" type="button">创建房间</button></div>
+    <form id="join-code-form" style="margin-top:.6rem"><label for="room-code-input">输入好友房间码</label><div class="dock-actions"><input id="room-code-input" inputmode="numeric" maxlength="7" pattern="[Rr]?[0-9]{6}" placeholder="6 位房间码" autocomplete="off" required><button id="join-code-btn" type="submit">加入房间</button></div></form>
     <h3>收到的邀请</h3><div id="inbox" aria-live="polite"></div>
   </section>
-  <section id="waiting" class="dock" hidden><h2>等待好友进场</h2><p id="wait-copy"></p><button id="cancel-invite" type="button">取消邀请</button></section>
+  <section id="waiting" class="dock" hidden><h2 id="wait-title">等待好友进场</h2><p id="wait-copy"></p><div class="dock-actions"><button id="copy-room-link" class="primary" type="button" hidden>复制邀请链接</button><button id="cancel-invite" type="button">取消邀请</button></div></section>
   <section id="match" class="machine" aria-label="双人渔场" hidden>
     <div class="score-strip">
       <div class="score seat-one"><span id="name-0"></span><strong id="stat-0"></strong></div>

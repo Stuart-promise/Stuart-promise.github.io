@@ -4,8 +4,12 @@ const A = window.PetAccount;
 const $ = id => document.getElementById(id);
 const api = '/v1/draw-guess';
 const requestedFriend = new URLSearchParams(location.search).get('friend');
+const requestedCode = (new URLSearchParams(location.search).get('code') || new URLSearchParams(location.search).get('room') || '').trim();
 if (/^\d{1,16}$/.test(requestedFriend || '')) {
   $('guest').querySelector('a').href += '&friend=' + requestedFriend;
+}
+if (/^[Rr]?[0-9]{6}$/.test(requestedCode)) {
+  $('room-code-input').value = requestedCode.toUpperCase().startsWith('R') ? requestedCode.toUpperCase() : 'R' + requestedCode;
 }
 let state = null, clockOffset = 0, requestEpoch = 0, friendsAt = 0;
 let pollTimer, polling = false, pollAgain = false, stopped = !A?.session;
@@ -32,9 +36,13 @@ function updateTime(serverNow) {
 }
 function remaining() { return Math.max(0, Math.ceil(state.deadline - (Date.now()+clockOffset)/1000)); }
 function clock() {
-  if (!state || !['invited','drawing','reveal'].includes(state.phase)) return;
+  if (!state || !['invited','waiting_code','drawing','reveal'].includes(state.phase)) return;
   if (state.phase === 'invited') {
+    $('waiting-title').textContent='已发出邀请';
     $('waiting-text').textContent='等待'+opponent().nickname+'接受邀请，剩余 '+remaining()+' 秒。';
+  } else if (state.phase === 'waiting_code') {
+    $('waiting-title').textContent='房间码：'+(state.roomCode||'');
+    $('waiting-text').textContent='把房间码 '+(state.roomCode||'')+' 或邀请链接发给好友，对方加入后立即开始。剩余 '+remaining()+' 秒。';
   } else {
     $('clock').textContent=(state.phase === 'reveal' ? '揭晓 ' : '') + remaining()+' 秒';
   }
@@ -57,6 +65,8 @@ const board = new Sketchpad($('canvas'), async item=>{
 
 function syncButtons() {
   $('invite').disabled=busy || !$('friend').value;
+  $('create-code-room').disabled=busy;
+  $('join-code-btn').disabled=busy;
   $('cancel-invite').disabled=$('leave').disabled=busy;
   $('submit-guess').disabled=busy || !state || state.phase!=='drawing' || activePainter(state);
   $('clear').disabled=busy || !activePainter(state);
@@ -69,8 +79,11 @@ function renderState(previous) {
     showLobby(({declined:'邀请已婉拒。',left:'本局已结束。',expired:'邀请已过期。'})[state.reason] || '本局已结束。');
     return;
   }
-  if (state.phase === 'invited') {
-    useRoomView('waiting'); clock(); syncButtons(); return;
+  if (state.phase === 'invited' || state.phase === 'waiting_code') {
+    useRoomView('waiting');
+    $('copy-room-link').hidden = state.phase !== 'waiting_code';
+    $('cancel-invite').textContent = state.phase === 'waiting_code' ? '退出房间' : '取消邀请';
+    clock(); syncButtons(); return;
   }
   useRoomView('game');
   const player = activePainter(state), guessing = state.phase==='drawing' && !player;
@@ -164,6 +177,28 @@ $('invite-form').onsubmit=e=>{
   const uid=Number($('friend').value);
   if (!Number.isSafeInteger(uid) || uid<=0) return;
   userAction(async()=>{const epoch=++requestEpoch;const next=await call('/rooms',{uid});if(epoch===requestEpoch)apply(next);});
+};
+$('create-code-room').onclick=()=>userAction(async()=>{
+  const epoch=++requestEpoch;
+  const next=await A.request(api+'/code-rooms',{method:'POST',timeoutMs:7000});
+  if(epoch===requestEpoch)apply(next);
+});
+$('join-code-form').onsubmit=e=>{
+  e.preventDefault();
+  const raw=$('room-code-input').value.trim();
+  if(!raw)return;
+  userAction(async()=>{
+    const epoch=++requestEpoch;
+    const next=await call('/code-rooms/join',{code:raw});
+    if(epoch===requestEpoch)apply(next);
+  });
+};
+$('copy-room-link').onclick=async()=>{
+  if(!state?.roomCode)return;
+  const url=new URL(location.pathname,location.href);
+  url.searchParams.set('code',state.roomCode);
+  try{await navigator.clipboard.writeText(url.href);notice('房间码邀请链接已复制，可以发给好友了。');}
+  catch{window.prompt('复制以下邀请链接发给好友',url.href);}
 };
 async function loadFriends() {
   const {friends}=await A.request('/v1/social',{timeoutMs:7000});
