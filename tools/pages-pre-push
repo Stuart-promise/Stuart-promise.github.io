@@ -1,0 +1,15 @@
+#!/bin/sh
+# Non-blocking size advisory for the tree being pushed to Pages.
+while read -r local_ref oid remote_ref old_oid; do
+  [ "$remote_ref" = refs/heads/main ] || continue
+  case "$oid" in *[!0]*) ;; *) continue ;; esac
+  git ls-tree -rl "$oid" | awk '
+    $2 == "blob" { bytes += $4 }
+    END {
+      if (!bytes) { print "Pages: could not measure the tree"; exit }
+      printf "GitHub Pages: %.2f MiB (warning at 800 MiB)\n", bytes/1048576
+      if (bytes >= 838860800)
+        print "WARNING: GitHub Pages >= 800 MiB. Review large assets before publishing more files."
+    }' >&2
+done
+exit 0

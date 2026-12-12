@@ -28,7 +28,8 @@ async function installGamePayload(manifestUrl) {
       } catch { cacheUnavailable = true; }
     }
     report('downloading');
-    const response = await originalFetch(url, {signal});
+    const remote = new URL('Build/' + new URL(url).pathname.split('/').pop(), 'https://111.228.4.20/game-assets/pages-0ed4cd7b/probably-stolen/');
+    const response = await originalFetch(remote, {signal});
     if (!response.ok) throw new Error('游戏资源下载失败：' + response.status);
     // Store while Unity consumes the other stream, without assembling the
     // 242 MB download in JS memory. A failed cache write never prevents play.

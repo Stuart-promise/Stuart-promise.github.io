@@ -1,8 +1,8 @@
-importScripts('./stream-build.js','./stream-store.js','./stream-player.js');
-const cacheName='probably-stolen-shell-progressive-v5';
+importScripts('./stream-build.js','./stream-store.js?v=cloud1','./stream-player.js');
+const cacheName='probably-stolen-shell-progressive-v6';
 const base=self.registration.scope;
-const shell=['index.html','cloud-save.js?v=1','web-stream-loader.js?v=cache1',
-  'stream-store.js','stream-build.js','stream-player.js','shop-player.js','shop-touch.js',
+const shell=['index.html','cloud-save.js?v=1','web-stream-loader.js?v=cloud1',
+  'stream-store.js?v=cloud1','stream-build.js','stream-player.js','shop-player.js','shop-touch.js',
   'payload.b327b79285cc.json','../account.css?v=forum1','../account.js?v=session2',
   STOLEN_FILES.index,STOLEN_FILES.headers,STOLEN_PLAYER.loader,STOLEN_PLAYER.framework,
   'StreamingAssets/UnityServicesProjectConfiguration.json','StreamingAssets/aa/catalog.json','StreamingAssets/aa/settings.json',
@@ -47,6 +47,14 @@ async function audio(id,range){
 self.addEventListener('fetch',event=>{
   const req=event.request;if(req.method!=='GET')return;
   const u=new URL(req.url);
+  // Tabs opened by the previous shell may still request local parts.
+  if(req.url.startsWith(base+'Build/WebGL.') && u.pathname.endsWith('.bin')){
+    const range=req.headers.get('range');
+    event.respondWith(fetch(new URL(u.pathname.split('/').pop(), 'https://111.228.4.20/game-assets/pages-0ed4cd7b/probably-stolen/Build/'), {
+      headers:range ? {Range:range} : {}, cache:'no-store'
+    }));
+    return;
+  }
   if(req.url.startsWith(base+'__stolen_audio/')){
     const id=/\/(\d+)\.m4a$/.exec(u.pathname);
     event.respondWith(id?audio(Number(id[1]),req.headers.get('range')).catch(()=>new Response(null,{status:503})):new Response(null,{status:404}));

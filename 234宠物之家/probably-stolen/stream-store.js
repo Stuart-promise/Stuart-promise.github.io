@@ -5,6 +5,8 @@ self.openStolenStore = async function(base) {
   const fetchNow = self.fetch.bind(self);
   const cache = await self.caches?.open('pet234-probably-stolen-assets-v1').catch(()=>null);
   const keys = new Set((await cache?.keys()||[]).map(k=>k.url));
+  // Keep old cache keys on the page origin. Only network reads move.
+  const remote = url => new URL(url.slice(absolute('./').length), 'https://111.228.4.20/game-assets/pages-0ed4cd7b/probably-stolen/').href;
   const network = new Map(), temporary = new Map(), legacy = new Map();
   let canCache = !!cache;
   async function dataFile(path) {
@@ -59,7 +61,7 @@ self.openStolenStore = async function(base) {
           }
           allOld=false;
           const range='bytes='+p.lo+'-'+(p.hi-1);
-          const response=await fetchNow(p.url,{headers:{Range:range},cache:'no-store'});
+          const response=await fetchNow(remote(p.url),{headers:{Range:range},cache:'no-store'});
           if(response.status!==206 || response.headers.get('content-range')!=='bytes '+p.lo+'-'+(p.hi-1)+'/'+p.size){
             await response.body?.cancel();
             throw Error('游戏服务器未返回指定的资源片段');
@@ -132,7 +134,7 @@ self.openStolenStore = async function(base) {
     async function download(batch) {
       if(batch.row){await get(batch.file,batch.row);report(batch.row[3]);return;}
       const {url,lo,hi,size,rows}=batch;
-      const response=await fetchNow(url,{headers:{Range:'bytes='+lo+'-'+(hi-1)},cache:'no-store'});
+      const response=await fetchNow(remote(url),{headers:{Range:'bytes='+lo+'-'+(hi-1)},cache:'no-store'});
       if(response.status!==206 || response.headers.get('content-range')!=='bytes '+lo+'-'+(hi-1)+'/'+size) {
         await response.body?.cancel();
         throw Error('游戏服务器未返回指定的资源片段');
