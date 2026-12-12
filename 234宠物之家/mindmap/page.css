@@ -1,0 +1,6 @@
+#outline{min-height:320px;flex:1;font-family:ui-monospace,monospace;font-size:15px}.paper{background:radial-gradient(#dfe4d8 1px,transparent 1px) 0 0/18px 18px,#fffefa;overflow:hidden}
+#map{width:100%;height:clamp(390px,57vh,680px);touch-action:none;display:block}
+#map .markmap-node div{color:#173f38;font:16px/1.55 system-ui;overflow-wrap:anywhere}
+#map .markmap-node[data-depth="0"] div{font-weight:bold}
+#map circle{cursor:pointer;stroke-width:3}
+@media(max-width:760px){#outline{min-height:165px;height:165px;flex:none}#map{height:360px}.paper button{padding:8px 10px}}

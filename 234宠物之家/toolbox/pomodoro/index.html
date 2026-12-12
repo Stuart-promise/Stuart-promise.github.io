@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>学习番茄钟 · 234宠物之家</title>
+<link rel="stylesheet" href="../../studio.css"><link rel="stylesheet" href="page.css">
+</head><body>
+<nav><a href="../../">🐾 234宠物之家</a><a href="../">← 百宝箱</a></nav>
+<main><header><div class="eyebrow">百宝箱　/　学习番茄钟</div><h1>学习番茄钟</h1><p>一次专注一件事。每完成四轮专注，安排一次长休息。</p></header>
+
+<div class="cols clock-grid"><section class="panel stack timer">
+<div class="row" id="modes"><button>专注</button><button>短休息</button><button>长休息</button></div>
+<div id="ring"><div><span id="phase"></span><strong id="time">25:00</strong><span id="round"></span></div></div>
+<div class="row"><button class="primary" id="start">开始专注</button><button id="reset">重置</button><button id="skip">跳过</button></div>
+<p id="notice" role="status"></p></section>
+<aside class="stack"><section class="panel stack"><h2>这一轮做什么？</h2><input id="task" maxlength="60" aria-label="学习任务" placeholder="例如，复习英语单词">
+<div class="row between"><h2>时长设置</h2><small>单位为分钟</small></div>
+<div class="row between" id="settings"><label>专注<input type="number" min="1" max="180" value="25"></label><label>短休息<input type="number" min="1" max="60" value="5"></label><label>长休息<input type="number" min="1" max="90" value="15"></label></div>
+<label><input id="chime" type="checkbox" checked> 结束时播放提示音</label><small>切换模式会重置本轮。每轮结束后手动开启下一轮。</small></section>
+<section class="panel stack"><h2>今日专注</h2><strong id="total"></strong><div id="log"></div></section></aside></div>
+<footer>记录保存在当前浏览器。切回页面时自动校时，后台或锁屏时提示音可能延迟。</footer></main>
+<script type="module" src="page.mjs"></script></body></html>

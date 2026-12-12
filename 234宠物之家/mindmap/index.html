@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>智能思维导图 · 234宠物之家</title>
+<link rel="stylesheet" href="../studio.css"><link rel="stylesheet" href="page.css">
+</head><body>
+<nav><a href="../">🐾 234宠物之家</a><a href="../study.html">← 学习空间</a></nav>
+<main><header><div class="eyebrow">学习空间　/　智能思维导图</div><h1>智能思维导图</h1><p>输入标题和要点，自动生成导图。点击圆点折叠分支，拖动画布或双指缩放。</p></header>
+
+<div class="cols">
+<section class="panel stack">
+<div class="row between"><h2>知识大纲</h2><label class="btn">导入文本<input type="file" accept=".txt,.md,text/plain,text/markdown" hidden id="import"></label></div>
+<textarea id="outline" aria-label="知识大纲" maxlength="30000" spellcheck="false" placeholder="# 主题&#10;## 第一章&#10;- 要点"></textarea>
+<small>用 #、## 区分标题，短横线列要点，缩进两格添加子项。也能识别“第一章”“第一节”和 1.1 等编号。</small>
+<div class="row"><button id="branch">添加子项</button><button id="example">示例</button><button id="clear">清空</button></div>
+<div class="notice" id="info" role="status"></div>
+</section>
+<section class="panel stack paper"><div class="row between"><h2>导图预览</h2><div class="row"><button id="less" aria-label="缩小">−</button><button id="more" aria-label="放大">＋</button><button id="fit">居中</button></div></div>
+<svg id="map" aria-label="思维导图"></svg>
+<div class="row"><button class="primary" id="picture">导出 PNG</button><button id="vector">导出 SVG</button><button id="save">保存大纲</button></div>
+</section></div>
+<footer>使用 <a href="https://github.com/markmap/markmap">Markmap</a> 与 D3 绘制。草稿保存在当前浏览器，公用设备用完请清空。</footer></main>
+<script src="d3.js"></script><script src="markmap.js"></script><script type="module" src="page.mjs"></script></body></html>

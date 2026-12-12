@@ -115,6 +115,8 @@ const destinations = new Map([
   ['home', ['./', '返回主界面']],
   ['study', ['./study.html', '返回学习空间']],
   ['games', ['./games.html', '返回游戏大厅']],
+  ['chess', ['./chess/?online=1', '返回国际象棋']],
+  ['maze-race', ['./maze-race/', '返回双人迷宫竞速']],
   ['toolbox', ['./toolbox/', '返回百宝箱']],
   ['training', ['./toolbox/training/', '返回前额叶训练']],
   ['number-grid', ['./toolbox/number-grid/', '返回依次数数']],

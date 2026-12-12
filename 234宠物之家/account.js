@@ -46,7 +46,7 @@
     'core-keeper exit-the-gungeon luck-be-a-landlord yorg-io-3 yorg-io plants-vs-zombies brotato balatro ' +
     'patricks-parabox zhaoyun-adou probably-stolen spider arcade slay-the-spire stardew-valley fantasy-map ' +
     'ray-maze anjia-zufang wanjie fishing fish-joy fruit-ninja angry-birds coin-tycoon gold-miner uno gomoku xiangqi mines sudoku blocks ' +
-    'word-match draw-guess flight checkers animal2048 animal-drop seven-sins reader'
+    'chess maze-race word-match draw-guess flight checkers animal2048 animal-drop seven-sins reader'
   ).split(' '));
   if (window.top === window && location.pathname.startsWith(base.pathname)) {
     const path = location.pathname.slice(base.pathname.length);

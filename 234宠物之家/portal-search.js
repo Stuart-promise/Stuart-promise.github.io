@@ -27,6 +27,10 @@
   for (const link of document.querySelectorAll('[data-destination]')) {
     add(link.href, link.dataset.destination, link.dataset.group, link.dataset.keywords || '');
   }
+  add('./toolbox/pomodoro/', '学习番茄钟', '百宝箱', '倒计时 专注 休息 自习 计时器');
+  add('./toolbox/tools/', '小工具', '百宝箱', '图片处理 随机');
+  ['图片压缩','图片格式转换','批量调整图片尺寸','随机抽签','随机点名'].forEach((name,i) =>
+    add('./toolbox/tools/#'+['compress','convert','resize','draw','name'][i],name,'小工具',i<3?'JPG PNG WebP':'名单'));
   const shortcuts = [...catalog.values()].filter(entry =>
     ['智能解题', '学科实验室', '游戏大厅', '小说阅读', '小院论坛', '好友小院'].includes(entry.title)
   );

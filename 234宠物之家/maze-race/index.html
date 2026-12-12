@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>双人迷宫竞速 · 234宠物之家</title>
+  <link rel="stylesheet" href="../duo-arena.css?v=1">
+  <link rel="stylesheet" href="../friend-invite.css?v=1">
+  <script src="../account.js?v=duo19"></script>
+  <script defer src="../room-config.js?v=cloud1"></script>
+  <script defer src="../relay.js?v=crossplay2"></script>
+  <script defer src="../friend-invite.js?v=1"></script>
+  <script defer src="../duo-arena.js?v=1"></script>
+  <script defer src="rot.js"></script>
+  <script type="module" src="game.mjs"></script>
+  <link rel="stylesheet" href="../match.css">
+</head>
+<body>
+  <header class="da-head">
+    <a class="da-brand" href="../?v=portal1">🐾 234宠物之家</a>
+    <nav class="da-nav"><a href="../games.html?v=portal1">← 游戏大厅</a><a href="../friends.html?v=invite1">好友小院</a></nav>
+  </header>
+  <main class="da-main">
+    <div class="da-intro"><h1>双人迷宫竞速</h1><p>同一座迷宫，两条足迹。抢先冲到终点旗！</p></div>
+    <div class="da-grid">
+      <section class="da-panel da-stage-wrap">
+        <div class="da-status-bar"><span id="status">准备开始</span></div>
+<div id="track"><canvas width="720" height="720" id="maze"></canvas><strong hidden id="countdown"></strong></div><div id="pads"></div><p id="keys">蓝方 WASD · 橙方方向键</p>
+        <div class="da-actions"><button type="button" class="da-btn" id="da-restart">重新开局</button></div>
+      </section>
+      <aside class="da-side">
+        <section class="da-panel">
+          <div class="da-modes" role="group" aria-label="对战模式">
+            <button type="button" id="mode-online" aria-pressed="true">在线双人</button>
+            <button type="button" id="mode-local" aria-pressed="false">双人同屏</button>
+            <button type="button" id="mode-cpu" aria-pressed="false">人机竞速</button>
+          </div>
+          <div id="da-online-box">
+            <div id="da-entry">
+              <div class="da-row" style="margin-bottom:8px"><button type="button" class="da-btn primary" id="da-create">创建房间</button></div>
+              <form id="da-join-form" class="da-row">
+                <input id="da-code-input" inputmode="numeric" maxlength="7" pattern="[Rr]?[0-9]{6}" placeholder="6 位房间码" autocomplete="off" required>
+                <button type="submit" class="da-btn">加入房间</button>
+              </form>
+            </div>
+            <div id="da-tools" hidden>
+              <div class="da-row"><strong id="da-code-display" class="da-code"></strong><button type="button" class="da-btn primary" id="da-copy" hidden>复制邀请链接</button><button type="button" class="da-btn" id="da-leave">退出房间</button></div>
+            </div>
+          </div>
+          <p id="da-room-note" class="da-note" role="status"></p>
+          <details class="da-rules"><summary>玩法规则</summary><p>两人从左上角同时出发，沿通道到达右下角旗帜。可以重叠。用方向键、WASD 或长按方向按钮移动。联机由房主确认到达顺序，网络延迟可能影响结果。</p></details>
+        </section>
+      </aside>
+    </div>
+  </main>
+</body>
+</html>
