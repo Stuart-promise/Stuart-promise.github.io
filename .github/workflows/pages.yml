@@ -22,6 +22,17 @@ jobs:
           test -f '_site/234宠物之家/games.html'
           test -f '_site/234宠物之家/wanjie/index.html'
           test -f '_site/234宠物之家/wanjie/assets/sprites.webp'
+      - name: Check Pages size (warn at 800 MiB)
+        run: |
+          bytes=$(find _site -type f -printf '%s\n' | awk '{s+=$1} END {printf "%.0f", s}')
+          mib=$(awk -v n="$bytes" 'BEGIN {printf "%.2f", n/1048576}')
+          echo "### GitHub Pages 发布容量" >> "$GITHUB_STEP_SUMMARY"
+          echo "文件共 $mib MiB（$bytes 字节），预警线为 800 MiB。" >> "$GITHUB_STEP_SUMMARY"
+          if (( bytes >= 800 * 1024 * 1024 )); then
+            msg="发布文件已达 $mib MiB，请在新增大型资源前检查容量。"
+            echo "::warning title=GitHub Pages 容量预警::$msg"
+            echo "**容量预警** $msg" >> "$GITHUB_STEP_SUMMARY"
+          fi
       - uses: actions/upload-pages-artifact@v5.0.0
         with:
           path: _site
