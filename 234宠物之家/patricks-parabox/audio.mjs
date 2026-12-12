@@ -9,7 +9,9 @@ let loopsLoaded = false, loopRetryAt = 0;
 let context, output, nextId = 1, started = false;
 
 function audioUrl(name) {
-  return new URL(name + ext, assetRoot).href;
+  // Without a controlling worker (e.g. private browsing), use the audio host directly.
+  const root = navigator.serviceWorker?.controller ? assetRoot : 'https://111.228.4.20/game-assets/pages-0ed4cd7b/patricks-parabox/Audio/';
+  return new URL(name + ext, root).href;
 }
 
 function resume(media) {
@@ -129,6 +131,7 @@ function switchMusic(voice) {
   const element = new Audio();
   const track = {media: element, key};
   voice.pending = track;
+  element.crossOrigin = 'anonymous';
   element.preload = 'auto';
   if (context) {
     track.node = context.createMediaElementSource(element);

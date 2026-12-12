@@ -16,7 +16,10 @@ async function cachedAsset(path) {
   if (hit) return hit;
   if (!flights.has(key)) {
     const task = (async () => {
-      const response = await fetch(new URL(path, root), {cache: 'no-cache'});
+      // Keep same-origin audio URLs and hash-keyed offline entries across the move.
+      const audio = path.startsWith('Audio/') && /\.(ogg|m4a)$/.test(path);
+      const url = new URL(path, audio ? 'https://111.228.4.20/game-assets/pages-0ed4cd7b/patricks-parabox/' : root);
+      const response = await fetch(url, {cache: audio ? 'default' : 'no-cache'});
       if (!response.ok || response.status !== 200) throw Error('Missing ' + path);
       const blob = await response.blob();
       if (blob.size !== length) throw Error('Incomplete ' + path);
@@ -67,6 +70,7 @@ self.addEventListener('install', event => event.waitUntil((async () => {
   await cache.add(new Request(new URL('offline-files.js', root), {cache: 'reload'}));
   const openingShell = Object.keys(files).filter(path => path === 'Build/Parabox.loader.js' || (!path.startsWith('Audio/') && !path.startsWith('Build/') && !path.startsWith('Levels/area-')));
   await Promise.all(openingShell.map(cachedAsset));
+  await self.skipWaiting();
   await Promise.all(sharedAccount.map(path => shared(new Request(new URL(path, root))).catch(() => {})));
 })()));
 self.addEventListener('activate', event => event.waitUntil((async () => {
