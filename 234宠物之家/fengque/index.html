@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>凤阙重华 · 234宠物之家</title>
+<link rel="stylesheet" href="court.css">
+<script data-game-account src="../account.js?v=duo19"></script>
+</head><body>
+<main>
+<section class="painting">
+<nav><a href="../games.html">‹ 游戏大厅</a><span id="rank"></span><button id="energy"></button><b id="silver"></b></nav>
+<div class="title"><small>春 庭 旧 梦　/　卷 一</small><h1>凤阙重华</h1><button id="visit">修缮宫苑 ›</button></div>
+<div id="orders"></div>
+</section>
+<section id="desk">
+<div id="guide"><span id="tip" role="status"></span><button id="help">玩法</button></div>
+<div id="board" aria-label="七列九行合成盘"></div>
+<div class="bottom"><button id="store">入库</button><div id="detail"></div><button id="sell">出售</button></div>
+</section>
+<footer><button id="home">宫苑</button><button id="bag">库房</button><button id="book">图鉴</button><button id="gift">俸禄</button><button id="undo">撤回</button></footer>
+<div id="save">进度自动保存在本机</div>
+</main>
+<dialog id="modal"><form method="dialog"><button aria-label="关闭">×</button></form><div id="content"></div></dialog>
+<div id="toast" role="status" hidden></div>
+<script type="module" src="court.mjs"></script>
+</body></html>
