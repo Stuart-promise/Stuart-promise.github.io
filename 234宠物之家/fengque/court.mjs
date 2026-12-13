@@ -1,3 +1,4 @@
+import {gates,patrons,cap,rank,threshold,experience,request} from './progress.mjs';
 import {settings,sound} from './music.mjs';
 import {sites,acts,mountMap} from './garden.mjs?v=11';
 const $=id=>document.getElementById(id);
@@ -96,20 +97,27 @@ function upgrade(){
  });
  s.built??={...s.decor};
  s.story??=0;
+ if(s.xp==null){
+  s.legacy=Math.min(10,Math.max(s.decor.length+1,1+Math.floor((s.done+1)/2)));
+  s.xp=Math.min(cap,Math.max(threshold(s.legacy),s.done*32));
+  s.orders=s.orders.map(n=>[n]).concat([[40],[20,19],[61],[13],[54],[39,1]]);
+ }
+
 }
 upgrade();
-const grade=()=>Math.min(10,Math.max(s.decor.length+1,1+Math.floor((s.done+1)/2)));
-const available=()=>s.story<grade()&&s.coins>=acts[s.story][1];
+const grade=()=>rank(s.xp);
+const opened=i=>i in s.built||i<s.legacy||grade()>=gates[i];
+const available=()=>s.story<acts.length&&s.story<grade()&&s.coins>=acts[s.story][1];
 function save(){
- try{localStorage.setItem(key,JSON.stringify(s));$('save').textContent=(window.PetAccount?.session?'账号独立':'游客')+' · 本机自动存档　/　凤阙重华 1.3'}
+ try{localStorage.setItem(key,JSON.stringify(s));$('save').textContent=(window.PetAccount?.session?'账号独立':'游客')+' · 本机自动存档　/　凤阙重华 1.4'}
  catch{$('save').textContent='无法保存，请检查浏览器存储空间'}
 }
 window.addEventListener('storage',e=>{if(e.key===key&&e.newValue){s=JSON.parse(e.newValue);upgrade();previous=null;sel=-1;$('modal').close();render()}});
 function toast(msg){clearTimeout(timeout);$('toast').textContent=msg;$('toast').hidden=false;timeout=setTimeout(()=>$('toast').hidden=true,1800)}
 function replenish(){
- const n=Math.floor((Date.now()-s.stamp)/60000);
- if(n>0&&s.energy<60){s.energy=Math.min(60,s.energy+n);s.stamp+=60000*n;save()}
- $('energy').textContent='⚡ '+s.energy+(s.energy<60?' · '+(60-Math.floor((Date.now()-s.stamp)/1000))+'s':'');
+ const n=Math.floor((Date.now()-s.stamp)/4000);
+ if(n>0&&s.energy<60){s.energy=Math.min(60,s.energy+n);s.stamp+=4000*n;save()}
+ $('energy').textContent='⚡ '+s.energy+(s.energy<60?' · '+(4-Math.floor((Date.now()-s.stamp)/1000))+'s':'');
  $('power').textContent='⚡ '+s.energy;
 }
 function remember(){previous=JSON.stringify(s)}
@@ -123,18 +131,16 @@ function render(){
  $('rank').textContent='苑 '+grade()+' 级';$('silver').textContent='银 '+s.coins;
  $('visit').textContent=available()?'解锁剧情 ✦':'春庭宫苑 ›';
  drawMap();
- $('orders').replaceChildren();
- s.orders.forEach((n,k)=>{
-  const b=document.createElement('button'),ok=s.b.includes(n);
-  b.className='order'+(ok?' ready':'');b.innerHTML=icon(n)+'<span>'+['尚仪局','长春殿'][k]+' · '+names[n]+'<br><em>'+(ok?'交付':'查看')+'　银 +'+reward(n)+'</em></span>';
-  b.onclick=()=>deliver(k);$('orders').append(b);
- });
+ const lv=grade(),earned=s.xp-threshold(lv),need=threshold(lv+1)-threshold(lv);
+ $('xp').value=lv===100?100:earned*100/need;
+ $('rank').textContent=lv===100?'满级':lv+'级 '+earned+'/'+need;
+ commissionList();
  const chosen=s.b[sel];
  const pair=s.b.findIndex((n,i)=>canMerge(n)&&s.b.indexOf(n)!==i);
  const teach=s.done===0&&s.b[9]===0&&s.b[10]===0;
  $('tip').textContent=teach?'将两把玉梳叠在一起，合成双妆刷。':
  available()?'银两已足，点「宫苑」推进故事。':
- s.orders.some(n=>s.b.includes(n))?'上方有可交付的委托，点击领取银两。':
+ s.orders.some(items=>inspect(items).ok)?'左右滑动查看委托，点交付赚银两和经验。':
  pair>=0?'合成相同物品，同级同款可揭帘。':'点击带闪电的器具，消耗 1 体力取物。';
  $('board').replaceChildren();
  s.b.forEach((n,i)=>{
@@ -154,27 +160,75 @@ function render(){
  '<strong>已完成 '+s.done+' 份委托</strong>点器具取物 · 拖动或点选合成';
  $('bag').textContent='库房 '+s.bag.length;$('undo').disabled=!previous;
 }
+function inspect(items){
+ const boardCopy=s.b.slice(),bagCopy=s.bag.slice();
+ const slots=items.map(n=>{
+  const i=boardCopy.indexOf(n);
+  if(i>=0){boardCopy[i]=-1;return {i}}
+  const j=bagCopy.indexOf(n);
+  if(j>=0){bagCopy[j]=-1;return {j}}
+  return null;
+ });
+ return {slots,ok:slots.every(Boolean),silver:items.reduce((sum,n)=>sum+reward(n),0),xp:experience(items,level)};
+}
+function commissionList(){
+ const list=$('orders'),x=list.scrollLeft;
+ list.replaceChildren();
+ s.orders.forEach((items,k)=>{
+  const {slots,ok,silver,xp}=inspect(items);
+  const b=document.createElement('button');
+  b.className='order'+(ok?' ready':'');
+  b.setAttribute('aria-label',patrons[k]+' '+items.map((n,j)=>names[n]+(slots[j]?' 已有':' 缺少')).join('、')+' 银 '+silver+' 经验 '+xp+(ok?' 交付':' 查看'));
+  b.innerHTML='<span class="portrait" style="background-position:'+k%4*100/3+'% '+Math.floor(k/4)*100+'%"></span><span class="patron">'+patrons[k]+'</span>'+
+   '<span class="needs">'+items.map((n,j)=>'<span class="need '+(slots[j]?'have':'')+'" title="'+names[n]+'">'+icon(n)+'</span>').join('')+'</span>'+
+   '<span class="pay">银 '+silver+' · 经验 '+xp+'</span><em>'+(ok?'交付':'查看')+'</em>';
+  b.onclick=()=>deliver(k);list.append(b);
+ });
+ list.scrollLeft=x;
+}
 function deliver(k){
- const n=s.orders[k],i=s.b.indexOf(n);
- if(i<0){
-  const g=route(n),tool=paths[g].tool,locate=tool===42&&!s.b.includes(42)?73:tool;catalog(g);
-  $('content').querySelector('p').textContent='委托需要「'+names[n]+'」。'+(tool===71?'花树在十字空格自动落花。':tool===42?'药碾产药材，合成五级药方再点取药丸。':'点击「'+names[tool]+'」取物。')+'';
+ const items=s.orders[k],{slots,ok,silver,xp}=inspect(items);
+ if(!ok){
+  const n=items[slots.indexOf(null)],g=route(n),tool=paths[g].tool,locate=tool===42&&!s.b.includes(42)?73:tool;
+  catalog(g);
+  $('content').querySelector('p').textContent=patrons[k]+'需要 '+items.map((id,j)=>names[id]+(slots[j]?' ✓':'')).join('、')+'。'+(tool===71?'花树在十字空格自动落花。':tool===42?'药碾产药材，合成五级药方再点取药丸。':'点击「'+names[tool]+'」获取材料，合成「'+names[n]+'」。');
   const b=document.createElement('button');b.className='action';b.textContent='找一下'+names[locate];
   b.onclick=()=>{$('modal').close();sel=-1;render();board.children[s.b.indexOf(locate)]?.classList.add('prompt')||(!s.b.includes(locate)&&toast('请腾空棋格安放器具'))};
   $('content').querySelector('p').after(b);return;
  }
- const order=$('orders').children[k];
- fly(n,board.children[i],order);
- remember();s.b[i]=-1;s.coins+=reward(n);s.done++;
- const rotation=[0,1,2,6,7,3,2,0,1,5,4];
- const path=paths[rotation[(s.done+1)%rotation.length]];
- let next=path.start+1+Math.floor(Math.random()*Math.min(path.size-1,path.tool===70?3:5,1+Math.floor(s.done/3)));
- if(next===s.orders[1-k])next=path.start===0?39:1;
- sound(69,74,81,86);s.orders[k]=next;commit();
+ const order=$('orders').children[k],before=grade();
+ remember();
+ slots.forEach(({i,j},index)=>{
+  fly(items[index],i===undefined?$('bag'):board.children[i],order);
+  if(i===undefined)s.bag[j]=-1;else s.b[i]=-1;
+ });
+ s.bag=s.bag.filter(n=>n!==-1);
+ s.coins+=silver;s.done++;s.xp=Math.min(cap,s.xp+xp);
+ sound(69,74,81,86);
+ let next;
+ for(let tries=0;tries<12;tries++){
+  next=request(k,grade(),paths);
+  if(!s.orders.some(old=>String(old)===String(next)))break;
+ }
+ s.orders[k]=next;commit();
  motion($('orders').children[k],[{opacity:0,transform:'translateX(24px)'},{opacity:1,transform:'none'}],300,230);
  motion($('silver'),[{transform:'scale(1)'},{transform:'scale(1.2)'},{transform:'scale(1)'}],300,240);
- toast('委托完成 · 银两 +'+reward(n));
+ const unlocked=sites.filter((_,i)=>gates[i]>before&&gates[i]<=grade()&&i>=s.legacy);
+ toast('银 +'+silver+' · 经验 +'+xp+(grade()>before?' · 升至 '+grade()+' 级':'')+unlocked.map(site=>' · '+site[0]+'开放').join(''));
 }
+function progress(){
+ const lv=grade();
+ show('宫苑 · '+lv+' 级','<p>已完成 '+s.done+' 份委托，累计经验 '+s.xp+' / '+cap+'。'+(lv===100?'已满级。':'距下一级还需 '+(threshold(lv+1)-s.xp)+' 经验。')+'</p><p>左右滑动查看八位来客。棋盘和库房中的物品均可用于交付。绿色对勾表示已有，交付后物品将被收走。</p>'+sites.map(([name],i)=>'<div class="line">'+name+'<span>'+(opened(i)?'已开放':gates[i]+' 级开放')+'</span></div>').join(''));
+}
+$('rank').onclick=$('grade').onclick=progress;
+$('orders').onwheel=e=>{
+ const list=e.currentTarget;
+ if(Math.abs(e.deltaY)>Math.abs(e.deltaX)){
+  const old=list.scrollLeft;list.scrollLeft+=e.deltaY;
+  if(old!==list.scrollLeft)e.preventDefault();
+ }
+};
+
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
 function motion(el,frames,duration,delay=0){
  if(reduced.matches||!el?.animate)return;
@@ -264,7 +318,7 @@ function tap(i){
  if(n===71)return toast('十字空位自动落花 · '+label(n)+' · 每轮 8 朵，冷却 5 分钟');
  if(n===70&&!remaining(n))return toast('御膳盘冷却中 · '+label(n));
  if(source(n)||n===70){
-  replenish();if(n!==70&&!s.energy)return toast('每分钟恢复 1 点，也可以领取俸禄。');
+  replenish();if(n!==70&&!s.energy)return toast('每 4 秒恢复 1 点，也可以领取俸禄。');
   const j=s.b.map((x,j)=>j).filter(j=>s.b[j]===-1).sort((a,b)=>distance(i,a)-distance(i,b))[0];
   if(j===undefined)return toast('盘面已满，请先合成、入库或出售。');
   remember();if(n===70)spend(n);else{if(s.energy===60)s.stamp=Date.now();s.energy--}
@@ -333,7 +387,7 @@ $('book').onclick=()=>catalog(route(s.b[sel])<0?0:route(s.b[sel]));
 document.querySelectorAll('.audio').forEach(b=>b.onclick=()=>settings(show));
 $('energy').onclick=$('gift').onclick=()=>{
  const day=new Date(Date.now()+28800000).toISOString().slice(0,10);
- show('每日俸禄','<p>每日一次，领取 15 银两并补满体力。体力上限 60，每分钟恢复 1 点，离线也能恢复。</p><button class="action" id="claim">领取俸禄</button>');
+ show('每日俸禄','<p>每日一次，领取 15 银两并补满体力。体力上限 60，每 4 秒恢复 1 点，离线也能恢复。</p><button class="action" id="claim">领取俸禄</button>');
  if(day===s.gift){$('claim').disabled=true;$('claim').textContent='今日已领取'}
  $('claim').onclick=()=>{previous=null;s.energy=60;s.coins+=15;s.gift=day;commit();$('modal').close();toast('俸禄已领取')};
 };
@@ -345,28 +399,28 @@ function drawMap(){
  $('night').textContent=s.night?'日景':'夜景';
  $('land').classList.toggle('night',s.night);
  $('land').innerHTML=sites.map(([name,x,y,cost],i)=>{
-  const built=i in s.built,locked=i>=lv;
-  return '<button data-site="'+i+'" class="'+(locked?'fog':built?'built':'fix')+'" style="left:'+x+'%;top:'+y+'%">'+name+'<small>'+(locked?(i+1)+' 级开放':built?decorIcon(s.built[i])+'已修缮':'修缮 · 银 '+cost)+'</small></button>';
+  const built=i in s.built,locked=!opened(i);
+  return '<button data-site="'+i+'" class="'+(locked?'fog':built?'built':'fix')+'" style="left:'+x+'%;top:'+y+'%">'+name+'<small>'+(locked?gates[i]+' 级开放':built?decorIcon(s.built[i])+'已修缮':'修缮 · 银 '+cost)+'</small></button>';
  }).join('');
  $('story').textContent=available()?'剧情 ✦':'剧情';
- $('hint').textContent=s.done===0?'拖动看宫苑 · 合成赚银两':lv===10?'十处宫苑已开放':'再交付 '+(lv*2-1-s.done)+' 单升至 '+(lv+1)+' 级';
+ $('hint').textContent=s.done===0?'拖动看宫苑 · 合成赚银两':lv===100?'十处宫苑已开放':'还需 '+(threshold(lv+1)-s.xp)+' 经验升至 '+(lv+1)+' 级';
 }
 $('play').onclick=()=>{$('world').hidden=true;main.hidden=false;window.scrollTo(0,0);doors()};
 $('home').onclick=$('visit').onclick=()=>{main.hidden=true;$('world').hidden=false;map.refresh()};
 $('power').onclick=$('gift').onclick;
 $('night').onclick=()=>{s.night=!s.night;previous=null;save();render()};
 $('atlas').onclick=()=>{
- show('春庭宫苑','<p>已修缮 '+Object.keys(s.built).length+' / 10 · 完成委托提升苑级，点击地名定位。</p>'+sites.map(([name],i)=>'<button class="line">'+name+'<span>'+(i in s.built?'已修缮':i<grade()?'待修缮':(i+1)+' 级开放')+' ›</span></button>').join(''));
+ show('春庭宫苑','<p>已修缮 '+Object.keys(s.built).length+' / 10 · 完成委托提升苑级，点击地名定位。</p>'+sites.map(([name],i)=>'<button class="line">'+name+'<span>'+(i in s.built?'已修缮':opened(i)?'待修缮':gates[i]+' 级开放')+' ›</span></button>').join(''));
  document.querySelectorAll('.line').forEach((b,i)=>b.onclick=()=>{$('modal').close();map.focus(i)});
 };
 function repair(i){
  const [name,,,cost,a,b,use]=sites[i];
- const locked=i>=grade(),built=i in s.built;
- show(name,'<p>'+use+'功能将在后续开放。</p>'+(locked?'<p>苑 '+(i+1)+' 级开放，还需交付 '+(2*i-1-s.done)+' 份委托。</p>':
+ const locked=!opened(i),built=i in s.built;
+ show(name,'<p>'+use+'功能将在后续开放。</p>'+(locked?'<p>苑 '+gates[i]+' 级开放，还需 '+(threshold(gates[i])-s.xp)+' 经验。</p>':
  built?'<p>已修缮 · '+decorNames[s.built[i]]+'</p>':
  '<p>现银 '+s.coins+' · 修缮花费 '+cost+' 银，恢复至多 20 体力。</p><p>'+(s.coins<cost?'还差 '+(cost-s.coins)+' 银，合成并交付委托可赚取白银。':'点击一件陈设，扣银并完成修缮。')+'</p><div class="row">'+[a,b].map(n=>'<button data-decor="'+n+'" '+(s.coins<cost?'disabled':'')+'>'+decorIcon(n)+decorNames[n]+'</button>').join('')+'</div>'));
  document.querySelectorAll('[data-decor]').forEach(el=>el.onclick=()=>{
-  if(i in s.built||i>=grade()||s.coins<cost)return;
+  if(i in s.built||!opened(i)||s.coins<cost)return;
   previous=null;s.coins-=cost;sound(62,69,74);s.built[i]=+el.dataset.decor;s.energy=Math.min(60,s.energy+20);
   commit();$('modal').close();toast(name+'已修缮');
  });
@@ -388,5 +442,5 @@ function chapter(i){
 }
 $('story').onclick=story;
 
-$('help').onclick=()=>show('织造司手札','<p>一、点击闪电器具取物。药碾产药材，五级药方可反复点击产丸，每次消耗 1 体力。梳妆匣产玉梳或滚轮，裁缝车产花帕或鞋。御膳盘每轮点击 4 次，冷却 30 分钟。花树在上下左右空位自动落花，每轮 8 朵，冷却 5 分钟。两者不耗体力。详见图鉴。拖动器具可以换位置。</p><p>二、拖动两件相同物品重叠，或依次点选它们。帘下物品不能移动。将同款同级物品移入帘下，即可揭帘合成并开放该格。停顿约两秒会提示一对。</p><p>三、点击上方委托查看配方。满足条件后点绿色委托交付，赚取银两修缮宫苑。银两仅用于本游戏。</p><p>四、选中物品可入库或出售。撤回只保留最近一步，修缮和领俸不可撤回。</p><p>本机按账号保存进度，请勿清除浏览器数据。</p>');
+$('help').onclick=()=>show('织造司手札','<p>一、点击闪电器具取物。药碾产药材，五级药方可反复点击产丸，每次消耗 1 体力。梳妆匣产玉梳或滚轮，裁缝车产花帕或鞋。御膳盘每轮点击 4 次，冷却 30 分钟。花树在上下左右空位自动落花，每轮 8 朵，冷却 5 分钟。两者不耗体力。详见图鉴。拖动器具可以换位置。</p><p>二、拖动两件相同物品重叠，或依次点选它们。帘下物品不能移动。将同款同级物品移入帘下，即可揭帘合成并开放该格。停顿约两秒会提示一对。</p><p>三、左右滑动查看八位来客。绿色对勾表示棋盘或库房已有物品，全部集齐后点击交付。点击上方等级查看升级进度和建筑开放条件。银两仅用于本游戏。</p><p>四、选中物品可入库或出售。撤回只保留最近一步，修缮和领俸不可撤回。</p><p>本机按账号保存进度，请勿清除浏览器数据。</p>');
 render();save();setInterval(replenish,1000);setInterval(hintPair,2050);setInterval(grow,1250);
