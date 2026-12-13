@@ -1,3 +1,4 @@
+import {options,descriptions,mist} from './estate.mjs?v=15';
 import {gates,patrons,cap,rank,threshold,experience,request} from './progress.mjs';
 import {settings,sound} from './music.mjs';
 import {sites,acts,mountMap} from './garden.mjs?v=11';
@@ -97,6 +98,7 @@ function upgrade(){
  });
  s.built??={...s.decor};
  s.story??=0;
+ s.estate??={next:{},left:0,friend:null,merges:0};
  if(s.xp==null){
   s.legacy=Math.min(10,Math.max(s.decor.length+1,1+Math.floor((s.done+1)/2)));
   s.xp=Math.min(cap,Math.max(threshold(s.legacy),s.done*32));
@@ -109,7 +111,7 @@ const grade=()=>rank(s.xp);
 const opened=i=>i in s.built||i<s.legacy||grade()>=gates[i];
 const available=()=>s.story<acts.length&&s.story<grade()&&s.coins>=acts[s.story][1];
 function save(){
- try{localStorage.setItem(key,JSON.stringify(s));$('save').textContent=(window.PetAccount?.session?'账号独立':'游客')+' · 本机自动存档　/　凤阙重华 1.4'}
+ try{localStorage.setItem(key,JSON.stringify(s));$('save').textContent=(window.PetAccount?.session?'账号独立':'游客')+' · 本机自动存档　/　凤阙重华 1.5'}
  catch{$('save').textContent='无法保存，请检查浏览器存储空间'}
 }
 window.addEventListener('storage',e=>{if(e.key===key&&e.newValue){s=JSON.parse(e.newValue);upgrade();previous=null;sel=-1;$('modal').close();render()}});
@@ -130,7 +132,7 @@ function render(){
  replenish();
  $('rank').textContent='苑 '+grade()+' 级';$('silver').textContent='银 '+s.coins;
  $('visit').textContent=available()?'解锁剧情 ✦':'春庭宫苑 ›';
- drawMap();
+ if(!$('world').hidden)drawMap();
  const lv=grade(),earned=s.xp-threshold(lv),need=threshold(lv+1)-threshold(lv);
  $('xp').value=lv===100?100:earned*100/need;
  $('rank').textContent=lv===100?'满级':lv+'级 '+earned+'/'+need;
@@ -157,10 +159,10 @@ function render(){
  $('store').disabled=$('sell').disabled=!item;
  $('sell').textContent=item?'售 +'+level(chosen):'出售';
  $('detail').innerHTML=item?'<strong>'+names[chosen]+' · '+level(chosen)+'级</strong>'+(!canMerge(chosen)?'已达最高级':'合成 → '+names[chosen+1]):
- '<strong>已完成 '+s.done+' 份委托</strong>点器具取物 · 拖动或点选合成';
+ '<strong>已完成 '+s.done+' 份委托</strong>'+(perks()||'点器具取物 · 拖动或点选合成');
  $('bag').textContent='库房 '+s.bag.length;$('undo').disabled=!previous;
 }
-function inspect(items){
+function inspect(items,k=-1){
  const boardCopy=s.b.slice(),bagCopy=s.bag.slice();
  const slots=items.map(n=>{
   const i=boardCopy.indexOf(n);
@@ -169,13 +171,14 @@ function inspect(items){
   if(j>=0){bagCopy[j]=-1;return {j}}
   return null;
  });
- return {slots,ok:slots.every(Boolean),silver:items.reduce((sum,n)=>sum+reward(n),0),xp:experience(items,level)};
+ const extra=bonus(k);
+ return {slots,ok:slots.every(Boolean),silver:items.reduce((sum,n)=>sum+reward(n),0)*extra.silver+(extra.friend?50:0),xp:experience(items,level)*extra.xp};
 }
 function commissionList(){
  const list=$('orders'),x=list.scrollLeft;
  list.replaceChildren();
  s.orders.forEach((items,k)=>{
-  const {slots,ok,silver,xp}=inspect(items);
+  const {slots,ok,silver,xp}=inspect(items,k);
   const b=document.createElement('button');
   b.className='order'+(ok?' ready':'');
   b.setAttribute('aria-label',patrons[k]+' '+items.map((n,j)=>names[n]+(slots[j]?' 已有':' 缺少')).join('、')+' 银 '+silver+' 经验 '+xp+(ok?' 交付':' 查看'));
@@ -187,7 +190,7 @@ function commissionList(){
  list.scrollLeft=x;
 }
 function deliver(k){
- const items=s.orders[k],{slots,ok,silver,xp}=inspect(items);
+ const items=s.orders[k],{slots,ok,silver,xp}=inspect(items,k);
  if(!ok){
   const n=items[slots.indexOf(null)],g=route(n),tool=paths[g].tool,locate=tool===42&&!s.b.includes(42)?73:tool;
   catalog(g);
@@ -203,6 +206,8 @@ function deliver(k){
   if(i===undefined)s.bag[j]=-1;else s.b[i]=-1;
  });
  s.bag=s.bag.filter(n=>n!==-1);
+ if(s.estate.left)s.estate.left--;
+ if(s.estate.friend===k){s.estate.friend=null;s.energy=Math.min(60,s.energy+20)}
  s.coins+=silver;s.done++;s.xp=Math.min(cap,s.xp+xp);
  sound(69,74,81,86);
  let next;
@@ -283,6 +288,7 @@ function place(a,b,dragged=false){
  remember();
  if(matches(n,m)){
   if(!dragged)fly(n,board.children[a],board.children[b]);
+  if(8 in s.built)s.estate.merges++;
   sound(74,78,81);s.b[b]=n+1;s.b[a]=-1;commit();
   const cell=board.children[b];
   const delay=dragged?0:190;
@@ -398,31 +404,90 @@ function drawMap(){
  $('money').textContent='银 '+s.coins;
  $('night').textContent=s.night?'日景':'夜景';
  $('land').classList.toggle('night',s.night);
- $('land').innerHTML=sites.map(([name,x,y,cost],i)=>{
+ $('land').innerHTML=mist(opened)+sites.map(([name,x,y,cost],i)=>{
   const built=i in s.built,locked=!opened(i);
-  return '<button data-site="'+i+'" class="'+(locked?'fog':built?'built':'fix')+'" style="left:'+x+'%;top:'+y+'%">'+name+'<small>'+(locked?gates[i]+' 级开放':built?decorIcon(s.built[i])+'已修缮':'修缮 · 银 '+cost)+'</small></button>';
+  return '<button data-site="'+i+'" class="'+(locked?'fog':built?'built':'fix')+'" style="left:'+x+'%;top:'+y+'%">'+name+'<small>'+(locked?gates[i]+' 级开放':built?decorIcon(s.built[i])+sites[i][6]:'修缮 · 银 '+cost)+'</small></button>';
  }).join('');
  $('story').textContent=available()?'剧情 ✦':'剧情';
  $('hint').textContent=s.done===0?'拖动看宫苑 · 合成赚银两':lv===100?'十处宫苑已开放':'还需 '+(threshold(lv+1)-s.xp)+' 经验升至 '+(lv+1)+' 级';
 }
 $('play').onclick=()=>{$('world').hidden=true;main.hidden=false;window.scrollTo(0,0);doors()};
-$('home').onclick=$('visit').onclick=()=>{main.hidden=true;$('world').hidden=false;map.refresh()};
+$('home').onclick=$('visit').onclick=()=>{main.hidden=true;$('world').hidden=false;drawMap();map.refresh()};
 $('power').onclick=$('gift').onclick;
 $('night').onclick=()=>{s.night=!s.night;previous=null;save();render()};
 $('atlas').onclick=()=>{
- show('春庭宫苑','<p>已修缮 '+Object.keys(s.built).length+' / 10 · 完成委托提升苑级，点击地名定位。</p>'+sites.map(([name],i)=>'<button class="line">'+name+'<span>'+(i in s.built?'已修缮':opened(i)?'待修缮':gates[i]+' 级开放')+' ›</span></button>').join(''));
- document.querySelectorAll('.line').forEach((b,i)=>b.onclick=()=>{$('modal').close();map.focus(i)});
+ show('春庭宫苑','<p>已修缮 '+Object.keys(s.built).length+' / 10 · 完成委托提升苑级，点击地名定位。</p>'+sites.map(([name],i)=>'<button class="line">'+name+'<span>'+(i in s.built?sites[i][6]:opened(i)?'待修缮':gates[i]+' 级开放')+' ›</span></button>').join(''));
+ document.querySelectorAll('.line').forEach((b,i)=>b.onclick=()=>{$('modal').close();map.focus(i);if(i in s.built)venue(i)});
 };
+function replace(k){
+ const prior=s.orders[k];
+ for(let j=0;j<10;j++){
+  const next=request(k,grade(),paths);
+  if(String(prior)!==String(next)){s.orders[k]=next;return}
+ }
+ s.orders[k]=prior[0]===1?[39]:[1];
+}
+function bonus(k){
+ const e=s.estate;
+ return {silver:e.left&&e.tune==='silver'?2:1,xp:e.left&&e.tune==='xp'?1.5:1,friend:e.friend===k};
+}
+function perks(){
+ const e=s.estate;
+ return [e.left?(e.tune==='silver'?'双倍银':'经验加半')+'余 '+e.left+' 单':'',e.friend!=null?'邀约 '+patrons[e.friend]:''].filter(Boolean).join(' · ');
+}
+function venue(i,message=''){
+ if(!(i in s.built))return;
+ const e=s.estate,site=sites[i],wait=Math.max(0,(e.next[i]||0)-s.done);
+ const choices=options(i,s,{names,patrons,inspect,remaining});
+ const ready=choices.map(({cost=[],out,block})=>{
+  const materials=inspect(cost);
+  const space=out==null||s.b.includes(-1)||materials.slots.some(slot=>slot?.i!=null);
+  const reason=block||(!materials.ok?'缺材料':!space?'棋盘已满':wait?'待刷新':'');
+  return {materials,reason};
+ });
+ show(site[0]+' · '+site[6],
+  '<div class="estate"><p>陈设 · '+decorNames[s.built[i]]+'　'+(i===8?'合成 '+e.merges+' 次':wait?'再交付 '+wait+' 单刷新':'使用后交付 '+(i===9?5:3)+' 单刷新')+'</p>'+
+  '<p>'+descriptions[i]+'</p>'+(message?'<p class="receipt" role="status">'+message+'</p>':'')+
+  (perks()?'<p>'+perks()+'</p>':'')+
+  (choices.length?'':'<p>所有委托材料都已备齐。</p>')+
+  choices.map(({text,cost=[],out},j)=>{
+   const {materials,reason}=ready[j];
+   return '<button class="line task" data-task="'+j+'" '+(reason?'disabled':'')+'><span>'+text+
+    (cost.length?'<small>消耗 '+cost.map((n,k)=>names[n]+(materials.slots[k]?' ✓':'')).join('、')+'</small>':'')+
+    '</span><span>'+(out!=null?icon(out):'')+(reason||'办理 ›')+'</span></button>';
+  }).join('')+
+  '<button class="action" id="work">前往合成</button><button class="action" id="records">'+(i===9?'八类御档':'查看图鉴')+'</button></div>');
+ $('work').onclick=()=>{$('modal').close();$('play').click()};
+ $('records').onclick=()=>catalog([0,1,2,6,0,7,3,0,1,0][i]);
+ document.querySelectorAll('[data-task]').forEach((button,j)=>button.onclick=()=>{
+  if(ready[j].reason||!button.isConnected)return;
+  const {run,out,text}=choices[j];
+  for(const slot of ready[j].materials.slots){
+   if(slot.i!=null)s.b[slot.i]=-1;else s.bag[slot.j]=-1;
+  }
+  s.bag=s.bag.filter(n=>n!==-1);
+  if(out!=null)s.b[s.b.indexOf(-1)]=out;
+  run?.({replace});
+  if(i!==8)e.next[i]=s.done+(i===9?5:3);
+  previous=null;commit();
+  if(i===4)sound(...(e.tune==='xp'?[62,66,69,74,78,81]:[81,78,74,69,71,74]));
+  else sound(66,69,74);
+  venue(i,'已完成 · '+text+(out==null?'':'，已放入棋盘'));
+ });
+}
+
+
 function repair(i){
+ if(i in s.built)return venue(i);
  const [name,,,cost,a,b,use]=sites[i];
- const locked=!opened(i),built=i in s.built;
- show(name,'<p>'+use+'功能将在后续开放。</p>'+(locked?'<p>苑 '+gates[i]+' 级开放，还需 '+(threshold(gates[i])-s.xp)+' 经验。</p>':
- built?'<p>已修缮 · '+decorNames[s.built[i]]+'</p>':
+ const locked=!opened(i);
+ show(name,'<p>修缮后开放「'+use+'」。'+descriptions[i]+'</p>'+(locked?'<p>苑 '+gates[i]+' 级开放，还需 '+(threshold(gates[i])-s.xp)+' 经验。</p>':
+
  '<p>现银 '+s.coins+' · 修缮花费 '+cost+' 银，恢复至多 20 体力。</p><p>'+(s.coins<cost?'还差 '+(cost-s.coins)+' 银，合成并交付委托可赚取白银。':'点击一件陈设，扣银并完成修缮。')+'</p><div class="row">'+[a,b].map(n=>'<button data-decor="'+n+'" '+(s.coins<cost?'disabled':'')+'>'+decorIcon(n)+decorNames[n]+'</button>').join('')+'</div>'));
  document.querySelectorAll('[data-decor]').forEach(el=>el.onclick=()=>{
   if(i in s.built||!opened(i)||s.coins<cost)return;
   previous=null;s.coins-=cost;sound(62,69,74);s.built[i]=+el.dataset.decor;s.energy=Math.min(60,s.energy+20);
-  commit();$('modal').close();toast(name+'已修缮');
+  commit();$('modal').close();toast(name+'已修缮 · 点击进入'+use);
  });
 }
 function story(){

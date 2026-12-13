@@ -1,0 +1,30 @@
+self.gameFiles = [
+  [
+    "garden.webp",
+    "bae1ce8ddbdd525652174b41a767dceff2339bfa7a4d34bd8bfcab80cffde6f7"
+  ],
+  [
+    "items.webp",
+    "d15d89933deb7b86b0dcda0edc3b2b32039edf293bdcd0018f39ce2085755a59"
+  ],
+  [
+    "palace.webp",
+    "69eefddf167361f767e086fee95fb33834e84924514cabe97a6ce7ce03c62fa9"
+  ],
+  [
+    "patrons.webp",
+    "287438d77ffefc7a483ba8aca0ad695b9b0b2741852ad244126ed50e99bbc5cd"
+  ],
+  [
+    "sheet0.webp",
+    "b613d13499ddaa055f3fc829e92ab1d9e775e7f7ce96db7e870e172db7e2b29d"
+  ],
+  [
+    "sheet1.webp",
+    "3ca4578eb08a68a72663f940567577c3567114db40b20a485a4e338a3ebb6573"
+  ],
+  [
+    "sheet2.webp",
+    "5ab9c28ba859cae4626bae89b135886826dc1d94daadd79dfe9326da6be23868"
+  ]
+];

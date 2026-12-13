@@ -110,3 +110,13 @@ dialog[open]{animation:unfold .21s ease-out}
 #orders .order:focus-visible{outline:2px solid #fff;outline-offset:-2px}
 @media(max-width:355px){#orders .order{min-width:94px}.painting nav{font-size:10px}.painting nav button,.painting nav b{padding:3px 3px}}
 @media(max-height:700px){.painting{height:155px}.order .portrait{max-width:47px}}
+.cloudbank{position:absolute;pointer-events:none;background:#fff;box-shadow:0 0 25px 10px #fff,0 0 42px 18px #ffffffcf}
+.cloudbank:before,.cloudbank:after{content:"";position:absolute;inset:-29px;background:radial-gradient(ellipse at center,#fff 49%,#fff0 71%) 0 0/148px 92px round;filter:blur(7px)}
+.cloudbank:after{inset:-17px;background:radial-gradient(ellipse at 50% 54%,#fff 36%,#ecf2f7a6 48%,#fff0 69%) 0 0/240px 175px round;opacity:.6}
+#land .fog{background:#725746;box-shadow:0 3px 13px #8a634144}
+.estate .task{align-items:center;gap:6px;text-align:left}
+.estate .task small{display:block;color:inherit;font-weight:400}
+.estate .task i{width:38px;vertical-align:middle;margin-right:5px}
+.estate .receipt{background:#166352;color:#fff7d4;border-radius:9px;padding:7px 11px}
+.estate .action{margin-top:14px}
+.estate .task:disabled{opacity:.68}
