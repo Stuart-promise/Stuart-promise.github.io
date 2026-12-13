@@ -1,9 +1,8 @@
 import {options,descriptions,mist} from './estate.mjs?v=15';
 import {gates,patrons,cap,rank,threshold,experience,request} from './progress.mjs';
-import {settings,sound} from './music.mjs';
-import {sites,acts,mountMap} from './garden.mjs?v=11';
+import {settings,sound} from './music.mjs?v=16';
+import {sites,mountMap} from './garden.mjs?v=16';
 const $=id=>document.getElementById(id);
-const decorNames='梅花木簪 银丝梳 翡翠步摇 金蝶钗 凤冠 春茶 青瓷杯 青花壶 玉提梁 御茶全席 丝线 绫罗 绣香囊 云锦 霞帔 花苗 芍药 花束 花篮 锦绣盆景 妆奁 茶罐 织机 花洒 宝箱'.split(' ');
 const names=('玉梳 双妆刷 妆刷筒 粉饼盒 桃心胭脂 海棠盘 玫瑰膏 莲花粉盒 花露瓶 锦妆匣 珠玉妆盒 凤冠宝匣 '+
  '白玉轮 碧玉轮 金玉轮 琥珀轮 粉晶轮 彩珠轮 珊瑚轮 '+
  '绿花帕 青荷肚兜 蓝衫 粉衫 橙袄 鹅黄袄 雪绒袄 紫锦袍 朱红袍 云蓝宫装 金绣礼服 凤袍 '+
@@ -61,60 +60,73 @@ function produce(tool){
  let roll=Math.random()*100;
  for(const path of paths)if(path.tool===tool&&(roll-=path.rate)<0)return path.start;
 }
-const key='pet234:fengque:v1:'+ (window.PetAccount?.owner||'guest');
-const oldIcon=n=>'<i aria-hidden="true" style="--x:'+n%5*25+'%;--y:'+Math.floor(n/5)*25+'%"></i>';
-const icon=n=>n===75?decorIcon(24):oldIcon(n%25).replace('style="','style="--sheet:url(sheet'+Math.floor(n/25)+'.webp);');
-const decorIcon=n=>oldIcon(n).replace('<i ','<i class="decorIcon" ');
-function fresh(){
- const b=Array(63).fill(-2);
- for(let y=1;y<7;y++)for(let x=1;x<=5;x++)b[y*7+x]=-1;
- for(const [i,n] of [[8,21],[9,0],[10,0],[12,22],[16,5],[18,5],[23,10],[25,15],[30,10],[31,10],[33,18],[37,18],[39,11],[43,23]])b[i]=n;
- return {b,energy:60,stamp:Date.now(),coins:0,orders:[1,6],done:0,bag:[],paths:1,seen:[0,5,10,11,15,18],decor:[],gift:'',night:false};
+const key='pet234:game:fengque:main';
+const legacy='pet234:fengque:v1:';
+try{
+ for(const k of Object.keys(localStorage))if(k.startsWith(legacy))localStorage.removeItem(k);
+}catch{}
+const account=window.PetAccount;
+let storage;
+try{
+ storage=await account.open('fengque');
+}catch{
+ if(!account||account.session){
+  $('hint').textContent='账号服务暂不可用，点击重新连接';
+  $('hint').style.pointerEvents='auto';$('hint').onclick=()=>location.reload();
+  throw Error('云存档未就绪');
+ }
+ storage=localStorage;
 }
-let s=fresh(),sel=-1,previous,timeout,drag,flash=-1;
-try{const raw=JSON.parse(localStorage.getItem(key));if(raw?.b?.length===63)s=raw}catch{}
-// -1 empty, -2 legacy cover, -(3 + item) curtained target.
+const oldIcon=n=>'<i aria-hidden="true" style="--x:'+n%5*25+'%;--y:'+Math.floor(n/5)*25+'%"></i>';
+const icon=n=>n===75?'<i class="treasure">🎁</i>':oldIcon(n%25).replace('style="','style="--sheet:url(sheet'+Math.floor(n/25)+'.webp);');
+const decorIds=[0,1,8,10,11,47,48,49,50,51,19,20,21,23,30,53,54,55,57,59];
+const decorIcon=n=>icon(decorIds[n]),decorNames=decorIds.map(n=>names[n]);
+function fresh(){
+ const b=Array(63).fill(-1);
+ for(let i=0;i<b.length;i++){
+  if(i>=7&&i<49&&i%7>0&&i%7<6)continue;
+  const path=paths[[0,1,2,5,6,7,3,4][(i+5)%8]];
+  b[i]=-3-path.start-1-(Math.floor(i/4)%Math.min(4,path.size-2));
+ }
+ for(const [i,n] of [[8,72],[9,0],[10,0],[11,70],[12,73],[15,71],[16,38],[18,38],[23,19],[25,12],[30,19],[31,19],[33,31],[37,31],[39,20],[43,74]])b[i]=n;
+ return {edition:16,b,energy:60,stamp:Date.now(),coins:0,orders:[[1],[39],[40],[20,19],[61],[13],[54],[39,1]],done:0,bag:[],seen:[0,38,19,20,12,31],gift:'',night:false,xp:0,built:{},story:0,page:{},finished:{},batch:{70:{left:4,until:0},71:{left:8,until:0}},estate:{next:{},left:0,friend:null,merges:0}};
+}
+function readState(){
+ const raw=storage.getItem(key);
+ if(!raw)return fresh();
+ const data=JSON.parse(raw);
+ if(data.edition!==16||data.b?.length!==63)throw Error('存档格式不符，未覆盖原存档');
+ return data;
+}
+let s=readState(),sel=-1,previous,timeout,drag,flash=-1;
 const target=n=>n<=-3?-3-n:n;
 const matches=(a,b)=>canMerge(a)&&a===target(b);
-function upgrade(){
- if(!s.paths){
-  const convert=n=>n===23?-1:n>=20&&n<=22?n+1:n===19?20:n;
-  s.b=s.b.map(n=>n<=-3?-2:convert(n));
-  for(const field of ['bag','orders','seen'])s[field]=s[field].map(convert);
-  s.paths=1;
- }
- if(s.paths===1){
-  const ids=[0,1,2,3,4,38,39,40,41,42,19,20,21,22,23,12,13,14,31,32,33,72,73,74,75];
-  s.b=s.b.map(n=>n<=-3?-3-ids[target(n)]:ids[n]??n);
-  for(const field of ['bag','orders','seen'])s[field]=s[field].map(n=>ids[n]);
-  s.paths=2;
- }
- s.batch??={70:{left:4,until:0},71:{left:8,until:0}};
- install();
- s.b=s.b.map((n,i)=>{
-  if(n!==-2)return n;
-  const path=paths[[0,1,2,5,6,7,3,4][(i+5)%8]];
-  return -3-path.start-1-(Math.floor(i/4)%Math.min(4,path.size-2));
- });
- s.built??={...s.decor};
- s.story??=0;
- s.estate??={next:{},left:0,friend:null,merges:0};
- if(s.xp==null){
-  s.legacy=Math.min(10,Math.max(s.decor.length+1,1+Math.floor((s.done+1)/2)));
-  s.xp=Math.min(cap,Math.max(threshold(s.legacy),s.done*32));
-  s.orders=s.orders.map(n=>[n]).concat([[40],[20,19],[61],[13],[54],[39,1]]);
- }
-
-}
-upgrade();
 const grade=()=>rank(s.xp);
-const opened=i=>i in s.built||i<s.legacy||grade()>=gates[i];
-const available=()=>s.story<acts.length&&s.story<grade()&&s.coins>=acts[s.story][1];
-function save(){
- try{localStorage.setItem(key,JSON.stringify(s));$('save').textContent=(window.PetAccount?.session?'账号独立':'游客')+' · 本机自动存档　/　凤阙重华 1.5'}
- catch{$('save').textContent='无法保存，请检查浏览器存储空间'}
+const opened=i=>i in s.built||grade()>=gates[i];
+const storyGates=[1,1,2,3,4,5,7,9,12,15,18,22,26,30,34,39,44,47,54,60,68,74];
+const price=i=>i===0?0:6+i*3;
+const available=()=>s.story<storyGates.length&&grade()>=storyGates[s.story]&&s.coins>=price(s.story);
+function status(){
+ const text={guest:'游客 · 本机存档',synced:'云存档已同步',pending:'已存本机 · 等待云同步',conflict:'云端冲突 · 请到账号中心处理',offline:'离线 · 本机存档',expired:'请重新登录','storage-error':'存储空间不足'};
+ $('save').textContent=(text[account.syncState('fengque')]||'正在同步')+'　/　凤阙重华 1.6';
 }
-window.addEventListener('storage',e=>{if(e.key===key&&e.newValue){s=JSON.parse(e.newValue);upgrade();previous=null;sel=-1;$('modal').close();render()}});
+function save(){
+ try{storage.setItem(key,JSON.stringify(s));status()}
+ catch{$('save').textContent='保存失败，请检查账号和存储空间'}
+}
+function reloadState(){
+ const next=readState();
+ if(JSON.stringify(next)===JSON.stringify(s))return;
+ s=next;previous=null;sel=-1;$('modal').close();render();
+}
+window.addEventListener('storage',e=>{
+ if(e.key?.startsWith(legacy)&&e.newValue)localStorage.removeItem(e.key);
+ if(!account.session&&e.key===key)reloadState();
+});
+window.addEventListener('pet-account-data',e=>{if(e.detail?.endsWith(':fengque'))reloadState()});
+window.addEventListener('pet-account-status',status);
+window.addEventListener('pagehide',()=>account.flushBeforeExit('fengque'));
+
 function toast(msg){clearTimeout(timeout);$('toast').textContent=msg;$('toast').hidden=false;timeout=setTimeout(()=>$('toast').hidden=true,1800)}
 function replenish(){
  const n=Math.floor((Date.now()-s.stamp)/4000);
@@ -218,7 +230,7 @@ function deliver(k){
  s.orders[k]=next;commit();
  motion($('orders').children[k],[{opacity:0,transform:'translateX(24px)'},{opacity:1,transform:'none'}],300,230);
  motion($('silver'),[{transform:'scale(1)'},{transform:'scale(1.2)'},{transform:'scale(1)'}],300,240);
- const unlocked=sites.filter((_,i)=>gates[i]>before&&gates[i]<=grade()&&i>=s.legacy);
+ const unlocked=sites.filter((_,i)=>gates[i]>before&&gates[i]<=grade());
  toast('银 +'+silver+' · 经验 +'+xp+(grade()>before?' · 升至 '+grade()+' 级':'')+unlocked.map(site=>' · '+site[0]+'开放').join(''));
 }
 function progress(){
@@ -457,6 +469,11 @@ function venue(i,message=''){
     '</span><span>'+(out!=null?icon(out):'')+(reason||'办理 ›')+'</span></button>';
   }).join('')+
   '<button class="action" id="work">前往合成</button><button class="action" id="records">'+(i===9?'八类御档':'查看图鉴')+'</button></div>');
+ const memory=[0,2,1,4,6,7,11,14,17,21][i];
+ if(s.story>memory){
+  const entry=document.createElement('button');entry.className='action';entry.textContent='回看章回 · '+(memory+1);
+  entry.onclick=()=>openNovel(memory);$('records').after(entry);
+ }
  $('work').onclick=()=>{$('modal').close();$('play').click()};
  $('records').onclick=()=>catalog([0,1,2,6,0,7,3,0,1,0][i]);
  document.querySelectorAll('[data-task]').forEach((button,j)=>button.onclick=()=>{
@@ -490,22 +507,16 @@ function repair(i){
   commit();$('modal').close();toast(name+'已修缮 · 点击进入'+use);
  });
 }
-function story(){
- show('春庭旧梦 · '+s.story+' / 10','<p>现银 '+s.coins+' · 依次解锁，已读可免费回顾。</p>'+acts.map(([name,cost],i)=>
- '<button class="line" '+(i>s.story||i>=grade()?'disabled':'')+'>第 '+(i+1)+' 折　'+name+'<span>'+(i<s.story?'回顾':i>=grade()?(i+1)+' 级开放':i>s.story?'待前章':'银 '+cost)+' ›</span></button>').join(''));
- document.querySelectorAll('.line').forEach((b,i)=>b.onclick=()=>chapter(i));
-}
-function chapter(i){
- const [name,cost,body]=acts[i],paid=i<s.story;
- show('第 '+(i+1)+' 折 · '+name,(paid?'<p>'+body.replace('\n','</p><p>')+'</p>':
- '<p>现银 '+s.coins+' · '+(s.coins<cost?'还差 '+(cost-s.coins)+' 银，请先完成合成委托。':'解锁后可免费回顾。')+'</p><button class="action" id="buy" '+(s.coins<cost?'disabled':'')+'>花 '+cost+' 银解锁</button>')+'<button class="action" id="back">剧情目录</button>');
- $('back').onclick=story;
- if(!paid)$('buy').onclick=()=>{
-  if(i!==s.story||i>=grade()||s.coins<cost)return;
-  previous=null;s.coins-=cost;sound(62,66,69);s.story++;commit();chapter(i);
- };
-}
-$('story').onclick=story;
-
-$('help').onclick=()=>show('织造司手札','<p>一、点击闪电器具取物。药碾产药材，五级药方可反复点击产丸，每次消耗 1 体力。梳妆匣产玉梳或滚轮，裁缝车产花帕或鞋。御膳盘每轮点击 4 次，冷却 30 分钟。花树在上下左右空位自动落花，每轮 8 朵，冷却 5 分钟。两者不耗体力。详见图鉴。拖动器具可以换位置。</p><p>二、拖动两件相同物品重叠，或依次点选它们。帘下物品不能移动。将同款同级物品移入帘下，即可揭帘合成并开放该格。停顿约两秒会提示一对。</p><p>三、左右滑动查看八位来客。绿色对勾表示棋盘或库房已有物品，全部集齐后点击交付。点击上方等级查看升级进度和建筑开放条件。银两仅用于本游戏。</p><p>四、选中物品可入库或出售。撤回只保留最近一步，修缮和领俸不可撤回。</p><p>本机按账号保存进度，请勿清除浏览器数据。</p>');
-render();save();setInterval(replenish,1000);setInterval(hintPair,2050);setInterval(grow,1250);
+$('story').onclick=()=>openNovel();
+async function openNovel(start){
+ try{
+  const {theatre}=await import('./theatre.mjs?v=16');
+  theatre({state:s,start,show,store:()=>{previous=null;save()},level:grade,gates:storyGates,price,unlock:i=>{
+   if(i!==s.story||!available())return false;
+   previous=null;s.coins-=price(i);s.story++;commit();return true;
+  }});
+ }catch(error){console.error(error);toast('剧情加载失败，请重试')}
+};
+$('play').disabled=false;$('play').textContent='合成';
+$('help').onclick=()=>show('织造司手札','<p>一、点击闪电器具取物。药碾产药材，五级药方可反复点击产丸，每次消耗 1 体力。梳妆匣产玉梳或滚轮，裁缝车产花帕或鞋。御膳盘每轮点击 4 次，冷却 30 分钟。花树在上下左右空位自动落花，每轮 8 朵，冷却 5 分钟。两者不耗体力。详见图鉴。拖动器具可以换位置。</p><p>二、拖动两件相同物品重叠，或依次点选它们。帘下物品不能移动。将同款同级物品移入帘下，即可揭帘合成并开放该格。停顿约两秒会提示一对。</p><p>三、左右滑动查看八位来客。绿色对勾表示棋盘或库房已有物品，全部集齐后点击交付。点击上方等级查看升级进度和建筑开放条件。银两仅用于本游戏。</p><p>四、选中物品可入库或出售。撤回只保留最近一步，修缮和领俸不可撤回。</p><p>登录后使用站内云存档。游客进度仅保存在本机。</p>');
+render();status();setInterval(replenish,1000);setInterval(hintPair,2050);setInterval(grow,1250);

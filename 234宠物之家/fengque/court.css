@@ -74,7 +74,7 @@ dialog[open]{animation:unfold .21s ease-out}
 @keyframes unfold{from{opacity:0;transform:translateY(13px) scale(.96)}}
 @media(prefers-reduced-motion:reduce){.lift,.burst{display:none}}
 
-.decorIcon{background-image:url(items.webp)}
+
 .row button:disabled{opacity:1}
 
 [data-stock]{position:absolute;bottom:0;right:0;background:#235750;color:white;font:600 10px/1.5 system-ui;border-radius:6px;padding:0 3px;pointer-events:none}
@@ -120,3 +120,41 @@ dialog[open]{animation:unfold .21s ease-out}
 .estate .receipt{background:#166352;color:#fff7d4;border-radius:9px;padding:7px 11px}
 .estate .action{margin-top:14px}
 .estate .task:disabled{opacity:.68}
+
+.treasure{display:grid;place-items:center;font:24px system-ui}
+#modal.cinema{padding:0;background:#22191c;width:min(96vw,780px);max-height:95dvh;color:#ffedc9;border-color:#deb781;overflow:auto}
+.cinema form{position:absolute;right:8px;top:8px;z-index:6}
+.cinema form button{background:#251516cf;color:#fff1cf}
+.cinema h2{position:absolute;left:12px;top:9px;font-size:16px;letter-spacing:2px;text-shadow:0 1px 5px #000;z-index:2;pointer-events:none}
+.theatre{position:relative;background:linear-gradient(#311819,#22191c);isolation:isolate}
+.scene{position:relative;aspect-ratio:16/9;background-image:var(--cg);background-size:200% 200%;background-position:var(--col) var(--row);overflow:hidden;animation:opening .8s ease-out}
+.scene:after{content:"";position:absolute;inset:0;background:linear-gradient(#140604aa,transparent 28%,transparent 72%,#311819)}
+.scene b{position:absolute;top:-6px;width:4px;height:4px;border-radius:50%;background:white;animation:flake 6s linear infinite}
+.caption{position:relative;margin-top:-29px;text-align:center;letter-spacing:2px;font:600 15px/29px KaiTi,serif;color:#ffe6ae;text-shadow:0 1px 4px #201008;pointer-events:none}
+#dialogue{display:grid;align-items:center;min-height:204px;padding:14px 16px;cursor:pointer}
+.bubble{display:flex;align-items:flex-start;gap:9px;animation:enterLine .28s ease-out;min-width:0}
+.fromRight .bubble{flex-direction:row-reverse;--from:14px}
+.fromLeft .bubble{--from:-14px}
+.bubble>div{flex:1;background:#fff1d6;border-radius:4px 15px 15px;padding:10px 12px;color:#462721}
+.fromRight .bubble>div{background:#e1f2e6;border-radius:15px 4px 15px 15px}
+.voiceover .bubble>div{color:#fff0d5;background:none;padding:3px}
+.bubble small{float:right;opacity:.75}
+.bubble p{font:16px/1.8 "Songti SC",SimSun,serif;margin:5px 0 0;white-space:pre-wrap}
+.bubble.soft{animation-duration:.65s}
+.face,.seal{flex:0 0 clamp(43px,12vw,80px);aspect-ratio:8/9;border-radius:20px 20px 6px 6px;box-shadow:0 0 0 2px #d6b27b;display:grid;place-items:center;background:#813831;font-size:20px}
+.face{background:url(cg2.webp) 0 0/400% 200%}
+.actTitle{text-align:center;animation:unfold .7s ease-out}
+.actTitle h3{font-size:clamp(24px,6vw,36px);letter-spacing:4px;margin:12px 0}
+.actTitle small{color:#e4c295;letter-spacing:3px}
+.playbar{position:sticky;bottom:0;background:#24191b;display:flex;justify-content:space-evenly;border-top:1px solid #79553c;padding:9px 2px}
+.playbar button{color:#fae5c4;padding:9px 5px;font-size:13px}
+.playbar #step{background:#973b31;padding-inline:13px;border-radius:8px}
+@keyframes opening{from{opacity:.1;filter:brightness(.5)}}
+@keyframes flake{to{top:102%;transform:translateX(29px);opacity:.3}}
+@keyframes enterLine{from{opacity:0;transform:translateX(var(--from,0)) translateY(6px)}}
+@media(max-height:550px) and (orientation:landscape){.theatre{display:grid;grid-template-columns:45% 55%;align-items:center}.caption{display:none}.playbar{grid-column:1/-1}#dialogue{padding:38px 14px 9px}.bubble p{font-size:14px}.face,.seal{flex-basis:45px}}
+@media(max-width:375px){.bubble p{font-size:15px;line-height:1.65}#dialogue{padding:12px 9px}.bubble>div{padding:9px}}
+.effect{position:absolute;left:0;top:0;width:9px;height:9px;z-index:1;pointer-events:none}
+.effect.petal{background:#fd8791;border-radius:65% 25% 80% 20%;box-shadow:inset 2px 1px #fff8}
+.effect.jade{background:linear-gradient(120deg,#f6fff3,#65b29e);clip-path:polygon(0 0,100% 20%,36% 100%)}
+.effect.bead{background:radial-gradient(circle at 28% 25%,#ffe19a,#883d21 45%,#31150a);border-radius:50%}

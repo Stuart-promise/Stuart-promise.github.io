@@ -20,7 +20,7 @@ function note(midi,volume,length,delay=0){
 }
 function play(){
  if(!music||!ctx||document.hidden)return;
- const scene=document.querySelector('dialog[open]')?(/第 |春庭旧梦/.test(document.querySelector('h2')?.textContent)?'tale':'scroll'):document.querySelector('main').hidden?'garden':'desk';
+ const scene=document.querySelector('dialog[open]')?(/第 |椒房寒梅录/.test(document.querySelector('h2')?.textContent)?'tale':'scroll'):document.querySelector('main').hidden?'garden':'desk';
  if(last!==scene){beat=0;last=scene}
  const notes=tunes[scene],n=notes[beat%16];
  if(beat%4===0)note(notes[beat%16]-12,.034,2.3);

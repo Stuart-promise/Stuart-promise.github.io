@@ -20,7 +20,7 @@ function row(title,subtitle) {
   const node=document.createElement('div');node.className='pet-account-record';
   const label=document.createElement('div'),small=document.createElement('small');label.textContent=title;small.textContent=subtitle;label.append(small);node.append(label);return node;
 }
-const historyGames=new Set(['fishing','coin-tycoon','zhaoyun-adou','spider','animal2048','blocks','animal-drop',
+const historyGames=new Set(['fengque','fishing','coin-tycoon','zhaoyun-adou','spider','animal2048','blocks','animal-drop',
   'mines','sudoku','seven-sins','anjia-zufang','arcade','gold-miner','fish-joy','fruit-ninja','angry-birds','gomoku','xiangqi','checkers','flight']);
 const historyDialog=$('save-history');
 const historyTime=new Intl.DateTimeFormat('zh-CN',{dateStyle:'medium',timeStyle:'medium',timeZone:'Asia/Shanghai'});
