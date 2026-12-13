@@ -1,14 +1,7 @@
+import {sites,acts,mountMap} from './garden.mjs?v=11';
 const $=id=>document.getElementById(id);
 const names='梅花木簪 银丝梳 翡翠步摇 金蝶钗 凤冠 春茶 青瓷杯 青花壶 玉提梁 御茶全席 丝线 绫罗 绣香囊 云锦 霞帔 花苗 芍药 花束 花篮 锦绣盆景 妆奁 茶罐 织机 花洒 宝箱'.split(' ');
 const groups=['珠翠','茶事','锦衣','花木'];
-const chapters=[
- ['旧门环',12,'织造局失火那夜，你在旧苑捡到一枚烧黑的门环。醒来却回到了大火前七日。修好门扉，或许能找到那位送信人。',0,2],
- ['雨中茶亭',24,'门外站着茶娘阿芷。她递来半封湿透的信，纸上隐约可见一只金蝶。先替她安一处避雨的地方。',6,7],
- ['绣房灯影',36,'金蝶是绣房的暗记。新来的绣娘说，库簿上的绸缎少了三匹。重开绣房，查一查封存的账册。',12,13],
- ['花下密匣',48,'账册夹着一叶干花。你循香找到荒废的花圃，石阶底下藏着一只铜匣。',18,19],
- ['凤台清音',68,'匣中是失传的凤纹图样，也是三匹锦缎的去向。有人想用一把火掩盖盗卖的证据。你决定在宫宴上揭开真相。',3,4],
- ['重华春宴',88,'你请来所有工匠，把凤纹绣成一幅长卷。宫宴当晚，御史带走了冒领锦缎的管事。旧苑的新匾上，该刻下怎样的心愿？',9,14]
-];
 const key='pet234:fengque:v1:'+ (window.PetAccount?.owner||'guest');
 const icon=n=>'<i aria-hidden="true" style="--x:'+n%5*25+'%;--y:'+Math.floor(n/5)*25+'%"></i>';
 const tools=[20,21,22,23],source=n=>n>=20&&n<24,level=n=>n%5+1;
@@ -20,16 +13,24 @@ function fresh(){
 }
 let s=fresh(),sel=-1,previous,timeout,drag,flash=-1;
 try{const raw=JSON.parse(localStorage.getItem(key));if(raw?.b?.length===63)s=raw}catch{}
+function upgrade(){
+ s.built??={...s.decor};
+ s.story??=0;
+}
+upgrade();
+const grade=()=>Math.min(10,Math.max(s.decor.length+1,1+Math.floor((s.done+1)/2)));
+const available=()=>s.story<grade()&&s.coins>=acts[s.story][1];
 function save(){
- try{localStorage.setItem(key,JSON.stringify(s));$('save').textContent=(window.PetAccount?.session?'账号独立':'游客')+' · 本机自动存档　/　凤阙重华 1.0'}
+ try{localStorage.setItem(key,JSON.stringify(s));$('save').textContent=(window.PetAccount?.session?'账号独立':'游客')+' · 本机自动存档　/　凤阙重华 1.1'}
  catch{$('save').textContent='无法保存，请检查浏览器存储空间'}
 }
-window.addEventListener('storage',e=>{if(e.key===key&&e.newValue){s=JSON.parse(e.newValue);previous=null;sel=-1;$('modal').close();render()}});
+window.addEventListener('storage',e=>{if(e.key===key&&e.newValue){s=JSON.parse(e.newValue);upgrade();previous=null;sel=-1;$('modal').close();render()}});
 function toast(msg){clearTimeout(timeout);$('toast').textContent=msg;$('toast').hidden=false;timeout=setTimeout(()=>$('toast').hidden=true,1800)}
 function replenish(){
  const n=Math.floor((Date.now()-s.stamp)/60000);
  if(n>0&&s.energy<60){s.energy=Math.min(60,s.energy+n);s.stamp+=60000*n;save()}
  $('energy').textContent='⚡ '+s.energy+(s.energy<60?' · '+(60-Math.floor((Date.now()-s.stamp)/1000))+'s':'');
+ $('power').textContent='⚡ '+s.energy;
 }
 function remember(){previous=JSON.stringify(s)}
 function commit(i=-1){
@@ -39,8 +40,9 @@ function commit(i=-1){
 const reward=n=>[4,12,23,42,75][n%5];
 function render(){
  replenish();
- $('rank').textContent='苑 '+(s.decor.length+1)+' 级';$('silver').textContent='银 '+s.coins;
- $('visit').textContent=s.decor.length<6&&s.coins>=chapters[s.decor.length][1]?'可修缮 ✦':'春庭宫苑 ›';
+ $('rank').textContent='苑 '+grade()+' 级';$('silver').textContent='银 '+s.coins;
+ $('visit').textContent=available()?'解锁剧情 ✦':'春庭宫苑 ›';
+ drawMap();
  $('orders').replaceChildren();
  s.orders.forEach((n,k)=>{
   const b=document.createElement('button'),ok=s.b.includes(n);
@@ -51,7 +53,7 @@ function render(){
  const pair=s.b.findIndex((n,i)=>n>=0&&n<20&&level(n)<5&&s.b.indexOf(n)!==i);
  const teach=s.done===0&&s.b[9]===0&&s.b[10]===0;
  $('tip').textContent=teach?'将两支梅花木簪叠在一起，合成银丝梳。':
- s.decor.length<6&&s.coins>=chapters[s.decor.length][1]?'银两已足，点「宫苑」推进故事。':
+ available()?'银两已足，点「宫苑」推进故事。':
  s.orders.some(n=>s.b.includes(n))?'上方有可交付的委托，点击领取银两。':
  pair>=0?'合成相同物品，震开四周的封格。':'点击带闪电的器具，消耗 1 体力取物。';
  $('board').replaceChildren();
@@ -166,18 +168,56 @@ $('energy').onclick=$('gift').onclick=()=>{
  if(day===s.gift){$('claim').disabled=true;$('claim').textContent='今日已领取'}
  $('claim').onclick=()=>{previous=null;s.energy=60;s.coins+=15;s.gift=day;commit();$('modal').close();toast('俸禄已领取')};
 };
-function garden(){
- const k=s.decor.length,c=chapters[k];
- show('春庭旧梦 · '+k+' / 6','<div class="garden '+(s.night?'night':'')+'">'+(k?'<span class="lamp"></span><span class="lamp r"></span>':'')+s.decor.map((n,i)=>'<i style="left:'+[5,32,73,19,57,43][i]+'%;top:'+ [52,42,35,69,61,73][i]+'%;--x:'+n%5*25+'%;--y:'+Math.floor(n/5)*25+'%"></i>').join('')+'</div><button class="action" id="night">'+(s.night?'日景':'夜景')+'</button> 现银 '+s.coins+
- (c?'<h3>第 '+(k+1)+' 折 · '+c[0]+'</h3><p>'+c[2]+'</p><p>择一陈设 · 修缮需 '+c[1]+' 银'+(s.coins<c[1]?'，还差 '+(c[1]-s.coins)+' 银':'')+'</p><div class="row">'+c.slice(3).map(n=>'<button data-decor="'+n+'" '+(s.coins<c[1]?'disabled':'')+'>'+icon(n)+names[n]+'</button>').join('')+'</div>':
- '<h3>卷一终 · '+(s.decor[5]===9?'四海同春':'锦衣传世')+'</h3><p>'+(s.decor[5]===9?'你把春庭辟作茶社，宫人也能在此歇脚。每一盏春茶里，都有故人的笑声。':'你把春庭改作绣学，招收无家可归的绣娘。此后每一件凤纹锦衣，都绣着工匠自己的名字。')+' 仍可继续完成委托，收齐百物谱。</p>')+'<p><button id="return" class="action">返回合成</button></p>');
- $('night').onclick=()=>{s.night=!s.night;previous=null;save();garden();render()};
- $('return').onclick=()=>$('modal').close();
- document.querySelectorAll('[data-decor]').forEach(b=>b.onclick=()=>{
-  if(s.coins<c[1])return;
-  previous=null;s.coins-=c[1];s.decor.push(+b.dataset.decor);s.energy=Math.min(60,s.energy+20);commit();garden();
+const map=mountMap(repair),main=document.querySelector('main');
+function drawMap(){
+ const lv=grade();
+ $('grade').textContent='苑 '+lv+' 级';
+ $('money').textContent='银 '+s.coins;
+ $('night').textContent=s.night?'日景':'夜景';
+ $('land').classList.toggle('night',s.night);
+ $('land').innerHTML=sites.map(([name,x,y,cost],i)=>{
+  const built=i in s.built,locked=i>=lv;
+  return '<button data-site="'+i+'" class="'+(locked?'fog':built?'built':'fix')+'" style="left:'+x+'%;top:'+y+'%">'+name+'<small>'+(locked?(i+1)+' 级开放':built?icon(s.built[i])+'已修缮':'修缮 · 银 '+cost)+'</small></button>';
+ }).join('');
+ $('story').textContent=available()?'剧情 ✦':'剧情';
+ $('hint').textContent=s.done===0?'拖动看宫苑 · 合成赚银两':lv===10?'十处宫苑已开放':'再交付 '+(lv*2-1-s.done)+' 单升至 '+(lv+1)+' 级';
+}
+$('play').onclick=()=>{$('world').hidden=true;main.hidden=false;window.scrollTo(0,0)};
+$('home').onclick=$('visit').onclick=()=>{main.hidden=true;$('world').hidden=false;map.refresh()};
+$('power').onclick=$('gift').onclick;
+$('night').onclick=()=>{s.night=!s.night;previous=null;save();render()};
+$('atlas').onclick=()=>{
+ show('春庭宫苑','<p>已修缮 '+Object.keys(s.built).length+' / 10 · 完成委托提升苑级，点击地名定位。</p>'+sites.map(([name],i)=>'<button class="line">'+name+'<span>'+(i in s.built?'已修缮':i<grade()?'待修缮':(i+1)+' 级开放')+' ›</span></button>').join(''));
+ document.querySelectorAll('.line').forEach((b,i)=>b.onclick=()=>{$('modal').close();map.focus(i)});
+};
+function repair(i){
+ const [name,,,cost,a,b,use]=sites[i];
+ const locked=i>=grade(),built=i in s.built;
+ show(name,'<p>'+use+'功能将在后续开放。</p>'+(locked?'<p>苑 '+(i+1)+' 级开放，还需交付 '+(2*i-1-s.done)+' 份委托。</p>':
+ built?'<p>已修缮 · '+names[s.built[i]]+'</p>':
+ '<p>现银 '+s.coins+' · 修缮花费 '+cost+' 银，恢复至多 20 体力。</p><p>'+(s.coins<cost?'还差 '+(cost-s.coins)+' 银，合成并交付委托可赚取白银。':'点击一件陈设，扣银并完成修缮。')+'</p><div class="row">'+[a,b].map(n=>'<button data-decor="'+n+'" '+(s.coins<cost?'disabled':'')+'>'+icon(n)+names[n]+'</button>').join('')+'</div>'));
+ document.querySelectorAll('[data-decor]').forEach(el=>el.onclick=()=>{
+  if(i in s.built||i>=grade()||s.coins<cost)return;
+  previous=null;s.coins-=cost;s.built[i]=+el.dataset.decor;s.energy=Math.min(60,s.energy+20);
+  commit();$('modal').close();toast(name+'已修缮');
  });
 }
-$('visit').onclick=$('home').onclick=garden;
+function story(){
+ show('春庭旧梦 · '+s.story+' / 10','<p>现银 '+s.coins+' · 依次解锁，已读可免费回顾。</p>'+acts.map(([name,cost],i)=>
+ '<button class="line" '+(i>s.story||i>=grade()?'disabled':'')+'>第 '+(i+1)+' 折　'+name+'<span>'+(i<s.story?'回顾':i>=grade()?(i+1)+' 级开放':i>s.story?'待前章':'银 '+cost)+' ›</span></button>').join(''));
+ document.querySelectorAll('.line').forEach((b,i)=>b.onclick=()=>chapter(i));
+}
+function chapter(i){
+ const [name,cost,body]=acts[i],paid=i<s.story;
+ show('第 '+(i+1)+' 折 · '+name,(paid?'<p>'+body.replace('\n','</p><p>')+'</p>':
+ '<p>现银 '+s.coins+' · '+(s.coins<cost?'还差 '+(cost-s.coins)+' 银，请先完成合成委托。':'解锁后可免费回顾。')+'</p><button class="action" id="buy" '+(s.coins<cost?'disabled':'')+'>花 '+cost+' 银解锁</button>')+'<button class="action" id="back">剧情目录</button>');
+ $('back').onclick=story;
+ if(!paid)$('buy').onclick=()=>{
+  if(i!==s.story||i>=grade()||s.coins<cost)return;
+  previous=null;s.coins-=cost;s.story++;commit();chapter(i);
+ };
+}
+$('story').onclick=story;
+
 $('help').onclick=()=>show('织造司手札','<p>一、点击金色器具，消耗体力产出首饰、茶具、丝织品或花木。拖动器具可以换位置。</p><p>二、拖动两件相同物品重叠，或依次点选它们。合成会解锁相邻封格，星纹格内有宝箱。</p><p>三、点击上方委托查看配方。满足条件后点绿色委托交付，赚取银两修缮宫苑。银两仅用于本游戏。</p><p>四、选中物品可入库或出售。撤回只保留最近一步，修缮和领俸不可撤回。</p><p>本机按账号保存进度，请勿清除浏览器数据。</p>');
 render();save();setInterval(replenish,1000);

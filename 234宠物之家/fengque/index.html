@@ -1,12 +1,19 @@
 <!doctype html>
 <html lang="zh-CN">
 <head>
+<meta name="color-scheme" content="only light">
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>凤阙重华 · 234宠物之家</title>
-<link rel="stylesheet" href="court.css">
+<link rel="stylesheet" href="court.css?v=11">
 <script data-game-account src="../account.js?v=duo19"></script>
 </head><body>
-<main>
+<section id="world" aria-label="春庭宫苑">
+<div id="land"></div>
+<nav><a href="../games.html">‹ 游戏大厅</a><span id="grade"></span><button id="power"></button><b id="money"></b></nav>
+<div id="tools"><button id="atlas">宫苑图</button><button id="night"></button></div>
+<div id="dock"><button id="story">剧情</button><span id="hint"></span><button id="play">合成</button></div>
+</section>
+<main hidden>
 <section class="painting">
 <nav><a href="../games.html">‹ 游戏大厅</a><span id="rank"></span><button id="energy"></button><b id="silver"></b></nav>
 <div class="title"><small>春 庭 旧 梦　/　卷 一</small><h1>凤阙重华</h1><button id="visit">修缮宫苑 ›</button></div>
@@ -22,5 +29,5 @@
 </main>
 <dialog id="modal"><form method="dialog"><button aria-label="关闭">×</button></form><div id="content"></div></dialog>
 <div id="toast" role="status" hidden></div>
-<script type="module" src="court.mjs"></script>
+<script type="module" src="court.mjs?v=11"></script>
 </body></html>
