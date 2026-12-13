@@ -8,7 +8,7 @@ nav button,nav b{border-radius:20px;background:#38211cbe;padding:3px 9px;border:
 #desk{padding:0 2.3%}#guide{color:#fff1c8;font-size:13px;min-height:38px;padding:3px 5px}#guide button{color:#ffdf99;white-space:nowrap;border-bottom:1px solid}
 #board{display:grid;grid-template-columns:repeat(7,1fr);border:3px solid #d79d59;border-radius:12px;gap:2px;background:#b57e50;padding:3px;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 .cell{aspect-ratio:1;min-width:0;position:relative;display:grid;place-items:center;border-radius:6px;background:#f9efd8;box-shadow:inset 0 2px 4px #67371924}.cell:nth-child(even){background:#f7e6c6}
-i{display:inline-block;aspect-ratio:1;background-image:url(workshop.webp);background-size:500% 500%;background-position:var(--x) var(--y);mix-blend-mode:normal;border-radius:18%;pointer-events:none}
+i{display:inline-block;aspect-ratio:1;background-image:var(--sheet);background-size:500% 500%;background-position:var(--x) var(--y);mix-blend-mode:normal;border-radius:18%;pointer-events:none}
 .cell i{width:90%;position:absolute}.cell.source{background:#ffda80;box-shadow:inset 0 0 0 2px #fff4ab}.source:after{content:"ϟ";position:absolute;right:0;bottom:0;background:#91461d;color:#ffe483;font:bold 15px/1 system-ui;border-radius:50%;width:16px}
 .cell.chosen{outline:3px solid #06847d;outline-offset:-3px}.cell.pair{outline:3px dashed #29947b;outline-offset:-3px}.cell.prompt{animation:pulse 1s infinite alternate}.pop i{animation:pop .35s ease-out}
 @keyframes pulse{to{box-shadow:inset 0 0 0 4px #df4731,0 0 10px #ffdf62;z-index:1}}@keyframes pop{50%{transform:scale(1.23) rotate(-6deg)}}
@@ -76,3 +76,7 @@ dialog[open]{animation:unfold .21s ease-out}
 
 .decorIcon{background-image:url(items.webp)}
 .row button:disabled{opacity:1}
+
+[data-stock]{position:absolute;bottom:0;right:0;background:#235750;color:white;font:600 10px/1.5 system-ui;border-radius:6px;padding:0 3px;pointer-events:none}
+.levels button{width:23%;font-size:11px}
+#content>.row>i{width:96px}
