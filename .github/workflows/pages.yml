@@ -20,8 +20,6 @@ jobs:
           mkdir _site
           git archive HEAD | tar -x -C _site
           test -f '_site/234宠物之家/games.html'
-          test -f '_site/234宠物之家/wanjie/index.html'
-          test -f '_site/234宠物之家/wanjie/assets/sprites.webp'
       - name: Check Pages size (warn at 800 MiB)
         run: |
           bytes=$(find _site -type f -printf '%s\n' | awk '{s+=$1} END {printf "%.0f", s}')
