@@ -9,17 +9,14 @@
   const SESSION = 'pet234:session:v1';
   const PENDING_LOGOUT = 'pet234:logout-pending:v1';
   const modules = {
-    'chinese-changsha':'长沙中考古诗文', 'chinese-gaokao':'高考古诗文', spanish:'西语学习', 'vocab-cet4':'四级单词', 'vocab-cet6':'六级单词', 'vocab-zhongkao':'长沙中考单词', 'vocab-gaokao':'高考单词',
-    fishing:'钓鱼模拟器', 'coin-tycoon':'金币大亨', 'zhaoyun-adou':'赵云与阿斗', spider:'蜘蛛纸牌', animal2048:'动物 2048', blocks:'俄罗斯方块最高分', 'animal-drop':'动物合成最高分'
+    'chinese-changsha':'长沙中考古诗文', 'chinese-gaokao':'高考古诗文', 'vocab-cet4':'四级单词', 'vocab-cet6':'六级单词', 'vocab-zhongkao':'长沙中考单词', 'vocab-gaokao':'高考单词',
+    fishing:'钓鱼模拟器', 'coin-tycoon':'金币大亨', spider:'蜘蛛纸牌', animal2048:'动物 2048', blocks:'俄罗斯方块最高分', 'animal-drop':'动物合成最高分'
   };
   const prefixes = {'chinese-changsha':'pet234:chinese:v1:changsha:', 'chinese-gaokao':'pet234:chinese:v1:gaokao:', 'vocab-cet4':'pet234:vocab:v1:cet4:', 'vocab-cet6':'pet234:vocab:v1:cet6:', 'vocab-zhongkao':'pet234:vocab:v1:zhongkao:', 'vocab-gaokao':'pet234:vocab:v1:gaokao:'};
   const singleKeys = {fishing:'pet234-fishing-v1','coin-tycoon':'pet234-coin-tycoon-v1',spider:'pet234-spider-v1',animal2048:'pet234-animal2048-v1',blocks:'pet234-blocks-best','animal-drop':'pet234-animal-drop-best'};
-  Object.assign(modules, {'ashen':'灰烬纪元：筑城者','fengque':'凤阙重华','mines':'扫雷','sudoku':'数独','seven-sins':'七宗罪测试','reader':'小说阅读','anjia-zufang':'安栖租房','arcade':'街机游戏厅','gold-miner':'黄金矿工','fish-joy':'捕鱼达人','fruit-ninja':'水果忍者','angry-birds':'愤怒的小鸟','gomoku':'五子棋','xiangqi':'中国象棋','checkers':'跳棋','flight':'飞行棋'});
-  for (const game of ['ashen','fengque', 'mines', 'sudoku', 'seven-sins', 'reader', 'anjia-zufang', 'arcade', 'gold-miner', 'fish-joy', 'fruit-ninja', 'angry-birds', 'gomoku', 'xiangqi', 'checkers', 'flight']) prefixes[game] = 'pet234:game:' + game + ':';
+  Object.assign(modules, {'fengque':'凤阙重华','mines':'扫雷','sudoku':'数独','seven-sins':'七宗罪测试','reader':'小说阅读','arcade':'街机游戏厅','gold-miner':'黄金矿工','fish-joy':'捕鱼达人','fruit-ninja':'水果忍者','angry-birds':'愤怒的小鸟','gomoku':'五子棋','xiangqi':'中国象棋','checkers':'跳棋','flight':'飞行棋'});
+  for (const game of ['fengque', 'mines', 'sudoku', 'seven-sins', 'reader', 'arcade', 'gold-miner', 'fish-joy', 'fruit-ninja', 'angry-birds', 'gomoku', 'xiangqi', 'checkers', 'flight']) prefixes[game] = 'pet234:game:' + game + ':';
   prefixes.reader = 'pet234:reader:';
-  singleKeys['anjia-zufang'] = 'anjia_rent_v1';
-  prefixes.spanish = 'pet234:spanish:v1:';
-  const zhaoKeys = new Set(['zyad.learning.profile.v1','zyad.learning.profile.v1.backup','zyad.friend.history.v1']);
   let session = null, stale = false, message = '', timer, running, syncing, signingIn, signingOut, revoking;
   let connection = 'checking';
   const loaded = new Set(), opening = new Map();
@@ -44,8 +41,8 @@
   // Keep device history independent of game saves and their sync versions.
   const gameEntries = new Set((
     'core-keeper exit-the-gungeon luck-be-a-landlord yorg-io-3 yorg-io plants-vs-zombies brotato balatro ' +
-    'patricks-parabox zhaoyun-adou probably-stolen spider arcade slay-the-spire stardew-valley fantasy-map ' +
-    'ray-maze anjia-zufang wanjie fishing fish-joy fruit-ninja angry-birds coin-tycoon gold-miner ashen fengque uno gomoku xiangqi mines sudoku blocks ' +
+    'patricks-parabox probably-stolen spider arcade slay-the-spire stardew-valley ' +
+    'fishing fish-joy fruit-ninja angry-birds coin-tycoon gold-miner fengque uno gomoku xiangqi mines sudoku blocks ' +
     'chess maze-race word-match draw-guess flight checkers animal2048 animal-drop seven-sins reader'
   ).split(' '));
   if (window.top === window && location.pathname.startsWith(base.pathname)) {
@@ -263,7 +260,7 @@
     return locked(m,async()=>{
       assertOwner();
       const state=read(m);
-      if (!state.dirty || state.conflict || (m==='spanish' && state.tooLargeRevision===state.revision)) return;
+      if (!state.dirty || state.conflict) return;
       const revision=state.revision;
       try {
         const result=await request('/v1/data/'+m,{method:'PUT',body:JSON.stringify({baseVersion:state.version,data:state.data})});
@@ -276,7 +273,6 @@
         loaded.add(m);
       } catch (error) {
         if (error.status===409) { const latest=read(m); latest.conflict=error.current; write(m,latest); }
-        if (m==='spanish' && error.status===413) { const latest=read(m); latest.tooLargeRevision=revision; write(m,latest); }
         throw error;
       }
     });
@@ -319,7 +315,7 @@
     if(stale)return 'expired';
     if(!session)return 'guest';
     const state=read(m);
-    return state.conflict?'conflict':memory.has(m)?'storage-error':m==='spanish'&&state.dirty&&state.tooLargeRevision===state.revision?'too-large':connection==='offline'?'offline':state.dirty?'pending':loaded.has(m)?'synced':'checking';
+    return state.conflict?'conflict':memory.has(m)?'storage-error':connection==='offline'?'offline':state.dirty?'pending':loaded.has(m)?'synced':'checking';
   }
   async function restoreGameVersion(m,baseVersion,sourceVersion) {
     return locked(m,async()=>{
@@ -431,7 +427,7 @@
     const data={};
     for(let i=0;i<localStorage.length;i++) {
       const k=localStorage.key(i);
-      if ((prefixes[m]&&k.startsWith(prefixes[m])) || k===singleKeys[m] || (m==='zhaoyun-adou'&&zhaoKeys.has(k))) data[k]=localStorage.getItem(k);
+      if ((prefixes[m]&&k.startsWith(prefixes[m])) || k===singleKeys[m]) data[k]=localStorage.getItem(k);
     }
     return data;
   }

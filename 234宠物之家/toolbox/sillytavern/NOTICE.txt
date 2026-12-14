@@ -1,7 +1,0 @@
-SillyTavern AGPL-3.0 (see LICENSE.txt)
-https://github.com/SillyTavern/SillyTavern/tree/82b64a45c34facbc98ff4b9f33c067d3ccab6a17
-2026-12-14 Static toolbox adaptation: relative base, local browser adapter, local thumbnails, blank welcome panel, CSS paths and cover.
-Source: https://github.com/Stuart-promise/Stuart-promise.github.io/tree/main/234宠物之家/toolbox/sillytavern
-lib.source.js is upstream public/lib.js. Build in upstream checkout with npm ci --ignore-scripts then
-node --input-type=module -e "import webpack from 'webpack';import cfg from './webpack.config.js';webpack(cfg({forceDist:true}), (e,s)=>console.log(e||s.toString()))"
-Copy dist/_webpack/*/output/* to this directory.

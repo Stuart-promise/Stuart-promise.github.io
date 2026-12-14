@@ -6,7 +6,7 @@ from pathlib import Path
 import re
 
 site = Path(__file__).resolve().parents[1] / '234宠物之家'
-games = 'fantasy-map ray-maze zhaoyun-adou arcade anjia-zufang wanjie reader coin-tycoon fishing'.split()
+games = 'arcade reader coin-tycoon fishing'.split()
 types = set('html js mjs css json wasm bin bytes cconb nes jpg jpeg webp png gif svg ico avif woff woff2 ttf otf ogg mp3 wav glsl atlas txt'.split())
 ignore = {'licenses','scripts','node_modules','.git'}
 shared = ['account.js','account.css','game-touch.css','game-touch.js','game-assets.js']
@@ -35,7 +35,6 @@ for game in games:
             asset=(path.parent/value).resolve()
             if asset.is_relative_to(site) and asset.is_file() and asset.suffix.lower()[1:] in types and asset.suffix!='.html':
                 files.add(asset)
-    if game in ['fantasy-map','ray-maze']: common.update(['creative-save.js','creative-codec/fflate-0.8.2.js'])
     files.update(site/file for file in common)
     rows = [[Path(os.path.relpath(p,folder)).as_posix(),fingerprint(p)] for p in sorted(files)]
     (folder/'game-files.js').write_text('self.gameFiles = [\n'+',\n'.join(json.dumps(pair,ensure_ascii=False) for pair in rows)+'\n];\n',encoding='utf8')

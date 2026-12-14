@@ -6,7 +6,7 @@ const panel = document.querySelector('#study-resume');
 const list = document.querySelector('#resume-tasks');
 const english = {cet4:'四级', cet6:'六级', zhongkao:'中考', gaokao:'高考'};
 const chinese = {changsha:'长沙中考', gaokao:'高考'};
-const modules = [...Object.keys(english).map(b=>'vocab-'+b), ...Object.keys(chinese).map(b=>'chinese-'+b), 'spanish'];
+const modules = [...Object.keys(english).map(b=>'vocab-'+b), ...Object.keys(chinese).map(b=>'chinese-'+b)];
 let summary = null;
 let refreshInFlight = null;
 let frame = 0;
@@ -50,24 +50,13 @@ function poetryTask(book, today) {
     detail+' · 本组第 '+(group.cursor+1)+'/'+group.ids.length+' 段' : due+' 段到期',
     href:'./chinese.html?book='+book+'&practice='+(draft?'draft':'review'), priority:draft ? 2 : 4};
 }
-function spanishTask() {
-  const progress = parse(data('spanish')['pet234:spanish:v1:vamos-courses:progress']);
-  if (!progress || !Number.isInteger(progress.last) || progress.last<1 || progress.last>26) return null;
-  const done = week=>Boolean(progress.lessons?.['week/'+week]?.done);
-  let week = progress.last;
-  if (done(week)) {
-    week = Array.from({length:26},(_,i)=>i+1).find(n=>!done(n));
-    if (!week) return null;
-  }
-  return {title:'西语学习', description:'学习第 '+week+' 周', href:'./spanish/#week/'+week, priority:5};
-}
 function render() {
   frame = 0;
   try {
     account.assertOwner();
     const now = new Date(), today = beijingDay(now);
     const tasks = [...Object.keys(english).map(book=>vocabularyTask(book,+now)),
-      ...Object.keys(chinese).map(book=>poetryTask(book,today)), spanishTask()].filter(Boolean);
+      ...Object.keys(chinese).map(book=>poetryTask(book,today))].filter(Boolean);
     if (account.session && summary?.day === today && summary.dueCount > 0) {
       tasks.push({title:'今日错题', description:'还剩 '+summary.dueCount+' 道待重做',
         href:'./mistakes/?v=practice1#today', priority:3});
