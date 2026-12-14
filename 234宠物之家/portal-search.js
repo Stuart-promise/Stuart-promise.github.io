@@ -41,7 +41,7 @@
       title: 'h3, strong', description: 'p, small'
     },
     {
-      path: './games.html?v=portal2', selector: 'a.game-tile', group: '游戏大厅',
+      path: './games.html?v=marble1', selector: 'a.game-tile', group: '游戏大厅',
       title: 'h3', description: 'p'
     },
     {

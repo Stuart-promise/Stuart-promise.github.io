@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#102521">
+  <title>幸运弹珠机 · 234宠物之家</title>
+  <link rel="preconnect" href="https://111.228.4.20" crossorigin>
+  <link rel="stylesheet" href="../account.css?v=forum1">
+  <link rel="stylesheet" href="../game-touch.css?v=1">
+  <link rel="stylesheet" href="./style.css?v=1">
+  <script src="../account.js?v=marble1" data-game-account></script>
+  <script defer src="../game-touch.js?v=1"></script>
+  <script defer src="./engine.js?v=1"></script>
+  <script defer src="./game.js?v=1"></script>
+</head>
+<body>
+  <header class="mm-header">
+    <div class="mm-nav">
+      <a class="mm-back" href="../games.html?v=marble1">← 游戏大厅</a>
+      <a class="mm-brand" href="../?v=toolbox1">234宠物之家</a>
+    </div>
+    <div class="mm-header-tools">
+      <a class="mm-cloud-pill" id="cloud-pill" href="../account.html?from=marble-machine">连接云存档…</a>
+      <button type="button" class="mm-tool-btn" id="sound-toggle" aria-pressed="true">音效开</button>
+    </div>
+  </header>
+
+  <main class="mm-main">
+    <section class="mm-stage" aria-label="弹珠游戏机台">
+      <div class="mm-cabinet-shell">
+        <div class="mm-marquee">
+          <div class="mm-marquee-title">
+            <span class="mm-dot"></span>
+            <h1>幸运弹珠机</h1>
+            <span class="mm-sub">MARBLE ARCADE</span>
+          </div>
+          <div class="mm-round-pill" id="round-pill">待投放</div>
+        </div>
+
+        <div class="mm-canvas-wrap">
+          <canvas id="machine-canvas" width="460" height="680" tabindex="0" role="application" aria-label="幸运弹珠机台。向下拖动右侧拉杆或按住发射按钮蓄力后松手，将弹珠射入障碍区并落入底部 10 个洞口之一。"></canvas>
+        </div>
+
+        <div class="mm-launch-bar">
+          <div class="mm-power-box" aria-label="拉杆蓄力进度">
+            <div class="mm-power-label">
+              <span>拉杆蓄力</span>
+              <strong id="power-text">0%</strong>
+            </div>
+            <div class="mm-power-track"><div class="mm-power-fill" id="power-fill"></div></div>
+          </div>
+          <button type="button" class="mm-launch-btn" id="launch-btn">按住拉杆蓄力 · 松手发射</button>
+        </div>
+        <p class="mm-status-line" id="game-status" role="status" aria-live="polite">
+          先领取今日 100 枚免费弹珠，选择投放数量，拉动右侧拉杆（或长按发射键 / 空格键）射出弹珠！
+        </p>
+      </div>
+    </section>
+
+    <aside class="mm-console" aria-label="弹珠机控制台">
+      <section class="mm-card mm-wallet-card">
+        <div class="mm-wallet-top">
+          <div>
+            <span class="mm-kicker">MY MARBLES</span>
+            <div class="mm-balance-row">
+              <strong id="marble-balance">0</strong>
+              <span>枚弹珠</span>
+            </div>
+          </div>
+          <button type="button" class="mm-claim-btn" id="claim-daily">
+            <span class="mm-claim-icon" aria-hidden="true">🎁</span>
+            <span id="claim-label">领取今日 +100</span>
+          </button>
+        </div>
+        <p class="mm-muted" id="daily-note">每日北京时间 00:00 可免费领取 100 枚弹珠，云端自动记录。</p>
+      </section>
+
+      <section class="mm-card mm-bet-card">
+        <div class="mm-card-head">
+          <h2>本局投放数量</h2>
+          <span class="mm-chip-note" id="bet-hint">最多可投 0 枚</span>
+        </div>
+        <div class="mm-stepper">
+          <button type="button" class="mm-step-btn" id="bet-minus" aria-label="减少投放数量">−</button>
+          <label class="mm-bet-input-wrap" aria-label="自定义投放弹珠数">
+            <input id="bet-input" type="number" inputmode="numeric" min="1" max="99999" value="5">
+            <span>枚</span>
+          </label>
+          <button type="button" class="mm-step-btn" id="bet-plus" aria-label="增加投放数量">+</button>
+        </div>
+        <div class="mm-presets" role="group" aria-label="快捷投放数量">
+          <button type="button" data-bet="1">1 枚</button>
+          <button type="button" data-bet="5">5 枚</button>
+          <button type="button" data-bet="10">10 枚</button>
+          <button type="button" data-bet="20">20 枚</button>
+          <button type="button" data-bet="50">50 枚</button>
+          <button type="button" data-bet="all">全投</button>
+        </div>
+        <div class="mm-arm-row">
+          <button type="button" class="mm-arm-btn" id="arm-btn">投入弹珠并亮灯</button>
+          <span class="mm-arm-tip">也可直接拉杆自动投入并发射</span>
+        </div>
+      </section>
+
+      <section class="mm-card mm-prob-card">
+        <div class="mm-card-head">
+          <h2>亮灯倍率与概率规则</h2>
+          <span class="mm-chip-note">纯随机物理</span>
+        </div>
+        <p class="mm-muted mm-rule-copy">
+          每次游玩从底部 10 个洞口中随机点亮 1~4 个洞口：亮灯越多倍率越低，亮灯越少倍率越高。弹珠经障碍物随机落入亮灯洞口即返还「投放数 × 倍率」枚弹珠。
+        </p>
+        <table class="mm-tier-table" aria-label="亮灯数量与倍率概率表">
+          <thead>
+            <tr><th>亮灯洞口</th><th>返还倍率</th><th>出现率</th><th>综合命中</th></tr>
+          </thead>
+          <tbody id="tier-tbody">
+            <tr data-lit="4"><td><span class="mm-swatch" style="--c:#38bdf8"></span>亮 4 洞</td><td><strong>×2</strong></td><td>42%</td><td>16.8%</td></tr>
+            <tr data-lit="3"><td><span class="mm-swatch" style="--c:#34d399"></span>亮 3 洞</td><td><strong>×3</strong></td><td>30%</td><td>9.0%</td></tr>
+            <tr data-lit="2"><td><span class="mm-swatch" style="--c:#fbbf24"></span>亮 2 洞</td><td><strong>×5</strong></td><td>18%</td><td>3.6%</td></tr>
+            <tr data-lit="1"><td><span class="mm-swatch" style="--c:#f43f5e"></span>亮 1 洞</td><td><strong>×9</strong></td><td>10%</td><td>1.0%</td></tr>
+            <tr class="mm-miss-row"><td><span class="mm-swatch" style="--c:#64748b"></span>未亮暗洞</td><td>×0</td><td>—</td><td>69.6%</td></tr>
+          </tbody>
+        </table>
+        <p class="mm-muted mm-rtp-note">不亮或低倍（×0 / ×2）合计占 86.4%，高倍（×5 / ×9）占 4.6%，长期数学期望返还率 87.6%。</p>
+      </section>
+
+      <section class="mm-card mm-stats-card">
+        <div class="mm-card-head">
+          <h2>战绩与云存档</h2>
+          <button type="button" class="mm-sync-btn" id="sync-btn" hidden>立即同步</button>
+        </div>
+        <div class="mm-stats-grid">
+          <div><span>最高持有</span><strong id="stat-best">0</strong></div>
+          <div><span>单局最高</span><strong id="stat-best-win">0</strong></div>
+          <div><span>累计游玩</span><strong id="stat-plays">0</strong></div>
+          <div><span>命中率</span><strong id="stat-rate">0%</strong></div>
+        </div>
+        <p class="mm-cloud-detail" id="cloud-detail">正在读取存档…</p>
+        <div class="mm-history">
+          <h3>最近记录</h3>
+          <ul id="recent-list"><li class="mm-empty-history">还没有发射过弹珠，拉动拉杆试试手气吧！</li></ul>
+        </div>
+      </section>
+    </aside>
+  </main>
+</body>
+</html>
