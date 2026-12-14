@@ -44,7 +44,7 @@ export function options(i,s,{names,patrons,inspect,remaining}){
   }
   break;
  case 5:
-  add('设宴 · 银 +80',()=>{s.coins+=80;s.batch[70]={left:4,until:0}},{cost:[61,54]});
+  add('设宴 · 银 +80',()=>{s.coins+=80;s.batch[70]={left:4+s.kit.cook*2,until:0}},{cost:[61,54]});
   break;
  case 6:
   for(const out of [13,32,44])add('许愿 · '+names[out],null,{out});

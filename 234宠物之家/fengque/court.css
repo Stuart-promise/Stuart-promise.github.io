@@ -158,3 +158,11 @@ dialog[open]{animation:unfold .21s ease-out}
 .effect.petal{background:#fd8791;border-radius:65% 25% 80% 20%;box-shadow:inset 2px 1px #fff8}
 .effect.jade{background:linear-gradient(120deg,#f6fff3,#65b29e);clip-path:polygon(0 0,100% 20%,36% 100%)}
 .effect.bead{background:radial-gradient(circle at 28% 25%,#ffe19a,#883d21 45%,#31150a);border-radius:50%}
+#guide{gap:8px;font-size:12px}#tip{flex:1;line-height:1.25}
+.treasures{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.treasures button{padding:9px 4px;background:linear-gradient(130deg,#fff6dd,#f1ce94);border:1px solid #b78946;border-radius:12px;color:#592714;font-size:13px}
+.treasures b{display:block;margin:0 auto 4px;border-radius:50%;width:34px;background:#913727;color:#ffefba;font:700 22px/34px KaiTi,serif;box-shadow:0 0 0 2px #dfb779}
+.treasures small,.task small{display:block}
+.charges{position:absolute;bottom:0;left:0;background:#844627;color:white;border-radius:5px;padding:0 3px;font-size:10px}
+[data-rare] i{width:36px;vertical-align:middle;margin-right:6px}
+[data-rare]{align-items:center}

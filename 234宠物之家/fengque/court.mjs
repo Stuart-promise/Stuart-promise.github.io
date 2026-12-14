@@ -1,4 +1,4 @@
-import {options,descriptions,mist} from './estate.mjs?v=15';
+import {options,descriptions,mist} from './estate.mjs?v=18';
 import {gates,patrons,cap,rank,threshold,experience,request} from './progress.mjs';
 import {settings,sound} from './music.mjs?v=16';
 import {sites,mountMap} from './garden.mjs?v=16';
@@ -25,7 +25,7 @@ const paths=[
 const route=n=>paths.findIndex(p=>n>=p.start&&n<p.start+p.size);
 const source=n=>n===42||n>=72&&n<=74,level=n=>n-paths[route(n)].start+1;
 const canMerge=n=>n>=0&&n<70&&level(n)<paths[route(n)].size;
-const batches={70:[4,1800000],71:[8,300000]};
+const batches={get 70(){const [n,m]=kitchen();return [n,m*60000]},71:[8,300000]};
 function install(){
  for(const id of [70,71]){
   if(s.b.includes(id))continue;
@@ -93,10 +93,10 @@ function fresh(){
 }
 function readState(){
  const raw=storage.getItem(key);
- if(!raw)return fresh();
+ if(!raw)return supply(fresh());
  const data=JSON.parse(raw);
  if(data.edition!==16||data.b?.length!==63)throw Error('存档格式不符，未覆盖原存档');
- return data;
+ return supply(data);
 }
 let s=readState(),sel=-1,previous,timeout,drag,flash=-1;
 const target=n=>n<=-3?-3-n:n;
@@ -108,7 +108,7 @@ const price=i=>i===0?0:6+i*3;
 const available=()=>s.story<storyGates.length&&grade()>=storyGates[s.story]&&s.coins>=price(s.story);
 function status(){
  const text={guest:'游客 · 本机存档',synced:'云存档已同步',pending:'已存本机 · 等待云同步',conflict:'云端冲突 · 请到账号中心处理',offline:'离线 · 本机存档',expired:'请重新登录','storage-error':'存储空间不足'};
- $('save').textContent=(text[account.syncState('fengque')]||'正在同步')+'　/　凤阙重华 1.6';
+ $('save').textContent=(text[account.syncState('fengque')]||'正在同步')+'　/　凤阙重华 1.8';
 }
 function save(){
  try{storage.setItem(key,JSON.stringify(s));status()}
@@ -128,7 +128,12 @@ window.addEventListener('pet-account-status',status);
 window.addEventListener('pagehide',()=>account.flushBeforeExit('fengque'));
 
 function toast(msg){clearTimeout(timeout);$('toast').textContent=msg;$('toast').hidden=false;timeout=setTimeout(()=>$('toast').hidden=true,1800)}
+function buff(){
+ const left=Math.ceil((s.kit.until-Date.now())/1000);
+ $('pouch').textContent=left>0?'双倍'+left+'s':'道具';
+}
 function replenish(){
+ buff();
  const n=Math.floor((Date.now()-s.stamp)/4000);
  if(n>0&&s.energy<60){s.energy=Math.min(60,s.energy+n);s.stamp+=4000*n;save()}
  $('energy').textContent='⚡ '+s.energy+(s.energy<60?' · '+(4-Math.floor((Date.now()-s.stamp)/1000))+'s':'');
@@ -162,6 +167,7 @@ function render(){
   b.className='cell'+(n<=-3?' curtain':'')+(source(n)?' source':'')+(i===sel?' chosen':matches(chosen,n)?' pair':'')+(i===flash?' pop':'');
   b.setAttribute('aria-label',n<=-3?'待解锁 · '+names[target(n)]:names[n]||'空格');
   if(n!==-1)b.innerHTML=icon(target(n));
+  if(n===42)b.innerHTML+='<small class="charges">'+(s.kit.uses[i]??32)+'</small>';
   if(batches[n])b.innerHTML+='<small data-stock="'+n+'">'+label(n)+'</small>';
   b.onclick=e=>{if(e.detail===0)tap(i)};
   $('board').append(b);
@@ -201,9 +207,9 @@ function commissionList(){
  });
  list.scrollLeft=x;
 }
-function deliver(k){
+function deliver(k,token=false){
  const items=s.orders[k],{slots,ok,silver,xp}=inspect(items,k);
- if(!ok){
+ if(!ok&&!token){
   const n=items[slots.indexOf(null)],g=route(n),tool=paths[g].tool,locate=tool===42&&!s.b.includes(42)?73:tool;
   catalog(g);
   $('content').querySelector('p').textContent=patrons[k]+'需要 '+items.map((id,j)=>names[id]+(slots[j]?' ✓':'')).join('、')+'。'+(tool===71?'花树在十字空格自动落花。':tool===42?'药碾产药材，合成五级药方再点取药丸。':'点击「'+names[tool]+'」获取材料，合成「'+names[n]+'」。');
@@ -212,15 +218,15 @@ function deliver(k){
   $('content').querySelector('p').after(b);return;
  }
  const order=$('orders').children[k],before=grade();
- remember();
- slots.forEach(({i,j},index)=>{
+ if(token)previous=null;else remember();
+ if(!token)slots.forEach(({i,j},index)=>{
   fly(items[index],i===undefined?$('bag'):board.children[i],order);
   if(i===undefined)s.bag[j]=-1;else s.b[i]=-1;
  });
  s.bag=s.bag.filter(n=>n!==-1);
  if(s.estate.left)s.estate.left--;
  if(s.estate.friend===k){s.estate.friend=null;s.energy=Math.min(60,s.energy+20)}
- s.coins+=silver;s.done++;s.xp=Math.min(cap,s.xp+xp);
+ s.coins+=silver;s.done++;s.kit.marks++;s.xp=Math.min(cap,s.xp+xp);
  sound(69,74,81,86);
  let next;
  for(let tries=0;tries<12;tries++){
@@ -231,7 +237,7 @@ function deliver(k){
  motion($('orders').children[k],[{opacity:0,transform:'translateX(24px)'},{opacity:1,transform:'none'}],300,230);
  motion($('silver'),[{transform:'scale(1)'},{transform:'scale(1.2)'},{transform:'scale(1)'}],300,240);
  const unlocked=sites.filter((_,i)=>gates[i]>before&&gates[i]<=grade());
- toast('银 +'+silver+' · 经验 +'+xp+(grade()>before?' · 升至 '+grade()+' 级':'')+unlocked.map(site=>' · '+site[0]+'开放').join(''));
+ toast('印记 +1 · 银 +'+silver+' · 经验 +'+xp+(grade()>before?' · 升至 '+grade()+' 级':'')+unlocked.map(site=>' · '+site[0]+'开放').join(''));
 }
 function progress(){
  const lv=grade();
@@ -325,6 +331,8 @@ function place(a,b,dragged=false){
  }else{
   const dx=board.children[b].offsetLeft-board.children[a].offsetLeft;
   const dy=board.children[b].offsetTop-board.children[a].offsetTop;
+  const uses=s.kit.uses;
+  [uses[a],uses[b]]=[uses[b],uses[a]];
   [s.b[a],s.b[b]]=[m,n];commit();
   for(const [index,k] of [[a,1],[b,-1]]){
    if(dragged&&index===b)continue;
@@ -348,11 +356,18 @@ function tap(i){
   replenish();if(n!==70&&!s.energy)return toast('每 4 秒恢复 1 点，也可以领取俸禄。');
   const j=s.b.map((x,j)=>j).filter(j=>s.b[j]===-1).sort((a,b)=>distance(i,a)-distance(i,b))[0];
   if(j===undefined)return toast('盘面已满，请先合成、入库或出售。');
+  const double=s.kit.until>Date.now();
+  const other=double?s.b.findIndex((x,k)=>k!==j&&x===-1):-1;
+  if(double&&other<0)return toast('双倍生产需要两个空格');
   remember();if(n===70)spend(n);else{if(s.energy===60)s.stamp=Date.now();s.energy--}
-  s.b[j]=produce(n);commit();sound(69,76);
-  fly(s.b[j],board.children[i],board.children[j]);
+  s.b[j]=produce(n);
+  if(double)s.b[other]=s.b[j];
+  const spent=n===42&&(s.kit.uses[i]=(s.kit.uses[i]??32)-1)===0;
+  if(spent){s.b[i]=-1;delete s.kit.uses[i];toast('药方已用尽，请重新合成')}
+  commit();sound(69,76);
+  if(!spent)fly(s.b[j],board.children[i],board.children[j]);
   if(!mobileBoard.matches)motion(board.children[j].firstChild,[{opacity:0},{opacity:0,offset:.72},{opacity:1}],360);
-  motion(board.children[i].firstChild,[{transform:'scale(1)'},{transform:'scale(.84) rotate(-9deg)'},{transform:'scale(1.1)'},{transform:'none'}],280);
+  if(!spent)motion(board.children[i].firstChild,[{transform:'scale(1)'},{transform:'scale(.84) rotate(-9deg)'},{transform:'scale(1.1)'},{transform:'none'}],280);
   return;
  }
  if(n>=0){sel=i;render()}
@@ -387,24 +402,115 @@ board.onpointerup=e=>{
 board.onlostpointercapture=board.onpointercancel=e=>{if(drag?.id===e.pointerId){drag.ghost?.remove();drag=null}};
 $('undo').onclick=()=>{if(previous){s=JSON.parse(previous);previous=null;commit()}};
 $('sell').onclick=()=>{remember();s.coins+=level(s.b[sel]);s.b[sel]=-1;commit()};
-$('store').onclick=()=>{if(s.bag.length>=8)return toast('库房已满');remember();s.bag.push(s.b[sel]);s.b[sel]=-1;commit()};
+$('store').onclick=()=>{if(s.bag.length>=capacity())return toast('库房已满');remember();s.bag.push(s.b[sel]);s.b[sel]=-1;commit()};
 function show(title,html){
  $('content').innerHTML='<h2>'+title+'</h2>'+html;
  if(!$('modal').open)$('modal').showModal();
  $('modal').scrollTop=0;
 }
-function bag(){
- show('内务库 · '+s.bag.length+' / 8','<p>选中盘上物品可入库。点击下方藏品取回。</p><div class="row">'+s.bag.map(n=>'<button>'+icon(n)+names[n]+'</button>').join('')+'</div>');
- $('content').querySelectorAll('button').forEach((b,k)=>b.onclick=()=>{
-  const i=s.b.indexOf(-1);if(i<0){b.textContent='盘面已满';return}
-  remember();s.b[i]=s.bag.splice(k,1)[0];commit(i);$('modal').close();
+const treasures=[
+ ['✂','金剪刀',5,'将二级以上普通物品拆成两个低一级物品。需一个空格，不能拆药方。'],
+ ['◈','如意玉',8,'代替一件相同物品，把一至五级物品合成升一级。'],
+ ['⌛','时光沙漏',4,'为冷却中的花树或御膳盘减少 10 分钟，最多减至就绪。'],
+ ['●','体力丹',3,'恢复 30 体力，最多至 60 点。'],
+ ['袋','乾坤袋',6,'随机送三件二至三级基础路线材料到棋盘。需三个空格。'],
+ ['升','升级符',25,'将可合成物品直接提升一级，最高可将八级升到九级。'],
+ ['⚿','解封钥匙',9,'揭开一格帘幕，原物品保留在原位。'],
+ ['双','双倍符',12,'60 秒内手动取物一次得两件相同物品，只扣一次消耗。需两个空位，不能叠加。'],
+ ['银','白银宝匣',5,'随机获得 40 至 100 银。'],
+ ['令','御赐令牌',16,'免交材料完成一份普通委托，领取正常奖励。不能用于珍品。']
+];
+function supply(data){
+ data.kit??={stock:[1,1,1,1,1,1,1,1,1,1],marks:0,extra:0,temp:[],cook:0,uses:{},until:0,rare:0};
+ return data;
+}
+const kitchen=()=>[[4,30],[6,20],[8,12],[10,8]][s.kit.cook];
+const capacity=()=>8+s.kit.extra;
+function settle(msg){
+ previous=null;commit();$('modal').close();sound(69,74,81);toast(msg);
+}
+function toolsPanel(){
+ const q=s.kit;
+ show('随身道具 · '+q.marks+' 印记','<p>初次开启每种赠一件。每单得 1 印记，珍品另有奖励。点道具查看用法及兑换。</p><div class="treasures">'+treasures.map(([glyph,name,price],i)=>'<button data-tool="'+i+'"><b>'+glyph+'</b>'+name+' × '+q.stock[i]+'<small>'+price+' 印记兑换</small></button>').join('')+'</div>');
+ document.querySelectorAll('[data-tool]').forEach(b=>b.onclick=()=>tool(+b.dataset.tool));
+}
+function tool(t){
+ const q=s.kit,[,name,cost,desc]=treasures[t],opts=[];
+ const empty=s.b.flatMap((n,i)=>n===-1?[i]:[]);
+ const add=(text,run)=>opts.push({text,run});
+ const when=(ok,text,run)=>{if(ok)add(text,run)};
+ s.b.forEach((n,i)=>{
+  const label=(Math.floor(i/7)+1)+'行'+(i%7+1)+'列 · '+names[target(n)];
+  if(t===0&&n>=0&&n<70&&n!==42&&level(n)>1&&empty.length)add(label+' → '+names[n-1]+' × 2',()=>{s.b[i]=s.b[empty[0]]=n-1});
+  if((t===1||t===5)&&canMerge(n)&&level(n)<=(t===1?5:8))add(label+' → '+names[n+1],()=>{s.b[i]++});
+  if(t===6&&n<=-3)add(label,()=>{s.b[i]=target(n)});
+  if(t===2&&batches[n]&&!remaining(n))add(label,()=>{
+   if(remaining(n))return false;
+   s.batch[n].until=Math.max(1,s.batch[n].until-600000);
+  });
+ });
+ if(t===3)when(s.energy<60,'服用体力丹',()=>{if(s.energy>=60)return false;s.energy=Math.min(60,s.energy+30)});
+ if(t===4)when(empty.length>=3,'打开乾坤袋',()=>{for(const i of empty.slice(0,3))s.b[i]=paths[Math.floor(Math.random()*5)].start+1+Math.floor(Math.random()*2)});
+ if(t===7)when(q.until<=Date.now()&&empty.length>=2,'开启双倍生产',()=>{q.until=Date.now()+60000});
+ if(t===8)add('打开白银宝匣',()=>{const n=40+Math.floor(Math.random()*61);s.coins+=n;return '获得 '+n+' 银'});
+ if(t===9)s.orders.forEach((items,k)=>add(patrons[k]+' · '+items.map(n=>names[n]).join('、'),()=>k));
+ show(name+' × '+q.stock[t],'<p>'+desc+'</p><button class="action" id="exchange" '+(q.marks<cost?'disabled':'')+'>花 '+cost+' 印记兑换</button><button class="action" id="toolBack">返回道具箱</button><p>剩余 '+q.marks+' 印记</p>'+
+ (q.stock[t]?(opts.length?'<h3>点击下方选项使用一件</h3>'+opts.map(({text},i)=>'<button class="line" data-use="'+i+'">'+text+' ›</button>').join(''):'<p>当前没有可用目标或空格不足。</p>'):'<p>库存不足，请先兑换。</p>'));
+ $('exchange').onclick=()=>{if(q.marks<cost)return;q.marks-=cost;q.stock[t]++;previous=null;commit();tool(t)};
+ $('toolBack').onclick=toolsPanel;
+ document.querySelectorAll('[data-use]').forEach(b=>b.onclick=()=>{
+  if(!b.isConnected||!q.stock[t])return;
+  const result=opts[+b.dataset.use].run();
+  if(result===false)return tool(t);
+  q.stock[t]--;
+  if(t===9){$('modal').close();deliver(result,true);return}
+  settle(result||name+'已使用');
  });
 }
-$('bag').onclick=bag;
+function rarePanel(){
+ const q=s.kit,[count,minutes]=kitchen(),fee=[80,220,480][q.cook];
+ const rows=[];
+ for(const p of paths){
+  for(let n=p.start+p.size-1;n>=p.start+Math.min(4,p.size-2);n--){
+   if(n===42)continue;
+   const {ok,slots,xp,silver}=inspect([n]);
+   rows.push({n,ok,slots,xp:Math.min(500,xp),silver:Math.ceil(silver*1.5),marks:level(n)});
+  }
+ }
+ rows.sort((a,b)=>Number(b.ok)-Number(a.ok));
+ show('珍品委托 · '+q.rare+' 单','<p>可重复交付棋盘或库房中的珍品。每单另赠一件轮换道具，本单赠「'+treasures[q.rare%10][1]+'」。</p><h3>御膳盘 '+(q.cook+1)+' 级 · '+count+' 份 / '+minutes+' 分钟</h3>'+
+ (fee?'<button class="action" id="cook" '+(s.coins<fee?'disabled':'')+'>花 '+fee+' 银升级并补满</button>':'已满级')+
+ rows.map(({n,ok,xp,silver,marks},i)=>'<button data-rare="'+i+'" class="line task" '+(ok?'':'disabled')+'><span>'+icon(n)+names[n]+' · '+level(n)+'级<small>银 '+silver+' · 经验 '+xp+' · 印记 '+marks+'</small></span><span>'+(ok?'交付':'缺少')+'</span></button>').join(''));
+ if(fee)$('cook').onclick=()=>{if(s.coins<fee)return;s.coins-=fee;q.cook++;s.batch[70]={left:kitchen()[0],until:0};previous=null;commit();rarePanel()};
+ document.querySelectorAll('[data-rare]').forEach(b=>b.onclick=()=>{
+  const row=rows[+b.dataset.rare];if(!row.ok||!b.isConnected)return;
+  const {i,j}=row.slots[0];if(i==null)s.bag.splice(j,1);else s.b[i]=-1;
+  s.coins+=row.silver;s.xp=Math.min(cap,s.xp+row.xp);s.done++;q.marks+=row.marks;
+  const gift=q.rare++%10;q.stock[gift]++;settle('珍品交付 · 获得'+treasures[gift][1]);
+ });
+}
+function warehouse(){
+ const q=s.kit,fee=60+q.extra*10;
+ const row=(list,key)=>'<div class="row">'+list.map((n,i)=>'<button data-list="'+key+'" data-pos="'+i+'">'+icon(n)+names[n]+'</button>').join('')+'</div>';
+ show('内务库 · '+s.bag.length+' / '+capacity(),'<p>点击取回。库房内的物品可直接交付。</p>'+row(s.bag,'bag')+
+ (capacity()<32?'<button class="action" id="expand" '+(s.coins<fee?'disabled':'')+'>花 '+fee+' 银扩建 4 格</button>':'已扩至上限')+
+ '<h3>临时寄存 · '+q.temp.length+' / 4</h3><p>跨设备保留，取回后才能交付。</p>'+row(q.temp,'temp')+
+ (sel>=0&&s.b[sel]>=0&&s.b[sel]<70&&q.temp.length<4?'<button class="action" id="park">寄存'+names[s.b[sel]]+'</button>':'<p>先在棋盘选中物品，再进入库房寄存。</p>'));
+ if($('expand'))$('expand').onclick=()=>{if(s.coins<fee||capacity()>=32)return;s.coins-=fee;q.extra+=4;previous=null;commit();warehouse()};
+ if($('park'))$('park').onclick=()=>{remember();q.temp.push(s.b[sel]);s.b[sel]=-1;commit();$('modal').close()};
+ document.querySelectorAll('[data-list]').forEach(b=>b.onclick=()=>{
+  const i=s.b.indexOf(-1);if(i<0){b.textContent='盘面已满';return}
+  remember();s.b[i]=(b.dataset.list==='bag'?s.bag:q.temp).splice(+b.dataset.pos,1)[0];commit(i);$('modal').close();
+ });
+}
+
+$('bag').onclick=warehouse;
+$('rare').onclick=rarePanel;
+$('pouch').onclick=toolsPanel;
 function catalog(first=0){
  show('百物谱 · '+s.seen.length+' / 70','<p>两件同级合成下一件，灰色为尚未收集。点格子查看来源。</p>'+paths.map((_,i)=>{
   const g=(first+i)%paths.length,path=paths[g];
-  return '<h3>'+path.title+' · '+names[path.tool]+' '+(path.tool===71?'自动落花':path.tool===70?'每轮四份':path.rate+'%')+'</h3><div class="row levels">'+Array.from({length:path.size},(_,k)=>{
+  return '<h3>'+path.title+' · '+names[path.tool]+' '+(path.tool===71?'自动落花':path.tool===70?'每轮'+kitchen()[0]+'份':path.rate+'%')+'</h3><div class="row levels">'+Array.from({length:path.size},(_,k)=>{
    const n=path.start+k;return '<button data-level="'+n+'" style="'+(s.seen.includes(n)?'':'filter:grayscale(1)')+'">'+(k+1)+'级'+icon(n)+names[n]+'</button>';
   }).join('')+'</div>';
  }).join(''));
@@ -413,7 +519,7 @@ $('content').addEventListener('click',e=>{
  const el=e.target.closest('[data-level]');
  if(!el)return;
  const n=+el.dataset.level,p=paths[route(n)];
- const info={42:'药碾 → 五级药方 → 点击产丸',70:'每轮可点击四次，冷却 30 分钟',71:'自动落在十字空位，每轮八朵，冷却 5 分钟'};
+ const info={42:'药碾 → 五级药方 → 点击产丸',70:'每轮 '+kitchen()[0]+' 份，冷却 '+kitchen()[1]+' 分钟',71:'自动落在十字空位，每轮八朵，冷却 5 分钟'};
  show(names[n]+' · '+level(n)+' 级','<div class="row">'+icon(n)+'</div><p>来自'+names[p.tool]+' · '+(info[p.tool]||p.rate+'%')+'</p><p>盘上 '+s.b.filter(x=>x===n).length+' 件 · '+(canMerge(n)?'合成 → '+names[n+1]:n===42?'点击消耗体力产丸':'已达最高级')+'</p><button class="action" id="again">返回图鉴</button>');
  $('again').onclick=()=>catalog(route(n));
 });
@@ -534,5 +640,5 @@ async function openNovel(start){
  }catch(error){console.error(error);toast('剧情加载失败，请重试')}
 };
 $('play').disabled=false;$('play').textContent='合成';
-$('help').onclick=()=>show('织造司手札','<p>一、点击闪电器具取物。药碾产药材，五级药方可反复点击产丸，每次消耗 1 体力。梳妆匣产玉梳或滚轮，裁缝车产花帕或鞋。御膳盘每轮点击 4 次，冷却 30 分钟。花树在上下左右空位自动落花，每轮 8 朵，冷却 5 分钟。两者不耗体力。详见图鉴。拖动器具可以换位置。</p><p>二、拖动两件相同物品重叠，或依次点选它们。帘下物品不能移动。将同款同级物品移入帘下，即可揭帘合成并开放该格。停顿约两秒会提示一对。</p><p>三、左右滑动查看八位来客。绿色对勾表示棋盘或库房已有物品，全部集齐后点击交付。点击上方等级查看升级进度和建筑开放条件。银两仅用于本游戏。</p><p>四、选中物品可入库或出售。撤回只保留最近一步，修缮和领俸不可撤回。</p><p>登录后使用站内云存档。游客进度仅保存在本机。</p>');
+$('help').onclick=()=>show('织造司手札','<p>一、点击闪电器具取物。药碾产药材，每张五级药方可点击产丸 32 次，每次消耗 1 体力。梳妆匣产玉梳或滚轮，裁缝车产花帕或鞋。御膳盘在珍品页升级，初始 4 份冷却 30 分钟，满级 10 份冷却 8 分钟。花树在上下左右空位自动落花，每轮 8 朵，冷却 5 分钟。两者不耗体力。详见图鉴。拖动器具可以换位置。</p><p>二、拖动两件相同物品重叠，或依次点选它们。帘下物品不能移动。将同款同级物品移入帘下，即可揭帘合成并开放该格。停顿约两秒会提示一对。</p><p>三、左右滑动查看八位来客。绿色对勾表示棋盘或库房已有物品，全部集齐后点击交付。点击上方等级查看升级进度和建筑开放条件。银两仅用于本游戏。</p><p>四、选中物品可入库或出售。撤回只保留最近一步，道具使用和兑换、珍品交付、升级、修缮和领俸不可撤回。</p><p>登录后使用站内云存档。游客进度仅保存在本机。</p>');
 render();status();setInterval(replenish,1000);setInterval(hintPair,2050);setInterval(grow,1250);
