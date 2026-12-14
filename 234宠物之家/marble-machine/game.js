@@ -545,7 +545,437 @@
     renderControls();
   }
 
-  // Canvas drawing
+  // Photorealistic offscreen-cached board + glass layers & live 3D arcade rendering
+  let boardCache = null;
+  let glassCache = null;
+
+  function makeSeededRand(seed) {
+    let s = seed >>> 0;
+    return () => {
+      s = (s * 1664525 + 1013904223) >>> 0;
+      return s / 4294967296;
+    };
+  }
+
+  function drawScrew(c, x, y, r, angle = 0.65) {
+    c.save();
+    c.translate(x, y);
+    const g = c.createRadialGradient(-r * 0.35, -r * 0.35, r * 0.1, 0, 0, r);
+    g.addColorStop(0, '#fff3cf');
+    g.addColorStop(0.55, '#b88b3d');
+    g.addColorStop(1, '#4b3310');
+    c.beginPath();
+    c.arc(0, 0, r, 0, Math.PI * 2);
+    c.fillStyle = g;
+    c.fill();
+    c.strokeStyle = 'rgba(20, 12, 4, 0.7)';
+    c.lineWidth = 0.9;
+    c.stroke();
+    c.rotate(angle);
+    c.strokeStyle = 'rgba(35, 21, 7, 0.85)';
+    c.lineWidth = Math.max(1, r * 0.28);
+    c.beginPath();
+    c.moveTo(-r * 0.62, 0);
+    c.lineTo(r * 0.62, 0);
+    c.stroke();
+    c.strokeStyle = 'rgba(255, 244, 210, 0.45)';
+    c.lineWidth = 0.7;
+    c.beginPath();
+    c.moveTo(-r * 0.58, r * 0.22);
+    c.lineTo(r * 0.58, r * 0.22);
+    c.stroke();
+    c.restore();
+  }
+
+  function buildBoardCache() {
+    const off = document.createElement('canvas');
+    off.width = B.width * ratio;
+    off.height = B.height * ratio;
+    const c = off.getContext('2d');
+    c.scale(ratio, ratio);
+    const rand = makeSeededRand(2340815);
+
+    // 1. Rich warm varnished maple/walnut wood playfield base
+    const woodBase = c.createRadialGradient(195, 195, 25, 220, 360, 470);
+    woodBase.addColorStop(0, '#c89252');
+    woodBase.addColorStop(0.38, '#a66e37');
+    woodBase.addColorStop(0.76, '#7a4921');
+    woodBase.addColorStop(1, '#4c2a12');
+    c.fillStyle = woodBase;
+    c.fillRect(0, 0, B.width, B.height);
+
+    // 2. Organic vertical wood-grain fibers & subtle cathedral rings
+    c.save();
+    for (let i = 0; i < 210; i++) {
+      const baseX = (i / 210) * B.width + (rand() - 0.5) * 3;
+      const amp = 1.2 + rand() * 3.8;
+      const freq = 0.004 + rand() * 0.009;
+      const phaseShift = rand() * Math.PI * 2;
+      const dark = rand() > 0.34;
+      c.strokeStyle = dark
+        ? 'rgba(54, 26, 8, ' + (0.045 + rand() * 0.11).toFixed(3) + ')'
+        : 'rgba(255, 220, 165, ' + (0.03 + rand() * 0.075).toFixed(3) + ')';
+      c.lineWidth = 0.6 + rand() * 1.9;
+      c.beginPath();
+      for (let y = 0; y <= B.height; y += 22) {
+        const x = baseX + Math.sin(y * freq + phaseShift) * amp;
+        if (y === 0) c.moveTo(x, y);
+        else c.lineTo(x, y);
+      }
+      c.stroke();
+    }
+    // Fine horizontal lacquer pores / satin wood sheen
+    for (let i = 0; i < 90; i++) {
+      const y = rand() * B.height;
+      const x = rand() * B.width;
+      c.fillStyle = 'rgba(42, 18, 5, ' + (0.04 + rand() * 0.06).toFixed(3) + ')';
+      c.fillRect(x, y, 1.2, 8 + rand() * 18);
+    }
+    c.restore();
+
+    // 3. Vintage inlaid pinball playfield artwork painted beneath clearcoat varnish
+    c.save();
+    // Clip strictly to the interior cabinet dome
+    c.beginPath();
+    c.moveTo(B.playLeft, B.pocketTopY);
+    c.lineTo(B.playLeft, B.archCy);
+    c.arc(B.archCx, B.archCy, B.archR, Math.PI, 0, false);
+    c.lineTo(B.laneRight, B.pocketTopY);
+    c.closePath();
+    c.clip();
+
+    // Classic arcade sunburst medallion centered behind top bumper (213, 212)
+    const cx = 213, cy = 212;
+    const rays = 16;
+    for (let i = 0; i < rays; i++) {
+      const a0 = (i / rays) * Math.PI * 2;
+      const a1 = ((i + 0.45) / rays) * Math.PI * 2;
+      c.beginPath();
+      c.moveTo(cx, cy);
+      c.arc(cx, cy, 178, a0, a1);
+      c.closePath();
+      c.fillStyle = i % 2 === 0 ? 'rgba(138, 28, 28, 0.14)' : 'rgba(24, 58, 56, 0.16)';
+      c.fill();
+    }
+    // Painted cream & crimson vintage concentric rings
+    const ringSpecs = [
+      [158, 'rgba(255, 238, 198, 0.24)', 2.5],
+      [148, 'rgba(146, 30, 28, 0.30)', 7],
+      [139, 'rgba(255, 238, 198, 0.22)', 1.5],
+      [82, 'rgba(24, 62, 58, 0.34)', 6],
+      [74, 'rgba(255, 236, 192, 0.26)', 1.5],
+    ];
+    for (const [rad, col, lw] of ringSpecs) {
+      c.beginPath();
+      c.arc(cx, cy, rad, 0, Math.PI * 2);
+      c.strokeStyle = col;
+      c.lineWidth = lw;
+      c.stroke();
+    }
+
+    // Lower painted chevron guide lanes leading toward the 10 slots
+    const lowerGrad = c.createLinearGradient(0, 320, 0, B.pocketTopY);
+    lowerGrad.addColorStop(0, 'rgba(16, 46, 42, 0.04)');
+    lowerGrad.addColorStop(0.55, 'rgba(15, 42, 38, 0.34)');
+    lowerGrad.addColorStop(1, 'rgba(10, 26, 24, 0.62)');
+    c.fillStyle = lowerGrad;
+    c.fillRect(B.playLeft, 320, B.playRight - B.playLeft, B.pocketTopY - 320);
+
+    // Subtle vintage brass pinstripe diamond inlays on lower field
+    c.strokeStyle = 'rgba(246, 214, 146, 0.16)';
+    c.lineWidth = 1.2;
+    for (const y of [369, 415, 461, 507]) {
+      c.beginPath();
+      c.moveTo(B.playLeft + 26, y);
+      c.lineTo(B.playRight - 26, y);
+      c.stroke();
+    }
+    // Subtle overhead warm tungsten spotlight bloom on varnished wood
+    const spot = c.createRadialGradient(185, 160, 12, 200, 250, 290);
+    spot.addColorStop(0, 'rgba(255, 244, 214, 0.20)');
+    spot.addColorStop(0.5, 'rgba(255, 224, 168, 0.05)');
+    spot.addColorStop(1, 'rgba(0, 0, 0, 0)');
+    c.fillStyle = spot;
+    c.fillRect(0, 0, B.width, B.height);
+    c.restore();
+
+    // 4. Recessed walnut cabinet outer frame corners above the arch
+    c.save();
+    const cornerWood = c.createLinearGradient(0, 0, B.width, B.archCy);
+    cornerWood.addColorStop(0, '#3e2110');
+    cornerWood.addColorStop(0.5, '#2b1509');
+    cornerWood.addColorStop(1, '#1c0d05');
+    c.fillStyle = cornerWood;
+    c.beginPath();
+    c.rect(0, 0, B.width, B.archCy + 2);
+    // Start a separate closed subpath for the arch cutout so evenodd never draws a diagonal chord
+    c.moveTo(B.archCx - B.archR, B.archCy + 2);
+    c.lineTo(B.archCx - B.archR, B.archCy);
+    c.arc(B.archCx, B.archCy, B.archR, Math.PI, 0, false);
+    c.lineTo(B.archCx + B.archR, B.archCy + 2);
+    c.closePath();
+    c.fill('evenodd');
+
+    // Deep recessed cabinet inner drop shadow cast onto playfield from arch & left/right walls
+    c.save();
+    c.beginPath();
+    c.moveTo(B.playLeft, B.floorY);
+    c.lineTo(B.playLeft, B.archCy);
+    c.arc(B.archCx, B.archCy, B.archR, Math.PI, 0, false);
+    c.lineTo(B.laneRight, B.floorY);
+    c.closePath();
+    c.clip();
+    c.shadowColor = 'rgba(0, 0, 0, 0.72)';
+    c.shadowBlur = 18;
+    c.shadowOffsetX = 4;
+    c.shadowOffsetY = 6;
+    c.strokeStyle = 'rgba(0, 0, 0, 0.85)';
+    c.lineWidth = 10;
+    c.beginPath();
+    c.moveTo(B.playLeft - 5, B.floorY + 10);
+    c.lineTo(B.playLeft - 5, B.archCy);
+    c.arc(B.archCx, B.archCy, B.archR + 5, Math.PI, 0, false);
+    c.lineTo(B.laneRight + 5, B.floorY + 10);
+    c.stroke();
+    c.restore();
+
+    // Outer walnut side trim strips (left of playLeft, right of laneRight)
+    c.fillStyle = '#2a1509';
+    c.fillRect(0, B.archCy, B.playLeft, B.height - B.archCy);
+    c.fillRect(B.laneRight, B.archCy, B.width - B.laneRight, B.height - B.archCy);
+    c.restore();
+
+    // 5. Machined dark brushed-steel right launch track (clipped inside the curved arch)
+    c.save();
+    c.beginPath();
+    c.moveTo(B.playLeft, B.floorY);
+    c.lineTo(B.playLeft, B.archCy);
+    c.arc(B.archCx, B.archCy, B.archR - 1, Math.PI, 0, false);
+    c.lineTo(B.laneRight, B.floorY);
+    c.closePath();
+    c.clip();
+    const laneGrad = c.createLinearGradient(B.laneLeft, 0, B.laneRight, 0);
+    laneGrad.addColorStop(0, '#121819');
+    laneGrad.addColorStop(0.28, '#242d30');
+    laneGrad.addColorStop(0.55, '#333f43');
+    laneGrad.addColorStop(0.85, '#1b2225');
+    laneGrad.addColorStop(1, '#0d1213');
+    c.fillStyle = laneGrad;
+    c.fillRect(B.laneLeft, B.dividerTopY, B.laneRight - B.laneLeft, B.floorY - B.dividerTopY);
+    // Subtle vertical brushed-metal track grooves
+    c.strokeStyle = 'rgba(255, 255, 255, 0.06)';
+    c.lineWidth = 1;
+    for (const gx of [B.laneLeft + 6, B.laneCenter, B.laneRight - 6]) {
+      c.beginPath();
+      c.moveTo(gx, B.dividerTopY + 4);
+      c.lineTo(gx, B.floorY - 4);
+      c.stroke();
+    }
+    c.restore();
+
+    // 6. Recessed bottom pocket tray & 10 physical hole openings (behind live LED glow)
+    c.save();
+    const trayGrad = c.createLinearGradient(0, B.pocketTopY, 0, B.floorY);
+    trayGrad.addColorStop(0, '#101818');
+    trayGrad.addColorStop(0.35, '#192323');
+    trayGrad.addColorStop(1, '#0c1212');
+    c.fillStyle = trayGrad;
+    c.fillRect(B.playLeft, B.pocketTopY, B.playRight - B.playLeft, B.floorY - B.pocketTopY);
+
+    // Top beveled shadow lip along pocket entrance
+    const lipShadow = c.createLinearGradient(0, B.pocketTopY, 0, B.pocketTopY + 14);
+    lipShadow.addColorStop(0, 'rgba(0, 0, 0, 0.72)');
+    lipShadow.addColorStop(1, 'rgba(0, 0, 0, 0)');
+    c.fillStyle = lipShadow;
+    c.fillRect(B.playLeft, B.pocketTopY, B.playRight - B.playLeft, 14);
+
+    // Machined circular recess hole at bottom of each pocket
+    for (let i = 0; i < B.pocketCount; i++) {
+      const cxSlot = B.playLeft + (i + 0.5) * B.pocketWidth;
+      const holeY = B.floorY - 12;
+      const holeG = c.createRadialGradient(cxSlot, holeY + 2, 1, cxSlot, holeY, 12);
+      holeG.addColorStop(0, '#020404');
+      holeG.addColorStop(0.75, '#070b0b');
+      holeG.addColorStop(1, '#263434');
+      c.beginPath();
+      c.arc(cxSlot, holeY, 11.5, 0, Math.PI * 2);
+      c.fillStyle = holeG;
+      c.fill();
+      c.strokeStyle = 'rgba(255, 224, 158, 0.18)';
+      c.lineWidth = 1;
+      c.stroke();
+    }
+    c.restore();
+
+    // 7. Divider wall between playfield and launch chute (3D machined brass with cast shadow)
+    c.save();
+    c.fillStyle = 'rgba(0, 0, 0, 0.42)';
+    c.fillRect(B.playRight - 6, B.dividerTopY + 4, 6, B.floorY - B.dividerTopY);
+    const wallGrad = c.createLinearGradient(B.playRight, 0, B.laneLeft, 0);
+    wallGrad.addColorStop(0, '#6a4817');
+    wallGrad.addColorStop(0.28, '#f4d58a');
+    wallGrad.addColorStop(0.58, '#c9963f');
+    wallGrad.addColorStop(1, '#4c320d');
+    c.fillStyle = wallGrad;
+    c.fillRect(B.playRight, B.dividerTopY, B.laneLeft - B.playRight, B.floorY - B.dividerTopY + 2);
+    // Rounded brass cap at top of divider
+    const capGrad = c.createRadialGradient(B.dividerX - 1.2, B.dividerTopY - 1.2, 0.5, B.dividerX, B.dividerTopY, B.dividerHalf + 0.5);
+    capGrad.addColorStop(0, '#fff7dc');
+    capGrad.addColorStop(0.6, '#d29e44');
+    capGrad.addColorStop(1, '#5b3b10');
+    c.beginPath();
+    c.arc(B.dividerX, B.dividerTopY, B.dividerHalf + 0.3, 0, Math.PI * 2);
+    c.fillStyle = capGrad;
+    c.fill();
+    c.restore();
+
+    // 8. Outer brushed-brass curved arch guide rail (3-pass metallic highlight)
+    c.save();
+    const archPath = () => {
+      c.beginPath();
+      c.moveTo(B.playLeft, B.floorY + 2);
+      c.lineTo(B.playLeft, B.archCy);
+      c.arc(B.archCx, B.archCy, B.archR, Math.PI, 0, false);
+      c.lineTo(B.laneRight, B.floorY + 2);
+    };
+    archPath();
+    c.strokeStyle = '#3b2409';
+    c.lineWidth = 7.5;
+    c.stroke();
+    archPath();
+    c.strokeStyle = '#c89742';
+    c.lineWidth = 4.6;
+    c.stroke();
+    archPath();
+    c.strokeStyle = 'rgba(255, 245, 212, 0.72)';
+    c.lineWidth = 1.4;
+    c.stroke();
+    c.restore();
+
+    // 9. Static 3D Brass Pachinko Nails/Pegs & Side Deflector Studs (with cast shadows & shafts)
+    for (const peg of physics.pegs) {
+      c.save();
+      if (peg.kind === 'side') {
+        // Directional cast shadow
+        c.fillStyle = 'rgba(18, 9, 2, 0.52)';
+        c.beginPath();
+        c.ellipse(peg.x + (peg.x < 100 ? 4 : -2), peg.y + 5, peg.r * 1.15, peg.r * 0.95, 0, 0, Math.PI * 2);
+        c.fill();
+        // Dark steel mounting collar
+        c.beginPath();
+        c.arc(peg.x, peg.y, peg.r + 1.2, 0, Math.PI * 2);
+        c.fillStyle = '#2d1c0c';
+        c.fill();
+        // Turned brass dome stud
+        const sg = c.createRadialGradient(peg.x - peg.r * 0.35, peg.y - peg.r * 0.38, 1, peg.x, peg.y, peg.r);
+        sg.addColorStop(0, '#fff7dc');
+        sg.addColorStop(0.32, '#f0c971');
+        sg.addColorStop(0.75, '#a87424');
+        sg.addColorStop(1, '#4c300a');
+        c.beginPath();
+        c.arc(peg.x, peg.y, peg.r, 0, Math.PI * 2);
+        c.fillStyle = sg;
+        c.fill();
+      } else {
+        // Directional cast shadow on lacquered wood
+        c.fillStyle = 'rgba(22, 10, 3, 0.50)';
+        c.beginPath();
+        c.ellipse(peg.x + 3.2, peg.y + 4.8, peg.r * 1.15, peg.r * 0.85, 0.35, 0, Math.PI * 2);
+        c.fill();
+        // Short 2.5D cylindrical brass nail shaft underneath head
+        c.fillStyle = '#5e3e14';
+        c.fillRect(peg.x - 1.7, peg.y + 0.5, 3.4, 3.8);
+        // Dark contact rim
+        c.beginPath();
+        c.arc(peg.x, peg.y, peg.r + 0.7, 0, Math.PI * 2);
+        c.fillStyle = 'rgba(38, 22, 6, 0.85)';
+        c.fill();
+        // Turned hemispherical brass nail head
+        const pg = c.createRadialGradient(peg.x - 1.7, peg.y - 1.9, 0.4, peg.x, peg.y, peg.r);
+        pg.addColorStop(0, '#ffffff');
+        pg.addColorStop(0.28, '#fce4a6');
+        pg.addColorStop(0.68, '#c59038');
+        pg.addColorStop(1, '#58390f');
+        c.beginPath();
+        c.arc(peg.x, peg.y, peg.r, 0, Math.PI * 2);
+        c.fillStyle = pg;
+        c.fill();
+      }
+      c.restore();
+    }
+
+    // 10. Bottom machined brass floor plate & corner rivets
+    c.save();
+    const plateGrad = c.createLinearGradient(0, B.floorY, 0, B.height);
+    plateGrad.addColorStop(0, '#5a3a16');
+    plateGrad.addColorStop(0.25, '#3b2410');
+    plateGrad.addColorStop(1, '#1d1007');
+    c.fillStyle = plateGrad;
+    c.fillRect(0, B.floorY, B.width, B.height - B.floorY);
+    c.fillStyle = '#d9ab56';
+    c.fillRect(B.playLeft - 2, B.floorY - 1, B.laneRight - B.playLeft + 4, 2.5);
+    c.fillStyle = 'rgba(255, 246, 215, 0.65)';
+    c.fillRect(B.playLeft - 2, B.floorY - 1, B.laneRight - B.playLeft + 4, 0.9);
+    // Decorative brass screws along bottom wooden trim
+    for (const sx of [32, 130, 230, 330, 396]) {
+      drawScrew(c, sx, B.floorY + 10, 3.4, sx * 0.13);
+    }
+    // Corner screws in top walnut corners
+    drawScrew(c, 22, 22, 4.4, 0.5);
+    drawScrew(c, B.width - 22, 22, 4.4, 2.1);
+    c.restore();
+
+    return off;
+  }
+
+  function buildGlassCache() {
+    const off = document.createElement('canvas');
+    off.width = B.width * ratio;
+    off.height = B.height * ratio;
+    const c = off.getContext('2d');
+    c.scale(ratio, ratio);
+
+    // Subtle realistic tempered-glass diagonal reflection sheen (never obscures playfield)
+    c.save();
+    const sheen1 = c.createLinearGradient(0, 0, 290, 310);
+    sheen1.addColorStop(0, 'rgba(255, 255, 255, 0.085)');
+    sheen1.addColorStop(0.28, 'rgba(255, 255, 255, 0.045)');
+    sheen1.addColorStop(0.32, 'rgba(255, 255, 255, 0.0)');
+    sheen1.addColorStop(1, 'rgba(255, 255, 255, 0.0)');
+    c.fillStyle = sheen1;
+    c.beginPath();
+    c.moveTo(0, 0);
+    c.lineTo(310, 0);
+    c.lineTo(0, 390);
+    c.closePath();
+    c.fill();
+
+    // Thin secondary softbox glint stripe across lower-right glass
+    const sheen2 = c.createLinearGradient(240, 360, 440, 560);
+    sheen2.addColorStop(0, 'rgba(255, 255, 255, 0)');
+    sheen2.addColorStop(0.45, 'rgba(255, 252, 240, 0.032)');
+    sheen2.addColorStop(0.55, 'rgba(255, 252, 240, 0.032)');
+    sheen2.addColorStop(1, 'rgba(255, 255, 255, 0)');
+    c.fillStyle = sheen2;
+    c.fillRect(0, 0, B.width, B.height);
+
+    // Subtle glass edge inner bevel vignette
+    const vig = c.createRadialGradient(B.width * 0.5, B.height * 0.48, B.width * 0.36, B.width * 0.5, B.height * 0.5, B.height * 0.62);
+    vig.addColorStop(0, 'rgba(0, 0, 0, 0)');
+    vig.addColorStop(0.84, 'rgba(0, 0, 0, 0.06)');
+    vig.addColorStop(1, 'rgba(0, 0, 0, 0.32)');
+    c.fillStyle = vig;
+    c.fillRect(0, 0, B.width, B.height);
+
+    // Crisp 1px inner glass edge highlight
+    c.strokeStyle = 'rgba(255, 248, 230, 0.14)';
+    c.lineWidth = 1.5;
+    c.strokeRect(1, 1, B.width - 2, B.height - 2);
+    c.restore();
+
+    return off;
+  }
+
   function getDisplayedLitInfo() {
     if (activeRound && (phase === 'armed' || phase === 'flying')) {
       return { litHoles: activeRound.litHoles, mult: activeRound.multiplier, color: activeRound.tierColor, demo: false };
@@ -553,71 +983,36 @@
     if (lastResult && phase === 'result') {
       return { litHoles: lastResult.litHoles, mult: lastResult.multiplier, color: lastResult.tierColor, demo: false };
     }
-    // Gentle idle chase animation across the 10 holes before first bet
     const idx = Math.floor(clock * 2.4) % B.pocketCount;
     return { litHoles: [idx, (idx + 5) % B.pocketCount], mult: null, color: '#38bdf8', demo: true };
   }
 
   function draw() {
+    if (!boardCache) boardCache = buildBoardCache();
+    if (!glassCache) glassCache = buildGlassCache();
+
     ctx.clearRect(0, 0, B.width, B.height);
+    // 1. Pre-rendered photorealistic wood/brass/painted board
+    ctx.drawImage(boardCache, 0, 0, B.width, B.height);
 
-    // Cabinet interior background
-    const bgGrad = ctx.createRadialGradient(210, 220, 30, 210, 360, 420);
-    bgGrad.addColorStop(0, '#16352f');
-    bgGrad.addColorStop(0.65, '#0d221e');
-    bgGrad.addColorStop(1, '#081512');
-    ctx.fillStyle = bgGrad;
-    ctx.fillRect(0, 0, B.width, B.height);
-
-    // Subtle arcade geometric grid glow on felt
+    // 2. One-way hinged chrome flapper gate at top of launch chute
     ctx.save();
-    ctx.strokeStyle = 'rgba(255, 241, 200, 0.035)';
-    ctx.lineWidth = 1;
-    for (let y = 180; y < 560; y += 46) {
-      ctx.beginPath();
-      ctx.moveTo(B.playLeft, y);
-      ctx.lineTo(B.playRight, y);
-      ctx.stroke();
-    }
-    ctx.restore();
-
-    // Top arch recessed frame
-    ctx.save();
-    ctx.fillStyle = '#071210';
-    ctx.beginPath();
-    ctx.rect(0, 0, B.width, B.archCy);
-    ctx.arc(B.archCx, B.archCy, B.archR, Math.PI, 0, false);
-    ctx.closePath();
-    ctx.fill('evenodd');
-
-    // Outer metallic arch & side rails
-    ctx.strokeStyle = '#c89b4b';
-    ctx.lineWidth = 4;
-    ctx.beginPath();
-    ctx.moveTo(B.playLeft, B.floorY + 2);
-    ctx.lineTo(B.playLeft, B.archCy);
-    ctx.arc(B.archCx, B.archCy, B.archR, Math.PI, 0, false);
-    ctx.lineTo(B.laneRight, B.floorY + 2);
-    ctx.stroke();
-
-    // Launch lane background
-    ctx.fillStyle = 'rgba(6, 17, 15, 0.72)';
-    ctx.fillRect(B.laneLeft, B.dividerTopY, B.laneRight - B.laneLeft, B.floorY - B.dividerTopY);
-
-    // Divider wall between playfield and launch lane
-    const wallGrad = ctx.createLinearGradient(B.playRight, 0, B.laneLeft, 0);
-    wallGrad.addColorStop(0, '#9a7230');
-    wallGrad.addColorStop(0.5, '#e8c474');
-    wallGrad.addColorStop(1, '#7c5922');
-    ctx.fillStyle = wallGrad;
-    ctx.fillRect(B.playRight, B.dividerTopY, B.laneLeft - B.playRight, B.floorY - B.dividerTopY + 2);
-    ctx.beginPath();
-    ctx.arc(B.dividerX, B.dividerTopY, B.dividerHalf, 0, Math.PI * 2);
-    ctx.fill();
-
-    // One-way spring gate at launch exit
     const archYAtDivider = B.archCy - Math.sqrt(B.archR * B.archR - (B.dividerX - B.archCx) ** 2);
-    ctx.strokeStyle = physics.gateClosed ? '#f59e0b' : 'rgba(148, 163, 184, 0.55)';
+    ctx.lineCap = 'round';
+    // Shadow
+    ctx.strokeStyle = 'rgba(0, 0, 0, 0.5)';
+    ctx.lineWidth = 4.5;
+    ctx.beginPath();
+    if (physics.gateClosed) {
+      ctx.moveTo(B.dividerX + 2, archYAtDivider + 4);
+      ctx.lineTo(B.dividerX + 2, B.dividerTopY);
+    } else {
+      ctx.moveTo(B.dividerX + 2, archYAtDivider + 4);
+      ctx.lineTo(B.dividerX - 16, B.dividerTopY - 20);
+    }
+    ctx.stroke();
+    // Chrome flapper arm
+    ctx.strokeStyle = physics.gateClosed ? '#f3d182' : '#d8e3e8';
     ctx.lineWidth = 3;
     ctx.beginPath();
     if (physics.gateClosed) {
@@ -628,26 +1023,47 @@
       ctx.lineTo(B.dividerX - 18, B.dividerTopY - 22);
     }
     ctx.stroke();
+    // Brass hinge pin at arch
+    drawScrew(ctx, B.dividerX, archYAtDivider + 3, 3.2, 0.9);
     ctx.restore();
 
-    // Top inner info badge inside the dome
+    // 3. Recessed vintage enamel nameplate inside upper arch
     ctx.save();
+    const px = B.archCx - 18;
+    const py = 58;
+    const pw = 212;
+    const ph = 26;
+    ctx.fillStyle = 'rgba(0, 0, 0, 0.45)';
+    roundRect(ctx, px - pw / 2 + 2, py - ph / 2 + 3, pw, ph, 13);
+    ctx.fill();
+    const plaqueGrad = ctx.createLinearGradient(0, py - ph / 2, 0, py + ph / 2);
+    plaqueGrad.addColorStop(0, '#1f1611');
+    plaqueGrad.addColorStop(0.5, '#110c09');
+    plaqueGrad.addColorStop(1, '#261a12');
+    ctx.fillStyle = plaqueGrad;
+    roundRect(ctx, px - pw / 2, py - ph / 2, pw, ph, 13);
+    ctx.fill();
+    ctx.strokeStyle = '#c99742';
+    ctx.lineWidth = 1.4;
+    ctx.stroke();
+    drawScrew(ctx, px - pw / 2 + 10, py, 2.3, 0.4);
+    drawScrew(ctx, px + pw / 2 - 10, py, 2.3, 1.8);
     ctx.textAlign = 'center';
-    ctx.fillStyle = 'rgba(255, 241, 200, 0.78)';
-    ctx.font = '700 12px "Microsoft YaHei", sans-serif';
+    ctx.textBaseline = 'middle';
+    ctx.font = '700 11.5px "Microsoft YaHei", sans-serif';
     if (activeRound && (phase === 'armed' || phase === 'flying')) {
       ctx.fillStyle = activeRound.tierColor;
-      ctx.fillText(
-        '本局投入 ' + activeRound.bet + ' 枚 · 亮 ' + activeRound.litCount + ' 洞 · 命中 ×' + activeRound.multiplier,
-        B.archCx - 16,
-        66
-      );
+      ctx.shadowColor = activeRound.tierColor;
+      ctx.shadowBlur = 8;
+      ctx.fillText('投入 ' + activeRound.bet + ' 枚 · 亮 ' + activeRound.litCount + ' 洞 · 命中 ×' + activeRound.multiplier, px, py + 0.5);
+      ctx.shadowBlur = 0;
     } else {
-      ctx.fillText('向下拖动右侧拉杆发射弹珠', B.archCx - 16, 66);
+      ctx.fillStyle = '#f3d9a4';
+      ctx.fillText('下拉右侧弹簧拉杆发射钢珠', px, py + 0.5);
     }
     ctx.restore();
 
-    // Draw 10 bottom pockets & lights
+    // 4. 10 Bottom Pockets — faceted acrylic jewel lamps & volumetric light spill
     const litInfo = getDisplayedLitInfo();
     const revealing = lightRevealTimer > 0;
     const flashIdx = Math.floor(clock * 28) % B.pocketCount;
@@ -658,278 +1074,437 @@
       const isLit = revealing ? (i === flashIdx || i === (flashIdx + 3) % 10) : litInfo.litHoles.includes(i);
       const isLanded = lastResult && phase === 'result' && lastResult.hole === i;
 
-      // Pocket cavity background
       ctx.save();
       if (isLit) {
-        const g = ctx.createLinearGradient(0, B.pocketTopY, 0, B.floorY);
-        const alphaTop = litInfo.demo ? '22' : '58';
-        const alphaBot = litInfo.demo ? '0c' : '22';
-        g.addColorStop(0, litInfo.color + alphaTop);
-        g.addColorStop(1, litInfo.color + alphaBot);
-        ctx.fillStyle = g;
-        ctx.fillRect(x0 + 2, B.pocketTopY, B.pocketWidth - 4, B.floorY - B.pocketTopY);
-
-        // Glow halo above lit pocket
+        const pulse = litInfo.demo ? 0.5 : (0.82 + 0.18 * Math.sin(clock * 7.5 + i));
+        // Volumetric upward glow spill onto lacquered wood above the lit pocket
         if (!litInfo.demo) {
-          const pulse = 0.72 + 0.28 * Math.sin(clock * 7 + i);
+          const spill = ctx.createRadialGradient(cx, B.pocketTopY + 18, 4, cx, B.pocketTopY + 12, 46);
+          spill.addColorStop(0, litInfo.color + '55');
+          spill.addColorStop(0.55, litInfo.color + '1c');
+          spill.addColorStop(1, litInfo.color + '00');
+          ctx.fillStyle = spill;
+          ctx.fillRect(x0 - 16, B.pocketTopY - 34, B.pocketWidth + 32, 64);
+        }
+        // Illuminated pocket recess interior
+        const g = ctx.createLinearGradient(0, B.pocketTopY, 0, B.floorY);
+        g.addColorStop(0, litInfo.color + (litInfo.demo ? '26' : '64'));
+        g.addColorStop(0.55, litInfo.color + (litInfo.demo ? '10' : '2c'));
+        g.addColorStop(1, litInfo.color + '08');
+        ctx.fillStyle = g;
+        ctx.fillRect(x0 + 2.5, B.pocketTopY + 1, B.pocketWidth - 5, B.floorY - B.pocketTopY - 2);
+
+        // Glowing top LED strip
+        if (!litInfo.demo) {
           ctx.globalAlpha = pulse;
-          ctx.fillStyle = litInfo.color;
-          ctx.fillRect(x0 + 4, B.pocketTopY + 1, B.pocketWidth - 8, 4);
+          ctx.fillStyle = '#fff9e6';
+          ctx.shadowColor = litInfo.color;
+          ctx.shadowBlur = 10;
+          ctx.fillRect(x0 + 6, B.pocketTopY + 2, B.pocketWidth - 12, 3);
+          ctx.shadowBlur = 0;
           ctx.globalAlpha = 1;
         }
-      } else {
-        ctx.fillStyle = isLanded ? 'rgba(148, 163, 184, 0.16)' : 'rgba(7, 16, 14, 0.6)';
-        ctx.fillRect(x0 + 2, B.pocketTopY, B.pocketWidth - 4, B.floorY - B.pocketTopY);
+      } else if (isLanded) {
+        ctx.fillStyle = 'rgba(255, 232, 185, 0.10)';
+        ctx.fillRect(x0 + 2.5, B.pocketTopY + 1, B.pocketWidth - 5, B.floorY - B.pocketTopY - 2);
       }
 
-      // LED lamp bulb inside pocket
-      const bulbY = B.pocketTopY + 20;
+      // Faceted acrylic jewel lamp inside chrome bezel
+      const bulbY = B.pocketTopY + 22;
+      const bulbR = isLit && !litInfo.demo ? 8.2 : 6.6;
+      // Chrome bezel ring
+      const bezelG = ctx.createLinearGradient(cx - bulbR, bulbY - bulbR, cx + bulbR, bulbY + bulbR);
+      bezelG.addColorStop(0, '#eef2f5');
+      bezelG.addColorStop(0.5, '#7c878d');
+      bezelG.addColorStop(1, '#262d30');
       ctx.beginPath();
-      ctx.arc(cx, bulbY, isLit && !litInfo.demo ? 7.5 : 5.5, 0, Math.PI * 2);
+      ctx.arc(cx, bulbY, bulbR + 2.2, 0, Math.PI * 2);
+      ctx.fillStyle = bezelG;
+      ctx.fill();
+
       if (isLit) {
-        ctx.fillStyle = litInfo.color;
+        const lg = ctx.createRadialGradient(cx - 2, bulbY - 2, 1, cx, bulbY, bulbR);
+        lg.addColorStop(0, '#ffffff');
+        lg.addColorStop(0.35, litInfo.color);
+        lg.addColorStop(1, '#122024');
+        ctx.beginPath();
+        ctx.arc(cx, bulbY, bulbR, 0, Math.PI * 2);
+        ctx.fillStyle = lg;
         ctx.shadowColor = litInfo.color;
-        ctx.shadowBlur = litInfo.demo ? 6 : 14;
+        ctx.shadowBlur = litInfo.demo ? 6 : 16;
         ctx.fill();
         ctx.shadowBlur = 0;
       } else {
-        ctx.fillStyle = '#243a35';
+        // Smoked dark acrylic unlit lens
+        const ug = ctx.createRadialGradient(cx - 2, bulbY - 2, 0.5, cx, bulbY, bulbR);
+        ug.addColorStop(0, '#445254');
+        ug.addColorStop(0.55, '#1d2728');
+        ug.addColorStop(1, '#0b1011');
+        ctx.beginPath();
+        ctx.arc(cx, bulbY, bulbR, 0, Math.PI * 2);
+        ctx.fillStyle = ug;
         ctx.fill();
-        ctx.strokeStyle = '#38544e';
-        ctx.lineWidth = 1;
-        ctx.stroke();
       }
+      // Curved glass lens highlight crescent
+      ctx.beginPath();
+      ctx.arc(cx - bulbR * 0.28, bulbY - bulbR * 0.3, bulbR * 0.28, 0, Math.PI * 2);
+      ctx.fillStyle = isLit ? 'rgba(255, 255, 255, 0.78)' : 'rgba(255, 255, 255, 0.24)';
+      ctx.fill();
 
-      // Multiplier or hole number label
+      // Backlit multiplier plaque or metallic slot number
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
       if (isLit && !litInfo.demo && litInfo.mult) {
-        ctx.fillStyle = '#fff9e6';
-        ctx.font = '800 13px system-ui, sans-serif';
-        ctx.fillText('×' + litInfo.mult, cx, B.pocketTopY + 46);
+        ctx.fillStyle = '#fffdf2';
+        ctx.shadowColor = litInfo.color;
+        ctx.shadowBlur = 8;
+        ctx.font = '800 13.5px system-ui, sans-serif';
+        ctx.fillText('×' + litInfo.mult, cx, B.pocketTopY + 48);
+        ctx.shadowBlur = 0;
       } else {
-        ctx.fillStyle = isLit ? 'rgba(226, 232, 240, 0.75)' : 'rgba(148, 163, 184, 0.55)';
-        ctx.font = '600 11px system-ui, sans-serif';
-        ctx.fillText(String(i + 1), cx, B.pocketTopY + 46);
+        ctx.fillStyle = isLit ? 'rgba(241, 236, 222, 0.85)' : 'rgba(182, 166, 138, 0.55)';
+        ctx.font = '700 11px system-ui, sans-serif';
+        ctx.fillText(String(i + 1), cx, B.pocketTopY + 48);
       }
-      // Small bottom slot index
-      ctx.fillStyle = 'rgba(163, 184, 176, 0.55)';
-      ctx.font = '600 10px system-ui, sans-serif';
+      ctx.fillStyle = 'rgba(218, 198, 158, 0.45)';
+      ctx.font = '600 9.5px system-ui, sans-serif';
       ctx.fillText('#' + (i + 1), cx, B.floorY - 12);
       ctx.restore();
     }
 
-    // Pocket dividers
+    // 5. Machined 3D brass pocket dividers (drawn over pocket glow for true depth)
     for (const div of physics.dividers) {
-      ctx.fillStyle = '#b98f43';
-      ctx.fillRect(div.x - div.r + 0.5, div.topY, (div.r - 0.5) * 2, div.bottomY - div.topY);
+      ctx.save();
+      // Right-side cast shadow inside slot
+      ctx.fillStyle = 'rgba(0, 0, 0, 0.48)';
+      ctx.fillRect(div.x + div.r - 0.5, div.topY + 2, 4, div.bottomY - div.topY - 2);
+      // Beveled brass vertical fin
+      const dg = ctx.createLinearGradient(div.x - div.r, 0, div.x + div.r, 0);
+      dg.addColorStop(0, '#6a4716');
+      dg.addColorStop(0.35, '#f6d88e');
+      dg.addColorStop(0.7, '#be8c36');
+      dg.addColorStop(1, '#4b300c');
+      ctx.fillStyle = dg;
+      ctx.fillRect(div.x - div.r + 0.3, div.topY, (div.r - 0.3) * 2, div.bottomY - div.topY);
+      // Turned brass rounded tip cap
+      const cg = ctx.createRadialGradient(div.x - 1.2, div.topY - 1.2, 0.4, div.x, div.topY, div.r + 0.5);
+      cg.addColorStop(0, '#ffffff');
+      cg.addColorStop(0.35, '#f7d98f');
+      cg.addColorStop(0.8, '#a87524');
+      cg.addColorStop(1, '#4d300b');
       ctx.beginPath();
-      ctx.arc(div.x, div.topY, div.r, 0, Math.PI * 2);
-      ctx.fillStyle = '#f2d388';
+      ctx.arc(div.x, div.topY, div.r + 0.4, 0, Math.PI * 2);
+      ctx.fillStyle = cg;
       ctx.fill();
+      ctx.restore();
     }
 
-    // Floor plate
-    ctx.fillStyle = '#29443d';
-    ctx.fillRect(B.playLeft - 2, B.floorY, B.laneRight - B.playLeft + 4, B.height - B.floorY);
-    ctx.strokeStyle = '#c89b4b';
-    ctx.lineWidth = 2;
-    ctx.beginPath();
-    ctx.moveTo(B.playLeft, B.floorY);
-    ctx.lineTo(B.laneRight, B.floorY);
-    ctx.stroke();
-
-    // Draw bumpers
+    // 6. Real 3D Translucent Acrylic Pop-Bumpers (mushroom caps with chrome skirts & shadows)
     for (const bm of physics.bumpers) {
       const flash = physics.hitFlashes.find(f => f.x === bm.x && f.y === bm.y);
-      const scale = flash ? 1 + 0.16 * (flash.life / flash.maxLife) : 1;
-      const r = bm.r * scale;
+      const kickPulse = flash ? flash.life / flash.maxLife : 0;
+      const r = bm.r * (1 + 0.14 * kickPulse);
 
       ctx.save();
+      // Soft cast shadow onto lacquered wood
+      ctx.fillStyle = 'rgba(18, 8, 2, 0.58)';
       ctx.beginPath();
-      ctx.arc(bm.x, bm.y, r + 4, 0, Math.PI * 2);
-      ctx.fillStyle = bm.color + (flash ? '55' : '22');
+      ctx.ellipse(bm.x + 5, bm.y + 7.5, r * 1.08, r * 1.02, 0.2, 0, Math.PI * 2);
       ctx.fill();
 
-      const grad = ctx.createRadialGradient(bm.x - r * 0.3, bm.y - r * 0.3, 2, bm.x, bm.y, r);
-      grad.addColorStop(0, '#fff7df');
-      grad.addColorStop(0.45, bm.color);
-      grad.addColorStop(1, '#1a2d29');
+      // Glowing light spill onto wood when active/hit
+      const haloR = r + 14 + kickPulse * 14;
+      const halo = ctx.createRadialGradient(bm.x, bm.y, r * 0.7, bm.x, bm.y, haloR);
+      halo.addColorStop(0, bm.color + (kickPulse > 0 ? '88' : '30'));
+      halo.addColorStop(1, bm.color + '00');
+      ctx.fillStyle = halo;
       ctx.beginPath();
-      ctx.arc(bm.x, bm.y, r, 0, Math.PI * 2);
-      ctx.fillStyle = grad;
+      ctx.arc(bm.x, bm.y, haloR, 0, Math.PI * 2);
       ctx.fill();
-      ctx.strokeStyle = '#fde68a';
-      ctx.lineWidth = 2;
-      ctx.stroke();
 
+      // Chrome mechanical rubber bumper skirt
+      const skirtG = ctx.createLinearGradient(bm.x - r, bm.y - r, bm.x + r, bm.y + r);
+      skirtG.addColorStop(0, '#ffffff');
+      skirtG.addColorStop(0.35, '#bfc7cc');
+      skirtG.addColorStop(0.7, '#586268');
+      skirtG.addColorStop(1, '#1e2428');
       ctx.beginPath();
-      ctx.arc(bm.x, bm.y, r * 0.42, 0, Math.PI * 2);
-      ctx.strokeStyle = 'rgba(255,255,255,0.65)';
-      ctx.lineWidth = 1.5;
+      ctx.arc(bm.x, bm.y, r + 1.5, 0, Math.PI * 2);
+      ctx.fillStyle = skirtG;
+      ctx.fill();
+
+      // Molded translucent acrylic dome
+      const domeR = r - 1.5;
+      const domeG = ctx.createRadialGradient(bm.x - domeR * 0.3, bm.y - domeR * 0.34, 1.5, bm.x, bm.y, domeR);
+      domeG.addColorStop(0, '#ffffff');
+      domeG.addColorStop(0.24, kickPulse > 0 ? '#fff6d6' : bm.color);
+      domeG.addColorStop(0.68, bm.color);
+      domeG.addColorStop(1, '#1c1412');
+      ctx.beginPath();
+      ctx.arc(bm.x, bm.y, domeR, 0, Math.PI * 2);
+      ctx.fillStyle = domeG;
+      ctx.fill();
+
+      // Internal scalloped pinball bumper ring
+      ctx.beginPath();
+      ctx.arc(bm.x, bm.y, domeR * 0.64, 0, Math.PI * 2);
+      ctx.strokeStyle = 'rgba(255, 250, 232, ' + (0.45 + kickPulse * 0.45).toFixed(2) + ')';
+      ctx.lineWidth = 1.8;
+      ctx.setLineDash([4, 3]);
       ctx.stroke();
+      ctx.setLineDash([]);
+
+      // Curved acrylic studio glare arc (top-left)
+      ctx.beginPath();
+      ctx.ellipse(bm.x - domeR * 0.26, bm.y - domeR * 0.32, domeR * 0.34, domeR * 0.19, -0.65, 0, Math.PI * 2);
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.42)';
+      ctx.fill();
+
+      // Center machined brass cap screw
+      drawScrew(ctx, bm.x, bm.y, Math.max(3.6, domeR * 0.24), 0.7);
       ctx.restore();
     }
 
-    // Draw pegs & side deflectors
-    for (const peg of physics.pegs) {
-      ctx.save();
-      const grad = ctx.createRadialGradient(peg.x - 1.5, peg.y - 1.5, 0.5, peg.x, peg.y, peg.r);
-      if (peg.kind === 'side') {
-        grad.addColorStop(0, '#fde68a');
-        grad.addColorStop(1, '#926320');
-      } else {
-        grad.addColorStop(0, '#fff4cf');
-        grad.addColorStop(0.6, '#d6aa55');
-        grad.addColorStop(1, '#6f4f1c');
-      }
-      ctx.beginPath();
-      ctx.arc(peg.x, peg.y, peg.r, 0, Math.PI * 2);
-      ctx.fillStyle = grad;
-      ctx.fill();
-      ctx.restore();
-    }
-
-    // Hit flash ripples
+    // 7. Dynamic spark & ring ripples on peg/bumper hits
     for (const f of physics.hitFlashes) {
       const t = 1 - f.life / f.maxLife;
       ctx.save();
       ctx.globalAlpha = (1 - t) * 0.85;
-      ctx.strokeStyle = f.color;
-      ctx.lineWidth = f.kind === 'bumper' ? 3 : 2;
+      ctx.strokeStyle = f.kind === 'bumper' ? '#fff3c4' : '#fde68a';
+      ctx.lineWidth = f.kind === 'bumper' ? 2.6 : 1.5;
       ctx.beginPath();
-      ctx.arc(f.x, f.y, f.r + t * (f.kind === 'bumper' ? 18 : 10), 0, Math.PI * 2);
+      ctx.arc(f.x, f.y, f.r + 2 + t * (f.kind === 'bumper' ? 16 : 9), 0, Math.PI * 2);
       ctx.stroke();
       ctx.restore();
     }
 
-    // Draw plunger & coiled spring in right launch tube
+    // 8. 3D Helical Steel Spring Plunger & Turned Red Bakelite Grip Knob
     const visualPull = phase === 'flying' ? plungerDisplayPull : pullAmount;
     const plungerY = B.plungerRestY + visualPull * B.plungerMaxPull;
     drawPlunger(plungerY, visualPull);
 
-    // Draw marble trail
-    if (physics.active && physics.trail.length > 1) {
-      for (let i = 0; i < physics.trail.length; i++) {
+    // 9. Subtle chrome motion sheen trail
+    if (physics.active && physics.trail.length > 2) {
+      for (let i = 0; i < physics.trail.length - 1; i++) {
         const pt = physics.trail[i];
-        const alpha = ((i + 1) / physics.trail.length) * 0.32;
-        const tr = B.ballRadius * (0.35 + (0.55 * (i + 1)) / physics.trail.length);
+        const frac = (i + 1) / physics.trail.length;
         ctx.beginPath();
-        ctx.arc(pt.x, pt.y, tr, 0, Math.PI * 2);
-        ctx.fillStyle = 'rgba(253, 230, 138, ' + alpha.toFixed(3) + ')';
+        ctx.arc(pt.x, pt.y, B.ballRadius * (0.28 + frac * 0.48), 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(255, 245, 220, ' + (frac * 0.16).toFixed(3) + ')';
         ctx.fill();
       }
     }
 
-    // Draw the marble
+    // 10. Real Mirror-Polished Chrome Steel Ball Bearing
     const showBall = phase !== 'result' || physics.settled;
     if (showBall) {
-      const b = physics.ball;
-      ctx.save();
-      ctx.shadowColor = 'rgba(253, 230, 138, 0.45)';
-      ctx.shadowBlur = 10;
-      const ballGrad = ctx.createRadialGradient(b.x - 3.2, b.y - 3.4, 1.2, b.x, b.y, b.r);
-      ballGrad.addColorStop(0, '#ffffff');
-      ballGrad.addColorStop(0.28, '#e2f1f8');
-      ballGrad.addColorStop(0.7, '#7ca5b8');
-      ballGrad.addColorStop(1, '#263a47');
-      ctx.beginPath();
-      ctx.arc(b.x, b.y, b.r, 0, Math.PI * 2);
-      ctx.fillStyle = ballGrad;
-      ctx.fill();
-      ctx.strokeStyle = 'rgba(255,255,255,0.65)';
-      ctx.lineWidth = 1;
-      ctx.stroke();
-      ctx.restore();
+      drawSteelMarble(physics.ball);
     }
 
-    // Draw celebration / miss particles
+    // 11. Celebration / spark particles
     for (const p of particles) {
       ctx.save();
       ctx.globalAlpha = Math.max(0, p.life / p.maxLife);
       ctx.fillStyle = p.color;
+      ctx.shadowColor = p.color;
+      ctx.shadowBlur = 6;
       ctx.beginPath();
       ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
       ctx.fill();
       ctx.restore();
     }
 
-    // Floating payout popup
+    // 12. Top-most tempered glass cover reflection & vignette
+    ctx.drawImage(glassCache, 0, 0, B.width, B.height);
+
+    // 13. Floating payout popup (rendered cleanly above glass)
     if (floatingText && floatingText.life > 0) {
       const prog = 1 - floatingText.life / floatingText.maxLife;
-      const fx = Math.max(82, Math.min(B.playRight - 82, floatingText.x));
-      const fy = floatingText.y - prog * 48;
+      const fx = Math.max(84, Math.min(B.playRight - 84, floatingText.x));
+      const fy = floatingText.y - prog * 52;
       ctx.save();
       ctx.globalAlpha = Math.min(1, floatingText.life * 2.2);
-      ctx.font = '800 18px "Microsoft YaHei", sans-serif';
+      ctx.font = '800 17px "Microsoft YaHei", sans-serif';
       ctx.textAlign = 'center';
-      ctx.fillStyle = 'rgba(7, 18, 16, 0.82)';
-      const w = ctx.measureText(floatingText.text).width + 20;
-      roundRect(ctx, fx - w / 2, fy - 16, w, 30, 10);
+      const w = ctx.measureText(floatingText.text).width + 24;
+      ctx.fillStyle = 'rgba(20, 12, 7, 0.88)';
+      roundRect(ctx, fx - w / 2, fy - 16, w, 31, 10);
       ctx.fill();
+      ctx.strokeStyle = 'rgba(235, 190, 96, 0.65)';
+      ctx.lineWidth = 1.3;
+      ctx.stroke();
       ctx.fillStyle = floatingText.color;
       ctx.fillText(floatingText.text, fx, fy + 5);
       ctx.restore();
     }
   }
 
+  function drawSteelMarble(b) {
+    ctx.save();
+    // Realistic directional drop shadow on wooden playfield
+    const speedLift = Math.min(3, Math.hypot(b.vx, b.vy) / 550);
+    ctx.fillStyle = 'rgba(12, 6, 2, 0.56)';
+    ctx.beginPath();
+    ctx.ellipse(b.x + 3.6 + speedLift * 0.5, b.y + 5.2 + speedLift, b.r * 0.98, b.r * 0.82, 0.25, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Base chrome sphere environment map
+    ctx.beginPath();
+    ctx.arc(b.x, b.y, b.r, 0, Math.PI * 2);
+    ctx.clip();
+
+    const env = ctx.createLinearGradient(b.x - b.r, b.y - b.r, b.x + b.r * 0.8, b.y + b.r);
+    env.addColorStop(0, '#f5f8fa');
+    env.addColorStop(0.28, '#cdd6dc');
+    env.addColorStop(0.52, '#3d4952'); // Crisp horizon band reflection
+    env.addColorStop(0.72, '#8b6844'); // Warm wooden playfield bounce reflection!
+    env.addColorStop(1, '#1b2227');
+    ctx.fillStyle = env;
+    ctx.fillRect(b.x - b.r, b.y - b.r, b.r * 2, b.r * 2);
+
+    // Subtle colored reflection if close to a glowing bumper
+    for (const bm of physics.bumpers) {
+      const d = Math.hypot(b.x - bm.x, b.y - bm.y);
+      if (d < 68) {
+        const alpha = ((1 - d / 68) * 0.32).toFixed(2);
+        const rx = b.x + ((bm.x - b.x) / (d || 1)) * b.r * 0.45;
+        const ry = b.y + ((bm.y - b.y) / (d || 1)) * b.r * 0.45;
+        const rg = ctx.createRadialGradient(rx, ry, 0.5, rx, ry, b.r * 0.75);
+        rg.addColorStop(0, bm.color);
+        rg.addColorStop(1, 'rgba(0,0,0,0)');
+        ctx.globalAlpha = Number(alpha);
+        ctx.fillStyle = rg;
+        ctx.fillRect(b.x - b.r, b.y - b.r, b.r * 2, b.r * 2);
+        ctx.globalAlpha = 1;
+      }
+    }
+
+    // Crisp overhead studio softbox window reflection (upper-left)
+    ctx.fillStyle = 'rgba(255, 255, 255, 0.92)';
+    ctx.beginPath();
+    ctx.ellipse(b.x - b.r * 0.34, b.y - b.r * 0.36, b.r * 0.32, b.r * 0.21, -0.55, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Warm lower-right bounce rim highlight
+    ctx.strokeStyle = 'rgba(255, 214, 152, 0.48)';
+    ctx.lineWidth = 1.6;
+    ctx.beginPath();
+    ctx.arc(b.x, b.y, b.r - 0.9, 0.2, 1.45);
+    ctx.stroke();
+
+    // Outer ambient occlusion edge
+    ctx.strokeStyle = 'rgba(10, 14, 18, 0.65)';
+    ctx.lineWidth = 1.3;
+    ctx.beginPath();
+    ctx.arc(b.x, b.y, b.r - 0.3, 0, Math.PI * 2);
+    ctx.stroke();
+    ctx.restore();
+  }
+
   function drawPlunger(plungerY, pull) {
     const cx = B.laneCenter;
-    const baseBottom = B.floorY - 2;
+    const baseBottom = B.floorY - 3;
+    const topSpring = plungerY + 11;
+    const span = Math.max(14, baseBottom - topSpring);
+    const coils = 9;
+    const coilHalfW = 8.5;
 
-    // Spring coils between plunger head and floor
     ctx.save();
-    const coils = 8;
-    const topSpring = plungerY + 8;
-    const span = Math.max(12, baseBottom - topSpring);
-    ctx.strokeStyle = pull > 0.65 ? '#f59e0b' : '#b8c7c2';
-    ctx.lineWidth = 2.4;
-    ctx.beginPath();
-    ctx.moveTo(cx, topSpring);
+    // 1. Back half of 3D helical coils (darker shaded steel behind central rod)
+    ctx.lineCap = 'round';
     for (let i = 0; i < coils; i++) {
-      const y1 = topSpring + ((i + 0.25) / coils) * span;
-      const y2 = topSpring + ((i + 0.75) / coils) * span;
-      ctx.lineTo(cx - 9, y1);
-      ctx.lineTo(cx + 9, y2);
+      const y1 = topSpring + (i / coils) * span;
+      const y2 = topSpring + ((i + 0.5) / coils) * span;
+      ctx.strokeStyle = '#3f4950';
+      ctx.lineWidth = 2.6;
+      ctx.beginPath();
+      ctx.moveTo(cx + coilHalfW, y1);
+      ctx.lineTo(cx - coilHalfW, y2);
+      ctx.stroke();
     }
-    ctx.lineTo(cx, baseBottom);
-    ctx.stroke();
 
-    // Central steel rod
-    ctx.strokeStyle = '#94a3b8';
-    ctx.lineWidth = 3;
-    ctx.beginPath();
-    ctx.moveTo(cx, plungerY + 4);
-    ctx.lineTo(cx, B.floorY + 14);
-    ctx.stroke();
+    // 2. Central brushed chrome plunger shaft
+    const rodG = ctx.createLinearGradient(cx - 3.5, 0, cx + 3.5, 0);
+    rodG.addColorStop(0, '#3a444a');
+    rodG.addColorStop(0.35, '#eef3f7');
+    rodG.addColorStop(0.65, '#89969e');
+    rodG.addColorStop(1, '#232a2e');
+    ctx.fillStyle = rodG;
+    ctx.fillRect(cx - 2.6, plungerY + 4, 5.2, B.floorY - plungerY + 12);
 
-    // Plunger striker plate
-    ctx.fillStyle = '#e8c474';
-    roundRect(ctx, B.laneLeft + 2, plungerY, B.laneRight - B.laneLeft - 4, 9, 3);
+    // 3. Front half of 3D helical coils (bright metallic steel crossing in front of rod)
+    for (let i = 0; i < coils; i++) {
+      const y2 = topSpring + ((i + 0.5) / coils) * span;
+      const y3 = topSpring + ((i + 1) / coils) * span;
+      const coilG = ctx.createLinearGradient(cx - coilHalfW, y2, cx + coilHalfW, y3);
+      coilG.addColorStop(0, '#6a767e');
+      coilG.addColorStop(0.45, pull > 0.7 ? '#ffe5a8' : '#f4f8fb');
+      coilG.addColorStop(1, '#4c575e');
+      ctx.strokeStyle = coilG;
+      ctx.lineWidth = 2.8;
+      ctx.beginPath();
+      ctx.moveTo(cx - coilHalfW, y2);
+      ctx.lineTo(cx + coilHalfW, y3);
+      ctx.stroke();
+    }
+
+    // 4. Machined brass striker cylinder + black rubber tip cushion
+    ctx.fillStyle = '#1b1d1f';
+    roundRect(ctx, B.laneLeft + 3, plungerY, B.laneRight - B.laneLeft - 6, 4.5, 2);
+    ctx.fill();
+    const headG = ctx.createLinearGradient(B.laneLeft + 2, 0, B.laneRight - 2, 0);
+    headG.addColorStop(0, '#6a4716');
+    headG.addColorStop(0.35, '#f6db96');
+    headG.addColorStop(0.7, '#c08c34');
+    headG.addColorStop(1, '#492e0b');
+    ctx.fillStyle = headG;
+    roundRect(ctx, B.laneLeft + 2, plungerY + 4, B.laneRight - B.laneLeft - 4, 7.5, 2.5);
     ctx.fill();
 
-    // Red arcade lever grip knob at bottom
-    const knobY = Math.min(B.height - 10, plungerY + 42);
-    const knobGrad = ctx.createRadialGradient(cx - 3, knobY - 3, 1, cx, knobY, 11);
-    knobGrad.addColorStop(0, '#fda4af');
-    knobGrad.addColorStop(0.55, '#e11d48');
-    knobGrad.addColorStop(1, '#881337');
-    ctx.beginPath();
-    ctx.arc(cx, knobY, 10, 0, Math.PI * 2);
-    ctx.fillStyle = knobGrad;
+    // 5. Chrome mounting bushing collar at floor
+    const collarG = ctx.createLinearGradient(B.laneLeft + 2, 0, B.laneRight - 2, 0);
+    collarG.addColorStop(0, '#364047');
+    collarG.addColorStop(0.4, '#e6edf2');
+    collarG.addColorStop(1, '#262e33');
+    ctx.fillStyle = collarG;
+    roundRect(ctx, B.laneLeft + 3, B.floorY - 4, B.laneRight - B.laneLeft - 6, 6, 2);
     ctx.fill();
-    ctx.strokeStyle = '#fde68a';
-    ctx.lineWidth = 1.5;
-    ctx.stroke();
 
-    // Helpful pull cue arrow when ready
+    // 6. Glossy turned crimson Bakelite spherical handle knob
+    const knobY = Math.min(B.height - 11, plungerY + 46);
+    ctx.fillStyle = 'rgba(0, 0, 0, 0.55)';
+    ctx.beginPath();
+    ctx.ellipse(cx + 2.5, knobY + 3.5, 10.5, 9.5, 0, 0, Math.PI * 2);
+    ctx.fill();
+    const knobG = ctx.createRadialGradient(cx - 3.5, knobY - 3.8, 1, cx, knobY, 10.5);
+    knobG.addColorStop(0, '#ffd4dc');
+    knobG.addColorStop(0.26, '#e11d48');
+    knobG.addColorStop(0.75, '#881337');
+    knobG.addColorStop(1, '#3b0717');
+    ctx.beginPath();
+    ctx.arc(cx, knobY, 10.2, 0, Math.PI * 2);
+    ctx.fillStyle = knobG;
+    ctx.fill();
+    ctx.strokeStyle = 'rgba(255, 220, 165, 0.55)';
+    ctx.lineWidth = 1;
+    ctx.stroke();
+    // Crisp specular glare dot on knob
+    ctx.fillStyle = 'rgba(255, 255, 255, 0.78)';
+    ctx.beginPath();
+    ctx.ellipse(cx - 3.4, knobY - 3.8, 3.2, 1.9, -0.55, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Gentle brass arrow cue when ready to pull
     if (phase !== 'flying' && pull < 0.05 && (state.marbles > 0 || phase === 'armed')) {
       const bob = Math.sin(clock * 5) * 4;
-      ctx.fillStyle = 'rgba(253, 230, 138, 0.85)';
+      ctx.fillStyle = 'rgba(253, 224, 152, 0.92)';
+      ctx.shadowColor = 'rgba(0, 0, 0, 0.8)';
+      ctx.shadowBlur = 4;
       ctx.font = '700 11px "Microsoft YaHei", sans-serif';
       ctx.textAlign = 'center';
-      ctx.fillText('拉', cx, plungerY - 26 + bob);
+      ctx.fillText('下拉', cx, plungerY - 26 + bob);
       ctx.fillText('↓', cx, plungerY - 13 + bob);
+      ctx.shadowBlur = 0;
     }
     ctx.restore();
   }
