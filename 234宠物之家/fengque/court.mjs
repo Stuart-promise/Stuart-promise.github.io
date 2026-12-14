@@ -246,15 +246,20 @@ $('orders').onwheel=e=>{
  }
 };
 
+const mobileBoard=matchMedia('(any-pointer:coarse), (max-width: 760px)');
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
 function motion(el,frames,duration,delay=0){
  if(reduced.matches||!el?.animate)return;
- return el.animate(frames,{duration,delay,easing:'ease-out',fill:'backwards'});
+ try{
+  const anim=el.animate(frames,{duration,delay,easing:'ease-out',fill:'backwards'});
+  setTimeout(()=>{if(anim.playState!=='finished')anim.cancel()},duration+delay+100);
+  return anim;
+ }catch{return}
 }
 function transient(el,frames,duration){
  document.body.append(el);
  const animation=motion(el,frames,duration);
- if(animation)animation.onfinish=animation.oncancel=()=>el.remove();
+ if(animation){animation.onfinish=animation.oncancel=()=>el.remove();setTimeout(()=>el.remove(),duration+100)}
  else el.remove();
 }
 function doors(){
@@ -267,6 +272,10 @@ function doors(){
 }
 function fly(n,from,to){
  if(reduced.matches)return;
+ if(mobileBoard.matches){
+  motion(to.querySelector('i'),[{transform:'scale(.72)'},{transform:'scale(1.07)'},{transform:'none'}],240);
+  return;
+ }
  const a=from.getBoundingClientRect(),b=to.getBoundingClientRect();
  const dx=b.left+b.width/2-a.left-a.width/2,dy=b.top+b.height/2-a.top-a.height/2;
  const el=document.createElement('div');
@@ -303,7 +312,7 @@ function place(a,b,dragged=false){
   if(8 in s.built)s.estate.merges++;
   sound(74,78,81);s.b[b]=n+1;s.b[a]=-1;commit();
   const cell=board.children[b];
-  const delay=dragged?0:190;
+  const delay=dragged||mobileBoard.matches?0:190;
   motion(cell.firstChild,[{transform:'scale(.3)',opacity:.4},{transform:'scale(1.26)',opacity:1},{transform:'scale(.92)'},{transform:'none'}],330,delay);
   const burst=document.createElement('span');
   burst.className='burst';cell.append(burst);
@@ -319,7 +328,7 @@ function place(a,b,dragged=false){
   [s.b[a],s.b[b]]=[m,n];commit();
   for(const [index,k] of [[a,1],[b,-1]]){
    if(dragged&&index===b)continue;
-   motion(board.children[index].firstChild,[{transform:'translate('+dx*k+'px,'+dy*k+'px)'},{transform:'none'}],190);
+   motion(board.children[index].firstChild,mobileBoard.matches?[{transform:'scale(.8)'},{transform:'none'}]:[{transform:'translate('+dx*k+'px,'+dy*k+'px)'},{transform:'none'}],190);
   }
  }
 }
@@ -342,7 +351,7 @@ function tap(i){
   remember();if(n===70)spend(n);else{if(s.energy===60)s.stamp=Date.now();s.energy--}
   s.b[j]=produce(n);commit();sound(69,76);
   fly(s.b[j],board.children[i],board.children[j]);
-  motion(board.children[j].firstChild,[{opacity:0},{opacity:0,offset:.72},{opacity:1}],360);
+  if(!mobileBoard.matches)motion(board.children[j].firstChild,[{opacity:0},{opacity:0,offset:.72},{opacity:1}],360);
   motion(board.children[i].firstChild,[{transform:'scale(1)'},{transform:'scale(.84) rotate(-9deg)'},{transform:'scale(1.1)'},{transform:'none'}],280);
   return;
  }
@@ -350,6 +359,13 @@ function tap(i){
 }
 function distance(a,b){return Math.abs(a%7-b%7)+Math.abs(Math.floor(a/7)-Math.floor(b/7))}
 const board=$('board');
+function resetMotion(){
+ drag?.ghost?.remove();drag=null;
+ document.querySelectorAll('.flight,.gate,#ghost').forEach(el=>el.remove());
+ board.getAnimations?.({subtree:true}).forEach(anim=>anim.cancel());
+}
+for(const event of ['pagehide','blur','orientationchange'])window.addEventListener(event,resetMotion);
+document.addEventListener('visibilitychange',resetMotion);
 board.onpointerdown=e=>{
  const cell=e.target.closest('.cell');if(!cell||drag||e.button!==0)return;
  board.setPointerCapture(e.pointerId);
@@ -424,7 +440,7 @@ function drawMap(){
  $('hint').textContent=s.done===0?'拖动看宫苑 · 合成赚银两':lv===100?'十处宫苑已开放':'还需 '+(threshold(lv+1)-s.xp)+' 经验升至 '+(lv+1)+' 级';
 }
 $('play').onclick=()=>{$('world').hidden=true;main.hidden=false;window.scrollTo(0,0);doors()};
-$('home').onclick=$('visit').onclick=()=>{main.hidden=true;$('world').hidden=false;drawMap();map.refresh()};
+$('home').onclick=$('visit').onclick=()=>{resetMotion();main.hidden=true;$('world').hidden=false;drawMap();map.refresh()};
 $('power').onclick=$('gift').onclick;
 $('night').onclick=()=>{s.night=!s.night;previous=null;save();render()};
 $('atlas').onclick=()=>{
