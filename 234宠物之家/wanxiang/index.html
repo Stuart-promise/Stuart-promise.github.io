@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="color-scheme" content="dark">
+<title>万象酒馆 · 修仙长生</title><link rel="stylesheet" href="inn.css">
+<script data-game-account src="../account.js?v=wx1"></script><script defer src="../game-assets.js?v=1"></script>
+</head><body>
+<header><a href="../games.html">‹ 游戏大厅</a><strong>万象酒馆</strong><button id="rules">游玩说明</button></header>
+<main>
+<section id="landing">
+<div class="overline">卷 一　 /　 云 海 问 仙</div>
+<h1>修仙长生</h1>
+<p class="verse">天上长生一日，人间借寿几何？</p>
+<div class="stamp">渡月津</div>
+<div id="opening"><p>今夜，渡月津的河水向天上流。岸边九十九盏纸灯，最后一盏写着你的名字。落款却是三百年前。</p><p>陆照雪：「想拜入照微宗，先把船钱给我。只收一件东西——你最不肯忘的那一天。」</p></div>
+<div id="setup" hidden>
+<label>道号 <input id="hero" maxlength="12" placeholder="自取道号" value="青禾"></label>
+<div id="roots"><button>青木 · 结缘</button><button>流火 · 修行</button><button>玄水 · 探秘</button></div>
+<button class="gold" id="begin">执灯入世　→</button></div>
+<div id="entry">正在寻找你的命灯…</div>
+<small>DeepSeek 互动叙事　·　六幕二十四回　·　账号云存档</small>
+</section>
+<section id="play" hidden>
+<div class="strip"><button id="profile"></button><button id="history">行记</button><button id="again">重开</button></div>
+<article><div id="chapter"></div><div id="action"></div><div id="story"></div><div id="gain"></div></article>
+<div id="choices"></div>
+<form id="free"><textarea rows="2" maxlength="360" placeholder="说一句话，或写下你想做的事…" aria-label="自由行动"></textarea><button class="gold">行 动</button></form>
+<small id="quota"></small>
+</section>
+<p id="notice" role="status"></p><button id="retry" hidden>重新载入云存档</button>
+</main>
+<dialog><form method="dialog"><button>关闭 ×</button></form><h2></h2><div id="detail"></div></dialog>
+<script type="module" src="inn.mjs"></script></body></html>
