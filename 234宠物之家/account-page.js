@@ -113,6 +113,7 @@ const signInParams = new URLSearchParams(location.search);
 const signInSource = signInParams.get('from');
 const destinations = new Map([
   ['home', ['./', '返回主界面']],
+  ['shijie', ['./shijie/', '返回拾阶数学']],
   ['study', ['./study.html', '返回学习空间']],
   ['games', ['./games.html', '返回游戏大厅']],
   ['chess', ['./chess/?online=1', '返回国际象棋']],

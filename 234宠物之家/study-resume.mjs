@@ -6,7 +6,7 @@ const panel = document.querySelector('#study-resume');
 const list = document.querySelector('#resume-tasks');
 const english = {cet4:'四级', cet6:'六级', zhongkao:'中考', gaokao:'高考'};
 const chinese = {changsha:'长沙中考', gaokao:'高考'};
-const modules = [...Object.keys(english).map(b=>'vocab-'+b), ...Object.keys(chinese).map(b=>'chinese-'+b)];
+const modules = ['shijie',...Object.keys(english).map(b=>'vocab-'+b), ...Object.keys(chinese).map(b=>'chinese-'+b)];
 let summary = null;
 let refreshInFlight = null;
 let frame = 0;
@@ -61,6 +61,9 @@ function render() {
       tasks.push({title:'今日错题', description:'还剩 '+summary.dueCount+' 道待重做',
         href:'./mistakes/?v=practice1#today', priority:3});
     }
+    const math=parse(data('shijie')['pet234:shijie:last']);
+    if(math?.title && /^#(lesson=|[?]unit=|sprint=)[a-zA-Z0-9&=_-]+$/.test(math.path))
+      tasks.push({title:'拾阶数学',description:'继续 · '+math.title,href:'./shijie/'+math.path,priority:2});
     const links = tasks.sort((a,b)=>a.priority-b.priority).map(task=>{
       const row = document.createElement('li'), link = document.createElement('a');
       const title = document.createElement('strong'), detail = document.createElement('span');

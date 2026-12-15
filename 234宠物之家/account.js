@@ -8,11 +8,11 @@
   const API = 'https://111.228.4.20';
   const SESSION = 'pet234:session:v1';
   const PENDING_LOGOUT = 'pet234:logout-pending:v1';
-  const modules = {
+  const modules = {shijie:'拾阶数学',
     'chinese-changsha':'长沙中考古诗文', 'chinese-gaokao':'高考古诗文', 'vocab-cet4':'四级单词', 'vocab-cet6':'六级单词', 'vocab-zhongkao':'长沙中考单词', 'vocab-gaokao':'高考单词',
     fishing:'钓鱼模拟器', 'coin-tycoon':'金币大亨', spider:'蜘蛛纸牌', animal2048:'动物 2048', blocks:'俄罗斯方块最高分', 'animal-drop':'动物合成最高分'
   };
-  const prefixes = {'chinese-changsha':'pet234:chinese:v1:changsha:', 'chinese-gaokao':'pet234:chinese:v1:gaokao:', 'vocab-cet4':'pet234:vocab:v1:cet4:', 'vocab-cet6':'pet234:vocab:v1:cet6:', 'vocab-zhongkao':'pet234:vocab:v1:zhongkao:', 'vocab-gaokao':'pet234:vocab:v1:gaokao:'};
+  const prefixes = {shijie:'pet234:shijie:','chinese-changsha':'pet234:chinese:v1:changsha:', 'chinese-gaokao':'pet234:chinese:v1:gaokao:', 'vocab-cet4':'pet234:vocab:v1:cet4:', 'vocab-cet6':'pet234:vocab:v1:cet6:', 'vocab-zhongkao':'pet234:vocab:v1:zhongkao:', 'vocab-gaokao':'pet234:vocab:v1:gaokao:'};
   const singleKeys = {fishing:'pet234-fishing-v1','coin-tycoon':'pet234-coin-tycoon-v1',spider:'pet234-spider-v1',animal2048:'pet234-animal2048-v1',blocks:'pet234-blocks-best','animal-drop':'pet234-animal-drop-best'};
   Object.assign(modules, {'fengque':'凤阙重华','mines':'扫雷','sudoku':'数独','seven-sins':'七宗罪测试','reader':'小说阅读','arcade':'街机游戏厅','gold-miner':'黄金矿工','fish-joy':'捕鱼达人','fruit-ninja':'水果忍者','angry-birds':'愤怒的小鸟','gomoku':'五子棋','xiangqi':'中国象棋','checkers':'跳棋','flight':'飞行棋','marble-machine':'幸运弹珠机'});
   for (const game of ['fengque', 'mines', 'sudoku', 'seven-sins', 'reader', 'arcade', 'gold-miner', 'fish-joy', 'fruit-ninja', 'angry-birds', 'gomoku', 'xiangqi', 'checkers', 'flight', 'marble-machine']) prefixes[game] = 'pet234:game:' + game + ':';

@@ -1,0 +1,22 @@
+.sj-bar,.sj-dialog{font:14px/1.65 system-ui,sans-serif;color:#1a4239;background:#f8fbf6;letter-spacing:0}
+.sj-bar{position:sticky;top:0;z-index:100;display:flex;align-items:center;justify-content:center;gap:32px;padding:7px 14px;border-bottom:1px solid #dbe8df}
+.sj-row,.sj-head{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.sj-bar a,.sj-dialog a{color:#246b58;font-size:13px;text-decoration:none;padding:4px 7px}
+.sj-bar button,.sj-dialog button{font:600 14px/1.45 system-ui;padding:8px 12px;border:0;background:#e2f0e9;color:#1d5f50;border-radius:11px;cursor:pointer;min-height:35px;width:auto}
+.sj-bar button:hover,.sj-dialog button:hover{background:#cce6d7}
+.sj-bar button.primary,.sj-dialog button.primary{background:#156855;color:white}
+.sj-dialog{padding:0;border:1px solid #dceae0;border-radius:20px;box-shadow:0 20px 80px #102f3244;width:min(540px,94vw);margin:auto;overflow:hidden}
+.sj-dialog::backdrop{background:#092b2bb0;backdrop-filter:blur(4px)}
+.sj-head{padding:12px 20px;color:#fff;background:#134c43;font-size:17px}
+.sj-body{padding:18px 20px 28px;max-height:69dvh;overflow:auto;overscroll-behavior:contain;overflow-wrap:anywhere}
+.sj-body button{margin:5px 6px 5px 0}.sj-body button:disabled{opacity:.6}
+.sj-body .sj-wide{display:block;text-align:left;width:100%;padding:14px}
+.sj-body progress{width:100%;accent-color:#147459}
+.sj-body small{display:block;color:#58776e;margin:9px 0;font-size:13px}
+.sj-body input,.sj-body textarea{font:16px/1.55 system-ui;background:white;color:#163833;border:1px solid #a9cbbc;border-radius:10px;padding:10px;width:100%;box-sizing:border-box}
+.sj-body summary{cursor:pointer;color:#17614e;font-weight:600;padding:8px 0}
+.sj-body p,.sj-log{white-space:pre-wrap;margin:10px 0}
+.sj-card,.sj-hero,.sj-problem{padding:15px;border-radius:14px;background:white;margin-bottom:12px;border:1px solid #d6e7dd}
+.sj-hero{background:#165748;color:white;font-size:17px}.sj-problem{font-size:17px}
+@media(max-width:760px){.sj-bar{display:block;padding:4px 10px 7px}.sj-row{gap:3px}.sj-bar button{padding:7px 5px;font-size:clamp(11px,3.3vw,14px);flex:auto}.sj-bar a{font-size:12px}}
+#root .trial header{position:static}html{scroll-padding-top:88px}
