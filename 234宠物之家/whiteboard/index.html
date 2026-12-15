@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f7f9f7"><link rel="icon" href="data:,">
+<title>随手白板 · 234宠物之家</title><link rel="stylesheet" href="./board.css">
+</head><body>
+<main id="paper" aria-label="无限草稿纸"><canvas id="ink"></canvas><canvas id="live" aria-label="单指书写，双指平移缩放"></canvas></main>
+<header><div class="box" id="brand"><a href="../study.html">‹ 学习空间</a><strong>随手白板</strong></div><div class="box" id="ops"></div></header>
+<div id="intro"><b>从这里落笔</b><span>单指书写 · 双指移动和缩放</span><span>电脑按住空格拖动画布</span></div>
+<aside><div class="box" id="history"></div><div class="box" id="view"></div></aside>
+<footer><div class="box" id="tools"></div></footer>
+<div id="status" role="status">本机草稿</div>
+<div id="toast" hidden role="status"></div>
+<dialog id="sheet"><div class="title"><h2></h2><div id="exit"></div></div><div id="contents"></div></dialog>
+<script src="../room-config.js"></script><script src="../relay.js"></script><script type="module" src="./board.js"></script>
+</body></html>
