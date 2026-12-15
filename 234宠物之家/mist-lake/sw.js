@@ -1,6 +1,6 @@
 
 const scope=self.registration.scope
-const files=['./index.html',...["assets/index-GTpnJwYV.css","assets/index-CTY7MgDx.js"]].map(f=>new URL(f,scope).href)
+const files=['./index.html',...["assets/index-DrkgXufo.css","assets/index-D-aduaWc.js"]].map(f=>new URL(f,scope).href)
 const prefix='mist-lake:'+scope
 const cacheName=prefix+JSON.stringify(files)
 self.addEventListener('install',e=>e.waitUntil((async()=>{
