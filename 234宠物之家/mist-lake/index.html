@@ -1,18 +1,18 @@
 <!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#243836"><link rel="icon" href="data:,"><title>雾汀湖 · 234宠物之家</title>  <script type="module" crossorigin src="./assets/index-D-aduaWc.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-DrkgXufo.css">
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#243836"><link rel="icon" href="data:,"><title>雾汀湖 · 234宠物之家</title>  <script type="module" crossorigin src="./assets/index-DJccb2An.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-C41wg85s.css">
 </head>
 <body>
 <div id="loading">正在生成湖岸与水面…</div>
-<header class="glass"><button id="toggle" aria-expanded="true"><svg viewBox="0 0 32 30"><path d="M2 18L12 5l6 8 4-6 8 11M2 22q4-3 8 0t8 0 8 0l4 1M5 27h22"/></svg><strong>雾汀湖</strong><small id="fps">— FPS</small><span id="arrow">⌃</span></button>
-<section><div class="row"><span>画质</span><div id="quality"><button>低</button><button>中</button><button>高</button></div></div>
+<header class="glass"><canvas id="toggle" aria-expanded="true" aria-label="雾汀湖设置" class="key" tabindex="0" role="button"></canvas>
+<section><div class="row"><span>画质</span><div id="quality"><canvas aria-label="低" class="key" tabindex="0" role="button"></canvas><canvas aria-label="中" class="key" tabindex="0" role="button"></canvas><canvas aria-label="高" class="key" tabindex="0" role="button"></canvas></div></div>
 <label>时间<input id="time" type="range" min="6" max="18" step=".1" value="8.4"><output></output></label>
 <label>雾气<input id="fog" type="range" value="38"><output></output></label>
 <div class="help">WASD / 方向键　航行<br>拖拽　环视与下潜　 ·　滚轮　缩放<br>空格　切换水上 / 水下视角<br>F　蓄力抛竿、提竿、长按收线</div>
-<div class="links"><button id="reset">回到出发点</button><a href="../games.html">游戏大厅 ↗</a></div></section></header>
-<button class="glass" id="dive"><svg viewBox="0 0 24 24"><path d="M1 5q3-3 6 0t6 0 6 0l4 1M12 10v11m-6-6 6 6 6-6"/></svg><span>潜入水下</span></button>
+<div class="links"><canvas id="reset" aria-label="回到出发点" class="key" tabindex="0" role="button"></canvas><canvas id="hall" aria-label="游戏大厅 ↗" class="key" tabindex="0" role="button"></canvas></div></section></header>
+<canvas class="glass key" id="dive" aria-label="潜入水下" tabindex="0" role="button"></canvas>
 <div class="glass" id="meter"><div id="compass">➤</div><b id="speed">0.0</b> km/h <i></i><span id="depth"></span></div>
-<div id="pad"><button type="button" data-k="KeyA" aria-label="左转"></button><button type="button" data-k="KeyD" aria-label="右转"></button><div></div><button type="button" data-k="KeyS" aria-label="倒车"></button><button type="button" data-k="KeyW" aria-label="前进"></button></div>
-<div id="locker" class="glass"><span id="balance"></span><button id="bag"></button><button id="book">图鉴</button></div>
-<div id="dock" class="glass"><div id="notice" hidden></div><progress max="1" id="power" hidden></progress><button id="retrieve" hidden>收竿</button><button type="button" id="cast" aria-label="按住抛竿"></button></div>
-<dialog id="collection"><button id="close">×</button><button id="bagtab">鱼仓</button><button id="booktab">图鉴</button><div id="summary"></div><div id="entries"></div><div id="saving"></div></dialog></body></html>
+<div id="pad"><canvas data-k="KeyA" aria-label="左转" class="key" tabindex="0" role="button"></canvas><canvas data-k="KeyD" aria-label="右转" class="key" tabindex="0" role="button"></canvas><div></div><canvas data-k="KeyS" aria-label="倒车" class="key" tabindex="0" role="button"></canvas><canvas data-k="KeyW" aria-label="前进" class="key" tabindex="0" role="button"></canvas></div>
+<div id="locker" class="glass"><span id="balance"></span><canvas id="bag" aria-label="鱼仓" class="key" tabindex="0" role="button"></canvas><canvas id="book" aria-label="图鉴" class="key" tabindex="0" role="button"></canvas></div>
+<div id="dock" class="glass"><div id="notice" hidden></div><progress max="1" id="power" hidden></progress><canvas id="retrieve" hidden aria-label="收竿" class="key" tabindex="0" role="button"></canvas><canvas id="cast" aria-label="按住抛竿" class="key" tabindex="0" role="button"></canvas></div>
+<dialog id="collection"><canvas id="close" aria-label="关闭" class="key" tabindex="0" role="button"></canvas><canvas id="bagtab" aria-label="鱼仓" class="key" tabindex="0" role="button"></canvas><canvas id="booktab" aria-label="图鉴" class="key" tabindex="0" role="button"></canvas><div id="summary"></div><div id="entries"></div><div id="saving"></div></dialog></body></html>
