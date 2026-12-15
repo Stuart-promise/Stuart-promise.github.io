@@ -4,7 +4,7 @@ import {connect} from './room.js'
 const paper=$('paper'),base=$('ink').getContext('2d',{alpha:false}),live=$('live').getContext('2d',{desynchronized:true})
 const names={pen:'画笔',mark:'荧光笔',erase:'橡皮',line:'直线',arrow:'箭头',rect:'矩形',circle:'椭圆',text:'文字',move:'移动'}
 let tool='pen',shape='arrow',color=colors[0],size=3,style=1,onlyPen=false,space=false
-let W,H,D,ox,oy,z=1,items=new Map(),undo=[],redo=[],draft,remote,room,number='',shared=false,paired=false
+let W,H,D,ox,oy,z=1,items=new Map(),undo=[],redo=[],draft,remote,room,number='',ready=false,shared=false,paired=false
 let viewDirty=true,frame=0,saving,changeId=0,loaded=false,hasDrawn=false,mode='private',owner='guest'
 try{owner=JSON.parse(localStorage.getItem('pet234:session:v1'))?.user?.id||owner}catch{}
 const db=new Promise((resolve,reject)=>{
@@ -14,7 +14,7 @@ const db=new Promise((resolve,reject)=>{
 })
 const store=()=>owner+'-'+mode
 function status(t){
- $('status').textContent=paired?'双人讲题 · '+number:room?'等待加入 · '+number:t||(shared?'上次讲题 · 本机':'私人草稿 · 本机')
+ $('status').textContent=paired?'双人讲题 · '+number:room?(ready?'等待加入 · '+number:'正在连接…'):t||(shared?'上次讲题 · 本机':'私人草稿 · 本机')
 }
 function persist(){
  if(!loaded||removed.length)return
@@ -258,7 +258,7 @@ function options(){
  add('p','草稿自动保存在当前浏览器。双人讲题只保留最近一次，重要内容请导出图片。')
 }
 function leave(message){
- room?.close();room=null;paired=false;remote=null;request(false)
+ room?.close();room=null;ready=false;paired=false;remote=null;request(false)
  $('together').paint('双人讲题',true)
  status();if(message)toast(message)
 }
@@ -268,7 +268,7 @@ function join(host,code){
  number=code.slice(1)
  try{
  room=connect(code,host,{
- ready:()=>{if(host)rooms()},
+ ready:()=>{ready=true;status();if(host&&$('sheet').open&&$('leave'))rooms()},
  start(){
   paired=true;load('meeting',true);close();status()
   pick('pen');color=host?colors[0]:colors[2];$('color').paint('笔触与纸张',false,color)
@@ -288,6 +288,11 @@ function rooms(error=''){
  panel('双人讲题')
  if(error)add('p',error)
  if(room){
+ if(!ready){
+ add('p','正在连接房间服务…')
+ key(row(),'leave','取消连接',()=>{leave('已取消');close()},{width:110})
+ return
+ }
  add('p',paired?'双人画布 · 已连接':'等待另一位同学，分享下面的房间码')
  add('div',number,'code')
  add('p','双方独立缩放。找不到对方的笔迹时，点击定位键。结束后可在更多选项中切换回私人草稿。')
