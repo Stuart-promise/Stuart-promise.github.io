@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="zh-CN" class="h-full preload" translate="no">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>OpenFrontIO · 领土争霸 · 234宠物之家</title>
+    <script>
+      window.BOOTSTRAP_CONFIG = {
+        gameEnv: "prod",
+        turnstileSiteKey: "",
+        jwtAudience: "openfront.local",
+        gitCommit: "pet234",
+        cdnBase: new URL("./", window.location.href).href.replace(/\/$/, ""),
+        assetManifest: {},
+      };
+    </script>
+    <script src="../account.js?v=evolve1"></script>
+    <style>
+      html { color-scheme: dark; }
+      html.preload { background: #0b1320; }
+      html.preload body { opacity: 0; }
+      body { transition: opacity .15s ease; }
+    </style>
+    <script type="module" crossorigin src="./assets/port-Dgdz_BLL.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/schemas-ChR65Lna.js">
+    <link rel="modulepreload" crossorigin href="./assets/Util-CoKI8pPd.js">
+    <link rel="modulepreload" crossorigin href="./assets/decorate-BfJ8604z.js">
+    <link rel="modulepreload" crossorigin href="./assets/chunk-BpQH8Ho1.js">
+    <link rel="modulepreload" crossorigin href="./assets/preload-helper-kNaey6uv.js">
+    <link rel="modulepreload" crossorigin href="./assets/colord-BshiezEt.js">
+    <link rel="modulepreload" crossorigin href="./assets/CosmeticSchemas-tFOV8YvL.js">
+    <link rel="modulepreload" crossorigin href="./assets/compile-CjPLvBl5.js">
+    <link rel="modulepreload" crossorigin href="./assets/Schemas-DvwFTlpD.js">
+    <link rel="modulepreload" crossorigin href="./assets/TribeNames-VEpkplAe.js">
+    <link rel="modulepreload" crossorigin href="./assets/GamePortal-BW28d2IT.js">
+    <link rel="modulepreload" crossorigin href="./assets/DesktopShell-CuYiUmo-.js">
+    <link rel="modulepreload" crossorigin href="./assets/UserSettings-DA60oqhW.js">
+    <link rel="modulepreload" crossorigin href="./assets/ConfirmDialog-DjRjQv6A.js">
+    <link rel="modulepreload" crossorigin href="./assets/InGameModal-DIfyC2zU.js">
+    <link rel="modulepreload" crossorigin href="./assets/Platform-B6ddtFMs.js">
+    <link rel="modulepreload" crossorigin href="./assets/Auth-BKoew1iA.js">
+    <link rel="modulepreload" crossorigin href="./assets/directive-BSZPiF1A.js">
+    <link rel="modulepreload" crossorigin href="./assets/unsafe-html-BIYhK5w4.js">
+    <link rel="modulepreload" crossorigin href="./assets/SharedUtil-D9r1ZVmY.js">
+    <link rel="modulepreload" crossorigin href="./assets/ScenarioDocument-B4Wq6IbN.js">
+    <link rel="modulepreload" crossorigin href="./assets/AssetUrls-C_SqQLHV.js">
+    <link rel="modulepreload" crossorigin href="./assets/TerrainMapFileLoader-CrLGqlu5.js">
+    <link rel="modulepreload" crossorigin href="./assets/CosmeticsCache-CilCRwhh.js">
+    <link rel="modulepreload" crossorigin href="./assets/Cosmetics-UusmlCiX.js">
+    <link rel="modulepreload" crossorigin href="./assets/CapIcon-Ba1w7fvr.js">
+    <link rel="modulepreload" crossorigin href="./assets/PlutoniumIcon-B-vQ116X.js">
+    <link rel="modulepreload" crossorigin href="./assets/render-settings-CF_4ZpWh.js">
+    <link rel="modulepreload" crossorigin href="./assets/ReducedMotion-lPWVZz9_.js">
+    <link rel="stylesheet" crossorigin href="./assets/port-gZXzPFdb.css">
+  </head>
+  <body class="h-full select-none bg-[#0b1320] text-slate-100">
+    <!-- Chinese Singleplayer Lobby -->
+    <main id="port-lobby"></main>
+
+    <!-- OpenFrontIO Game Canvas Mount -->
+    <div id="app"></div>
+
+    <!-- Bottom HUD -->
+    <div
+      id="game-bottom-hud"
+      class="[body:not(.in-game)_&]:hidden! hud-zoom fixed top-[max(calc(5rem+var(--game-health-offset,0px)),calc(var(--top-hud-bottom,0px)/var(--hud-zoom,1)+0.5rem))] bottom-0 left-0 w-full z-[200] flex flex-col max-sm:justify-end pointer-events-none sm:flex-row sm:max-lg:landscape:flex-row-reverse sm:items-end lg:grid lg:grid-cols-[1fr_auto_1fr] lg:items-end min-[1200px]:px-4"
+      style="padding-bottom: env(safe-area-inset-bottom); padding-left: env(safe-area-inset-left); padding-right: env(safe-area-inset-right);"
+    >
+      <div class="contents sm:flex sm:flex-col sm:pointer-events-none w-full sm:w-[500px] lg:w-fit lg:min-w-[500px] lg:col-start-2 sm:z-10">
+        <attacks-display class="w-full lg:w-0 lg:min-w-full pointer-events-auto order-1 sm:order-none max-sm:side-bar:pe-8"></attacks-display>
+        <tutorial-panel class="hidden w-full lg:w-0 lg:min-w-full order-3 sm:order-none z-20 max-sm:side-bar:pe-8"></tutorial-panel>
+        <div class="flex flex-col pointer-events-auto hud-panel side-bar:backdrop-blur-none sm:rounded-tr-lg sm:max-lg:landscape:rounded-tr-none sm:max-lg:landscape:rounded-tl-lg lg:rounded-t-lg min-[1200px]:rounded-lg order-3 sm:order-none z-10 has-[[data-ratio-popup]]:z-30 max-[1200px]:-mb-[env(safe-area-inset-bottom)] max-lg:-ml-[env(safe-area-inset-left)] sm:max-lg:landscape:ml-0 max-sm:-mr-[env(safe-area-inset-right)] sm:max-lg:landscape:-mr-[env(safe-area-inset-right)]">
+          <control-panel class="w-full side-bar:rounded-[inherit] side-bar:hud-backdrop"></control-panel>
+          <unit-display class="block w-full max-lg:landscape:order-first side-bar:w-auto side-bar:fixed side-bar:top-1/2 side-bar:-translate-y-1/2 side-bar:right-[env(safe-area-inset-right)]"></unit-display>
+        </div>
+      </div>
+
+      <div class="flex flex-col justify-end min-w-0 min-h-0 pointer-events-none order-2 sm:order-none z-20 sm:flex-1 sm:self-stretch sm:side-bar:pr-9 sm:max-lg:landscape:-ml-[env(safe-area-inset-left)] sm:max-lg:landscape:-mb-[env(safe-area-inset-bottom)] lg:col-start-3">
+        <div class="hud-zoom-feed flex flex-col min-h-0 items-end sm:max-lg:landscape:items-start">
+          <chat-display class="w-full sm:w-auto max-w-full pointer-events-auto"></chat-display>
+          <events-display class="flex flex-col min-h-0 w-full sm:w-auto max-w-full pointer-events-auto"></events-display>
+          <actionable-events class="flex flex-col shrink-0 max-h-full w-full sm:w-auto max-w-full pointer-events-auto"></actionable-events>
+        </div>
+      </div>
+    </div>
+
+    <!-- Game modals and overlays -->
+    <emoji-table class="hud-zoom"></emoji-table>
+    <build-menu class="hud-zoom"></build-menu>
+    <win-modal class="hud-zoom"></win-modal>
+    <onboarding-overlay></onboarding-overlay>
+    <new-lobby-prompt></new-lobby-prompt>
+    <game-starting-modal></game-starting-modal>
+
+    <!-- Top HUD -->
+    <div class="[body:not(.in-game)_&]:hidden! contents lg:fixed lg:top-0 lg:inset-x-0 lg:z-1000 lg:grid lg:grid-cols-[minmax(max-content,1fr)_minmax(0,max-content)_minmax(max-content,1fr)] lg:items-start lg:pointer-events-none">
+      <game-left-sidebar class="hud-zoom lg:col-start-1 lg:justify-self-start"></game-left-sidebar>
+      <player-info-overlay class="hud-zoom lg:col-start-2 lg:min-w-0"></player-info-overlay>
+      <div id="game-right-hud" style="margin-top: var(--game-health-offset, 0px)" class="hud-zoom flex flex-col items-end gap-2 max-lg:fixed max-lg:top-0 max-lg:right-0 max-lg:z-1000 lg:col-start-3 lg:justify-self-end lg:pointer-events-auto">
+        <game-right-sidebar></game-right-sidebar>
+        <replay-panel></replay-panel>
+      </div>
+    </div>
+
+    <settings-modal class="hud-zoom"></settings-modal>
+    <user-setting id="game-settings"></user-setting>
+    <player-panel class="hud-zoom"></player-panel>
+    <spawn-timer></spawn-timer>
+    <immunity-timer></immunity-timer>
+    <in-game-promo></in-game-promo>
+    <alert-frame></alert-frame>
+    <chat-modal class="hud-zoom"></chat-modal>
+    <multi-tab-modal></multi-tab-modal>
+    <performance-overlay></performance-overlay>
+    <heads-up-message></heads-up-message>
+
+  </body>
+</html>

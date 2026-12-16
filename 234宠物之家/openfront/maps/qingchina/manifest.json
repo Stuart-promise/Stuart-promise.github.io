@@ -1,0 +1,285 @@
+{
+  "categories": [
+    "asia",
+    "countries"
+  ],
+  "id": "QingChina",
+  "map": {
+    "height": 2024,
+    "num_land_tiles": 1830706,
+    "width": 2248
+  },
+  "map16x": {
+    "height": 506,
+    "num_land_tiles": 110257,
+    "width": 562
+  },
+  "map4x": {
+    "height": 1012,
+    "num_land_tiles": 451858,
+    "width": 1124
+  },
+  "name": "Qing China",
+  "nations": [
+    {
+      "coordinates": [
+        1739,
+        1718
+      ],
+      "flag": "cn",
+      "name": "British Hong Kong"
+    },
+    {
+      "coordinates": [
+        1580,
+        1698
+      ],
+      "flag": "cn",
+      "name": "Guangdong"
+    },
+    {
+      "coordinates": [
+        780,
+        620
+      ],
+      "flag": "cn",
+      "name": "Tannu Tuva"
+    },
+    {
+      "coordinates": [
+        1746,
+        1053
+      ],
+      "flag": "cn",
+      "name": "Boxer Rebellion"
+    },
+    {
+      "coordinates": [
+        1856,
+        1296
+      ],
+      "flag": "cn",
+      "name": "Taiping Heavenly Kingdom"
+    },
+    {
+      "coordinates": [
+        1100,
+        1411
+      ],
+      "flag": "cn",
+      "name": "Sichuan"
+    },
+    {
+      "coordinates": [
+        1775,
+        1474
+      ],
+      "flag": "cn",
+      "name": "Jiangxi Soviet"
+    },
+    {
+      "coordinates": [
+        1381,
+        1106
+      ],
+      "flag": "cn",
+      "name": "Communist China"
+    },
+    {
+      "coordinates": [
+        1636,
+        917
+      ],
+      "flag": "cn",
+      "name": "Peking"
+    },
+    {
+      "coordinates": [
+        1699,
+        296
+      ],
+      "flag": "cn",
+      "name": "Heilongjiang"
+    },
+    {
+      "coordinates": [
+        1695,
+        547
+      ],
+      "flag": "cn",
+      "name": "Manchukuo"
+    },
+    {
+      "coordinates": [
+        1551,
+        793
+      ],
+      "flag": "cn",
+      "name": "Inner Mongolia"
+    },
+    {
+      "coordinates": [
+        1249,
+        643
+      ],
+      "flag": "cn",
+      "name": "Outer Mongolia"
+    },
+    {
+      "coordinates": [
+        693,
+        1041
+      ],
+      "flag": "cn",
+      "name": "Xinjiang"
+    },
+    {
+      "coordinates": [
+        542,
+        1281
+      ],
+      "flag": "cn",
+      "name": "Tibet"
+    },
+    {
+      "coordinates": [
+        1018,
+        1021
+      ],
+      "flag": "cn",
+      "name": "Gansu"
+    },
+    {
+      "coordinates": [
+        222,
+        980
+      ],
+      "flag": "cn",
+      "name": "Yaqub Beg Regime"
+    },
+    {
+      "coordinates": [
+        1111,
+        1659
+      ],
+      "flag": "cn",
+      "name": "Yunnan"
+    },
+    {
+      "coordinates": [
+        1644,
+        1328
+      ],
+      "flag": "cn",
+      "name": "Republic of China"
+    },
+    {
+      "coordinates": [
+        1575,
+        1948
+      ],
+      "flag": "cn",
+      "name": "Hainan"
+    },
+    {
+      "coordinates": [
+        1800,
+        1157
+      ],
+      "flag": "cn",
+      "name": "Jiangsu"
+    },
+    {
+      "coordinates": [
+        1680,
+        1200
+      ],
+      "flag": "cn",
+      "name": "Anhui Clique"
+    },
+    {
+      "coordinates": [
+        1560,
+        1046
+      ],
+      "flag": "cn",
+      "name": "Zhili Clique"
+    },
+    {
+      "coordinates": [
+        1678,
+        1751
+      ],
+      "flag": "cn",
+      "name": "Portuguese Macao"
+    },
+    {
+      "coordinates": [
+        2010,
+        1600
+      ],
+      "flag": "cn",
+      "name": "Taiwan"
+    },
+    {
+      "coordinates": [
+        1895,
+        1533
+      ],
+      "flag": "cn",
+      "name": "Fujian"
+    },
+    {
+      "coordinates": [
+        1555,
+        1512
+      ],
+      "flag": "cn",
+      "name": "Hunan"
+    },
+    {
+      "coordinates": [
+        1375,
+        1655
+      ],
+      "flag": "cn",
+      "name": "Kuomintang"
+    },
+    {
+      "coordinates": [
+        1386,
+        1489
+      ],
+      "flag": "cn",
+      "name": "Guizhou"
+    },
+    {
+      "coordinates": [
+        1882,
+        732
+      ],
+      "flag": "cn",
+      "name": "Fengtian Clique"
+    },
+    {
+      "coordinates": [
+        1955,
+        564
+      ],
+      "flag": "cn",
+      "name": "Jilin"
+    },
+    {
+      "coordinates": [
+        915,
+        1249
+      ],
+      "flag": "cn",
+      "name": "Ma Clique"
+    }
+  ],
+  "themes": [
+    "china"
+  ],
+  "translation_key": "map.qingchina"
+}

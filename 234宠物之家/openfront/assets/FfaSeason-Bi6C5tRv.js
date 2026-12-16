@@ -1,0 +1,1 @@
+var e=864e5,t=t=>Math.floor(t.getTime()/e),n=e=>t(new Date(`${e}T00:00:00Z`));function r(e,r,i){let a=n(e),o=n(r),s=Math.min(o,Math.max(a,t(i)));return{daysLeft:o-s,progress:(s-a+1)/(o-a+1)}}function i(e,t=!1){return new Date(`${e}T00:00:00Z`).toLocaleDateString(void 0,{day:`numeric`,month:`short`,...t?{year:`numeric`}:{},timeZone:`UTC`})}export{r as n,i as t};

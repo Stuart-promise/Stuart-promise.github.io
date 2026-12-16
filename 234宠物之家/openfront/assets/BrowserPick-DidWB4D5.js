@@ -1,0 +1,1 @@
+var e=`play-scenario`;function t(e){let t=e?.pick;if(typeof t!=`object`||!t||t.kind!==`scenario`&&t.kind!==`map`)return null;let n=t.entry;return typeof n?.id!=`string`||typeof n.name!=`string`||typeof n.description!=`string`||typeof n.version!=`number`?null:{kind:t.kind,entry:n}}export{t as n,e as t};
