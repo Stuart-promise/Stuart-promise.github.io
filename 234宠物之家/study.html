@@ -3,140 +3,321 @@
 <head>
   <meta charset="utf-8">
   <link rel="icon" href="data:,">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#154c40">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#133d32">
   <title>学习空间 · 234宠物之家</title>
   <link rel="preconnect" href="https://111.228.4.20" crossorigin>
   <link rel="stylesheet" href="./account.css?v=forum1">
-  <link rel="stylesheet" href="./learn.css?v=portal2">
-  <script src="./account.js?v=math1"></script>
+  <link rel="stylesheet" href="./learn.css?v=studio3">
+  <link rel="stylesheet" href="./site-nav.css?v=toolbox1">
+  <script src="./account.js?v=evolve1"></script>
   <script defer src="./pets-data.js?v=pets1"></script>
   <script defer src="./pets.js?v=pets1"></script>
-  <script defer src="./study-home.js?v=portal2"></script>
-  <script type="module" src="./study-resume.mjs?v=math1"></script>
-<link rel="stylesheet" href="./site-nav.css?v=toolbox1"><script defer src="./site-nav.js?v=portal2"></script>
+  <script defer src="./site-nav.js?v=portal2"></script>
 </head>
 <body class="study-page">
   <svg class="icon-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
     <defs>
-
       <symbol id="s-scan" viewBox="0 0 24 24"><path d="M8 3H4a1 1 0 0 0-1 1v4m13-5h4a1 1 0 0 1 1 1v4M3 16v4a1 1 0 0 0 1 1h4m13-5v4a1 1 0 0 1-1 1h-4M6 12h12"/></symbol>
       <symbol id="s-book" viewBox="0 0 24 24"><path d="M6 3h12a1 1 0 0 1 1 1v16H7.5A2.5 2.5 0 0 1 5 17.5v-13A1.5 1.5 0 0 1 6.5 3ZM5 17.5A2.5 2.5 0 0 1 7.5 15H19M9 7h6"/></symbol>
-      <symbol id="s-chevron" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
-      <symbol id="s-arrow" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></symbol>
+      <symbol id="s-arrow" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></symbol>
       <symbol id="s-folder" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h5l2 2h7a2 2 0 0 1 2 2v1H6l-3 9Zm0 12h15a2 2 0 0 0 2-1.5L22 10"/></symbol>
-      <symbol id="s-history" viewBox="0 0 24 24"><path d="M3 11a9 9 0 1 1 2 7M3 5v6h6m3-4v5l3 2"/></symbol>
+      <symbol id="s-pen" viewBox="0 0 24 24"><path d="M4 20l5-1L21 7l-4-4L5 15zM14 6l4 4M5 15l4 4M12 20h9"/></symbol>
+      <symbol id="s-mind" viewBox="0 0 24 24"><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="M8.5 11.2 15.5 7.2M8.5 12.8l7 4"/></symbol>
     </defs>
   </svg>
+
   <a class="skip" href="#main">跳到学习内容</a>
+
   <header class="hub-head" data-hub-page="study">
-  <a class="brand hub-brand" href="./?v=toolbox1" aria-label="234宠物之家首页"><span class="hub-mark" aria-hidden="true"></span>234宠物之家</a>
-  <nav class="hub-links" aria-label="全站导航">
-    <a href="./?v=toolbox1">首页</a>
-    <a href="./study.html?v=portal2" aria-current="page">学习</a>
-    <a href="./games.html?v=portal2">游戏</a>
-    <a href="./toolbox/">百宝箱</a>
-    <a class="pet-forum-nav" href="./forum.html?v=portal2">论坛</a>
-    <a href="./friends.html?v=portal2">好友</a>
-    <a href="./pets.html?v=portal2">宠物</a>
-  </nav>
-  <div class="hub-account"><a class="hub-account-fallback" href="./account.html">个人中心</a></div>
-</header>
+    <a class="brand hub-brand" href="./?v=toolbox1" aria-label="234宠物之家首页"><span class="hub-mark" aria-hidden="true"></span>234宠物之家</a>
+    <nav class="hub-links" aria-label="全站导航">
+      <a href="./?v=toolbox1">首页</a>
+      <a href="./study.html?v=portal2" aria-current="page">学习</a>
+      <a href="./games.html?v=portal2">游戏</a>
+      <a href="./toolbox/">百宝箱</a>
+      <a class="pet-forum-nav" href="./forum.html?v=portal2">论坛</a>
+      <a href="./friends.html?v=portal2">好友</a>
+      <a href="./pets.html?v=portal2">宠物</a>
+    </nav>
+    <div class="hub-account"><a class="hub-account-fallback" href="./account.html">个人中心</a></div>
+  </header>
 
   <main id="main" class="study-index" tabindex="-1">
+    <!-- Hero Banner -->
     <section class="hero" aria-labelledby="study-title">
       <div class="hero-copy">
-        <h1 id="study-title">学习空间</h1>
-        <p>拍题看分步解答，也可以直接进入<a href="#labs-title">学科实验室</a>或<a href="#languages-title">语言学习</a>。</p>
+        <span class="hero-kicker">LEARNING STUDIO · 234 学习空间</span>
+        <h1 id="study-title">专注思考，步步进阶</h1>
+        <p>集成 AI 分步解题、互动数理化实验、语言词库默写与思维笔记工具，按学习场景清晰归类，点开即学。</p>
         <div class="hero-actions">
-          <a class="hero-action solve-entry" href="./solve/?v=hard1"><svg class="icon" aria-hidden="true" focusable="false"><use href="#s-scan"/></svg>智能解题<span class="price">5 积分起</span></a>
-          <a class="hero-action book-entry" href="./mistakes/?v=practice1"><svg class="icon" aria-hidden="true" focusable="false"><use href="#s-book"/></svg>错题本</a>
+          <a class="hero-action solve-entry" href="./solve/?v=hard1">
+            <svg class="icon" aria-hidden="true" focusable="false"><use href="#s-scan"/></svg>
+            <span>智能解题</span>
+            <span class="price">5 积分起</span>
+          </a>
+          <a class="hero-action book-entry" href="./mistakes/?v=practice1">
+            <svg class="icon" aria-hidden="true" focusable="false"><use href="#s-book"/></svg>
+            <span>打开错题本</span>
+          </a>
+        </div>
+        <div class="hero-metrics" aria-label="空间概览">
+          <span><b>4</b> 大核心分类</span>
+          <i aria-hidden="true"></i>
+          <span><b>14</b> 项学习功能</span>
+          <i aria-hidden="true"></i>
+          <span>支持云端账号同步</span>
         </div>
       </div>
-      <div class="hero-art"><img src="./study-assets/workbench.webp" alt="" width="1200" height="700" fetchpriority="high"></div>
+      <div class="hero-art">
+        <img src="./study-assets/workbench.webp" alt="" width="1200" height="700" fetchpriority="high">
+      </div>
     </section>
 
-    <section class="study-resume" id="study-resume" aria-labelledby="resume-heading" hidden>
-      <h2 id="resume-heading"><svg class="icon" aria-hidden="true" focusable="false"><use href="#s-history"/></svg>接着学</h2>
-      <ul id="resume-tasks"></ul>
+    <!-- Quick Category Anchor Bar -->
+    <nav class="cat-dock" aria-label="学习分类导航">
+      <a href="#sec-ai"><span class="cat-num">01</span>AI 解题与错题复习</a>
+      <a href="#labs-title"><span class="cat-num">02</span>学科课程与实验室</a>
+      <a href="#languages-title"><span class="cat-num">03</span>语言与文科背诵</a>
+      <a href="#sec-tools"><span class="cat-num">04</span>效率工具与资料库</a>
+    </nav>
+
+    <!-- Section 01: AI Solve & Review -->
+    <section class="study-section" id="sec-ai" aria-labelledby="ai-title">
+      <div class="sec-head">
+        <div class="sec-title-wrap">
+          <span class="sec-index">01</span>
+          <div>
+            <h2 id="ai-title">AI 解题与错题复习</h2>
+            <p>先拍题理清思路，再沉淀进错题本循环巩固，形成完整提分闭环。</p>
+          </div>
+        </div>
+        <span class="sec-badge">2 项核心</span>
+      </div>
+      <div class="feature-grid">
+        <a class="feature-card tone-emerald" href="./solve/?v=hard1">
+          <div class="feature-icon"><svg class="icon" aria-hidden="true"><use href="#s-scan"/></svg></div>
+          <div class="feature-body">
+            <div class="feature-top">
+              <h3>智能解题</h3>
+              <span class="pill pill-accent">5 积分起</span>
+            </div>
+            <p>拍照或输入题目获取分步推理与解析，支持难题深度思考与追问。</p>
+          </div>
+          <span class="go-arrow" aria-hidden="true"><svg class="icon"><use href="#s-arrow"/></svg></span>
+        </a>
+
+        <a class="feature-card tone-amber" href="./mistakes/?v=practice1">
+          <div class="feature-icon"><svg class="icon" aria-hidden="true"><use href="#s-book"/></svg></div>
+          <div class="feature-body">
+            <div class="feature-top">
+              <h3>错题本</h3>
+              <span class="pill">归档 · 重做 · 导出 Word</span>
+            </div>
+            <p>自动收录解题错题，按薄弱知识点定期重做巩固，支持一键排版导出。</p>
+          </div>
+          <span class="go-arrow" aria-hidden="true"><svg class="icon"><use href="#s-arrow"/></svg></span>
+        </a>
+      </div>
     </section>
 
-    <div class="study-layout">
-      <section class="labs" aria-labelledby="labs-title">
-        <div class="section-head">
-          <h2 id="labs-title">学科实验室</h2>
-          <div class="lab-filters" id="lab-filters" role="group" aria-label="筛选学科实验室" hidden>
-            <button type="button" data-filter="all" aria-pressed="true">全部</button>
-            <button type="button" data-filter="math" aria-pressed="false">数学</button>
-            <button type="button" data-filter="science" aria-pressed="false">理化生</button>
+    <!-- Section 02: STEM Courses & Interactive Labs -->
+    <section class="study-section" aria-labelledby="labs-title">
+      <div class="sec-head">
+        <div class="sec-title-wrap">
+          <span class="sec-index">02</span>
+          <div>
+            <h2 id="labs-title">学科课程与互动实验室</h2>
+            <p>把抽象的公式、几何图形与理化生实验变成可拖动、可验证的直观画面。</p>
           </div>
         </div>
-        <div class="lab-grid">
-          <a class="lab-card plot-entry lab-function" data-subject="math" data-keywords="Desmos 数学 函数图像 坐标系" href="./plot.html?v=desmos1">
-            <svg class="lab-picture" viewBox="0 0 240 96" aria-hidden="true" focusable="false"><use href="./study-assets/diagrams.svg#function"/></svg>
-            <div class="lab-info"><h3>函数绘制器</h3><svg class="icon" aria-hidden="true" focusable="false"><use href="#s-arrow"/></svg><p>绘制函数，拖动参数看曲线变化。</p></div>
-          </a>
-          <a class="lab-card plot-entry lab-plane" data-subject="math" data-keywords="数学 动态几何 作图" href="./geometry/?v=plane3">
-            <svg class="lab-picture" viewBox="0 0 240 96" aria-hidden="true" focusable="false"><use href="./study-assets/diagrams.svg#plane"/></svg>
-            <div class="lab-info"><h3>平面几何实验台</h3><svg class="icon" aria-hidden="true" focusable="false"><use href="#s-arrow"/></svg><p>尺规作图，测量边长与角度。</p></div>
-          </a>
-          <a class="lab-card plot-entry lab-solid" data-subject="math" data-keywords="数学 三维 3D 截面 圆柱 圆锥" href="./solid-geometry/?v=round2">
-            <svg class="lab-picture" viewBox="0 0 240 96" aria-hidden="true" focusable="false"><use href="./study-assets/diagrams.svg#solid"/></svg>
-            <div class="lab-info"><h3>立体几何实验台</h3><svg class="icon" aria-hidden="true" focusable="false"><use href="#s-arrow"/></svg><p>旋转几何体，探索截面与内外接球。</p></div>
-          </a>
-          <a class="lab-card plot-entry lab-physics" data-subject="science" href="./physics/">
-            <svg class="lab-picture" viewBox="0 0 240 96" aria-hidden="true" focusable="false"><use href="./study-assets/diagrams.svg#physics"/></svg>
-            <div class="lab-info"><h3>物理实验室</h3><svg class="icon" aria-hidden="true" focusable="false"><use href="#s-arrow"/></svg><p>调节透镜、搭建电路，验证物理规律。</p></div>
-          </a>
-          <a class="lab-card plot-entry lab-chemistry" data-subject="science" href="./chemistry/">
-            <svg class="lab-picture" viewBox="0 0 240 96" aria-hidden="true" focusable="false"><use href="./study-assets/diagrams.svg#chemistry"/></svg>
-            <div class="lab-info"><h3>化学实验室</h3><svg class="icon" aria-hidden="true" focusable="false"><use href="#s-arrow"/></svg><p>搭配试剂，观察颜色和质量变化。</p></div>
-          </a>
-          <a class="lab-card plot-entry lab-biology" data-subject="science" href="./biology/">
-            <svg class="lab-picture" viewBox="0 0 240 96" aria-hidden="true" focusable="false"><use href="./study-assets/diagrams.svg#biology"/></svg>
-            <div class="lab-info"><h3>生物实验室</h3><svg class="icon" aria-hidden="true" focusable="false"><use href="#s-arrow"/></svg><p>观察细胞，模拟遗传与光合作用。</p></div>
-          </a>
-        </div>
-      </section>
+        <span class="sec-badge">数学 4 项 · 理化生 3 项</span>
+      </div>
 
-      <aside class="side" aria-label="更多学习入口">
-        <section class="languages" aria-labelledby="languages-title">
-          <h2 id="languages-title">语言学习</h2>
-          <div class="language-list">
-            <a class="language lang-en" data-keywords="英语 背单词 英文 四级 六级 中考 高考 CET4 CET6" href="./vocabulary.html?v=book-switch1">
-              <span class="language-mark" aria-hidden="true">Aa</span>
-              <span class="row-copy"><strong>狂背单词一百天</strong><small>中高考、四六级词库</small></span><svg class="icon" aria-hidden="true" focusable="false"><use href="#s-chevron"/></svg>
-            </a>
-            <a class="language lang-cn" data-keywords="语文 古诗词 背诵 文言文" href="./chinese.html">
-              <span class="language-mark" aria-hidden="true">文</span>
-              <span class="row-copy"><strong>古诗文默写</strong><small>长沙中考、高考篇目</small></span><svg class="icon" aria-hidden="true" focusable="false"><use href="#s-chevron"/></svg>
-            </a>
+      <div class="sub-group">
+        <div class="sub-label"><span>数学课程与几何工具</span><i aria-hidden="true"></i></div>
+        <div class="math-grid">
+          <a class="lab-tile resource-entry tile-shijie" href="./shijie/" data-keywords="高中数学 高考 安徽 函数 导数 几何 数列 DeepSeek 错题">
+            <div class="tile-visual visual-shijie" aria-hidden="true">
+              <span class="shijie-symbol">π</span>
+              <span class="shijie-tag">0–150 分 · AI 助教</span>
+            </div>
+            <div class="tile-body">
+              <div class="tile-head">
+                <strong>拾阶数学</strong>
+                <svg class="icon" aria-hidden="true"><use href="#s-arrow"/></svg>
+              </div>
+              <small>互动高中数学 · 基础到压轴 · AI 答疑</small>
+            </div>
+          </a>
+
+          <a class="lab-tile lab-card lab-function" data-subject="math" data-keywords="Desmos 数学 函数图像 坐标系" href="./plot.html?v=desmos1">
+            <div class="tile-visual"><svg class="lab-picture" viewBox="0 0 240 96" aria-hidden="true" focusable="false"><use href="./study-assets/diagrams.svg#function"/></svg></div>
+            <div class="tile-body">
+              <div class="tile-head">
+                <h3>函数绘制器</h3>
+                <svg class="icon" aria-hidden="true"><use href="#s-arrow"/></svg>
+              </div>
+              <p>绘制函数，拖动参数看曲线变化。</p>
+            </div>
+          </a>
+
+          <a class="lab-tile lab-card lab-plane" data-subject="math" data-keywords="数学 动态几何 作图" href="./geometry/?v=plane3">
+            <div class="tile-visual"><svg class="lab-picture" viewBox="0 0 240 96" aria-hidden="true" focusable="false"><use href="./study-assets/diagrams.svg#plane"/></svg></div>
+            <div class="tile-body">
+              <div class="tile-head">
+                <h3>平面几何实验台</h3>
+                <svg class="icon" aria-hidden="true"><use href="#s-arrow"/></svg>
+              </div>
+              <p>尺规作图，测量边长与角度。</p>
+            </div>
+          </a>
+
+          <a class="lab-tile lab-card lab-solid" data-subject="math" data-keywords="数学 三维 3D 截面 圆柱 圆锥" href="./solid-geometry/?v=round2">
+            <div class="tile-visual"><svg class="lab-picture" viewBox="0 0 240 96" aria-hidden="true" focusable="false"><use href="./study-assets/diagrams.svg#solid"/></svg></div>
+            <div class="tile-body">
+              <div class="tile-head">
+                <h3>立体几何实验台</h3>
+                <svg class="icon" aria-hidden="true"><use href="#s-arrow"/></svg>
+              </div>
+              <p>旋转几何体，探索截面与内外接球。</p>
+            </div>
+          </a>
+        </div>
+      </div>
+
+      <div class="sub-group">
+        <div class="sub-label"><span>物理 · 化学 · 生物实验室</span><i aria-hidden="true"></i></div>
+        <div class="science-grid">
+          <a class="lab-tile lab-card lab-physics" data-subject="science" href="./physics/">
+            <div class="tile-visual"><svg class="lab-picture" viewBox="0 0 240 96" aria-hidden="true" focusable="false"><use href="./study-assets/diagrams.svg#physics"/></svg></div>
+            <div class="tile-body">
+              <div class="tile-head">
+                <h3>物理实验室</h3>
+                <svg class="icon" aria-hidden="true"><use href="#s-arrow"/></svg>
+              </div>
+              <p>调节透镜、搭建电路，验证物理规律。</p>
+            </div>
+          </a>
+
+          <a class="lab-tile lab-card lab-chemistry" data-subject="science" href="./chemistry/">
+            <div class="tile-visual"><svg class="lab-picture" viewBox="0 0 240 96" aria-hidden="true" focusable="false"><use href="./study-assets/diagrams.svg#chemistry"/></svg></div>
+            <div class="tile-body">
+              <div class="tile-head">
+                <h3>化学实验室</h3>
+                <svg class="icon" aria-hidden="true"><use href="#s-arrow"/></svg>
+              </div>
+              <p>搭配试剂，观察颜色和质量变化。</p>
+            </div>
+          </a>
+
+          <a class="lab-tile lab-card lab-biology" data-subject="science" href="./biology/">
+            <div class="tile-visual"><svg class="lab-picture" viewBox="0 0 240 96" aria-hidden="true" focusable="false"><use href="./study-assets/diagrams.svg#biology"/></svg></div>
+            <div class="tile-body">
+              <div class="tile-head">
+                <h3>生物实验室</h3>
+                <svg class="icon" aria-hidden="true"><use href="#s-arrow"/></svg>
+              </div>
+              <p>观察细胞，模拟遗传与光合作用。</p>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 03: Languages & Literature -->
+    <section class="study-section" aria-labelledby="languages-title">
+      <div class="sec-head">
+        <div class="sec-title-wrap">
+          <span class="sec-index">03</span>
+          <div>
+            <h2 id="languages-title">语言与文科背诵</h2>
+            <p>每日节奏打卡、智能复习提醒，把词汇与古诗文扎实记牢。</p>
           </div>
-        </section>
-        <a class="resources resource-entry" href="./shijie/" data-keywords="高中数学 高考 安徽 函数 导数 几何 数列 DeepSeek 错题">
-          <span class="resource-mark" style="font:italic 700 28px Georgia">π</span><span class="row-copy"><strong>拾阶数学</strong><small>互动高中数学 · 基础到压轴 · AI 答疑</small></span><svg class="icon"><use href="#s-chevron"/></svg>
-        </a>
-        <a class="resources resource-entry" href="./whiteboard/" data-keywords="在线草稿纸 数学 物理 手绘 无限画布 联机 双人讲题 白板">
-          <span class="resource-mark"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l5-1L21 7l-4-4L5 15zM14 6l4 4M5 15l4 4M12 20h9" fill="none" stroke="currentColor" stroke-width="2"/></svg></span>
-          <span class="row-copy"><strong>随手白板</strong><small>手写草稿、画图，和同学一起讲题</small></span><svg class="icon"><use href="#s-chevron"/></svg>
-        </a>
-        <a class="resources resource-entry" href="./mindmap/" data-keywords="笔记 大纲 Markdown 知识树 Markmap">
-          <span class="resource-mark" style="font-size:26px">⌘</span><span class="row-copy"><strong>智能思维导图</strong><small>整理笔记，展开知识分支</small></span><svg class="icon"><use href="#s-chevron"/></svg>
-        </a>
-        <a class="resources resource-entry" href="./resources/">
-          <span class="resource-mark"><svg class="icon" aria-hidden="true" focusable="false"><use href="#s-folder"/></svg></span>
-          <span class="row-copy"><strong>资源分享专区</strong><small>查找资料，分享网盘链接</small></span><svg class="icon" aria-hidden="true" focusable="false"><use href="#s-chevron"/></svg>
-        </a>
-        <a class="study-pet" id="study-pet" href="./pets.html" aria-label="进入宠物小屋，免费领养宠物">
-          <div class="pet-text">
-            <h2 id="study-pet-name">学习伙伴</h2>
-            <p id="study-pet-note">带一只小伙伴回家。</p>
-            <span id="study-pet-cta">免费领养宠物 →</span>
+        </div>
+        <span class="sec-badge">2 项背诵</span>
+      </div>
+      <div class="lang-grid">
+        <a class="lang-card language lang-en" data-keywords="英语 背单词 英文 四级 六级 中考 高考 CET4 CET6" href="./vocabulary.html?v=book-switch1">
+          <span class="lang-mark" aria-hidden="true">Aa</span>
+          <div class="lang-body">
+            <div class="lang-top">
+              <strong>狂背单词一百天</strong>
+              <span class="pill">英语</span>
+            </div>
+            <small>中高考、四六级词库，支持记忆曲线与发音听写</small>
           </div>
-          <img id="study-pet-image" src="./assets/pets/cat-baby.webp" width="640" height="640" alt="幼年橘猫">
+          <span class="go-arrow" aria-hidden="true"><svg class="icon"><use href="#s-arrow"/></svg></span>
         </a>
-      </aside>
-    </div>
+
+        <a class="lang-card language lang-cn" data-keywords="语文 古诗词 背诵 文言文" href="./chinese.html">
+          <span class="lang-mark" aria-hidden="true">文</span>
+          <div class="lang-body">
+            <div class="lang-top">
+              <strong>古诗文默写</strong>
+              <span class="pill">语文</span>
+            </div>
+            <small>长沙中考、高考篇目，逐句默写与易错字纠偏</small>
+          </div>
+          <span class="go-arrow" aria-hidden="true"><svg class="icon"><use href="#s-arrow"/></svg></span>
+        </a>
+      </div>
+    </section>
+
+    <!-- Section 04: Productivity Tools & Shared Resources -->
+    <section class="study-section" id="sec-tools" aria-labelledby="tools-title">
+      <div class="sec-head">
+        <div class="sec-title-wrap">
+          <span class="sec-index">04</span>
+          <div>
+            <h2 id="tools-title">效率工具与学习资源</h2>
+            <p>随手演算打草稿、梳理知识脉络，以及社区共享的学习资料库。</p>
+          </div>
+        </div>
+        <span class="sec-badge">3 项工具</span>
+      </div>
+      <div class="tools-grid">
+        <a class="tool-card resource-entry" href="./whiteboard/" data-keywords="在线草稿纸 数学 物理 手绘 无限画布 联机 双人讲题 白板">
+          <span class="tool-mark mark-teal" aria-hidden="true"><svg class="icon"><use href="#s-pen"/></svg></span>
+          <div class="tool-body">
+            <strong>随手白板</strong>
+            <small>手写草稿、画图，和同学一起讲题</small>
+          </div>
+          <span class="go-arrow" aria-hidden="true"><svg class="icon"><use href="#s-arrow"/></svg></span>
+        </a>
+
+        <a class="tool-card resource-entry" href="./mindmap/" data-keywords="笔记 大纲 Markdown 知识树 Markmap">
+          <span class="tool-mark mark-indigo" aria-hidden="true"><svg class="icon"><use href="#s-mind"/></svg></span>
+          <div class="tool-body">
+            <strong>智能思维导图</strong>
+            <small>整理笔记，展开知识分支</small>
+          </div>
+          <span class="go-arrow" aria-hidden="true"><svg class="icon"><use href="#s-arrow"/></svg></span>
+        </a>
+
+        <a class="tool-card resource-entry" href="./resources/">
+          <span class="tool-mark mark-warm" aria-hidden="true"><svg class="icon"><use href="#s-folder"/></svg></span>
+          <div class="tool-body">
+            <strong>资源分享专区</strong>
+            <small>查找资料，分享网盘链接</small>
+          </div>
+          <span class="go-arrow" aria-hidden="true"><svg class="icon"><use href="#s-arrow"/></svg></span>
+        </a>
+      </div>
+    </section>
+
+    <!-- Bottom Study Companion Banner (keeps pets.js dynamic bindings intact) -->
+    <a class="study-pet" id="study-pet" href="./pets.html" aria-label="进入宠物小屋，免费领养宠物">
+      <div class="pet-text">
+        <span class="pet-kicker">STUDY COMPANION · 陪伴成长</span>
+        <h2 id="study-pet-name">学习伙伴</h2>
+        <p id="study-pet-note">带一只小伙伴回家，陪你一起坚持每一天的学习计划。</p>
+        <span id="study-pet-cta">免费领养宠物 →</span>
+      </div>
+      <div class="pet-visual">
+        <img id="study-pet-image" src="./assets/pets/cat-baby.webp" width="640" height="640" alt="幼年橘猫">
+      </div>
+    </a>
   </main>
 </body>
 </html>
