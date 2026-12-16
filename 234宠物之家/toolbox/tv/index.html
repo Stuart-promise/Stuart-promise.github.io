@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#0a101b">
+  <title>在线电视 · 百宝箱 · 234宠物之家</title>
+  <link rel="stylesheet" href="./style.css?v=1">
+  <script src="../../account.js?v=evolve1" data-game-account></script>
+</head>
+<body>
+  <header class="tv-topbar" aria-label="在线电视导航">
+    <div class="tv-brand-row">
+      <a class="tv-back" href="../">← 百宝箱</a>
+      <h1 class="tv-brand-title">在线电视 · 41 频道遥控台</h1>
+    </div>
+    <nav class="tv-nav-links" aria-label="快捷导航">
+      <a href="../../?v=toolbox1">首页</a>
+      <a href="../../games.html?v=evolve1">游戏大厅</a>
+      <a href="../../account.html?from=tv">个人中心</a>
+    </nav>
+  </header>
+
+  <main class="tv-shell">
+    <section class="tv-left-stack" aria-label="当前频道与遥控控制">
+      <article class="tv-stage" aria-live="polite">
+        <div class="tv-stage-top">
+          <div class="tv-ch-badge">
+            <span class="tv-ch-num" id="stage-num">01</span>
+            <span class="tv-ch-source" id="stage-source">央视网官方直播页</span>
+          </div>
+          <div class="tv-dial-pill" id="dial-display" hidden></div>
+        </div>
+
+        <h2 class="tv-ch-name" id="stage-name">CCTV-1 综合</h2>
+
+        <div class="tv-live-box">
+          <div class="tv-live-row">
+            <span class="tv-live-tag"><span class="tv-live-dot" aria-hidden="true"></span>正在直播</span>
+            <span class="tv-hint" id="stage-window">正在读取官方节目单…</span>
+          </div>
+          <div class="tv-live-title" id="stage-program">读取中…</div>
+          <div class="tv-progress-track" aria-hidden="true"><div class="tv-progress-fill" id="stage-progress"></div></div>
+          <div class="tv-live-meta">
+            <span id="stage-remain"></span>
+            <span id="stage-next"></span>
+          </div>
+        </div>
+
+        <div class="tv-controls-primary" id="primary-controls"></div>
+        <div class="tv-controls-secondary" id="secondary-controls"></div>
+
+        <div class="tv-mode-row">
+          <span class="tv-mode-label">换台播放方式</span>
+          <div class="tv-mode-chips" id="mode-chips"></div>
+        </div>
+
+        <p class="tv-status-line" id="status-line" role="status"></p>
+      </article>
+
+      <section class="tv-panel" aria-label="电视数字遥控器">
+        <div class="tv-remote-head">
+          <h3 class="tv-section-title">数字遥控器</h3>
+          <span class="tv-hint">可直接敲键盘 0–9 选台 · ↑↓ 换台 · Enter 观看</span>
+        </div>
+        <div class="tv-keypad" id="remote-keypad"></div>
+      </section>
+
+      <section class="tv-panel" aria-label="官方节目单">
+        <div class="tv-epg-head">
+          <h3 class="tv-section-title" id="epg-heading">节目单</h3>
+          <div class="tv-date-chips" id="epg-dates"></div>
+        </div>
+        <ul class="tv-epg-list" id="epg-list">
+          <li class="tv-epg-empty">正在获取官方节目单…</li>
+        </ul>
+      </section>
+
+      <section class="tv-panel tv-note" aria-label="工作原理与说明">
+        <strong>为什么采用“复用官方播放窗口”模式？</strong>
+        参照开源项目 <a href="https://github.com/Eanya-Tonic/CCTV_Viewer" target="_blank" rel="noopener">Eanya-Tonic/CCTV_Viewer</a> 收录的 41 个官方频道（央视网 20 台 + 央视频 21 卫视）及央视官方实时 EPG 节目单。
+        由于央视网和央视频官方明确禁止第三方网页 <code>iframe</code> 内嵌播放（央视频下发 <code>frame-ancestors 'self'</code>，央视网会触发版权拦截），本站使用浏览器同窗口复用技术：<strong>首次点击打开官方高清直播窗，后续在遥控台切台时自动在同一播放窗内换台</strong>，无须自建流服务器、无需维护 M3U8 源，画质与稳定性直接由官方平台保障。若在智能电视或安卓设备上使用，也可前往上述开源仓库了解 Android WebView 原生端。
+      </section>
+    </section>
+
+    <aside class="tv-panel tv-list-panel" aria-label="全部电视频道列表">
+      <div class="tv-list-head">
+        <h2 class="tv-section-title">电视频道（41 台）</h2>
+        <span class="tv-count-pill" id="list-count">共 41 个频道</span>
+      </div>
+
+      <input type="search" id="channel-search" class="tv-search-input" placeholder="搜索频道名称或编号（如 新闻、湖南、13）" aria-label="搜索频道">
+
+      <div class="tv-filter-chips" id="filter-chips"></div>
+
+      <div class="tv-channel-list" id="channel-list" role="list"></div>
+    </aside>
+  </main>
+
+  <script type="module" src="./app.js?v=1"></script>
+</body>
+</html>

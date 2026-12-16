@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 720" width="1080" height="720">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0b1524"/>
+      <stop offset="55%" stop-color="#112b38"/>
+      <stop offset="100%" stop-color="#0d2324"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="44%" cy="46%" r="54%">
+      <stop offset="0%" stop-color="#2dd4bf" stop-opacity="0.32"/>
+      <stop offset="60%" stop-color="#38bdf8" stop-opacity="0.1"/>
+      <stop offset="100%" stop-color="#0b1524" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="screen" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#134e4a"/>
+      <stop offset="55%" stop-color="#0f2942"/>
+      <stop offset="100%" stop-color="#172554"/>
+    </linearGradient>
+  </defs>
+  <rect width="1080" height="720" fill="url(#bg)"/>
+  <rect width="1080" height="720" fill="url(#glow)"/>
+  <!-- TV Frame -->
+  <rect x="118" y="106" width="600" height="410" rx="28" fill="#1e293b" stroke="#475569" stroke-width="4"/>
+  <rect x="142" y="130" width="552" height="340" rx="16" fill="url(#screen)"/>
+  <!-- Stand -->
+  <rect x="372" y="516" width="92" height="36" rx="6" fill="#334155"/>
+  <rect x="304" y="546" width="228" height="18" rx="9" fill="#475569"/>
+  <!-- Screen broadcast graphic -->
+  <g opacity="0.28" stroke="#5eead4" fill="none" stroke-width="2">
+    <circle cx="418" cy="298" r="76"/>
+    <circle cx="418" cy="298" r="120" stroke-dasharray="8 10"/>
+  </g>
+  <rect x="176" y="160" width="136" height="38" rx="19" fill="#dc2626"/>
+  <circle cx="200" cy="179" r="6" fill="#ffffff"/>
+  <text x="218" y="185" fill="#ffffff" font-family="system-ui, Microsoft YaHei, sans-serif" font-size="18" font-weight="700">LIVE 直播</text>
+  <polygon points="396,262 396,334 460,298" fill="#f8fafc"/>
+  <text x="176" y="424" fill="#f8fafc" font-family="system-ui, Microsoft YaHei, sans-serif" font-size="30" font-weight="800">CCTV · 省级卫视 · 41 台</text>
+  <rect x="176" y="442" width="484" height="8" rx="4" fill="rgba(255,255,255,0.2)"/>
+  <rect x="176" y="442" width="308" height="8" rx="4" fill="#2dd4bf"/>
+  <!-- Remote controller on right -->
+  <rect x="768" y="138" width="194" height="430" rx="34" fill="#182334" stroke="#334155" stroke-width="4"/>
+  <circle cx="865" cy="212" r="34" fill="#0d9488"/>
+  <polygon points="856,198 856,226 882,212" fill="#ffffff"/>
+  <!-- Remote numeric buttons -->
+  <g fill="#26354d" stroke="#475569" stroke-width="2">
+    <rect x="802" y="274" width="36" height="34" rx="8"/><rect x="847" y="274" width="36" height="34" rx="8"/><rect x="892" y="274" width="36" height="34" rx="8"/>
+    <rect x="802" y="320" width="36" height="34" rx="8"/><rect x="847" y="320" width="36" height="34" rx="8"/><rect x="892" y="320" width="36" height="34" rx="8"/>
+    <rect x="802" y="366" width="36" height="34" rx="8"/><rect x="847" y="366" width="36" height="34" rx="8"/><rect x="892" y="366" width="36" height="34" rx="8"/>
+    <rect x="802" y="424" width="126" height="36" rx="10" fill="#115e59" stroke="#2dd4bf"/>
+    <rect x="802" y="476" width="126" height="36" rx="10" fill="#1e293b"/>
+  </g>
+  <text x="124" y="636" fill="#f8fafc" font-family="system-ui, Microsoft YaHei, sans-serif" font-size="38" font-weight="800" letter-spacing="2">在线电视 · 官方直播遥控台</text>
+  <text x="124" y="674" fill="#94a3b8" font-family="system-ui, Microsoft YaHei, sans-serif" font-size="20">央视 20 台 + 卫视 21 台 · 实时官方 EPG 节目单 · 复用窗口快捷换台</text>
+</svg>
