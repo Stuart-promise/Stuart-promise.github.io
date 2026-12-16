@@ -6,7 +6,7 @@ from pathlib import Path
 import re
 
 site = Path(__file__).resolve().parents[1] / '234宠物之家'
-games = 'arcade reader coin-tycoon fishing'.split()
+games = 'arcade reader coin-tycoon'.split()
 types = set('html js mjs css json wasm bin bytes cconb nes jpg jpeg webp png gif svg ico avif woff woff2 ttf otf ogg mp3 wav glsl atlas txt'.split())
 ignore = {'licenses','scripts','node_modules','.git'}
 shared = ['account.js','account.css','game-touch.css','game-touch.js','game-assets.js']
