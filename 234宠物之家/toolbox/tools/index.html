@@ -2,12 +2,15 @@
 <html lang="zh-CN"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>小工具 · 234宠物之家</title>
-<link rel="stylesheet" href="../../studio.css"><link rel="stylesheet" href="page.css">
+<link rel="stylesheet" href="../../studio.css"><link rel="stylesheet" href="page.css?v=bento1">
 </head><body>
 <nav><a href="../../">🐾 234宠物之家</a><a href="../">← 百宝箱</a></nav>
-<main><header><div class="eyebrow">百宝箱　/　小工具</div><h1>小工具</h1><p>图片和名单只在这台设备上处理。</p></header>
+<main><header><div class="eyebrow">百宝箱　/　小工具</div><h1>小工具</h1><p>PDF、图片和名单均在这台设备的浏览器本地处理，不上传服务器。</p></header>
 
-<div class="row" id="tabs"></div>
+<div class="row" id="tabs" role="tablist" aria-label="小工具切换"></div>
+
+<section id="pdf-studio" hidden></section>
+
 <section id="images" class="cols">
  <div class="panel stack"><h2 id="tool"></h2>
  <label id="drop">＋ 选择图片<input id="files" type="file" multiple accept="image/jpeg,image/png,image/webp"><small>或拖入 JPG、PNG、WebP，可多选</small></label>
@@ -16,10 +19,12 @@
  <label id="limitRow">目标上限　<input id="limit" type="number" min="1" max="50000" placeholder="可选"> KB</label>
  <div id="sizes" class="stack"><div class="row"><label>宽 <input type="number" id="width" min="1" max="8192" value="1280"></label><label>高 <input type="number" id="height" min="1" max="8192" placeholder="自动"></label></div>
  <label><input type="checkbox" checked id="lock"> 保持比例，适应指定宽高范围</label></div>
- <small id="tip"></small><button class="primary" id="process">开始处理</button><p class="notice" id="message" role="status"></p></div>
- <div class="panel stack"><div class="row between"><h2>图片清单</h2><button id="zip" disabled>打包下载</button></div><div id="list"></div></div>
+ <small id="tip"></small><div id="processWrap"></div><p class="notice" id="message" role="status"></p></div>
+ <div class="panel stack"><div class="row between"><h2>图片清单</h2><div id="zipWrap"></div></div><div id="list"></div></div>
 </section>
-<section id="lottery" hidden class="cols"><div class="panel stack"><h2 id="listTitle">候选名单</h2><textarea rows="9" id="items" placeholder="每行一项，也可以用逗号分隔"></textarea><div class="row"><label>一次抽取 <input id="amount" value="1" min="1" type="number"></label><label><input id="unique" type="checkbox" checked> 跨轮不重复</label></div><small id="remain"></small><div class="row"><button class="primary" id="pick">开始抽取</button><button id="reset">重置轮次</button></div></div>
+
+<section id="lottery" hidden class="cols"><div class="panel stack"><h2 id="listTitle">候选名单</h2><textarea rows="9" id="items" placeholder="每行一项，也可以用逗号分隔"></textarea><div class="row"><label>一次抽取 <input id="amount" value="1" min="1" type="number"></label><label><input id="unique" type="checkbox" checked> 跨轮不重复</label></div><small id="remain"></small><div class="row" id="lotteryActions"></div></div>
 <div class="panel stack"><div id="ticket"><small>本轮结果</small><strong id="winner" role="status">等待抽取</strong></div><h2>抽取记录</h2><ol id="history"></ol></div></section>
-<footer>图片由浏览器处理，批量下载使用 <a href="https://github.com/101arrowz/fflate">fflate</a>。关闭页面后清空名单和结果。</footer></main>
-<script src="fflate.js"></script><script type="module" src="page.mjs"></script></body></html>
+
+<footer>PDF 工具箱移植自开源项目 <a href="https://github.com/alam00000/bentopdf" target="_blank" rel="noopener">BentoPDF</a>（<a href="pdf/LICENSE-BENTOPDF.txt" target="_blank" rel="noopener">AGPL-3.0</a>），基于 pdf-lib、PDF.js 与 QPDF WASM 纯本地运行；图片打包使用 <a href="https://github.com/101arrowz/fflate" target="_blank" rel="noopener">fflate</a>。关闭页面后清空数据。</footer></main>
+<script src="fflate.js"></script><script type="module" src="page.mjs?v=bento1"></script></body></html>

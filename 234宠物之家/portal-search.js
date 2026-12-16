@@ -29,7 +29,8 @@
   }
   add('./toolbox/pomodoro/', '学习番茄钟', '百宝箱', '倒计时 专注 休息 自习 计时器 白噪音 混音 雨声 篝火 图书馆 咖啡馆 Moodist 环境音');
   add('./toolbox/tv/', '在线电视', '百宝箱', 'CCTV 央视 卫视 直播 电视 节目单 央视频 遥控');
-  add('./toolbox/tools/', '小工具', '百宝箱', '图片处理 随机');
+  add('./toolbox/tools/', '小工具', '百宝箱', 'PDF BentoPDF 合并 拆分 压缩 水印 加密 图片处理 随机');
+  add('./toolbox/tools/#pdf', 'PDF 工具箱（BentoPDF）', '小工具', 'BentoPDF PDF 合并 拆分 提取 旋转 整理 裁剪 拼版 压缩 水印 页码 签名 加密 解密 元数据 转图片 图片转PDF 提取文本');
   ['图片压缩','图片格式转换','批量调整图片尺寸','随机抽签','随机点名'].forEach((name,i) =>
     add('./toolbox/tools/#'+['compress','convert','resize','draw','name'][i],name,'小工具',i<3?'JPG PNG WebP':'名单'));
   const shortcuts = [...catalog.values()].filter(entry =>

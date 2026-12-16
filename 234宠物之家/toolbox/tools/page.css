@@ -1,7 +1,107 @@
-#tabs{margin-bottom:18px;gap:6px}#drop{position:relative;text-align:center;background:#edf5ee;border:1.5px dashed #82ad93;padding:28px 10px;border-radius:14px;font-size:18px;color:#18654c;cursor:pointer}
-#drop:focus-within{outline:3px solid #d99832}#drop small{display:block;font-size:13px;font-weight:400;margin-top:6px}#drop input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
-#quality{width:100%;padding:0;accent-color:var(--green)}#list:empty:before{content:"选择图片后，在这里查看尺寸、文件大小和处理结果。";display:grid;place-items:center;text-align:center;min-height:240px;color:var(--muted);font-size:15px}
-.file{display:flex;align-items:center;gap:12px;border-top:1px solid var(--line);padding:14px 0;flex-wrap:wrap}.file img{width:76px;height:76px;object-fit:contain;background:#efece1;border-radius:10px}.file div{flex:1;min-width:110px;overflow-wrap:anywhere}.file small{display:block}.file b{font-size:15px}
+/* Canvas virtual key base */
+canvas.tk-key{display:block;cursor:pointer;touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;flex-shrink:0}
+canvas.tk-key.is-disabled{cursor:default}
+
+/* Top tabs */
+#tabs{margin-bottom:20px;gap:8px}
+.tab-key{width:136px;height:42px}
+.tab-key-pdf{width:178px}
+.action-key-full{width:100%;height:44px}
+
+/* Existing image & lottery tools */
+#drop,.pdf-drop{position:relative;display:block;text-align:center;background:#edf5ee;border:1.5px dashed #82ad93;padding:24px 12px;border-radius:14px;font-size:16px;font-weight:650;color:#18654c;cursor:pointer;transition:background .15s,border-color .15s}
+#drop:focus-within,.pdf-drop:focus-within{outline:3px solid #d99832}
+.pdf-drop.is-over{background:#dfeee2;border-color:#176550}
+#drop small,.pdf-drop small{display:block;font-size:13px;font-weight:400;margin-top:6px;color:#4f6b61}
+#drop input,.pdf-drop input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+#quality{width:100%;padding:0;accent-color:var(--green)}
+#list:empty:before{content:"选择图片后，在这里查看尺寸、文件大小和处理结果。";display:grid;place-items:center;text-align:center;min-height:240px;color:var(--muted);font-size:15px}
+.file{display:flex;align-items:center;gap:12px;border-top:1px solid var(--line);padding:14px 0;flex-wrap:wrap}
+.file img{width:76px;height:76px;object-fit:contain;background:#efece1;border-radius:10px}
+.file div{flex:1;min-width:110px;overflow-wrap:anywhere}
+.file small{display:block}
+.file b{font-size:15px}
 #ticket{background:radial-gradient(circle at 95% 90%,#3b7969 0 70px,transparent 71px),radial-gradient(circle at 8% 6%,#377464 0 48px,transparent 49px),#1e574c;color:#fff;padding:35px 16px;border-radius:16px;min-height:190px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;overflow-wrap:anywhere}
-#ticket small{color:#f7e1b2}#winner{display:block;max-width:100%;font-size:clamp(23px,4vw,39px)}#history{margin:0;overflow-wrap:anywhere;max-height:300px;overflow:auto}#history li{padding:8px;border-bottom:1px solid var(--line)}
-@media(max-width:520px){#tabs button{flex:1 1 28%;padding:8px 4px;font-size:13px}.file img{width:50px;height:50px}}
+#ticket small{color:#f7e1b2}
+#winner{display:block;max-width:100%;font-size:clamp(23px,4vw,39px)}
+#history{margin:0;overflow-wrap:anywhere;max-height:300px;overflow:auto}
+#history li{padding:8px;border-bottom:1px solid var(--line)}
+
+/* BentoPDF Studio */
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.stack-sm{display:flex;flex-direction:column;gap:6px;align-items:stretch}
+.pdf-hero{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(240px,0.9fr);gap:18px;align-items:center;background:linear-gradient(135deg,#fffefa 0%,#f2f7f3 100%)}
+.pdf-hero-copy h2{font-size:clamp(21px,2.4vw,26px);letter-spacing:-.02em;margin:8px 0 6px}
+.pdf-hero-copy p{font-size:14px;line-height:1.6}
+.pdf-badges{display:flex;flex-wrap:wrap;gap:6px}
+.pdf-badge{display:inline-flex;align-items:center;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:600;background:#ebf2ec;color:#2f594b}
+.pdf-badge-main{background:#176550;color:#fff}
+.pdf-search-wrap input{width:100%;padding:11px 14px;border-radius:12px;border:1.5px solid #c9d8cd;font-size:15px}
+.pdf-search-wrap input:focus{border-color:#176550}
+
+.pdf-cat-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.pdf-cat-key{width:122px;height:36px}
+.pdf-sec-chip{width:106px;height:34px}
+
+.pdf-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.pdf-tool-card{width:100%;height:82px}
+.pdf-empty-hint{text-align:center;padding:32px 12px;font-size:15px}
+
+/* BentoPDF Workspace */
+.pdf-ws-head{display:flex;flex-direction:column;gap:12px}
+.pdf-ws-title h2{font-size:22px;margin-bottom:4px}
+.pdf-ws-title p{font-size:14px}
+.pdf-ws-cols{align-items:start}
+.pdf-run-key{width:100%;height:46px}
+.pdf-options input[type="range"]{width:100%;padding:0;accent-color:var(--green)}
+.pdf-options input[type="text"],.pdf-options input[type="password"],.pdf-options select{width:100%}
+.pdf-grid-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.pdf-grid-2 input[type="number"]{width:100%}
+.pdf-status{margin:0;word-break:break-word}
+
+.pdf-file-list{display:flex;flex-direction:column;gap:8px}
+.pdf-file-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;background:#f7f7f0;border:1px solid var(--line);border-radius:12px}
+.pdf-file-info{min-width:0;flex:1;overflow-wrap:anywhere}
+.pdf-file-info b{display:block;font-size:14px;color:var(--ink)}
+.pdf-file-info small{display:block;font-size:12px;color:var(--muted)}
+.pdf-file-actions{gap:4px;flex-wrap:nowrap}
+
+.pdf-placeholder{display:grid;place-items:center;text-align:center;min-height:240px;padding:24px;border-radius:14px;border:1px dashed var(--line);color:var(--muted);font-size:14.5px;background:#faf9f3}
+.pdf-result-card{padding:16px;border-radius:16px;background:#f2f8f4;border:1px solid #c8dfd1}
+.pdf-result-meta strong{display:block;font-size:16px;color:#124d3d;margin-bottom:4px}
+.pdf-result-meta p{font-size:13.5px;color:#3b5a50}
+.pdf-result-preview{display:flex;flex-direction:column;gap:8px;align-items:flex-start;margin-top:6px}
+.pdf-preview-canvas{max-width:100%;height:auto;border-radius:10px;border:1px solid #d5dfd7;background:#fff;box-shadow:0 4px 12px rgba(24,63,55,.08)}
+
+/* Organizer thumbnails */
+.pdf-org-toolbar{gap:8px}
+.pdf-thumb-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:12px}
+.pdf-thumb-card{display:flex;flex-direction:column;gap:8px;padding:10px;border-radius:14px;border:1px solid var(--line);background:#faf9f3;align-items:center}
+.pdf-thumb-stage{width:100%;aspect-ratio:3/4;display:grid;place-items:center;overflow:hidden;border-radius:8px;background:#efede2}
+.pdf-thumb-stage img{max-width:92%;max-height:92%;object-fit:contain;transition:transform .15s ease;box-shadow:0 2px 6px rgba(0,0,0,.1)}
+.pdf-thumb-blank{width:82%;height:86%;background:#fff;border:1px dashed #b5c3b9;border-radius:4px;display:grid;place-items:center;font-size:12px;color:var(--muted)}
+.pdf-thumb-card small{font-size:12px;color:var(--muted);text-align:center}
+.pdf-thumb-actions{display:flex;gap:4px;flex-wrap:wrap;justify-content:center}
+
+/* PDF to images result grid */
+.pdf-img-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px}
+.pdf-img-card{display:flex;flex-direction:column;gap:8px;padding:10px;border-radius:14px;border:1px solid var(--line);background:#fff}
+.pdf-img-card img{width:100%;aspect-ratio:3/4;object-fit:contain;background:#f3f2ea;border-radius:8px}
+.pdf-img-card small{font-size:12px;overflow-wrap:anywhere}
+.pdf-out-list{display:flex;flex-direction:column;gap:8px}
+
+/* Signature pad */
+.pdf-sig-pad{width:100%;height:150px;background:#ffffff;border:1.5px dashed #8bb39d;border-radius:12px;touch-action:none;cursor:crosshair}
+
+@media(max-width:960px){
+  .pdf-hero{grid-template-columns:1fr}
+  .pdf-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:600px){
+  .pdf-grid{grid-template-columns:1fr}
+  .tab-key{flex:1 1 calc(50% - 8px);width:auto;min-width:128px}
+  .tab-key-pdf{flex:1 1 100%}
+  .pdf-cat-key{width:auto;flex:1 1 calc(33% - 8px);min-width:98px}
+  .pdf-thumb-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .file img{width:50px;height:50px}
+}
