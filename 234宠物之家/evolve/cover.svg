@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 320" width="640" height="320">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0b132b"/>
+      <stop offset="50%" stop-color="#14293d"/>
+      <stop offset="100%" stop-color="#0d2626"/>
+    </linearGradient>
+    <radialGradient id="nebula" cx="72%" cy="38%" r="55%">
+      <stop offset="0%" stop-color="#2dd4bf" stop-opacity="0.34"/>
+      <stop offset="55%" stop-color="#38bdf8" stop-opacity="0.12"/>
+      <stop offset="100%" stop-color="#0b132b" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="helixA" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#34d399"/>
+      <stop offset="50%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#a78bfa"/>
+    </linearGradient>
+    <linearGradient id="helixB" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#fbbf24"/>
+      <stop offset="50%" stop-color="#34d399"/>
+      <stop offset="100%" stop-color="#38bdf8"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="320" fill="url(#bg)"/>
+  <rect width="640" height="320" fill="url(#nebula)"/>
+  <!-- Starfield -->
+  <g fill="#e2e8f0" opacity="0.72">
+    <circle cx="54" cy="48" r="1.4"/><circle cx="118" cy="30" r="1.1"/><circle cx="195" cy="64" r="1.8"/>
+    <circle cx="280" cy="36" r="1.2"/><circle cx="372" cy="52" r="1.5"/><circle cx="448" cy="28" r="1.1"/>
+    <circle cx="566" cy="44" r="1.7"/><circle cx="604" cy="96" r="1.3"/><circle cx="520" cy="260" r="1.4"/>
+    <circle cx="92" cy="256" r="1.6"/><circle cx="236" cy="276" r="1.2"/><circle cx="412" cy="272" r="1.5"/>
+  </g>
+  <!-- Orbital rings on right -->
+  <g fill="none" stroke="#38bdf8" stroke-opacity="0.22" stroke-width="1.5">
+    <ellipse cx="470" cy="150" rx="115" ry="44" transform="rotate(-18 470 150)"/>
+    <ellipse cx="470" cy="150" rx="76" ry="76" stroke-dasharray="4 6"/>
+  </g>
+  <circle cx="470" cy="150" r="34" fill="#1e3a5f" stroke="#5eead4" stroke-width="2" opacity="0.9"/>
+  <path d="M444 142 Q470 124 496 144 Q478 164 446 158 Z" fill="#2dd4bf" opacity="0.45"/>
+  <circle cx="568" cy="116" r="7" fill="#fbbf24"/>
+  <!-- DNA Double Helix -->
+  <g stroke-width="3.5" fill="none" stroke-linecap="round">
+    <path d="M40 160 C95 85, 165 85, 220 160 C275 235, 345 235, 400 160" stroke="url(#helixA)"/>
+    <path d="M40 160 C95 235, 165 235, 220 160 C275 85, 345 85, 400 160" stroke="url(#helixB)"/>
+  </g>
+  <g stroke="#94a3b8" stroke-opacity="0.55" stroke-width="2">
+    <line x1="86" y1="120" x2="86" y2="200"/>
+    <line x1="130" y1="106" x2="130" y2="214"/>
+    <line x1="174" y1="120" x2="174" y2="200"/>
+    <line x1="266" y1="120" x2="266" y2="200"/>
+    <line x1="310" y1="106" x2="310" y2="214"/>
+    <line x1="354" y1="120" x2="354" y2="200"/>
+  </g>
+  <!-- Title Overlay -->
+  <text x="42" y="252" fill="#f8fafc" font-family="system-ui, -apple-system, Microsoft YaHei, sans-serif" font-size="38" font-weight="800" letter-spacing="3">进化</text>
+  <text x="134" y="252" fill="#5eead4" font-family="system-ui, sans-serif" font-size="22" font-weight="700" letter-spacing="2">EVOLVE</text>
+  <text x="44" y="282" fill="#cbd5e1" font-family="system-ui, Microsoft YaHei, sans-serif" font-size="14" letter-spacing="1.2">从单细胞起步 · 建设星际文明</text>
+</svg>

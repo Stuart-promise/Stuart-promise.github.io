@@ -21,7 +21,7 @@ function row(title,subtitle) {
   const label=document.createElement('div'),small=document.createElement('small');label.textContent=title;small.textContent=subtitle;label.append(small);node.append(label);return node;
 }
 const historyGames=new Set(['fengque','coin-tycoon','spider','animal2048','blocks','animal-drop',
-  'mines','sudoku','seven-sins','arcade','gold-miner','fish-joy','fruit-ninja','angry-birds','gomoku','xiangqi','checkers','flight','marble-machine']);
+  'mines','sudoku','seven-sins','arcade','gold-miner','fish-joy','fruit-ninja','angry-birds','gomoku','xiangqi','checkers','flight','marble-machine','evolve']);
 const historyDialog=$('save-history');
 const historyTime=new Intl.DateTimeFormat('zh-CN',{dateStyle:'medium',timeStyle:'medium',timeZone:'Asia/Shanghai'});
 let historyRequest=0;
@@ -131,7 +131,8 @@ const destinations = new Map([
   ['solve', ['./solve/?v=hard1', '继续解题']],
   ['mistakes', ['./mistakes/?v=word1', '打开错题本']],
   ['draw-guess', ['./draw-guess/', '进入你画我猜']],
-  ['marble-machine', ['./marble-machine/', '返回幸运弹珠机']]
+  ['marble-machine', ['./marble-machine/', '返回幸运弹珠机']],
+  ['evolve', ['./evolve/', '返回进化 Evolve']]
 ]);
 const destination = destinations.get(signInSource);
 function finishSignIn() {
