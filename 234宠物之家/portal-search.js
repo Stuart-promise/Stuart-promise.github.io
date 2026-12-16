@@ -27,7 +27,7 @@
   for (const link of document.querySelectorAll('[data-destination]')) {
     add(link.href, link.dataset.destination, link.dataset.group, link.dataset.keywords || '');
   }
-  add('./toolbox/pomodoro/', '学习番茄钟', '百宝箱', '倒计时 专注 休息 自习 计时器');
+  add('./toolbox/pomodoro/', '学习番茄钟', '百宝箱', '倒计时 专注 休息 自习 计时器 白噪音 混音 雨声 篝火 图书馆 咖啡馆 Moodist 环境音');
   add('./toolbox/tv/', '在线电视', '百宝箱', 'CCTV 央视 卫视 直播 电视 节目单 央视频 遥控');
   add('./toolbox/tools/', '小工具', '百宝箱', '图片处理 随机');
   ['图片压缩','图片格式转换','批量调整图片尺寸','随机抽签','随机点名'].forEach((name,i) =>

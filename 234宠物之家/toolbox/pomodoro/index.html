@@ -1,21 +1,84 @@
 <!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>学习番茄钟 · 234宠物之家</title>
-<link rel="stylesheet" href="../../studio.css"><link rel="stylesheet" href="page.css">
+<title>学习番茄钟 · 专注白噪音 · 234宠物之家</title>
+<link rel="stylesheet" href="../../studio.css"><link rel="stylesheet" href="page.css?v=moodist1">
+<script src="../../account.js?v=evolve1" data-game-account></script>
 </head><body>
 <nav><a href="../../">🐾 234宠物之家</a><a href="../">← 百宝箱</a></nav>
-<main><header><div class="eyebrow">百宝箱　/　学习番茄钟</div><h1>学习番茄钟</h1><p>一次专注一件事。每完成四轮专注，安排一次长休息。</p></header>
+<main>
+  <header>
+    <div class="eyebrow">百宝箱　/　学习番茄钟 · 专注白噪音</div>
+    <h1>学习番茄钟</h1>
+    <p>一次专注一件事。每完成四轮专注，安排一次长休息；下方内置 89 种自然与环境白噪音，自由叠加调音。</p>
+  </header>
 
-<div class="cols clock-grid"><section class="panel stack timer">
-<div class="row" id="modes"><button>专注</button><button>短休息</button><button>长休息</button></div>
-<div id="ring"><div><span id="phase"></span><strong id="time">25:00</strong><span id="round"></span></div></div>
-<div class="row"><button class="primary" id="start">开始专注</button><button id="reset">重置</button><button id="skip">跳过</button></div>
-<p id="notice" role="status"></p></section>
-<aside class="stack"><section class="panel stack"><h2>这一轮做什么？</h2><input id="task" maxlength="60" aria-label="学习任务" placeholder="例如，复习英语单词">
-<div class="row between"><h2>时长设置</h2><small>单位为分钟</small></div>
-<div class="row between" id="settings"><label>专注<input type="number" min="1" max="180" value="25"></label><label>短休息<input type="number" min="1" max="60" value="5"></label><label>长休息<input type="number" min="1" max="90" value="15"></label></div>
-<label><input id="chime" type="checkbox" checked> 结束时播放提示音</label><small>切换模式会重置本轮。每轮结束后手动开启下一轮。</small></section>
-<section class="panel stack"><h2>今日专注</h2><strong id="total"></strong><div id="log"></div></section></aside></div>
-<footer>记录保存在当前浏览器。切回页面时自动校时，后台或锁屏时提示音可能延迟。</footer></main>
-<script type="module" src="page.mjs"></script></body></html>
+  <div class="cols clock-grid">
+    <section class="panel stack timer" aria-label="番茄计时器">
+      <div class="row center" id="modes"></div>
+      <div id="ring"><div><span id="phase"></span><strong id="time">25:00</strong><span id="round"></span></div></div>
+      <div class="row center" id="timer-actions"></div>
+      <p id="notice" role="status"></p>
+    </section>
+
+    <aside class="stack">
+      <section class="panel stack">
+        <h2>这一轮做什么？</h2>
+        <input id="task" maxlength="60" aria-label="学习任务" placeholder="例如，复习英语单词">
+        <div class="row between"><h2>时长设置</h2><small>单位为分钟</small></div>
+        <div class="row between" id="settings">
+          <label>专注<input type="number" min="1" max="180" value="25"></label>
+          <label>短休息<input type="number" min="1" max="60" value="5"></label>
+          <label>长休息<input type="number" min="1" max="90" value="15"></label>
+        </div>
+        <label class="check-row"><input id="chime" type="checkbox" checked> 结束时播放提示音</label>
+        <small>切换模式会重置本轮。每轮结束后手动开启下一轮。</small>
+      </section>
+      <section class="panel stack">
+        <h2>今日专注</h2>
+        <strong id="total"></strong>
+        <div id="log"></div>
+      </section>
+    </aside>
+  </div>
+
+  <section class="panel stack mood-panel" aria-labelledby="mood-heading">
+    <div class="mood-head">
+      <div>
+        <div class="eyebrow">AMBIENT MIXER · MOODIST</div>
+        <h2 id="mood-heading">专注白噪音混音器（89 种声音）</h2>
+        <p class="mood-sub">点击任意声音即可自由叠加，每种声音均可独立调节音量，所有音频按需加载、无缝循环。</p>
+      </div>
+      <div class="mood-master-box">
+        <label for="mood-master">主音量 <strong id="mood-master-pct">72%</strong></label>
+        <input id="mood-master" type="range" min="0" max="100" value="72" aria-label="白噪音主音量">
+        <label class="check-row"><input id="mood-sync" type="checkbox"> 跟随番茄钟自动播停</label>
+      </div>
+    </div>
+
+    <div class="row" id="mood-toolbar"></div>
+
+    <div class="mood-preset-bar">
+      <span class="mood-label">推荐场景</span>
+      <div class="row" id="mood-presets"></div>
+    </div>
+
+    <p id="mood-status" class="mood-status" role="status"></p>
+
+    <div id="mood-active-strip" class="mood-active-strip" hidden></div>
+
+    <div class="mood-filter-bar">
+      <div class="row" id="mood-categories"></div>
+      <input type="search" id="mood-search" class="mood-search" placeholder="搜索声音（如 雨、篝火、图书馆、咖啡）" aria-label="搜索白噪音">
+    </div>
+
+    <div id="mood-grid" class="mood-grid"></div>
+  </section>
+
+  <footer>
+    记录与混音方案保存在当前浏览器。切回页面时自动校时，后台或锁屏时提示音可能延迟。
+    白噪音素材源自开源项目 <a href="https://github.com/remvze/moodist" target="_blank" rel="noopener">remvze/moodist</a>（<a href="./LICENSE-MOODIST.txt" target="_blank">MIT 协议</a>）。
+  </footer>
+</main>
+<script type="module" src="page.mjs?v=moodist1"></script>
+</body></html>
