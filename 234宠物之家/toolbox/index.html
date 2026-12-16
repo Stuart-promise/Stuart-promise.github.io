@@ -2,13 +2,13 @@
 <html lang="zh-CN">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#184d3c">
   <title>百宝箱 · 234宠物之家</title>
   <link rel="stylesheet" href="../account.css?v=forum1">
-  <link rel="stylesheet" href="./toolbox.css?v=folia1">
+  <link rel="stylesheet" href="./toolbox.css?v=bento1">
   <link rel="stylesheet" href="../site-nav.css?v=toolbox1">
-  <script src="../account.js?v=session2"></script>
+  <script src="../account.js?v=evolve1"></script>
   <script defer src="../site-nav.js?v=portal2"></script>
 </head>
 <body>
@@ -26,46 +26,95 @@
     </nav>
     <div class="hub-account"><a class="hub-account-fallback" href="../account.html">个人中心</a></div>
   </header>
+
   <main id="main" tabindex="-1">
-    <h1>百宝箱</h1>
-    <article class="tool" aria-labelledby="tool-title">
-      <div class="tool-copy">
-        <h2 id="tool-title">前额叶训练</h2>
-        <p>依次数数、追踪黄球、找出从未进圈的号码，或挑战限时控制输赢。</p>
-        <div class="actions"><a class="primary" href="./training/">进入训练 <span aria-hidden="true">→</span></a><a href="./training/#rankings">全站排行榜</a></div>
+    <header class="tb-hero">
+      <div class="tb-hero-copy">
+        <span class="tb-kicker">TOOLBOX · 精选工具箱</span>
+        <h1>百宝箱</h1>
+        <p>专注白噪音、脑力训练、官方电视、沉浸音乐与日常小工具，打开即用。</p>
       </div>
-      <img src="./toolcase.webp" alt="" width="1080" height="720" fetchpriority="high">
-    </article>
-    <article class="tool" aria-labelledby="folia-title">
-      <div class="tool-copy">
-        <h2 id="folia-title">Folia 音乐播放器</h2>
-        <p>以全屏沉浸式动态歌词为核心的在线音乐播放器，支持网易云、酷狗、QQ 音乐、Navidrome 与本地音乐库，自托管于本站云端。</p>
-        <div class="actions">
-          <a class="primary" href="https://111.228.4.20/" target="_blank" rel="noopener">打开 Folia <span aria-hidden="true">↗</span></a>
-          <a href="https://github.com/chthollyphile/folia-major" target="_blank" rel="noopener">开源源码（AGPL-3.0）</a>
+      <div class="tb-hero-meta" aria-label="收录统计">
+        <span class="tb-stat"><b>5</b> 款工具</span>
+        <span class="tb-stat-sep" aria-hidden="true">·</span>
+        <span class="tb-stat">桌面与移动端适配</span>
+      </div>
+    </header>
+
+    <section class="tb-grid" aria-label="百宝箱工具列表">
+      <article class="tool tool-featured" aria-labelledby="pomodoro-title">
+        <div class="tool-media">
+          <img src="pomodoro/cover.svg" alt="" width="1080" height="720" fetchpriority="high">
+          <span class="tool-tag">专注心流 · 89 种白噪音</span>
         </div>
-      </div>
-      <img src="./folia-cover.svg" alt="Folia 辞曲新境 沉浸式歌词播放器" width="1080" height="720" loading="lazy">
-    </article>
-    <article class="tool">
-      <div class="tool-copy"><h2>小工具</h2><p>压缩、转换或批量调整图片尺寸，也能随机抽签和点名。</p><div class="actions"><a class="primary" href="./tools/">打开小工具 →</a></div></div>
-      <img src="tools/cover.svg" alt="" width="1080" height="720" loading="lazy">
-    </article>
-    <article class="tool">
-      <div class="tool-copy"><h2>学习番茄钟</h2><p>为学习任务安排专注与休息节奏，内置 89 种自然与环境白噪音（雨声、篝火、图书馆、咖啡馆等），支持自由叠加调音与番茄钟联动。</p><div class="actions"><a class="primary" href="./pomodoro/">打开学习番茄钟 →</a></div></div>
-      <img src="pomodoro/cover.svg" alt="" width="1080" height="720" loading="lazy">
-    </article>
-    <article class="tool" aria-labelledby="tv-title">
-      <div class="tool-copy">
-        <h2 id="tv-title">在线电视</h2>
-        <p>收录央视 20 台与省级卫视 21 台官方直播入口，提供实时官方 EPG 节目单、频道收藏与数字遥控器复用窗口换台。</p>
-        <div class="actions">
-          <a class="primary" href="./tv/">打开在线电视 <span aria-hidden="true">→</span></a>
-          <a href="https://github.com/Eanya-Tonic/CCTV_Viewer" target="_blank" rel="noopener">参考原理（CCTV_Viewer）</a>
+        <div class="tool-copy">
+          <h2 id="pomodoro-title">学习番茄钟</h2>
+          <p>为学习任务安排专注与休息节奏，内置 89 种自然与环境白噪音（雨声、篝火、图书馆、咖啡馆等），支持自由叠加调音与番茄钟联动。</p>
+          <div class="actions">
+            <a class="primary" href="./pomodoro/">打开学习番茄钟 <span aria-hidden="true">→</span></a>
+          </div>
         </div>
-      </div>
-      <img src="tv/cover.svg" alt="在线电视 41 频道官方直播遥控台" width="1080" height="720" loading="lazy">
-    </article>
+      </article>
+
+      <article class="tool tool-featured" aria-labelledby="tool-title">
+        <div class="tool-media">
+          <img src="./toolcase.webp" alt="" width="1080" height="720" fetchpriority="high">
+          <span class="tool-tag">认知训练 · 全站榜单</span>
+        </div>
+        <div class="tool-copy">
+          <h2 id="tool-title">前额叶训练</h2>
+          <p>依次数数、追踪黄球、找出从未进圈的号码，或挑战限时控制输赢，锻炼专注力与工作记忆。</p>
+          <div class="actions">
+            <a class="primary" href="./training/">进入训练 <span aria-hidden="true">→</span></a>
+            <a href="./training/#rankings">全站排行榜</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="tool" aria-labelledby="tv-title">
+        <div class="tool-media">
+          <img src="tv/cover.svg" alt="在线电视 41 频道官方直播遥控台" width="1080" height="720" loading="lazy">
+          <span class="tool-tag">官方直播 · 41 频道</span>
+        </div>
+        <div class="tool-copy">
+          <h2 id="tv-title">在线电视</h2>
+          <p>收录央视 20 台与省级卫视 21 台官方直播入口，提供实时官方 EPG 节目单、频道收藏与数字遥控器复用窗口换台。</p>
+          <div class="actions">
+            <a class="primary" href="./tv/">打开在线电视 <span aria-hidden="true">→</span></a>
+            <a href="https://github.com/Eanya-Tonic/CCTV_Viewer" target="_blank" rel="noopener">参考原理（CCTV_Viewer）</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="tool" aria-labelledby="folia-title">
+        <div class="tool-media">
+          <img src="./folia-cover.svg" alt="Folia 辞曲新境 沉浸式歌词播放器" width="1080" height="720" loading="lazy">
+          <span class="tool-tag">沉浸音乐 · 云端自托管</span>
+        </div>
+        <div class="tool-copy">
+          <h2 id="folia-title">Folia 音乐播放器</h2>
+          <p>以全屏沉浸式动态歌词为核心的在线音乐播放器，支持网易云、酷狗、QQ 音乐、Navidrome 与本地音乐库，自托管于本站云端。</p>
+          <div class="actions">
+            <a class="primary" href="https://111.228.4.20/" target="_blank" rel="noopener">打开 Folia <span aria-hidden="true">↗</span></a>
+            <a href="https://github.com/chthollyphile/folia-major" target="_blank" rel="noopener">开源源码（AGPL-3.0）</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="tool tool-last" aria-labelledby="tools-title">
+        <div class="tool-media">
+          <img src="tools/cover.svg" alt="" width="1080" height="720" loading="lazy">
+          <span class="tool-tag">效率实用 · 本地处理</span>
+        </div>
+        <div class="tool-copy">
+          <h2 id="tools-title">小工具</h2>
+          <p>压缩、转换或批量调整图片尺寸，也能随机抽签和点名，所有处理均在浏览器本地完成。</p>
+          <div class="actions">
+            <a class="primary" href="./tools/">打开小工具 <span aria-hidden="true">→</span></a>
+          </div>
+        </div>
+      </article>
+    </section>
   </main>
 </body>
 </html>
