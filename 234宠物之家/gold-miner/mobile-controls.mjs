@@ -113,7 +113,7 @@ if (stage) {
   wireScreenButton();
   for (const type of ["contextmenu", "selectstart", "dragstart"]) {
     stage.addEventListener(type, event => {
-      if (isHandheld() || event.target.closest("button, canvas")) event.preventDefault();
+      if (isHandheld() || event.target.closest("game-key, canvas")) event.preventDefault();
     }, {capture:true});
   }
 }

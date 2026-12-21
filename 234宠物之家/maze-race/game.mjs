@@ -68,7 +68,7 @@ function controls(){
  for(const i of arena.mode==='local'?[0,1]:[arena.mode==='online'?arena.seat:0]){
   const pad=document.createElement('div');pad.className='pad'+(i?' orange':'');
   dirs.forEach((d,k)=>{
-   const b=document.createElement('button');b.textContent='↑←↓→'[k];b.setAttribute('aria-label',(i?'橙方':'蓝方')+'上下左右'[ [0,2,1,3][k] ]);
+   const b=document.createElement('game-key');b.textContent='↑←↓→'[k];b.setAttribute('aria-label',(i?'橙方':'蓝方')+'上下左右'[ [0,2,1,3][k] ]);
    b.onpointerdown=e=>{e.preventDefault();b.setPointerCapture(e.pointerId);hold('p'+e.pointerId,i,d)};
    b.onpointerup=b.onlostpointercapture=b.onpointercancel=e=>release('p'+e.pointerId);
    b.onclick=e=>{if(!e.detail)move(i,d)};pad.append(b);

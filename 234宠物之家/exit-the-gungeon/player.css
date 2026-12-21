@@ -2,11 +2,11 @@
 html{color:#fcf4e2;background:#101422;font:16px/1.6 system-ui,"Microsoft YaHei",sans-serif}
 body,p,h1,h2,h3{margin:0}
 [hidden]{display:none!important}
-a,button{touch-action:manipulation;-webkit-tap-highlight-color:transparent;color:inherit;cursor:pointer;font:inherit}
+a,game-key{touch-action:manipulation;-webkit-tap-highlight-color:transparent;color:inherit;cursor:pointer;font:inherit}
 a{text-underline-offset:3px}
-button{padding:7px 16px;border:1px solid #57647d;border-radius:7px;background:#29354d;min-height:44px;font-weight:650}
-button:disabled{cursor:wait;opacity:.72}
-a:focus-visible,button:focus-visible{outline:3px solid #ffd574;outline-offset:2px}
+game-key{padding:7px 16px;border:1px solid #57647d;border-radius:7px;background:#29354d;min-height:44px;font-weight:650}
+game-key[disabled]{cursor:wait;opacity:.72}
+a:focus-visible,game-key:focus-visible{outline:3px solid #ffd574;outline-offset:2px}
 #stage{display:grid;min-height:100vh;min-height:100dvh;place-items:center;background:radial-gradient(ellipse at 32% 0,#223454,#101422 68%)}
 #intro{width:min(978px,100vw);padding:max(16px,env(safe-area-inset-top)) max(30px,env(safe-area-inset-right)) max(36px,env(safe-area-inset-bottom)) max(30px,env(safe-area-inset-left))}
 header,footer,.heading{display:flex;align-items:center;justify-content:space-between;gap:10px}

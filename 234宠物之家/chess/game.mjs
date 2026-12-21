@@ -18,7 +18,7 @@ function paint(el,g,selected,flip,click,last=[]){
  const targets=selected?g.moves({square:selected,verbose:true}).map(m=>m.to):[];
  for(let i=0;i<64;i++){
   const j=flip?63-i:i,x=j%8,y=j>>3,s='abcdefgh'[x]+(8-y),p=g.get(s);
-  const b=document.createElement('button');
+  const b=document.createElement('game-key');
   b.className='sq'+((x+y)%2?' dark':'')+(s===selected?' pick':'')+(targets.includes(s)?' target':'')+(last.includes(s)?' last':'')+(p?.type==='k'&&g.turn()===p.color&&g.inCheck()?' danger':'');
   b.dataset.s=s;
   b.setAttribute('aria-label',s+(p?(p.color==='w'?'白':'黑')+names[p.type]:'空格'));
@@ -68,7 +68,7 @@ function choose(s){
  }else{from=from!==s&&match.get(s)?.color===match.turn()?s:null;render()}
 }
 for(const k of 'qrbn'){
- const b=document.createElement('button');b.className='da-btn';b.textContent=names[k];
+ const b=document.createElement('game-key');b.className='da-btn';b.textContent=names[k];
  b.onclick=()=>apply({from,to:from[0]+(match.turn()==='w'?8:1),promotion:k},true);$('promotion').append(b);
 }
 const arena=DuoArena.init({game:'chess',rules:'234-chess-v1-',defaultMode:/[?&](friend|online|room)=/.test(location.search)?'online':'cpu',

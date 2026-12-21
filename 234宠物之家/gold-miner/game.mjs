@@ -271,7 +271,7 @@ function renderStock() {
   const board = el("shelves");
   board.replaceChildren();
   for (const item of game.stock) {
-    const button = document.createElement("button");
+    const button = document.createElement("game-key");
     button.type = "button";
     button.className = "ware";
     button.dataset.item = item.id;
@@ -341,7 +341,7 @@ document.addEventListener("keydown", event => {
     return;
   }
   if (view !== "working" || !Object.hasOwn(keys,event.code)) return;
-  if (event.code === "Space" && document.activeElement?.matches("button")) return;
+  if (event.code === "Space" && document.activeElement?.matches("game-key")) return;
   event.preventDefault();
   if (event.repeat) return;
   const [index, bomb] = keys[event.code];

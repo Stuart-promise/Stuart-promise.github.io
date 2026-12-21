@@ -4,9 +4,9 @@
 body,p,h1,h2,h3{margin:0}
 body{-webkit-tap-highlight-color:transparent}
 [hidden]{display:none!important}
-button,a{font:inherit;touch-action:manipulation;color:inherit;cursor:pointer}
-button{min-height:44px;color:inherit;border:1px solid var(--border);background:#15222f;border-radius:9px;padding:7px 16px;white-space:nowrap}
-button:disabled{opacity:.7;cursor:wait}
+game-key,a{font:inherit;touch-action:manipulation;color:inherit;cursor:pointer}
+game-key{min-height:44px;color:inherit;border:1px solid var(--border);background:#15222f;border-radius:9px;padding:7px 16px;white-space:nowrap}
+game-key[disabled]{opacity:.7;cursor:wait}
 :focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 #player{min-height:100vh;min-height:100dvh;display:grid;grid-template-columns:minmax(0,1fr);place-items:center;background:radial-gradient(ellipse at center,var(--ground),#0e1520 90%)}
 #intro{width:min(1110px,100%);padding:max(16px,env(safe-area-inset-top)) max(24px,env(safe-area-inset-right)) max(18px,env(safe-area-inset-bottom)) max(24px,env(safe-area-inset-left))}
@@ -48,21 +48,21 @@ progress{accent-color:var(--accent);display:block;width:100%;height:8px;margin:8
 #frame{width:100%;height:100%;border:0;min-width:0;display:block;overscroll-behavior:none;touch-action:none}
 #tools{justify-content:flex-start;gap:6px;padding:1px 6px}
 #tools b{margin-right:auto;color:var(--mist)}
-#tools button{font-size:14px;font-weight:650;background:none;border-color:transparent}
+#tools game-key{font-size:14px;font-weight:650;background:none;border-color:transparent}
 #status i{display:inline-block;vertical-align:middle;width:7px;height:7px;border-radius:99px;margin-right:4px;background:var(--accent)}
 #status.warn i{background:#ffb241}
-@media(max-width:540px){#tools b{display:none}#tools{justify-content:space-between;padding-inline:3px;gap:2px}#tools button{padding:5px;flex:1}}
+@media(max-width:540px){#tools b{display:none}#tools{justify-content:space-between;padding-inline:3px;gap:2px}#tools game-key{padding:5px;flex:1}}
 @media(min-aspect-ratio:8/5) and (max-height:560px){
   #board{grid-template: minmax(0,1fr) / 58px minmax(0,1fr)}
   #tools{flex-direction:column;justify-content:center;gap:6px;padding:3px}
   #tools b{display:none}
-  #tools button{flex:none;padding:4px 0;border-color:var(--border);width:100%;font-size:13px}
+  #tools game-key{flex:none;padding:4px 0;border-color:var(--border);width:100%;font-size:13px}
 }
-@media(hover:hover){button:hover:enabled,#tools button:hover:enabled{border-color:var(--accent)}.primary:hover:enabled{filter:brightness(1.1)}}
+@media(hover:hover){game-key:hover:is(:enabled,game-key:not([disabled])),#tools game-key:hover:is(:enabled,game-key:not([disabled])){border-color:var(--accent)}.primary:hover:is(:enabled,game-key:not([disabled])){filter:brightness(1.1)}}
 dialog{border:1px solid var(--border);padding:0 20px 20px;width:min(460px,92vw);max-height:92vh;max-height:92dvh;background:#192638;color:#edf3fb;border-radius:15px;overflow:auto;overscroll-behavior:contain}
 dialog::backdrop{background:#070e18c9}
 .panel-header{position:sticky;top:0;padding:11px 0;border-bottom:1px solid var(--border);background:#192638}
-.panel-header button{font:26px/1 sans-serif;width:44px;padding:0}
+.panel-header game-key{font:26px/1 sans-serif;width:44px;padding:0}
 h2{font-size:20px}
 h3{font-size:16px;color:var(--accent);margin-top:14px;overflow-wrap:anywhere}
 dialog p{margin:7px 0 10px;font-size:15px;line-height:1.6;overflow-wrap:anywhere}

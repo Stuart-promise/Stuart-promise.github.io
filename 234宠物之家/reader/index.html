@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="zh-CN">
-<head>
+<head><script src="../game-keys.js"></script>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#f5f3e9">
@@ -19,9 +19,9 @@
         <nav class="discovery-nav" aria-label="阅读分区"><a href="#web-novels">搜索网文</a><a href="#my-shelf">我的书架</a><a href="#books">古典书库</a></nav>
         <section id="web-novels" class="web-hub" aria-labelledby="web-heading">
           <div class="shelf-heading"><h2 id="web-heading">搜索网文</h2></div>
-          <form id="novel-search-form" class="novel-search"><label class="sr-only" for="novel-query">书名或作者</label><input id="novel-query" type="search" maxlength="80" placeholder="输入书名或作者…" autocomplete="off" required><label class="sr-only" for="novel-source">选择书源</label><select id="novel-source" aria-label="选择书源"><option value="all">全部书源</option></select><button id="novel-search-button" class="primary" type="submit">搜索小说</button></form>
+          <form id="novel-search-form" class="novel-search"><label class="sr-only" for="novel-query">书名或作者</label><input id="novel-query" type="search" maxlength="80" placeholder="输入书名或作者…" autocomplete="off" required><label class="sr-only" for="novel-source">选择书源</label><select id="novel-source" aria-label="选择书源"><option value="all">全部书源</option></select><game-key id="novel-search-button" class="primary" type="submit">搜索小说</game-key></form>
           <p id="source-service-status" class="web-note" role="status">正在加载书源…</p>
-          <p id="novel-search-status" role="status">按书名或作者搜索，也可以把喜欢的作品加入书架。</p><div id="novel-results" class="novel-results"></div><button id="search-more" hidden>加载更多结果</button>
+          <p id="novel-search-status" role="status">按书名或作者搜索，也可以把喜欢的作品加入书架。</p><div id="novel-results" class="novel-results"></div><game-key id="search-more" hidden>加载更多结果</game-key>
         </section>
         <section id="my-shelf" aria-labelledby="my-shelf-heading"><div class="shelf-heading"><h2 id="my-shelf-heading">我的网文书架</h2><span id="my-shelf-count">0 / 100</span></div><p id="my-shelf-empty" class="shelf-empty">书架还空着。在搜索结果中点击「加入书架」，下次从这里接着读。</p><div id="my-books" class="web-shelf-grid"></div><p id="web-save-note" class="web-note">书架与阅读进度保存在本机浏览器。</p></section>
         <div class="shelf-heading"><h2>古典书库</h2><span>公开古籍 · 字号 / 夜间 / 自动翻页</span></div>
@@ -32,19 +32,19 @@
       </main>
     </section>
     <section id="reading" hidden aria-label="小说阅读页">
-      <header class="reader-top"><button id="back-shelf" class="quiet">← 书架</button><div class="reading-name"><b id="book-title"></b><span id="book-author"></span></div><button id="toc-open" class="quiet">☷ 目录</button></header>
+      <header class="reader-top"><game-key id="back-shelf" class="quiet">← 书架</game-key><div class="reading-name"><b id="book-title"></b><span id="book-author"></span></div><game-key id="toc-open" class="quiet">☷ 目录</game-key></header>
       <div class="reader-tools" aria-label="阅读设置">
-        <div class="font-tools"><button id="font-down" aria-label="缩小字体">A−</button><output id="font-size" aria-live="polite">20</output><button id="font-up" aria-label="放大字体">A+</button></div>
+        <div class="font-tools"><game-key id="font-down" aria-label="缩小字体">A−</game-key><output id="font-size" aria-live="polite">20</output><game-key id="font-up" aria-label="放大字体">A+</game-key></div>
         <label class="mode-label"><span class="sr-only">翻页模式</span><select id="reading-mode" aria-label="翻页模式"><option value="page">左右仿真翻页</option><option value="scroll">上下滑动</option></select></label>
-        <button id="theme-toggle" aria-pressed="false">☾ 夜间</button>
-        <button id="auto-toggle" aria-pressed="false">▷ 自动翻页</button>
+        <game-key id="theme-toggle" aria-pressed="false">☾ 夜间</game-key>
+        <game-key id="auto-toggle" aria-pressed="false">▷ 自动翻页</game-key>
         <label class="interval-label"><span class="sr-only">自动翻页间隔</span><select id="auto-interval" aria-label="自动翻页间隔"><option value="5">每 5 秒</option><option value="10">每 10 秒</option><option value="20">每 20 秒</option><option value="30">每 30 秒</option><option value="60">每 60 秒</option></select></label>
-        <button id="reader-add-shelf" hidden>＋ 书架</button>
-        <button id="fullscreen" aria-label="全屏阅读">⛶ 全屏</button>
+        <game-key id="reader-add-shelf" hidden>＋ 书架</game-key>
+        <game-key id="fullscreen" aria-label="全屏阅读">⛶ 全屏</game-key>
       </div>
-      <main class="reading-main"><div class="chapter-meta"><span id="chapter-count"></span><h2 id="chapter-title"></h2></div><div id="page-viewport"><div id="page-text" class="page-copy"></div><div id="measure-text" class="page-copy" aria-hidden="true"></div><div id="reader-message" hidden role="status"><p id="reader-message-text"></p><button id="retry" class="primary" hidden>重新加载</button><button id="reader-find-alternatives" hidden>换个书源搜这本书</button></div></div></main>
-      <footer class="reader-bottom"><button id="previous-page" aria-label="上一页">← 上一页</button><div><span id="page-position" aria-live="polite"></span><small id="reader-status">阅读位置自动保存在本机</small></div><button id="next-page" aria-label="下一页">下一页 →</button></footer>
-      <div id="toc" role="dialog" aria-modal="true" aria-labelledby="toc-title" hidden><section class="toc-panel"><header><div><span class="eyebrow">CONTENTS / 章节目录</span><h2 id="toc-title"></h2></div><button id="toc-close" aria-label="关闭目录">×</button></header><div id="source-info"></div><label class="sr-only" for="chapter-filter">查找章节</label><input id="chapter-filter" type="search" placeholder="查找章节名称或序号" autocomplete="off"><div id="chapter-list"></div><div id="toc-pagination"><button id="toc-previous">上一组</button><span id="toc-page"></span><button id="toc-next">下一组</button></div></section></div>
+      <main class="reading-main"><div class="chapter-meta"><span id="chapter-count"></span><h2 id="chapter-title"></h2></div><div id="page-viewport"><div id="page-text" class="page-copy"></div><div id="measure-text" class="page-copy" aria-hidden="true"></div><div id="reader-message" hidden role="status"><p id="reader-message-text"></p><game-key id="retry" class="primary" hidden>重新加载</game-key><game-key id="reader-find-alternatives" hidden>换个书源搜这本书</game-key></div></div></main>
+      <footer class="reader-bottom"><game-key id="previous-page" aria-label="上一页">← 上一页</game-key><div><span id="page-position" aria-live="polite"></span><small id="reader-status">阅读位置自动保存在本机</small></div><game-key id="next-page" aria-label="下一页">下一页 →</game-key></footer>
+      <div id="toc" role="dialog" aria-modal="true" aria-labelledby="toc-title" hidden><section class="toc-panel"><header><div><span class="eyebrow">CONTENTS / 章节目录</span><h2 id="toc-title"></h2></div><game-key id="toc-close" aria-label="关闭目录">×</game-key></header><div id="source-info"></div><label class="sr-only" for="chapter-filter">查找章节</label><input id="chapter-filter" type="search" placeholder="查找章节名称或序号" autocomplete="off"><div id="chapter-list"></div><div id="toc-pagination"><game-key id="toc-previous">上一组</game-key><span id="toc-page"></span><game-key id="toc-next">下一组</game-key></div></section></div>
     </section>
     <div id="toast" role="status" hidden></div>
   </div>

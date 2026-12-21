@@ -7,7 +7,7 @@
 
   for (let r = 0; r < ROWS; r++) {
     for (let c = 0; c < COLS; c++) {
-      const btn = document.createElement("button");
+      const btn = document.createElement("game-key");
       btn.type = "button";
       btn.className = "c4-cell";
       btn.setAttribute("aria-label", `第${c + 1}列第${r + 1}行`);

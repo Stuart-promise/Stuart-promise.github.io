@@ -1,7 +1,7 @@
 .solo-page main{max-width:1140px}
 .solo-toolbar{display:flex;align-items:center;flex-wrap:wrap;gap:12px;padding:16px 20px;margin-bottom:20px;background:#fcfdf7;border:1px solid var(--line);border-radius:14px}
 .solo-toolbar .badge{margin-left:auto}
-.solo-toolbar select,.solo-toolbar button,.wide-button,.tool-grid button,#number-pad button{font:inherit;color:var(--ink);background:#fbfcf6;border:1px solid #aabcaa;border-radius:8px;padding:9px 13px;cursor:pointer}
+.solo-toolbar select,.solo-toolbar game-key,.wide-button,.tool-grid game-key,#number-pad game-key{font:inherit;color:var(--ink);background:#fbfcf6;border:1px solid #aabcaa;border-radius:8px;padding:9px 13px;cursor:pointer}
 .solo-toolbar label{display:flex;align-items:center;gap:10px}
 .solo-layout{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:22px;align-items:start}
 .solo-panel{min-width:0;background:#fcfdf8;border:1px solid var(--line);border-radius:16px;padding:20px}
@@ -9,8 +9,8 @@
 .stats strong{color:var(--ink);font-size:18px;font-variant-numeric:tabular-nums}
 .subtext{font-size:13px;color:var(--muted);margin:12px 0 0}
 .solo-page aside .status{font-size:14px;line-height:1.6}
-.solo-page button:disabled{opacity:.45;cursor:default}
-.solo-page button[aria-pressed="true"]{background:#2d5b44;color:#fff}
+.solo-page game-key[disabled]{opacity:.45;cursor:default}
+.solo-page game-key[aria-pressed="true"]{background:#2d5b44;color:#fff}
 .wide-button{width:100%;margin-top:12px}
 .mine-scroll{overflow:auto;max-width:100%;border:1px solid #adbaa6;border-radius:5px;background:#b4bfae;padding:4px}
 .mine-scroll,.mine-board,.mine-cell,.mine-cell svg{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;-webkit-user-drag:none}
@@ -29,12 +29,12 @@
 .sudoku-cell.error{color:#af2f36;background:#ffe6df}
 .pencil-grid{display:grid;grid-template-columns:repeat(3,1fr);width:100%;height:100%;font-size:clamp(8px,1.2vw,12px);color:#657761;align-items:center}
 #number-pad{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
-#number-pad button{font-size:25px;background:#e5edde}
+#number-pad game-key{font-size:25px;background:#e5edde}
 .tool-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:7px;margin-top:12px}
-.tool-grid button{font-size:14px;padding:8px}
+.tool-grid game-key{font-size:14px;padding:8px}
 .solo-art{gap:14px;font-size:40px;font-weight:700}
 .solo-art span{display:grid;place-items:center;width:64px;height:64px;border:1px solid #a3b59b;border-radius:10px;background:#f8fbef}
 .mines-card{background:#e8edd9}.sudoku-card{background:#e4edf1}
 .mines-art span:nth-child(2){color:#a36e27}.sudoku-art{color:#397b9b}
 @media(max-width:850px){.solo-layout{grid-template-columns:1fr}.solo-page aside{max-width:650px;width:100%}.solo-panel{max-width:100%}}
-@media(max-width:450px){.solo-page main{padding-left:8px;padding-right:8px}.solo-panel{padding:12px}.solo-toolbar{padding:12px;gap:8px}.solo-toolbar button,.solo-toolbar select{padding:7px 9px}}
+@media(max-width:450px){.solo-page main{padding-left:8px;padding-right:8px}.solo-panel{padding:12px}.solo-toolbar{padding:12px;gap:8px}.solo-toolbar game-key,.solo-toolbar select{padding:7px 9px}}

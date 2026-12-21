@@ -116,7 +116,7 @@ function place(i) {
 
 drawGrid();
 for (let i = 0; i < stones.length; i++) {
-  const point = document.createElement("button");
+  const point = document.createElement("game-key");
   point.type = "button";
   point.className = "point";
   point.addEventListener("click", () => play(i));

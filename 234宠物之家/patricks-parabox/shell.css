@@ -6,10 +6,10 @@
 }
 * { box-sizing: border-box; }
 body { margin: 0; }
-button, a { font: inherit; }
-button { cursor: pointer; }
+game-key, a { font: inherit; }
+game-key { cursor: pointer; }
 [hidden] { display: none !important; }
-button:focus-visible, a:focus-visible, canvas:focus-visible { outline: 3px solid #ffcc68; outline-offset: -3px; }
+game-key:focus-visible, a:focus-visible, canvas:focus-visible { outline: 3px solid #ffcc68; outline-offset: -3px; }
 #player {
   display: flex;
   flex-direction: column;
@@ -24,7 +24,7 @@ button:focus-visible, a:focus-visible, canvas:focus-visible { outline: 3px solid
 #player:fullscreen, #player.expanded { width: 100%; height: 100%; }
 #player.expanded { position: fixed; inset: 0; z-index: 99; }
 .toolbar { display: flex; align-items: center; gap: 8px; padding: 4px clamp(8px, 3vw, 36px); background: #192632; }
-.toolbar a, .toolbar button {
+.toolbar a, .toolbar game-key {
   padding: 8px;
   color: #edf5f2;
   font-weight: 600;
@@ -71,7 +71,7 @@ h1 span { color: #acd4be; }
   position: absolute; inset: 0; display: grid; place-content: center; justify-items: center;
   gap: 14px; padding: 16px; text-align: center; background: #142129e8; z-index: 3;
 }
-#level-loading button { min-height: 46px; margin-inline: 5px; padding-inline: 16px; }
+#level-loading game-key { min-height: 46px; margin-inline: 5px; padding-inline: 16px; }
 #touch-controls, #touch-controls *, #game {
   -webkit-touch-callout: none; -webkit-user-select: none; user-select: none;
   -webkit-tap-highlight-color: transparent; touch-action: none;
@@ -81,15 +81,15 @@ h1 span { color: #acd4be; }
     --arrow: clamp(48px, 14.25vw, 64px); display: flex; align-items: center;
     justify-content: space-around; gap: 6px; padding: 8px 5px;
   }
-  #touch-controls button {
+  #touch-controls game-key {
     min-width: 44px; min-height: 46px; border: 1px solid #53717d; border-radius: 9px;
     background: #2c414e; color: #f1f5ed; font-weight: 650; touch-action: none;
   }
-  #touch-controls button.held { background: #9cc5ae; border-color: #c8ead6; color: #20332d; }
+  #touch-controls game-key.held { background: #9cc5ae; border-color: #c8ead6; color: #20332d; }
   .direction-pad, .actions { display: grid; gap: 4px; }
   .direction-pad { grid-template-columns: repeat(3, var(--arrow)); grid-auto-rows: var(--arrow); }
-  .direction-pad button { display: grid; place-content: center; }
-  .direction-pad button::after {
+  .direction-pad game-key { display: grid; place-content: center; }
+  .direction-pad game-key::after {
     content: ""; display: block; width: 13px; height: 13px; border: solid currentColor;
     border-width: 4px 4px 0 0; transform: rotate(-45deg); pointer-events: none;
   }
@@ -99,19 +99,19 @@ h1 span { color: #acd4be; }
   .direction-pad [data-code="ArrowUp"] { grid-column: 2; }
   .direction-pad [data-code="ArrowLeft"] { grid-column: 1; }
   .actions { grid-template-columns: repeat(3, minmax(44px, 54px)); }
-  .actions button { padding: 1px 3px; }
+  .actions game-key { padding: 1px 3px; }
   .actions [data-code="Enter"] { grid-column: span 2; background: #385b55; }
 }
 @media (orientation: landscape) and (max-height: 560px) and (any-pointer: coarse) {
   .toolbar { padding-block: 0; }
-  .toolbar a, .toolbar button { padding-block: 4px; }
+  .toolbar a, .toolbar game-key { padding-block: 4px; }
   #touch-controls:not([hidden]) {
     --arrow: clamp(48px, 14dvh, 60px); position: absolute; z-index: 2;
     left: max(4px, env(safe-area-inset-left)); right: max(4px, env(safe-area-inset-right));
     bottom: max(4px, env(safe-area-inset-bottom)); pointer-events: none;
     align-items: end; justify-content: space-between; padding: 0;
   }
-  #touch-controls button { pointer-events: auto; box-shadow: 0 1px 5px #101e2980; }
+  #touch-controls game-key { pointer-events: auto; box-shadow: 0 1px 5px #101e2980; }
 }
 dialog {
   max-width: min(88vw, 27rem); color: #eaf3ee; background: #213743;
@@ -119,4 +119,6 @@ dialog {
 }
 dialog::backdrop { background: #0a121bba; }
 dialog h2 { margin-top: 0; }
-dialog button { margin: 3px; padding: 8px 12px; }
+dialog game-key { margin: 3px; padding: 8px 12px; }
+
+.direction-pad game-key::after{visibility:hidden}

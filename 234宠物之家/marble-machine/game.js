@@ -320,7 +320,7 @@
     $('bet-plus').disabled = locked || !hasMarbles || Number(input.value) >= state.marbles;
 
     const currentBet = locked && activeRound ? activeRound.bet : Number(input.value);
-    document.querySelectorAll('.mm-presets button').forEach(btn => {
+    document.querySelectorAll('.mm-presets game-key').forEach(btn => {
       const spec = btn.dataset.bet;
       const target = spec === 'all' ? state.marbles : Number(spec);
       btn.disabled = locked || !hasMarbles || (spec !== 'all' && target > state.marbles);
@@ -1677,7 +1677,7 @@
   $('bet-minus').onclick = () => setBetValue(getBetInputValue() - 1);
   $('bet-plus').onclick = () => setBetValue(getBetInputValue() + 1);
   $('bet-input').addEventListener('change', () => setBetValue(getBetInputValue()));
-  document.querySelectorAll('.mm-presets button').forEach(btn => {
+  document.querySelectorAll('.mm-presets game-key').forEach(btn => {
     btn.onclick = () => {
       const spec = btn.dataset.bet;
       setBetValue(spec === 'all' ? state.marbles : Number(spec));

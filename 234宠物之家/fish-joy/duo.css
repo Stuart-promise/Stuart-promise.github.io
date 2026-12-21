@@ -8,7 +8,7 @@
 .invite-row { padding:6px 0; }
 .invite-row span { flex:1 1 160px; }
 .primary { display:inline-flex; align-items:center; justify-content:center; background:#f0cf82; color:#193337; border:1px solid #f4dfa1; font-weight:700; border-radius:8px; padding:0 14px; text-decoration:none; min-height:44px; }
-.primary:hover:enabled,.primary[href]:hover { background:#ffdda0; color:#193337; }
+.primary:hover:is(:enabled,game-key:not([disabled])),.primary[href]:hover { background:#ffdda0; color:#193337; }
 #notice { color:#f9dd9a; text-align:center; }
 #notice:empty { margin:0; }
 .score-strip { display:grid; grid-template-columns:minmax(0,1fr) auto minmax(0,1fr); align-items:center; padding:8px 16px; gap:8px; }

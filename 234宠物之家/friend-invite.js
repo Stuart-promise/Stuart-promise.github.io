@@ -61,10 +61,10 @@ window.PetFriendInvite = (() => {
     select.setAttribute("aria-label", "选择站内好友");
     select.disabled = true;
     select.add(new Option("正在读取好友…", ""));
-    const sendBtn = el("button", "发送好友邀请", "primary");
+    const sendBtn = el("game-key", "发送好友邀请", "primary");
     sendBtn.type = "submit";
     sendBtn.disabled = true;
-    const cancelBtn = el("button", "取消邀请");
+    const cancelBtn = el("game-key", "取消邀请");
     cancelBtn.type = "button";
     cancelBtn.hidden = true;
     form.append(select, sendBtn, cancelBtn);
@@ -90,7 +90,7 @@ window.PetFriendInvite = (() => {
       sendBtn.disabled = busy || !select.value;
       cancelBtn.hidden = !outgoing;
       cancelBtn.disabled = acting;
-      for (const b of inbox.querySelectorAll("button")) b.disabled = busy;
+      for (const b of inbox.querySelectorAll("game-key")) b.disabled = busy;
     }
 
     async function loadFriends(force = false) {
@@ -130,7 +130,7 @@ window.PetFriendInvite = (() => {
         const item = el("div", undefined, "pet-fi-item");
         item.append(el("span", inv.from.nickname + " 邀你一起玩（" + inv.code + "）"));
         const actions = el("div", undefined, "pet-fi-item-actions");
-        const acc = el("button", "接受并加入", "primary");
+        const acc = el("game-key", "接受并加入", "primary");
         acc.type = "button";
         acc.onclick = async () => {
           if (acting) return;
@@ -152,7 +152,7 @@ window.PetFriendInvite = (() => {
             poll(true);
           }
         };
-        const dec = el("button", "婉拒");
+        const dec = el("game-key", "婉拒");
         dec.type = "button";
         dec.onclick = async () => {
           if (acting) return;

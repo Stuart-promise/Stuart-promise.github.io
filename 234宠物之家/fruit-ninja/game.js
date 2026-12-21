@@ -1124,7 +1124,7 @@ function showPanel(name){
   for(const k in panels) panels[k].classList.toggle('hidden', k !== name);
   overlay.classList.add('show');
   $('hud').inert = true;
-  panels[name].querySelector('button')?.focus({preventScroll:true});
+  panels[name].querySelector('game-key')?.focus({preventScroll:true});
 }
 function hidePanels(){
   for(const k in panels) panels[k].classList.add('hidden');
@@ -1213,7 +1213,7 @@ window.addEventListener('touchend', up);
 window.addEventListener('touchcancel', up);
 
 window.addEventListener('keydown', e => {
-  if(e.target.closest?.('button,a,input')) return;
+  if(e.target.closest?.('game-key,a,input')) return;
   if(e.code === 'Space'){ e.preventDefault(); if(state === S.MENU) startGame(); else togglePause(); }
   if(e.code === 'Escape' && state === S.PAUSE) togglePause();
 });

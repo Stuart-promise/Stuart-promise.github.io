@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="zh-CN">
-<head>
+<head><script src="./game-keys.js"></script>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>跳棋 · 234宠物之家</title>
@@ -22,22 +22,22 @@
   <main>
     <div class="intro"><span class="eyebrow">桌游角 <i></i> 04</span><h1>跳棋</h1><p>上下相对，各执十子。先把全部棋子送进对面营地。</p></div>
     <section class="lobby" aria-labelledby="room-title">
-      <div class="panel-head"><h2 id="room-title">对战房间</h2><button type="button" class="subtle" id="switch-mode">切换为同屏</button></div>
+      <div class="panel-head"><h2 id="room-title">对战房间</h2><game-key type="button" class="subtle" id="switch-mode">切换为同屏</game-key></div>
       <form id="computer-form" class="computer-options" method="get">
   <label>电脑难度 <select name="cpu"><option value="easy">简单</option><option value="medium" selected>中档</option><option value="hard">困难</option></select></label>
-  <button type="submit" id="cpu-start">与电脑对弈</button>
+  <game-key type="submit" id="cpu-start">与电脑对弈</game-key>
   <a class="cpu-return" hidden>返回大厅</a>
 </form>
 <div id="entry">
         <p>创建房间后，把邀请码发给朋友。收到邀请码后，输入房间码即可加入。</p>
         <p>安卓、苹果手机和电脑共用同一云房间。输入六位数字房间码或打开邀请链接即可加入。</p>
         <form id="join-form">
-          <button type="button" class="primary" id="create">创建房间</button>
+          <game-key type="button" class="primary" id="create">创建房间</game-key>
           <input id="room-code" aria-label="房间码" placeholder="房间码" maxlength="7" pattern="[Rr]?[0-9]{6}" autocomplete="off" required>
-          <button type="submit">加入房间</button>
+          <game-key type="submit">加入房间</game-key>
         </form>
       </div>
-      <div id="room-tools" hidden><strong id="code-display"></strong><button type="button" id="invite" hidden>复制邀请链接</button><button type="button" id="leave">退出房间</button></div>
+      <div id="room-tools" hidden><strong id="code-display"></strong><game-key type="button" id="invite" hidden>复制邀请链接</game-key><game-key type="button" id="leave">退出房间</game-key></div>
       <p id="room-note" role="status">房主执红，好友执蓝。</p>
     </section>
     <div class="layout">
@@ -47,7 +47,7 @@
         <p class="status" id="status" role="status"></p>
         <div class="players"><div><i class="chess-sample red-side">●</i>红方 <small>先手</small></div><div><i class="chess-sample blue-side">●</i>蓝方 <small>后手</small></div></div>
         <div class="detail">已走步数 <strong id="count">0</strong></div>
-        <div class="controls"><button id="undo" type="button">↶ 悔棋</button><button id="restart" type="button">重新开局</button></div>
+        <div class="controls"><game-key id="undo" type="button">↶ 悔棋</game-key><game-key id="restart" type="button">重新开局</game-key></div>
         <div class="detail">红方入营 <strong id="red-progress">0 / 10</strong></div>
         <div class="detail">蓝方入营 <strong id="blue-progress">0 / 10</strong></div>
         <section class="rules"><h2>双人跳棋规则</h2>

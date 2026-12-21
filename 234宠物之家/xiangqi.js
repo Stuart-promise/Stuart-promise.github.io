@@ -157,7 +157,7 @@ function clearBoard() {
 
 drawGrid();
 for (let i = 0; i < 90; i++) {
-  const point = document.createElement("button");
+  const point = document.createElement("game-key");
   point.type = "button";
   point.className = "chess-point";
   const image = document.createElement("img");

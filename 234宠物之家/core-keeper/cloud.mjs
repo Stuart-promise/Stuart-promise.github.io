@@ -54,7 +54,7 @@ function choose() {
     message.textContent='上次退出时还有一份未同步的存档。当前版本也有更新，请选择要继续的版本。';
     dialog.append(message);
     for(const [id,label] of [[false,'继续当前版本'],[true,'恢复退出前的存档']]) {
-      const b=document.createElement('button');
+      const b=document.createElement('game-key');
       b.textContent=label;b.style.cssText='font:inherit;padding:10px;margin:4px';
       b.onclick=()=>{dialog.remove();resolve(id);};
       dialog.append(b);

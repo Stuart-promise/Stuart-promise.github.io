@@ -1,40 +1,40 @@
 <!doctype html>
 <html lang="zh-CN">
-<head>
+<head><script src="../game-keys.js"></script>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <title>Probably Stolen · 234宠物之家</title>
   <style>
     *{box-sizing:border-box}html,body{margin:0;min-height:100%;background:#121b19;color:#f4f1e7;font-family:system-ui,sans-serif}
     header{max-width:1440px;margin:auto;padding:16px 20px;display:flex;align-items:center;gap:18px}a{color:#c4dfd1;text-decoration:none}h1{font-size:18px;margin:0;flex:1}
-    button{font:inherit;background:#2d5144;color:white;border:1px solid #6b8c7e;border-radius:8px;padding:8px 14px;cursor:pointer}
+    game-key{font:inherit;background:#2d5144;color:white;border:1px solid #6b8c7e;border-radius:8px;padding:8px 14px;cursor:pointer}
     main{max-width:1440px;margin:auto;padding:0 16px}.screen{position:relative;background:#080d0c;aspect-ratio:16/9;border-radius:10px;overflow:hidden}canvas{width:100%;height:100%;display:block;outline:0}
     #loading{position:absolute;inset:0;display:grid;place-content:center;text-align:center;padding:24px;background:#15221e}#loading p{max-width:500px;line-height:1.7}.track{height:8px;background:#31443c;border-radius:9px;overflow:hidden}#progress{height:100%;width:0;background:#c6df8b;transition:width .2s}
     footer{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:#a6b9ae;font-size:13px;padding:14px 2px 22px}#status{color:#c6df8b}#unity-warning{position:absolute;top:10px;left:10px;right:10px}
     @media(max-width:600px){header{padding:12px;font-size:14px;gap:10px}h1{font-size:15px}main{padding:0 6px}.screen{border-radius:4px}footer{padding:12px 6px}}
     [hidden]{display:none!important}.screen,canvas{touch-action:none;-webkit-touch-callout:none;user-select:none;-webkit-user-select:none}
     #touch-actions{display:flex;gap:6px;align-items:center;justify-content:center;padding:5px;position:absolute;bottom:0;right:0;background:#12211de0;border-radius:6px 0 0 0}
-    #touch-actions button{padding:5px 9px;font-size:12px}#touch-actions button[aria-pressed=true]{background:#d5e39a;color:#182119}
+    #touch-actions game-key{padding:5px 9px;font-size:12px}#touch-actions game-key[aria-pressed=true]{background:#d5e39a;color:#182119}
     .screen:fullscreen{width:100vw;height:100dvh;aspect-ratio:auto;border-radius:0;display:grid;place-items:center}
     .screen:fullscreen canvas{width:min(100vw,177.7778dvh);height:auto;aspect-ratio:16/9}
-    @media(pointer:coarse) and (orientation:landscape) and (max-height:550px){header{padding:3px 10px}header button{padding:4px 9px}main{padding:0}.screen{width:min(100%,calc((100dvh - 34px)*16/9));margin:auto}.screen:fullscreen{width:100vw}}
+    @media(pointer:coarse) and (orientation:landscape) and (max-height:550px){header{padding:3px 10px}header game-key{padding:4px 9px}main{padding:0}.screen{width:min(100%,calc((100dvh - 34px)*16/9));margin:auto}.screen:fullscreen{width:100vw}}
     @media(pointer:coarse){.screen{display:grid;grid-template-rows:auto auto;aspect-ratio:auto}canvas{aspect-ratio:16/9;height:auto}#touch-actions{position:static;background:#17251f}.screen:fullscreen{align-content:center}.screen:fullscreen canvas{width:min(100vw,calc((100dvh - 36px)*16/9))}}
     @media(pointer:coarse) and (orientation:landscape) and (max-height:550px){.screen{width:min(100%,calc((100dvh - 116px)*16/9))}}
     #touch-actions .extra{position:absolute;bottom:38px;right:0;display:flex;flex-wrap:wrap;gap:5px;max-width:350px;padding:5px;background:#17251f;border-radius:5px}
   </style>
 <link rel="stylesheet" href="../account.css?v=forum1"><script src="../account.js?v=session2"></script></head>
 <body>
-  <header><a href="../games.html">← 游戏大厅</a><h1>Probably Stolen</h1><button id="fullscreen" disabled>全屏游玩</button></header>
+  <header><a href="../games.html">← 游戏大厅</a><h1>Probably Stolen</h1><game-key id="fullscreen" disabled>全屏游玩</game-key></header>
   <main>
     <div class="screen">
       <canvas id="unity-canvas" width="1280" height="720" tabindex="0" aria-label="Probably Stolen 游戏画面"></canvas>
-      <div id="loading"><div><h2 id="loading-title">正在准备游戏资源</h2><p id="message">先准备店铺和常用音效，其他音乐会在游玩时继续下载。</p><div class="track"><div id="progress"></div></div><p id="percent">0%</p><button id="retry" hidden>继续加载</button><p id="cache-message" role="status">正在检查设备缓存…</p></div></div>
+      <div id="loading"><div><h2 id="loading-title">正在准备游戏资源</h2><p id="message">先准备店铺和常用音效，其他音乐会在游玩时继续下载。</p><div class="track"><div id="progress"></div></div><p id="percent">0%</p><game-key id="retry" hidden>继续加载</game-key><p id="cache-message" role="status">正在检查设备缓存…</p></div></div>
       <div id="unity-warning"></div>
-      <div id="touch-actions" aria-label="触屏操作" hidden><button type="button" data-mode="inspect" aria-pressed="false">查看</button><button type="button" data-mode="transfer" aria-pressed="false">快速转移</button><button type="button" data-key="back">返回</button><button type="button" data-more="1" aria-expanded="false">更多</button>
-        <div class="extra" hidden><button data-mode="display" aria-pressed="false">移至展示柜</button><button data-mode="counter" aria-pressed="false">移至柜台</button><button data-key="left">左旋</button><button data-key="right">右旋</button><button data-key="flip">翻转</button><button data-key="skip">跳过对话</button><button data-key="help">教程</button></div>
+      <div id="touch-actions" aria-label="触屏操作" hidden><game-key type="button" data-mode="inspect" aria-pressed="false">查看</game-key><game-key type="button" data-mode="transfer" aria-pressed="false">快速转移</game-key><game-key type="button" data-key="back">返回</game-key><game-key type="button" data-more="1" aria-expanded="false">更多</game-key>
+        <div class="extra" hidden><game-key data-mode="display" aria-pressed="false">移至展示柜</game-key><game-key data-mode="counter" aria-pressed="false">移至柜台</game-key><game-key data-key="left">左旋</game-key><game-key data-key="right">右旋</game-key><game-key data-key="flip">翻转</game-key><game-key data-key="skip">跳过对话</game-key><game-key data-key="help">教程</game-key></div>
       </div>
     </div>
-    <footer><span>休息进入下一天时自动保存。登录后同步账号存档；游客记录保存在此设备。触屏点按或拖动物品，长按查看；点“快速转移”后再点物品。</span><span id="cache-state" hidden></span><span id="status">正在准备存档…</span><button id="cloud-export">导出本机存档</button><button id="cloud-reopen" hidden>重新打开并选择存档</button></footer>
+    <footer><span>休息进入下一天时自动保存。登录后同步账号存档；游客记录保存在此设备。触屏点按或拖动物品，长按查看；点“快速转移”后再点物品。</span><span id="cache-state" hidden></span><span id="status">正在准备存档…</span><game-key id="cloud-export">导出本机存档</game-key><game-key id="cloud-reopen" hidden>重新打开并选择存档</game-key></footer>
   </main>
   <script src="cloud-save.js?v=1"></script>
   <script src="web-stream-loader.js?v=cloud1"></script>

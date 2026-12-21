@@ -98,7 +98,7 @@ function defaultChoice({local, cloud}) {
     const finish = value => { dialog.close(); dialog.remove(); resolve(value); };
     for (const [choice, label, data] of [['local', '本机', local], ['cloud', '云端', cloud]]) {
       const paths = Object.keys(data.files);
-      const button = document.createElement('button');
+      const button = document.createElement('game-key');
       button.textContent = label + '（' + paths.filter(path => /^saves\/.+\.autosave(?:BETA)?$/.test(path)).length +
         ' 局可继续，' + paths.filter(path => path.endsWith('.run')).length + ' 条历史）';
       button.onclick = () => finish(choice);

@@ -6,14 +6,14 @@ body{background:#222428}
 *{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;-webkit-user-drag:none}
 canvas{touch-action:none}
 input,textarea{-webkit-user-select:text;user-select:text}
-button.discord,button.translate,button.standaloneLink,button.iogLink,button.account,button.leaderboard,button.mods,button.multiplayer,button.perks,
+game-key.discord,game-key.translate,game-key.standaloneLink,game-key.iogLink,game-key.account,game-key.leaderboard,game-key.mods,game-key.multiplayer,game-key.perks,
 .diamondsIndicatorPlaceholder,.standaloneBadge,#rg_HUD_OfflineIndicator,.diamondReward,.offlineBadge{display:none!important}
 .syncErrorHint,.pastGamesHint,.syncActiveHint,.diamondsIndicatorParent,.standaloneHint,.achievement-id-link_email{display:none!important}
 #state_MainMenuState .mainContainer .sideButtons{display:flex;justify-content:center;gap:clamp(8px,5vw,64px)}
-#state_MainMenuState.offline button.achievements{opacity:1;pointer-events:auto;filter:none}
+#state_MainMenuState.offline game-key.achievements{opacity:1;pointer-events:auto;filter:none}
 html.h #rg_HUD_Stats{left:calc(212px * var(--ui-scale,1))}
 html.h #rg_HUD_NextWaveInfo{max-width:calc(120px * var(--ui-scale,1))}
 @media (pointer:coarse) {
   #rg_HUD_GameSpeed{gap:3px}
-  #rg_HUD_GameSpeed button{min-width:34px;min-height:34px}
+  #rg_HUD_GameSpeed game-key{min-width:34px;min-height:34px}
 }

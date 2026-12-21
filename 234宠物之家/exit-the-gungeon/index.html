@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="zh-CN">
-<head>
+<head><script src="../game-keys.js"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#111522">
@@ -16,7 +16,7 @@
 <body>
 <main id="stage">
   <section id="intro">
-    <header><a href="../games.html">‹ 游戏大厅</a><button id="help">操作指南</button></header>
+    <header><a href="../games.html">‹ 游戏大厅</a><game-key id="help">操作指南</game-key></header>
     <article>
       <div class="poster" aria-hidden="true">
         <img src="./art/logo.webp" alt="" draggable="false">
@@ -25,7 +25,7 @@
       <div class="pitch">
         <span>EXIT THE GUNGEON</span><h1>逃出地牢</h1>
         <p>地牢正在崩塌，搭上电梯一路向上。<br>翻滚穿过弹幕，随时准备换枪。</p>
-        <button id="start" disabled>开始游戏</button>
+        <game-key id="start" disabled>开始游戏</game-key>
         <progress hidden id="progress" aria-label="载入进度"></progress>
         <p id="note" role="status">声音边玩边下载</p>
       </div>
@@ -34,18 +34,18 @@
   </section>
   <div id="view" hidden>
     <canvas id="screen" tabindex="0" aria-label="逃出地牢游戏画面"></canvas>
-    <button id="open" aria-label="存档与操作指南">☰<i></i></button>
+    <game-key id="open" aria-label="存档与操作指南">☰<i></i></game-key>
     <span class="rotate">横屏游玩，视野更大</span>
   </div>
   <dialog id="menu">
-    <div class="heading"><h2 id="title">操作指南</h2><button id="close" aria-label="关闭">×</button></div>
+    <div class="heading"><h2 id="title">操作指南</h2><game-key id="close" aria-label="关闭">×</game-key></div>
     <section id="details" hidden>
       <h3 id="owner">游戏存档</h3>
       <p id="saved" role="status"></p>
       <p>四个存档位保留解锁和统计。退出会结束当前战斗，建议结算后再返回大厅。</p>
-      <div class="buttons"><button id="sync">立即同步</button><button id="full">全屏</button><button id="leave">返回大厅</button></div>
+      <div class="buttons"><game-key id="sync">立即同步</game-key><game-key id="full">全屏</game-key><game-key id="leave">返回大厅</game-key></div>
       <h3>配乐与音效</h3><progress id="audio" aria-label="音频缓存进度"></progress><p id="sound"></p>
-      <button id="retry" hidden>继续下载</button><p id="warn" hidden></p>
+      <game-key id="retry" hidden>继续下载</game-key><p id="warn" hidden></p>
     </section>
     <section id="guide">
       <h3>初次进入</h3>
@@ -58,7 +58,7 @@
       <p>在标题画面按 Enter 开始。WASD 移动，鼠标瞄准，左键开火，右键翻滚，空格跳跃。E 互动，R 换弹，Q 空响弹，左 Ctrl 打开武器菜单，Esc 暂停。</p>
       <small>Dodge Roll · Singlecore Games · Devolver Digital</small>
     </section>
-    <section id="failure" hidden><p id="reason"></p><button id="reload">重新进入</button> <a href="../games.html">返回大厅</a></section>
+    <section id="failure" hidden><p id="reason"></p><game-key id="reload">重新进入</game-key> <a href="../games.html">返回大厅</a></section>
   </dialog>
 </main>
 </body></html>

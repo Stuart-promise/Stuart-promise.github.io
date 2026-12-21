@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="zh-CN">
-<head>
+<head><script src="../game-keys.js"></script>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <title>点格棋 · 234宠物之家</title>
@@ -30,25 +30,25 @@
           <div class="da-scores"><span class="s1" id="s1">红方：0</span><span class="s2" id="s2">蓝方：0</span></div>
         </div>
         <canvas id="db-canvas" width="460" height="460" aria-label="点格棋 5x5 点阵棋盘"></canvas>
-        <div class="da-actions"><button type="button" class="da-btn" id="da-restart">重新开局</button></div>
+        <div class="da-actions"><game-key type="button" class="da-btn" id="da-restart">重新开局</game-key></div>
       </section>
       <aside class="da-side">
         <section class="da-panel">
           <div class="da-modes" role="group" aria-label="对战模式">
-            <button type="button" id="mode-online" aria-pressed="true">在线双人</button>
-            <button type="button" id="mode-local" aria-pressed="false">双人同屏</button>
-            <button type="button" id="mode-cpu" aria-pressed="false">人机对弈</button>
+            <game-key type="button" id="mode-online" aria-pressed="true">在线双人</game-key>
+            <game-key type="button" id="mode-local" aria-pressed="false">双人同屏</game-key>
+            <game-key type="button" id="mode-cpu" aria-pressed="false">人机对弈</game-key>
           </div>
           <div id="da-online-box">
             <div id="da-entry">
-              <div class="da-row" style="margin-bottom:8px"><button type="button" class="da-btn primary" id="da-create">创建房间</button></div>
+              <div class="da-row" style="margin-bottom:8px"><game-key type="button" class="da-btn primary" id="da-create">创建房间</game-key></div>
               <form id="da-join-form" class="da-row">
                 <input id="da-code-input" inputmode="numeric" maxlength="7" pattern="[Rr]?[0-9]{6}" placeholder="6 位房间码" autocomplete="off" required>
-                <button type="submit" class="da-btn">加入房间</button>
+                <game-key type="submit" class="da-btn">加入房间</game-key>
               </form>
             </div>
             <div id="da-tools" hidden>
-              <div class="da-row"><strong id="da-code-display" class="da-code"></strong><button type="button" class="da-btn primary" id="da-copy" hidden>复制邀请链接</button><button type="button" class="da-btn" id="da-leave">退出房间</button></div>
+              <div class="da-row"><strong id="da-code-display" class="da-code"></strong><game-key type="button" class="da-btn primary" id="da-copy" hidden>复制邀请链接</game-key><game-key type="button" class="da-btn" id="da-leave">退出房间</game-key></div>
             </div>
           </div>
           <p id="da-room-note" class="da-note" role="status"></p>

@@ -13,18 +13,18 @@ const style=`
 :host{display:block;position:absolute;inset:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);pointer-events:none;z-index:2;--unit:60px;--stick:144px;-webkit-touch-callout:none}
 :host([hidden]){display:none}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-action:none}
-button,.stick{pointer-events:auto;outline:none;box-shadow:0 2px 8px #07051448,inset 0 0 0 2px #0d101b55;color:#fff;border:1.5px solid #fff6;background:#171723aa}
-button{cursor:pointer;border-radius:50%;font:700 clamp(12px,calc(var(--unit)*.24),20px)/1 system-ui,sans-serif;text-align:center;padding:0;letter-spacing:0;white-space:nowrap;appearance:none;text-shadow:0 1px 2px #111827}
-button::after{content:attr(data-label);display:block;pointer-events:none}
-button.pressed,.stick.pressed{background:#252539da;border-color:white}
+game-key,.stick{pointer-events:auto;outline:none;box-shadow:0 2px 8px #07051448,inset 0 0 0 2px #0d101b55;color:#fff;border:1.5px solid #fff6;background:#171723aa}
+game-key{cursor:pointer;border-radius:50%;font:700 clamp(12px,calc(var(--unit)*.24),20px)/1 system-ui,sans-serif;text-align:center;padding:0;letter-spacing:0;white-space:nowrap;appearance:none;text-shadow:0 1px 2px #111827}
+game-key::after{content:attr(data-label);-webkit-text-fill-color:transparent;display:block;pointer-events:none}
+game-key.pressed,.stick.pressed{background:#252539da;border-color:white}
 .stick{border-radius:50%;width:var(--stick);height:var(--stick);position:absolute;bottom:8%;left:max(12px,calc(14.5% - var(--stick) / 2));background:#10102161}
 .stick b{pointer-events:none;display:block;position:absolute;left:30%;top:30%;width:40%;height:40%;background:#cac9ed88;border:2px solid #e0dffe99;border-radius:50%;box-shadow:0 2px 10px #0005}
 .stick i{pointer-events:none;position:absolute;inset:0;transform:rotate(calc(var(--n)*90deg))}
 .stick i::before{content:'';position:absolute;top:9%;left:46%;width:8%;height:5%;clip-path:polygon(50% 0,100% 100%,0 100%);background:#e0dffecc}
 .toolbar{position:absolute;display:flex;flex-wrap:wrap;justify-content:flex-end;gap:4px;right:6px;left:12%;bottom:calc(3.6 * var(--unit))}
-.toolbar button{height:max(38px,calc(.66 * var(--unit)));min-width:max(44px,calc(.83 * var(--unit)));font-size:clamp(12px,calc(var(--unit)*.21),17px);border-radius:10px;padding:2px 6px}
+.toolbar game-key{height:max(38px,calc(.66 * var(--unit)));min-width:max(44px,calc(.83 * var(--unit)));font-size:clamp(12px,calc(var(--unit)*.21),17px);border-radius:10px;padding:2px 6px}
 [aria-pressed=true]{color:#ffe19c;border-color:#ffd36a}
-.pad button{position:absolute;right:calc(var(--x) * var(--unit));bottom:calc(var(--y) * var(--unit));transform:translate(50%,50%);width:calc(var(--size,1) * var(--unit));height:calc(var(--size,1) * var(--unit))}
+.pad game-key{position:absolute;right:calc(var(--x) * var(--unit));bottom:calc(var(--y) * var(--unit));transform:translate(50%,50%);width:calc(var(--size,1) * var(--unit));height:calc(var(--size,1) * var(--unit))}
 .pad .jump,.pad .confirm{--x:1.94;--y:1;--size:1.19;background:#69420ed1;color:#fff4d0;border-color:#ffcd69}
 .pad .roll,.pad .back{--x:.83;--y:1.5;--size:1.08;background:#342657b9;border-color:#c0aaff}
 .pad .use{--x:3.12;--y:1.08}
@@ -34,7 +34,7 @@ button.pressed,.stick.pressed{background:#252539da;border-color:white}
 .fire.aim::before{display:block}
 .pad .pressed{background:#292838e0;border-color:white}
 :host(:not([playing])) .stick{width:calc(var(--stick)*.77);height:calc(var(--stick)*.77);left:3%;bottom:6%}
-:host(:not([playing])) .fight,:host([playing]) .menu,:host(:not([more])) .extra,:host([folded]) .pad,:host([folded]) .stick,:host([folded]) .toolbar button:not(.mode){display:none}
+:host(:not([playing])) .fight,:host([playing]) .menu,:host(:not([more])) .extra,:host([folded]) .pad,:host([folded]) .stick,:host([folded]) .toolbar game-key:not(.mode){display:none}
 :host([folded]) .toolbar{bottom:6%}
 :host([portrait]) .toolbar{top:4%;bottom:auto}
 :host([portrait]) .stick{left:4%;bottom:5%}
@@ -59,11 +59,11 @@ export function initXtgInput(canvas,shell=canvas.parentElement){
   };
   function buttons(parent,names){
     for(const name of names){
-      const btn=document.createElement('button');
+      const btn=document.createElement('game-key');
       btn.type='button';
       btn.className=name;
       if(['auto','gun','reload','mode'].includes(name))btn.classList.add('extra');
-      btn.dataset.action=name;
+      btn.dataset.action=name;btn.dataset.pressKey="";
       $(parent).append(btn);
       label(name,labels[name]);
     }
@@ -152,7 +152,7 @@ export function initXtgInput(canvas,shell=canvas.parentElement){
       return;
     }
     if(btn.classList.contains('pressed'))return;
-    btn.setPointerCapture(e.pointerId);
+    if(e.isTrusted)btn.setPointerCapture(e.pointerId);
     btn.classList.add('pressed');
     const box=btn.getBoundingClientRect();
     held.set(e.pointerId,{name,btn,time:performance.now(),radius:box.width*.29,

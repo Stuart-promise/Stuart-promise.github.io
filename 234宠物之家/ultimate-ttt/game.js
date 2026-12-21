@@ -10,7 +10,7 @@
     sub.className = "ut-sub";
     const cells = [];
     for (let c = 0; c < 9; c++) {
-      const btn = document.createElement("button");
+      const btn = document.createElement("game-key");
       btn.type = "button";
       btn.className = "ut-cell";
       btn.onclick = () => { if (canPlay()) play(b, c); };

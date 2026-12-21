@@ -96,7 +96,7 @@ function inviteList(invites) {
     const row = document.createElement('div'); row.className = 'invite-row';
     const from = document.createElement('span'); from.textContent = invitation.from.nickname+' 邀你一起捕鱼'; row.append(from);
     for (const [label,type] of [['接受','accept'],['婉拒','decline']]) {
-      const button = document.createElement('button'); button.type = 'button'; button.textContent = label;
+      const button = document.createElement('game-key'); button.type = 'button'; button.textContent = label;
       button.addEventListener('click',()=>act('/rooms/'+invitation.roomId+'/action',{type},type==='decline'));
       row.append(button);
     }

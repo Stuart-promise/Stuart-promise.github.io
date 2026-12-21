@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="zh-CN">
-<head>
+<head><script src="../game-keys.js"></script>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#102c26">
@@ -17,7 +17,7 @@
     <a class="back-home" href="../games.html">← 游戏大厅</a>
   </header>
   <main id="game-shell" class="uno-main">
-    <div class="page-tools"><span class="eyebrow"><i aria-hidden="true"></i> ONE TABLE, THREE FRIENDS</span><button id="fullscreen" class="icon-button" type="button" aria-label="切换全屏">⛶ <span>全屏</span></button></div>
+    <div class="page-tools"><span class="eyebrow"><i aria-hidden="true"></i> ONE TABLE, THREE FRIENDS</span><game-key id="fullscreen" class="icon-button" type="button" aria-label="切换全屏">⛶ <span>全屏</span></game-key></div>
     <p id="notice" class="notice" role="status" aria-live="polite"></p>
 
     <section id="lobby" aria-labelledby="page-title">
@@ -40,8 +40,8 @@
       <div class="lobby-panel panel">
         <div class="nickname-row"><div><span class="eyebrow">TAKE YOUR SEAT</span><h2>今晚，谁先出完牌？</h2></div><label class="field nickname-field" for="nickname"><span>你的昵称 <small>选填</small></span><input id="nickname" type="text" maxlength="16" placeholder="让朋友认出你" autocomplete="nickname"></label></div>
         <div class="lobby-options">
-          <div class="create-option"><span class="option-number">01</span><div><h3>我来开一桌</h3><p>创建房间，把邀请链接发给两位好友。</p></div><button id="create-room" class="primary" type="button">创建三人房间 <span aria-hidden="true">↗</span></button></div>
-          <form id="join-form" class="join-option"><span class="option-number">02</span><div><h3>朋友已经在等</h3><p>输入六位房间码，坐到同一张牌桌。</p></div><div class="join-controls"><label class="sr-only" for="room-input">六位房间码</label><input id="room-input" type="text" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" placeholder="6 位房间码" autocomplete="off" enterkeyhint="go"><button id="join-room" class="secondary" type="submit">加入 →</button></div></form>
+          <div class="create-option"><span class="option-number">01</span><div><h3>我来开一桌</h3><p>创建房间，把邀请链接发给两位好友。</p></div><game-key id="create-room" class="primary" type="button">创建三人房间 <span aria-hidden="true">↗</span></game-key></div>
+          <form id="join-form" class="join-option"><span class="option-number">02</span><div><h3>朋友已经在等</h3><p>输入六位房间码，坐到同一张牌桌。</p></div><div class="join-controls"><label class="sr-only" for="room-input">六位房间码</label><input id="room-input" type="text" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" placeholder="6 位房间码" autocomplete="off" enterkeyhint="go"><game-key id="join-room" class="secondary" type="submit">加入 →</game-key></div></form>
         </div>
         <p class="lobby-note"><span aria-hidden="true">✦</span> 三位真人就座后开局。无需登录，邀请链接里只包含房间码。</p>
       </div>
@@ -49,14 +49,14 @@
 
     <section id="room-panel" class="room-panel" hidden aria-label="当前房间">
       <div class="room-identity"><span>我们的牌桌</span><strong id="room-code">------</strong><span id="connection-status" class="connection-status">正在连接…</span></div>
-      <div class="room-actions"><button id="copy-invite" class="small-primary" type="button">复制邀请链接 ↗</button><button id="copy-code" class="small-secondary" type="button">复制房间码</button><button id="leave-room" class="text-button" type="button">离开牌桌</button></div>
+      <div class="room-actions"><game-key id="copy-invite" class="small-primary" type="button">复制邀请链接 ↗</game-key><game-key id="copy-code" class="small-secondary" type="button">复制房间码</game-key><game-key id="leave-room" class="text-button" type="button">离开牌桌</game-key></div>
     </section>
     <textarea id="invite-fallback" class="invite-fallback" hidden readonly aria-label="可复制的邀请内容"></textarea>
 
     <section id="waiting-room" class="waiting-room panel" hidden aria-labelledby="waiting-title">
       <div class="section-heading"><div><span class="eyebrow">A LITTLE TIME TO GET TOGETHER</span><h2 id="waiting-title">给好友留好了位置</h2></div><span class="table-mini" aria-hidden="true">3</span></div>
       <div id="seats" class="seats" aria-label="三位玩家"></div>
-      <div class="waiting-actions"><button id="ready-button" class="secondary" type="button">我准备好了</button><button id="start-game" class="primary" type="button" disabled>开始这一局 ↗</button></div>
+      <div class="waiting-actions"><game-key id="ready-button" class="secondary" type="button">我准备好了</game-key><game-key id="start-game" class="primary" type="button" disabled>开始这一局 ↗</game-key></div>
       <p id="waiting-note" class="waiting-note">邀请另外两位好友加入，三人准备后由房主开始。</p>
     </section>
 
@@ -67,23 +67,23 @@
         <div class="felt-line" aria-hidden="true"></div>
         <div id="opponents" class="opponents" aria-label="两位对手"></div>
         <div class="table-center">
-          <div class="pile-group"><button id="draw-pile" class="draw-pile" type="button" aria-label="抽一张牌"><span class="card is-back"><span class="back-mark">UNO<small>DRAW ONE</small></span></span><span class="pile-shadow"></span></button><span class="pile-caption">牌堆 <b id="deck-count">87</b></span></div>
+          <div class="pile-group"><game-key id="draw-pile" class="draw-pile" type="button" aria-label="抽一张牌"><span class="card is-back"><span class="back-mark">UNO<small>DRAW ONE</small></span></span><span class="pile-shadow"></span></game-key><span class="pile-caption">牌堆 <b id="deck-count">87</b></span></div>
           <div class="center-mark" aria-hidden="true"><span>✦</span><small>PLAY YOUR COLOR</small></div>
           <div class="pile-group"><div id="discard-pile" class="discard-pile" aria-label="当前桌面牌"></div><span class="pile-caption">桌面牌</span></div>
         </div>
         <div class="current-color-row"><span>当前颜色</span><strong id="current-color">等待发牌</strong></div>
       </div>
       <div class="my-hand panel">
-        <div class="hand-heading"><div><span class="eyebrow">YOUR HAND</span><h3>我的手牌 <span id="hand-count">0</span></h3></div><button id="uno-button" class="uno-button" type="button" aria-pressed="false">喊 UNO！<small>剩一张时别忘了</small></button></div>
+        <div class="hand-heading"><div><span class="eyebrow">YOUR HAND</span><h3>我的手牌 <span id="hand-count">0</span></h3></div><game-key id="uno-button" class="uno-button" type="button" aria-pressed="false">喊 UNO！<small>剩一张时别忘了</small></game-key></div>
         <div id="hand-list" class="hand-list" aria-label="我的手牌"></div>
         <div class="hand-footer"><p id="selected-card-label" class="selected-card-label">点选一张牌，再确认出牌。</p><span class="hand-scroll-hint">左右滑动查看手牌 ↔</span></div>
-        <div class="play-actions"><button id="play-card" class="primary" type="button" disabled>出这张牌 ↗</button><button id="draw-card" class="secondary" type="button" disabled>抽一张</button><button id="pass-turn" class="secondary" type="button" hidden>结束回合 →</button><button id="catch-uno" class="catch-button" type="button" hidden>抓漏喊 · 罚 2 张</button></div>
+        <div class="play-actions"><game-key id="play-card" class="primary" type="button" disabled>出这张牌 ↗</game-key><game-key id="draw-card" class="secondary" type="button" disabled>抽一张</game-key><game-key id="pass-turn" class="secondary" type="button" hidden>结束回合 →</game-key><game-key id="catch-uno" class="catch-button" type="button" hidden>抓漏喊 · 罚 2 张</game-key></div>
       </div>
       <div class="event-panel"><span class="eyebrow">这一桌的小动态</span><ol id="event-log" class="event-log" aria-label="最近的出牌记录" aria-live="polite"></ol></div>
     </section>
 
     <section id="round-end" class="round-end panel" hidden aria-labelledby="winner-name">
-      <span class="winner-spark" aria-hidden="true">✦</span><span class="eyebrow">FIRST TO EMPTY, FIRST TO CELEBRATE</span><h2><span id="winner-name">好友</span> 出完了！</h2><p id="result-detail">这一局先到这里，下一局再分高下。</p><button id="play-again" class="primary" type="button">再来一局 ↗</button><small>三人都准备好后，房主可以开始新一局。</small>
+      <span class="winner-spark" aria-hidden="true">✦</span><span class="eyebrow">FIRST TO EMPTY, FIRST TO CELEBRATE</span><h2><span id="winner-name">好友</span> 出完了！</h2><p id="result-detail">这一局先到这里，下一局再分高下。</p><game-key id="play-again" class="primary" type="button">再来一局 ↗</game-key><small>三人都准备好后，房主可以开始新一局。</small>
     </section>
 
     <details class="rules" id="rules"><summary><span>第一次来？看看这桌的规则</span><b aria-hidden="true">+</b></summary><div class="rules-body">
@@ -94,8 +94,8 @@
     <footer class="page-footer"><span>最后一张牌，也要大声喊出来。</span><a href="../games.html">再找点一起玩的 ↗</a></footer>
   </main>
 
-  <dialog id="color-dialog" class="choice-dialog" aria-labelledby="color-title"><div class="dialog-heading"><span class="eyebrow">MAKE YOUR CHOICE</span><h2 id="color-title">接下来，换你定颜色</h2><p>选定颜色后，确认打出这张万能牌。</p></div><div id="color-options" class="color-options"><button type="button" data-color="red" class="red"><b>●</b>红色</button><button type="button" data-color="yellow" class="yellow"><b>★</b>黄色</button><button type="button" data-color="green" class="green"><b>▲</b>绿色</button><button type="button" data-color="blue" class="blue"><b>◆</b>蓝色</button></div><button id="cancel-color" class="text-button dialog-cancel" type="button">再想一下</button></dialog>
-  <dialog id="leave-dialog" class="choice-dialog" aria-labelledby="leave-title"><div class="dialog-heading"><span class="eyebrow">LEAVING THE TABLE</span><h2 id="leave-title">要离开这张牌桌吗？</h2><p>主动离开后，当前对局会结束，好友可以重新邀你入座。</p></div><div class="dialog-actions"><button id="cancel-leave" class="secondary" type="button">继续玩</button><button id="confirm-leave" class="primary" type="button">离开牌桌</button></div></dialog>
+  <dialog id="color-dialog" class="choice-dialog" aria-labelledby="color-title"><div class="dialog-heading"><span class="eyebrow">MAKE YOUR CHOICE</span><h2 id="color-title">接下来，换你定颜色</h2><p>选定颜色后，确认打出这张万能牌。</p></div><div id="color-options" class="color-options"><game-key type="button" data-color="red" class="red"><b>●</b>红色</game-key><game-key type="button" data-color="yellow" class="yellow"><b>★</b>黄色</game-key><game-key type="button" data-color="green" class="green"><b>▲</b>绿色</game-key><game-key type="button" data-color="blue" class="blue"><b>◆</b>蓝色</game-key></div><game-key id="cancel-color" class="text-button dialog-cancel" type="button">再想一下</game-key></dialog>
+  <dialog id="leave-dialog" class="choice-dialog" aria-labelledby="leave-title"><div class="dialog-heading"><span class="eyebrow">LEAVING THE TABLE</span><h2 id="leave-title">要离开这张牌桌吗？</h2><p>主动离开后，当前对局会结束，好友可以重新邀你入座。</p></div><div class="dialog-actions"><game-key id="cancel-leave" class="secondary" type="button">继续玩</game-key><game-key id="confirm-leave" class="primary" type="button">离开牌桌</game-key></div></dialog>
   <noscript><p class="noscript">请开启浏览器的 JavaScript 后进入牌桌。</p></noscript>
   <script src="../room-config.js?v=cloud1"></script>
   <script type="module" src="./app.mjs?v=1"></script>

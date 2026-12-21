@@ -1,9 +1,9 @@
 // A single scoped cache for the launcher. Game data has its own content hashes.
 const prefix = 'pet234-pvz-shell-';
-const version = prefix + '1';
+const version = prefix + 'keys2';
 const root = new URL('./',self.location).href;
 const files = [
-  './','./player.mjs','./player.css','./icon.png','./titlescreen.jpg',
+  './','../game-keys.js','./player.mjs','./player.css','./icon.png','./titlescreen.jpg',
   './PvZ_Logo.jpg','./PvZ_Logo_.png','./cloud.mjs','./assets/loader.mjs',
   './assets/manifest.mjs','./engine/pvz-portable.js',
   '../game-touch.css?v=1','../game-touch.js?v=1','../account.js?v=hall1',

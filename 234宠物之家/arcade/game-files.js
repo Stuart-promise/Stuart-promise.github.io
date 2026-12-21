@@ -1,10 +1,10 @@
 self.gameFiles = [
 ["../account.css", "15f8524211aec13ea41c0eb719034892f9f480046c0e9f3de37221c2f7f057a9"],
 ["../account.js", "7f199502f2b334065ae639a9049672ee49687bca54a1dc5cd2e124c84bc7eaf3"],
-["arcade.css", "7e4d0f2507f6627649921da5259ecad59643ed04ba9af4b873b37f256bf0c60f"],
-["arcade.js", "49abf924e5f551e24c60002898cfe0115b32f0723a56199fdcd9db9ebb999907"],
+["arcade.css", "41485d15153d4bc986ffa1e5f55690975419755d6f5de230576ac511c4764089"],
+["arcade.js", "27cf4c0b6511a4c89d391532a0bc1020b8ad184341b09df0eb95db815d1b978d"],
 ["controller.svg", "5e9800bd4cd908ac53bde93f2a564345dd982f963300b1cf04448ea01230d460"],
-["index.html", "2cf0089b47c7d1dfe426648d2effe2e5b280e0d64f890b36d5a65eaf4858ee3a"],
+["index.html", "9b72340e747e38fe2103718612e797a412417e15bf2549fc8afc61cb8fb1cf22"],
 ["roms/adventure-island.nes", "b158e76c62ce72cbb082eac629eff09661dbf94e932b2bfd9b7853a2c7fbd85c"],
 ["roms/antarctic-adventure.nes", "529b50520591ed70ccd4ed8a7a231cd6f11f4bf7112f5faa565aeb5369eb84c8"],
 ["roms/battle-city.nes", "a869aead5b6957fc62002ff9636e048cc34baf0100d629b07dc51aa18f220c0c"],
@@ -72,7 +72,8 @@ self.gameFiles = [
 ["vendor/jsnes-3.0.0.min.js", "b10b5f1368ea4f6270459b236fccbb68d1501002ac885eedcd27c6e8b45f672d"],
 ["../creative-codec/fflate-0.8.2.js", "c3b34f2e9f5e74d4d7d64e01cac7a0c01954c6c406414d42185c7b53d6875ddf"],
 ["../game-assets.js", "1a50df83450c74b2cc770b9441cb472028e61940c66715101e8886c378d36e1b"],
+["../game-keys.js", "e81c17a95031290daec9af152babc53a88af36d675777a9abc75bccea6fd4c76"],
 ["../game-progress.js", "14c9e3f71ec0dee221d7efcc62fafdba7f322ddf127b4068eab3fdb72705c0ad"],
-["../game-touch.css", "70a98791c977d8feb62017bb2992558865e122bc1f21f6795af7dc2d6b0a139d"],
-["../game-touch.js", "6e49c84c546c8cfe4d67dfa2e2d07e8cf33104575e940a0923d97b2775807b72"]
+["../game-touch.css", "98a9af3b59fc0b0d1900ac8c622f0160cffbb0a95c2cfd32d897c5dac6be4ee9"],
+["../game-touch.js", "62b7137ea3207582b056bad89cba22599777de527a3d83a4a88b5add26247f3a"]
 ];

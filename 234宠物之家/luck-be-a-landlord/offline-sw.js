@@ -1,5 +1,5 @@
-const BUILD="c41b81a4c8b4c117cb969674";
-const FILES=["./","./player.css","./player.mjs","./loader.mjs","./manifest.mjs","./cloud.mjs","./game/controls.mjs","../game-touch.js?v=1","../game-touch.css?v=1","../account.js?v=hall1","../account.css?v=forum1","../creative-save.js?v=1","../creative-codec/fflate-0.8.2.js","../brotato/engine/godot.js","../brotato/engine/godot.audio.worklet.js","./art/banana.webp","./art/bee.webp","./art/cat.webp","./art/cherry.webp","./art/coin.webp","./art/diamond.webp","./art/flower.webp","./art/lucky_cat.webp","./art/lucky_seven.webp","./art/milk.webp"];
+const BUILD="924e468a248f56684ca0caa6";
+const FILES=["./","./player.css","./player.mjs","./loader.mjs","./manifest.mjs","./cloud.mjs","./game/controls.mjs","../game-touch.js?v=1","../game-touch.css?v=1","../account.js?v=hall1","../account.css?v=forum1","../creative-save.js?v=1","../creative-codec/fflate-0.8.2.js","../brotato/engine/godot.js","../brotato/engine/godot.audio.worklet.js","./art/banana.webp","./art/bee.webp","./art/cat.webp","./art/cherry.webp","./art/coin.webp","./art/diamond.webp","./art/flower.webp","./art/lucky_cat.webp","./art/lucky_seven.webp","./art/milk.webp","../game-keys.js"];
 const root = self.registration.scope;
 const prefix='pet234-lbal-shell:'+root+':';
 const shell=prefix+BUILD;

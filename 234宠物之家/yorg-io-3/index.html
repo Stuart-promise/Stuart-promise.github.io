@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="zh-CN" data-game="yorg-io-3">
-<head>
+<head><script src="../game-keys.js"></script>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#131c29">
@@ -15,14 +15,14 @@
 <body>
 <main id="player">
   <section id="intro">
-    <nav><a href="../games.html">‹ 游戏大厅</a><button data-guide>玩法指南</button></nav>
+    <nav><a href="../games.html">‹ 游戏大厅</a><game-key data-guide>玩法指南</game-key></nav>
     <div class="scene">
       <img class="preview" src="./preview.jpg" alt="" draggable="false">
       <div class="copy">
         <span class="kicker">三代 · 单人模式</span>
         <h1><img src="./game/res/logo.png" alt="YORG.io 3" draggable="false"></h1>
         <p class="story">开矿造弹，守住炮塔的补给线。</p>
-        <button id="start" class="primary" disabled>开始游戏</button>
+        <game-key id="start" class="primary" disabled>开始游戏</game-key>
         <progress id="progress" hidden aria-label="开局下载进度"></progress>
         <p id="message" role="status">优先读取缓存，后续资源边玩边下载。</p>
         <noscript>请开启浏览器脚本以运行游戏。</noscript>
@@ -32,16 +32,16 @@
   </section>
   <section id="board" hidden>
     <nav id="tools">
-      <button id="leave" aria-label="保存并返回游戏大厅">‹ 大厅</button>
+      <game-key id="leave" aria-label="保存并返回游戏大厅">‹ 大厅</game-key>
       <b>YORG.io 3</b>
-      <button data-guide>指南</button>
-      <button id="status"><i></i>存档</button>
-      <button id="full">全屏</button>
+      <game-key data-guide>指南</game-key>
+      <game-key id="status"><i></i>存档</game-key>
+      <game-key id="full">全屏</game-key>
     </nav>
     <iframe title="YORG.io 3 游戏" id="frame" allow="autoplay; fullscreen"></iframe>
   </section>
   <dialog id="panel">
-    <div class="panel-header"><h2 id="title"></h2><button id="close" aria-label="关闭">×</button></div>
+    <div class="panel-header"><h2 id="title"></h2><game-key id="close" aria-label="关闭">×</game-key></div>
     <section id="guide" hidden>
       <h3>第一天</h3>
       <p>进「单人游戏」，选「森林 → 简单」开始教学，基地已放好。点镐头，选水晶矿，点紧挨红水晶的空格，再点 ✓ 确认。接着建石矿、炮弹工厂和加农炮。</p>
@@ -55,15 +55,15 @@
     <section id="details" hidden>
       <h3 id="owner">当前玩家</h3>
       <p id="save-state"></p>
-      <button id="save">立即保存</button>
+      <game-key id="save">立即保存</game-key>
       <h3>游戏资源</h3>
       <progress id="download" hidden aria-label="后台缓存进度"></progress>
       <p id="cache-state">开局后继续缓存后续资源。</p>
-      <button id="retry" hidden>继续下载</button>
+      <game-key id="retry" hidden>继续下载</game-key>
     </section>
     <section id="fatal" hidden>
       <p id="error"></p>
-      <button id="restart">重新进入</button>
+      <game-key id="restart">重新进入</game-key>
       <a href="../games.html">返回大厅</a>
     </section>
   </dialog>

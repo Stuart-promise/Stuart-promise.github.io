@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="zh-CN">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<head><script src="./game-keys.js"></script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>动物2048 · 234宠物之家</title>
 <link rel="stylesheet" href="./style.css?v=peer1"><link rel="stylesheet" href="./animal2048.css?v=animals1">
 <script defer src="./animal2048-engine.js?v=animals1"></script><script defer src="./animal2048.js?v=account1"></script>
@@ -11,11 +11,11 @@
 <main><div class="intro"><span class="eyebrow">小小动物，大大世界 <i></i> 07</span><h1>动物 2048</h1><p>从小仓鼠到大象，合并相同动物，发现更大的朋友。</p></div>
 <div class="animal-layout">
 <section class="animal-play">
-<div class="animal-stats"><div>当前得分<strong id="score">0</strong></div><div>历史最高<strong id="best">0</strong></div><button id="new-game">重新开始</button></div>
+<div class="animal-stats"><div>当前得分<strong id="score">0</strong></div><div>历史最高<strong id="best">0</strong></div><game-key id="new-game">重新开始</game-key></div>
 <p id="animal-status" role="status"></p>
 <div id="animal-board" role="grid" aria-label="动物2048棋盘" tabindex="0"></div>
-<div class="animal-bottom"><span>本局最大 <strong id="highest"></strong></span><button id="continue" hidden>继续挑战鲸类 →</button></div>
-<div class="direction-pad" aria-label="方向控制"><button data-direction="up" aria-label="向上移动">↑</button><button data-direction="left" aria-label="向左移动">←</button><button data-direction="down" aria-label="向下移动">↓</button><button data-direction="right" aria-label="向右移动">→</button></div>
+<div class="animal-bottom"><span>本局最大 <strong id="highest"></strong></span><game-key id="continue" hidden>继续挑战鲸类 →</game-key></div>
+<div class="direction-pad" aria-label="方向控制"><game-key data-direction="up" aria-label="向上移动">↑</game-key><game-key data-direction="left" aria-label="向左移动">←</game-key><game-key data-direction="down" aria-label="向下移动">↓</game-key><game-key data-direction="right" aria-label="向右移动">→</game-key></div>
 <p class="animal-note">手机在棋盘上滑动，电脑使用方向键或 WASD，也可点击方向按钮。</p><p id="save-note" class="animal-note"></p>
 </section>
 <aside><div class="panel-head"><h2>体型成长图鉴</h2><span class="badge">单人游戏</span></div>

@@ -110,7 +110,7 @@ document.addEventListener("keydown",event=>{
   }
   const action=keyActions[event.key];
   if(!action)return;
-  if(event.target.tagName==="BUTTON"&&event.key===" ")return;
+  if(event.target.tagName==="GAME-KEY"&&event.key===" ")return;
   event.preventDefault();
   if(event.repeat||pressed.has(event.code))return;
   perform(action);
@@ -120,7 +120,7 @@ document.addEventListener("keyup",event=>pressed.delete(event.code));
 document.querySelectorAll("[data-action]").forEach(button=>{
   const action=button.dataset.action,key="touch-"+action;
   button.onpointerdown=event=>{
-    if(!event.isPrimary||event.button!==0||button.disabled)return;
+    if(event.button!==0||button.disabled)return;
     event.preventDefault();button.setPointerCapture(event.pointerId);perform(action);
     if(["left","right","down"].includes(action))pressed.set(key,{action,elapsed:0,next:action==="down"?55:150});
   };

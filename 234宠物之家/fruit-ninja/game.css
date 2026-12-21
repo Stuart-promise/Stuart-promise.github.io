@@ -17,8 +17,8 @@ canvas{display:block;width:100%;height:100%;touch-action:none}
 .health{padding:13px;gap:0}
 .heart{width:16px;height:16px;border-radius:50%;background:radial-gradient(at 30% 25%,#ffab9d,#f14b62 68%);box-shadow:inset 0 -1px 2px #98223e4a}
 .heart.lost{background:#d7c8bf;box-shadow:none;transform:scale(.75)}
-button,.btn,.panel-nav a{touch-action:manipulation}
-button{cursor:pointer;font:inherit}
+game-key,.btn,.panel-nav a{touch-action:manipulation}
+game-key{cursor:pointer;font:inherit}
 .iconbtn{pointer-events:auto;width:44px;height:44px;border-radius:50%;font-size:17px;color:#452536}
 #combo{position:fixed;left:50%;top:15%;transform:translateX(-50%) scale(.8);opacity:0;color:#9e593e;font-size:26px;font-weight:800;pointer-events:none;transition:opacity .12s,transform .18s}
 #combo.show{opacity:1;transform:translateX(-50%) scale(1)}
@@ -44,7 +44,7 @@ button{cursor:pointer;font:inherit}
 .sw{display:flex;align-items:center;justify-content:center;gap:8px;font-weight:600;font-size:14px;margin:18px 0}
 .sw .track{display:none}
 .sw input{accent-color:#ac394a;width:18px;height:18px}
-a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #25605c;outline-offset:2px}
+a:focus-visible,game-key:focus-visible,input:focus-visible{outline:3px solid #25605c;outline-offset:2px}
 #save-status:not(:empty){position:fixed;bottom:9px;left:50%;transform:translateX(-50%);padding:5px 8px;color:#562c26;background:#fff4df;font-size:13px;border-radius:8px}
 @media(max-width:430px){.points{gap:6px;padding:7px 9px}.health{padding:10px 8px}.hearts{gap:3px}.heart{width:12px;height:12px}.actions{gap:4px}#hud{padding-left:7px;padding-right:7px}.title-art{max-height:135px}}
 @media(max-height:515px) and (orientation:landscape){.title-art{display:none}.panel{width:min(100%,420px);padding:12px 22px}.title{font-size:25px}.panel-nav,.sub,.stats,.sw{margin:6px auto}.panel-nav a{min-height:32px}.stat{padding:5px}}

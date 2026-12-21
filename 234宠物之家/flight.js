@@ -85,14 +85,16 @@ function renderBoard() {
       occupied.set(bucket,offset+1);
       if(offset){cx+=(offset%2 ? 5:-5);cy+=Math.floor((offset+1)/2)*5;}
       const active=legal.includes(pawn) && room.seat===seat && room.phase==="playing";
-      const group=node("g",{class:"plane"+(active?" available":""),role:"button",tabindex:active?0:-1,"aria-label":labels[seat]+"方"+(pawn+1)+"号飞机"+(pos===FINISH?"，已到终点":""),"aria-disabled":String(!active)});
-      group.append(node("circle",{cx,cy,r:13,fill:"white",stroke:colors[seat],"stroke-width":active?4:2}));
-      group.append(node("text",{x:cx,y:cy+5,"text-anchor":"middle","font-size":15,"font-weight":700,fill:colors[seat]},pawn+1));
-      if(active){
-        group.onclick=()=>command("plane",{pawn});
-        group.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();command("plane",{pawn});}};
-      }
-      svg.append(group);
+      const spot=node("foreignObject",{x:cx-16,y:cy-16,width:32,height:32});
+      const plane=document.createElement("canvas");
+      plane.width=plane.height=64;
+      plane.style.cssText="width:32px;height:32px;display:block;border-radius:50%;touch-action:manipulation";
+      bindBoardKey(plane,labels[seat]+"方"+(pawn+1)+"号飞机"+(pos===FINISH?"，已到终点":""),active,()=>command("plane",{pawn}));
+      const pen=plane.getContext("2d");
+      pen.scale(2,2);pen.beginPath();pen.arc(16,16,13,0,Math.PI*2);
+      pen.fillStyle="white";pen.fill();pen.strokeStyle=colors[seat];pen.lineWidth=active?4:2;pen.stroke();
+      pen.fillStyle=colors[seat];pen.font="700 15px sans-serif";pen.textAlign="center";pen.fillText(pawn+1,16,21);
+      spot.append(plane);svg.append(spot);
     });
   });
 }
@@ -132,7 +134,7 @@ function render(){
   $("log").textContent=game?.log||"骰子由房主设备生成，双方同步显示。";
   $("plane-controls").replaceChildren();
   if(mine && !busy)for(const pawn of choices(game)){
-    const button=document.createElement("button");
+    const button=document.createElement("game-key");
     button.textContent="移动 "+(pawn+1)+" 号";
     button.onclick=()=>command("plane",{pawn});
     $("plane-controls").append(button);

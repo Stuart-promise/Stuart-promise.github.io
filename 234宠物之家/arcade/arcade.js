@@ -121,7 +121,7 @@ const leftSamples = new Float32Array(2048);
 const rightSamples = new Float32Array(2048);
 
 for (const game of games) {
-  const cart = document.createElement("button");
+  const cart = document.createElement("game-key");
   cart.className = "cart";
   cart.style.setProperty("--ink", game.color);
   cart.innerHTML = `<span class="label"><span class="genre"><span>${game.genre}</span><span>FC</span></span><img src="./screens/${game.id}.png" alt=""></span>
@@ -336,7 +336,7 @@ for (const button of controls) {
 }
 document.addEventListener("keydown", event => {
   if (!player.open || event.altKey || event.ctrlKey || event.metaKey) return;
-  if (event.code === "Enter" && event.target.closest("button")) return;
+  if (event.code === "Enter" && event.target.closest("game-key")) return;
   const key = keyMap[event.code];
   if (!key) return;
   event.preventDefault();

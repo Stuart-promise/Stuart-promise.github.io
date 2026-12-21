@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="zh-CN">
-<head>
+<head><script src="../game-keys.js"></script>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#281d3a">
@@ -16,7 +16,7 @@
 <body>
 <main id="player">
   <section id="intro">
-    <header><a href="../games.html">‹ 游戏大厅</a><button data-guide>玩法指南</button></header>
+    <header><a href="../games.html">‹ 游戏大厅</a><game-key data-guide>玩法指南</game-key></header>
     <div class="case">
       <div class="reels" aria-hidden="true">
         <img draggable="false" alt="" src="./art/cat.webp">
@@ -44,7 +44,7 @@
         <span>Luck be a Landlord</span>
         <h1>幸运房东</h1>
         <p class="pitch">还有五次旋转，就要交房租了。<br>挑选能互相加成的符号，赚够下一期租金。</p>
-        <button id="start" class="gold" disabled>开始游戏</button>
+        <game-key id="start" class="gold" disabled>开始游戏</game-key>
         <progress id="loading" hidden aria-label="开局资源加载进度"></progress>
         <p id="note" role="status">先加载开局，音乐边玩边下载。</p>
       </article>
@@ -54,10 +54,10 @@
   </section>
   <section id="board" hidden>
     <nav id="tools">
-      <button id="leave" aria-label="存档并返回大厅">‹ 大厅</button>
-      <button data-guide>指南</button>
-      <button id="status"><i></i>存档</button>
-      <button id="full">全屏</button>
+      <game-key id="leave" aria-label="存档并返回大厅">‹ 大厅</game-key>
+      <game-key data-guide>指南</game-key>
+      <game-key id="status"><i></i>存档</game-key>
+      <game-key id="full">全屏</game-key>
     </nav>
     <div id="field">
       <canvas id="canvas" width="1024" height="576" tabindex="0" aria-label="幸运房东游戏画面"></canvas>
@@ -65,7 +65,7 @@
     <p id="rotate">横屏游玩，符号和文字会更大</p>
   </section>
   <dialog id="panel">
-    <div class="heading"><h2 id="title"></h2><button id="close" aria-label="关闭">×</button></div>
+    <div class="heading"><h2 id="title"></h2><game-key id="close" aria-label="关闭">×</game-key></div>
     <section id="guide" hidden>
       <h3>怎样付清房租</h3>
       <p>每次旋转，面板上的符号都会结算金币。留意下次房租和剩余次数，旋转后可以挑一个新符号，也可以跳过。</p>
@@ -79,15 +79,15 @@
     <section id="details" hidden>
       <h3 id="owner">玩家进度</h3>
       <p id="saved" role="status"></p>
-      <button id="sync">立即同步</button>
+      <game-key id="sync">立即同步</game-key>
       <h3>背景音乐</h3>
       <progress id="music" aria-label="背景音乐下载进度"></progress>
       <p id="songs">正在准备曲目…</p>
-      <button id="retry" hidden>继续下载</button>
+      <game-key id="retry" hidden>继续下载</game-key>
       <p id="warning" hidden></p>
     </section>
     <section id="fatal" hidden>
-      <p id="problem"></p><button id="restart">重新进入</button> <a href="../games.html">返回大厅</a>
+      <p id="problem"></p><game-key id="restart">重新进入</game-key> <a href="../games.html">返回大厅</a>
     </section>
   </dialog>
 </main>

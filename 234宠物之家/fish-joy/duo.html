@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-CN"><head>
+<html lang="zh-CN"><head><script src="../game-keys.js"></script>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#092e38"><title>双人渔场 · 捕鱼达人</title>
   <link rel="stylesheet" href="../game-touch.css?v=1"><link rel="stylesheet" href="./game.css?v=crew1"><link rel="stylesheet" href="./duo.css?v=1">
@@ -8,20 +8,20 @@
   <script defer src="./music.js?v=1"></script><script type="module" src="./duo.mjs?v=code1"></script>
 </head><body><main class="cabinet">
   <header><a href="../games.html?v=arcade2">‹ 游戏大厅</a><h1>捕鱼达人</h1><a href="../friends.html?v=crew1">好友小院</a></header>
-  <nav class="mode-bar" aria-label="捕鱼模式"><div><a href="./">单人捕鱼</a><span aria-current="page">双人渔场</span></div><button id="music-toggle" type="button" aria-pressed="true" aria-label="背景音乐">音乐开</button></nav>
+  <nav class="mode-bar" aria-label="捕鱼模式"><div><a href="./">单人捕鱼</a><span aria-current="page">双人渔场</span></div><game-key id="music-toggle" type="button" aria-pressed="true" aria-label="背景音乐">音乐开</game-key></nav>
   <audio id="sea-music" src="./tide.m4a" preload="none" loop></audio>
   <p id="notice" role="status" aria-live="polite"></p>
   <section id="guest" class="dock" hidden><h2>和好友一起捕鱼</h2><p>登录后可以邀请一位站内好友，共用一个渔场。</p><a class="primary" href="../account.html">登录 / 注册</a></section>
   <section id="lobby" class="dock" hidden>
     <h2>双人渔场</h2><p>每人一座炮台、1,000 枚渔场币。三分钟内一起捕鱼，得币和捕获数分别计算。</p>
-    <form id="invite-form"><label for="friend">邀请好友</label><div class="dock-actions"><select id="friend" required><option value="">读取好友中…</option></select><button class="primary" id="invite" type="submit" disabled>发送邀请</button></div></form>
+    <form id="invite-form"><label for="friend">邀请好友</label><div class="dock-actions"><select id="friend" required><option value="">读取好友中…</option></select><game-key class="primary" id="invite" type="submit" disabled>发送邀请</game-key></div></form>
     <p><a href="../friends.html?v=crew1">管理好友</a></p>
     <h3>房间码联机</h3><p>无需先加好友，创建 6 位房间码发给对方即可同场捕鱼。</p>
-    <div class="dock-actions"><button class="primary" id="create-code-room" type="button">创建房间</button></div>
-    <form id="join-code-form" style="margin-top:.6rem"><label for="room-code-input">输入好友房间码</label><div class="dock-actions"><input id="room-code-input" inputmode="numeric" maxlength="7" pattern="[Rr]?[0-9]{6}" placeholder="6 位房间码" autocomplete="off" required><button id="join-code-btn" type="submit">加入房间</button></div></form>
+    <div class="dock-actions"><game-key class="primary" id="create-code-room" type="button">创建房间</game-key></div>
+    <form id="join-code-form" style="margin-top:.6rem"><label for="room-code-input">输入好友房间码</label><div class="dock-actions"><input id="room-code-input" inputmode="numeric" maxlength="7" pattern="[Rr]?[0-9]{6}" placeholder="6 位房间码" autocomplete="off" required><game-key id="join-code-btn" type="submit">加入房间</game-key></div></form>
     <h3>收到的邀请</h3><div id="inbox" aria-live="polite"></div>
   </section>
-  <section id="waiting" class="dock" hidden><h2 id="wait-title">等待好友进场</h2><p id="wait-copy"></p><div class="dock-actions"><button id="copy-room-link" class="primary" type="button" hidden>复制邀请链接</button><button id="cancel-invite" type="button">取消邀请</button></div></section>
+  <section id="waiting" class="dock" hidden><h2 id="wait-title">等待好友进场</h2><p id="wait-copy"></p><div class="dock-actions"><game-key id="copy-room-link" class="primary" type="button" hidden>复制邀请链接</game-key><game-key id="cancel-invite" type="button">取消邀请</game-key></div></section>
   <section id="match" class="machine" aria-label="双人渔场" hidden>
     <div class="score-strip">
       <div class="score seat-one"><span id="name-0"></span><strong id="stat-0"></strong></div>
@@ -29,8 +29,8 @@
       <div class="score seat-two"><span id="name-1"></span><strong id="stat-1"></strong></div>
     </div>
     <div class="water"><canvas id="pool" width="1000" height="600" tabindex="0" aria-label="共享渔场。点按目标撒网，键盘可用左右键瞄准并按空格开炮。"></canvas></div>
-    <div class="controls"><div class="levels"><button id="down" type="button" aria-label="降低炮台档位">−</button><div class="level"><small>我的炮档</small><strong id="power">1</strong></div><button id="up" type="button" aria-label="提高炮台档位">＋</button></div><span id="my-seat"></span><button id="leave" type="button">退出渔场</button></div>
+    <div class="controls"><div class="levels"><game-key id="down" type="button" aria-label="降低炮台档位">−</game-key><div class="level"><small>我的炮档</small><strong id="power">1</strong></div><game-key id="up" type="button" aria-label="提高炮台档位">＋</game-key></div><span id="my-seat"></span><game-key id="leave" type="button">退出渔场</game-key></div>
   </section>
-  <section id="result" class="dock" hidden><h2 id="end-title"></h2><p id="end-copy"></p><button id="back" type="button" class="primary">返回双人大厅</button></section>
+  <section id="result" class="dock" hidden><h2 id="end-title"></h2><p id="end-copy"></p><game-key id="back" type="button" class="primary">返回双人大厅</game-key></section>
   <footer><span>双人渔场按局计分，单人存档另行保存。</span><a href="./credits.html">游戏来源</a></footer>
 </main></body></html>

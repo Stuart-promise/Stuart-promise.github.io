@@ -4,7 +4,7 @@ const files = self.PARABOX_ASSETS.files;
 const cacheName = 'pet234-parabox-content-v1';
 const shellCache = 'pet234-parabox-shell-' + self.PARABOX_RELEASE;
 const flights = new Map();
-const sharedAccount = ['../account.js', '../account.css'].map(path => new URL(path, root).pathname);
+const sharedAccount = ['../account.js', '../account.css','../game-keys.js'].map(path => new URL(path, root).pathname);
 
 function assetKey(hash) { return new URL('.cached/' + hash, root).href; }
 async function cachedAsset(path) {

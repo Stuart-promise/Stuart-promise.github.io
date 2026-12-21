@@ -117,7 +117,7 @@ function drawHand(){
   if(key!==handKey){
     const scroll=$('hand-list').scrollLeft;handKey=key;
     $('hand-list').replaceChildren(...state.hand.map(card=>{
-      const button=cardFace(card,'button');button.type='button';button.dataset.cardId=card.id;
+      const button=cardFace(card,'game-key');button.type='button';button.dataset.cardId=card.id;
       button.onclick=()=>{selected=selected===card.id?null:card.id;renderHandControls();};return button;
     }));
     $('hand-list').scrollLeft=scroll;
@@ -218,7 +218,7 @@ $('start-game').onclick=()=>action('start');$('play-card').onclick=()=>play();
 $('draw-card').onclick=()=>action('draw');$('draw-pile').onclick=$('draw-card').onclick;$('pass-turn').onclick=()=>action('pass');
 $('uno-button').onclick=()=>{if(state?.catchSeat===state.you)action('uno');else{declareArmed=!declareArmed;renderHandControls();}};
 $('catch-uno').onclick=()=>action('catch');
-for(const button of $('color-options').querySelectorAll('button[data-color]'))button.onclick=()=>play(button.dataset.color);
+for(const button of $('color-options').querySelectorAll('game-key[data-color]'))button.onclick=()=>play(button.dataset.color);
 $('cancel-color').onclick=()=>closeDialog('color-dialog');
 $('leave-room').onclick=()=>openDialog('leave-dialog');$('cancel-leave').onclick=()=>closeDialog('leave-dialog');
 $('confirm-leave').onclick=()=>{

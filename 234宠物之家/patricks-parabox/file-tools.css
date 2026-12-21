@@ -13,17 +13,17 @@
 #file-tools p { line-height: 1.55; }
 #file-tools .file-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 #file-tools .tools-docs { margin-block: 12px; }
-#file-tools button, #file-tools a, #file-tools select, #achievements-panel button {
+#file-tools game-key, #file-tools a, #file-tools select, #achievements-panel game-key {
   font: inherit; color: inherit; background: #30424a; padding: 8px 10px;
   border: 1px solid #617972; border-radius: 6px;
 }
-#file-tools button[disabled] { opacity: .55; }
+#file-tools game-key[disabled] { opacity: .55; }
 #file-tools label { display: block; margin: 16px 0 6px; }
 #level-list { display: block; width: 100%; margin-bottom: 8px; }
 #achievement-list dt { font-weight: 700; }
 #achievement-list dd { margin: 2px 0 12px; color: #c3d0ce; }
 @media (max-width: 460px) {
   .toolbar { gap: 2px; }
-  .toolbar button, .toolbar a { padding-inline: 4px; white-space: nowrap; }
+  .toolbar game-key, .toolbar a { padding-inline: 4px; white-space: nowrap; }
   #save-status { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
 }

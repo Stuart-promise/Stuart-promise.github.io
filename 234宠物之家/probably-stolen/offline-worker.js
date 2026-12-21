@@ -1,7 +1,7 @@
 importScripts('./stream-build.js','./stream-store.js?v=cloud1','./stream-player.js');
-const cacheName='probably-stolen-shell-progressive-v6';
+const cacheName='probably-stolen-shell-progressive-v6-keys1';
 const base=self.registration.scope;
-const shell=['index.html','cloud-save.js?v=1','web-stream-loader.js?v=cloud1',
+const shell=['../game-keys.js','index.html','cloud-save.js?v=1','web-stream-loader.js?v=cloud1',
   'stream-store.js?v=cloud1','stream-build.js','stream-player.js','shop-player.js','shop-touch.js',
   'payload.b327b79285cc.json','../account.css?v=forum1','../account.js?v=session2',
   STOLEN_FILES.index,STOLEN_FILES.headers,STOLEN_PLAYER.loader,STOLEN_PLAYER.framework,

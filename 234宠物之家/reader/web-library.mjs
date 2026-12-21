@@ -48,10 +48,10 @@ export function initWebLibrary({storage,onOpen,onChange,getProgress}){
    const progress=getProgress?.(b.id);
    const position=progress?(retired?'原记录：第 ':'上次读到第 ')+(progress.chapter+1)+' 章':'';
    info.append(node('span','web-book-progress',position||(retired?'可按书名查找其他版本':'加入书架，随时继续')));
-   const actions=node('div','web-card-actions'),read=node('button','web-book-open',retired?'换源找书':(progress?'继续阅读':'开始阅读'));
+   const actions=node('div','web-card-actions'),read=node('game-key','web-book-open',retired?'换源找书':(progress?'继续阅读':'开始阅读'));
    read.dataset.book=b.id;
    read.onclick=()=>retired?searchTitle(b.title):onOpen(b);
-   const removeButton=node('button','web-book-remove','移除');
+   const removeButton=node('game-key','web-book-remove','移除');
    removeButton.dataset.book=b.id;
    removeButton.setAttribute('aria-label','从书架移除'+b.title);
    removeButton.onclick=()=>remove(b.id);
@@ -61,7 +61,7 @@ export function initWebLibrary({storage,onOpen,onChange,getProgress}){
    grid.append(card);
   }
  }
- function renderResults(){const grid=$('#novel-results');grid.replaceChildren();for(const b of results){const card=node('article','novel-result'),head=node('div','result-heading');head.append(node('h3','',b.title),node('span','result-source',b.sourceName));card.append(head,node('p','result-author',b.author),node('p','result-description',b.description||'打开目录，挑选章节开始阅读。'));const actions=node('div','web-card-actions'),read=node('button','result-read','阅读 / 目录'),addButton=node('button','result-add',contains(b)?'已加入书架':'加入书架');read.dataset.book=addButton.dataset.book=b.id;read.onclick=()=>onOpen(b);addButton.disabled=contains(b);addButton.onclick=()=>{if(add(b))setStatus('《'+b.title+'》已加入书架。'+(storageOK?'':'当前浏览器无法持久保存。'));};actions.append(read,addButton);card.append(actions);grid.append(card);}$('#search-more').hidden=!hasMore;}
+ function renderResults(){const grid=$('#novel-results');grid.replaceChildren();for(const b of results){const card=node('article','novel-result'),head=node('div','result-heading');head.append(node('h3','',b.title),node('span','result-source',b.sourceName));card.append(head,node('p','result-author',b.author),node('p','result-description',b.description||'打开目录，挑选章节开始阅读。'));const actions=node('div','web-card-actions'),read=node('game-key','result-read','阅读 / 目录'),addButton=node('game-key','result-add',contains(b)?'已加入书架':'加入书架');read.dataset.book=addButton.dataset.book=b.id;read.onclick=()=>onOpen(b);addButton.disabled=contains(b);addButton.onclick=()=>{if(add(b))setStatus('《'+b.title+'》已加入书架。'+(storageOK?'':'当前浏览器无法持久保存。'));};actions.append(read,addButton);card.append(actions);grid.append(card);}$('#search-more').hidden=!hasMore;}
  async function search(more=false){
   const value=$('#novel-query').value.trim(),source=$('#novel-source').value;
   if(!value){setStatus('输入书名或作者，开始找一本网文。');$('#novel-query').focus();return;}
@@ -127,7 +127,7 @@ export function initWebLibrary({storage,onOpen,onChange,getProgress}){
    status.textContent='可搜索 '+options.size+' 个书源。';
   }catch{
    status.textContent='书源列表暂时无法加载，可搜索全部书源。 ';
-   const retry=node('button','source-retry','重新加载书源');
+   const retry=node('game-key','source-retry','重新加载书源');
    retry.onclick=sources;
    status.append(retry);
   }

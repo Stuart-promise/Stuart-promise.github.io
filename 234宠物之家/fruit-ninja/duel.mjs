@@ -127,7 +127,7 @@ function updateInvites(list) {
     const from = document.createElement('span'); from.textContent = invitation.from.nickname + ' 邀你切水果';
     row.append(from);
     for (const [type, label] of [['accept','接受'],['decline','婉拒']]) {
-      const b = document.createElement('button'); b.type = 'button'; b.textContent = label;
+      const b = document.createElement('game-key'); b.type = 'button'; b.textContent = label;
       if (type === 'accept') b.className = 'primary';
       b.onclick = () => action('/rooms/'+invitation.roomId+'/action', {type}, type === 'decline');
       row.append(b);

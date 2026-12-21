@@ -36,8 +36,8 @@ body {
     radial-gradient(circle at 50% 18%, rgba(212, 146, 62, 0.08), transparent 62%);
 }
 a { color: inherit; text-decoration: none; }
-button, input { font: inherit; color: inherit; }
-button:focus-visible, a:focus-visible, input:focus-visible, canvas:focus-visible {
+game-key, input { font: inherit; color: inherit; }
+game-key:focus-visible, a:focus-visible, input:focus-visible, canvas:focus-visible {
   outline: 2px solid var(--brass-bright);
   outline-offset: 2px;
 }
@@ -295,8 +295,8 @@ button:focus-visible, a:focus-visible, input:focus-visible, canvas:focus-visible
   touch-action: none;
   user-select: none;
 }
-.mm-launch-btn:hover:not(:disabled) { filter: brightness(1.07); }
-.mm-launch-btn:active:not(:disabled),
+.mm-launch-btn:hover:not(:is(:disabled,game-key[disabled])) { filter: brightness(1.07); }
+.mm-launch-btn:active:not(:is(:disabled,game-key[disabled])),
 .mm-launch-btn.charging {
   transform: translateY(4px);
   box-shadow:
@@ -304,7 +304,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, canvas:focus-visible
     0 3px 10px rgba(0, 0, 0, 0.5),
     inset 0 1px 2px rgba(255, 255, 255, 0.45);
 }
-.mm-launch-btn:disabled {
+.mm-launch-btn:is(:disabled,game-key[disabled]) {
   background: linear-gradient(180deg, #4b3927, #332519);
   border-color: #5c4631;
   color: #b79f83;
@@ -422,14 +422,14 @@ button:focus-visible, a:focus-visible, input:focus-visible, canvas:focus-visible
   box-shadow: 0 4px 0 #0b4f32, 0 8px 16px rgba(0, 0, 0, 0.45);
   transition: transform 70ms ease, box-shadow 70ms ease;
 }
-.mm-claim-btn:active:not(:disabled) {
+.mm-claim-btn:active:not(:is(:disabled,game-key[disabled])) {
   transform: translateY(3px);
   box-shadow: 0 1px 0 #0b4f32;
 }
 .mm-claim-btn.pulse {
   animation: mmPulse 1.8s ease-in-out infinite;
 }
-.mm-claim-btn:disabled {
+.mm-claim-btn:is(:disabled,game-key[disabled]) {
   animation: none;
   background: linear-gradient(180deg, #2c2017, #20160f);
   border-color: #4f3926;
@@ -458,9 +458,9 @@ button:focus-visible, a:focus-visible, input:focus-visible, canvas:focus-visible
   font-weight: 700;
   cursor: pointer;
 }
-.mm-step-btn:hover:not(:disabled) { border-color: var(--brass-bright); }
-.mm-step-btn:active:not(:disabled) { transform: translateY(2px); box-shadow: 0 1px 0 #140b06; }
-.mm-step-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+.mm-step-btn:hover:not(:is(:disabled,game-key[disabled])) { border-color: var(--brass-bright); }
+.mm-step-btn:active:not(:is(:disabled,game-key[disabled])) { transform: translateY(2px); box-shadow: 0 1px 0 #140b06; }
+.mm-step-btn:is(:disabled,game-key[disabled]) { opacity: 0.45; cursor: not-allowed; }
 .mm-bet-input-wrap {
   display: flex;
   align-items: center;
@@ -493,7 +493,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, canvas:focus-visible
   gap: 6px;
   margin-bottom: 11px;
 }
-.mm-presets button {
+.mm-presets game-key {
   min-height: 36px;
   padding: 4px 2px;
   border-radius: 9px;
@@ -504,13 +504,13 @@ button:focus-visible, a:focus-visible, input:focus-visible, canvas:focus-visible
   font-weight: 600;
   cursor: pointer;
 }
-.mm-presets button[aria-pressed="true"] {
+.mm-presets game-key[aria-pressed="true"] {
   background: linear-gradient(180deg, #694517, #462c0d);
   border-color: var(--brass-bright);
   color: #fff2cc;
   box-shadow: inset 0 1px 0 rgba(255, 240, 200, 0.3), 0 0 10px rgba(244, 214, 140, 0.22);
 }
-.mm-presets button:disabled { opacity: 0.45; cursor: not-allowed; }
+.mm-presets game-key[disabled] { opacity: 0.45; cursor: not-allowed; }
 
 .mm-arm-row {
   display: flex;
@@ -530,9 +530,9 @@ button:focus-visible, a:focus-visible, input:focus-visible, canvas:focus-visible
   cursor: pointer;
   box-shadow: inset 0 1px 0 rgba(255, 232, 180, 0.25), 0 3px 0 #180d06;
 }
-.mm-arm-btn:hover:not(:disabled) { border-color: var(--brass-bright); filter: brightness(1.1); }
-.mm-arm-btn:active:not(:disabled) { transform: translateY(2px); box-shadow: 0 1px 0 #180d06; }
-.mm-arm-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+.mm-arm-btn:hover:not(:is(:disabled,game-key[disabled])) { border-color: var(--brass-bright); filter: brightness(1.1); }
+.mm-arm-btn:active:not(:is(:disabled,game-key[disabled])) { transform: translateY(2px); box-shadow: 0 1px 0 #180d06; }
+.mm-arm-btn:is(:disabled,game-key[disabled]) { opacity: 0.45; cursor: not-allowed; }
 .mm-arm-tip {
   font-size: 12px;
   color: var(--muted);

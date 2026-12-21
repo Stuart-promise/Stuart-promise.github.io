@@ -1,9 +1,9 @@
-const BUILD="d614faf12890c8af9435e922";
-const PAGES=["./","../yorg-shared/player.css","../yorg-shared/player.mjs","../yorg-shared/cloud.mjs","../yorg-shared/download.mjs","../game-touch.css?v=1","../game-touch.js?v=1","../account.js?v=hall1","../account.css?v=forum1","../creative-save.js?v=1","../creative-codec/fflate-0.8.2.js","./preview.jpg"];
-const BOOTPACK={"size":784968,"hash":"c43eb76a75b41fb3ef4003e27356f2aebd8f30e1303ce66fe573fa9452a07302"};
+const BUILD="0ab50cea9db7b10047393dc1";
+const PAGES=["./","../game-keys.js","../yorg-shared/player.css","../yorg-shared/player.mjs","../yorg-shared/cloud.mjs","../yorg-shared/download.mjs","../game-touch.css?v=1","../game-touch.js?v=1","../account.js?v=hall1","../account.css?v=forum1","../creative-save.js?v=1","../creative-codec/fflate-0.8.2.js","./preview.jpg"];
+const BOOTPACK={"size":785032,"hash":"77b244c298f4c9bdaf9fffe40e474694189f18bc613bda72953c2908c8d79579"};
 const ASSETS=[
-["main.css","c78551c4bf526ad87bde220ca3ed8981b3bb6ef6138e235b792325da2a0a81d2",3054011,1404157,"boot"],
-["bundle.js","bbcea110b783a9d94c79ade3240d13a19c6869c9da5ff00d0e4e9102190550b2",2178508,824644,"boot"],
+["main.css","dcdeaf38acb3839f888b102df8bbb824794c2c1e4ac0207604f2adbde0ee7ec9",3054665,1404193,"boot"],
+["bundle.js","d35cd3976dfa96acc47e75af3cc6aab82db5b12fbf1861ef04fa42bb95703d45",2179028,824681,"boot"],
 ["res/atlas_preload1.png","9e089a5417910c858ced3da6592b82c4e7ce1e9c0d30cacfb9051fb348829d92",364717,0,"boot"],
 ["res/atlas_preload0.png","52686519ad35f5c250053a7cb7a1046148cac441a386f93d88bcc332cd2c3fe4",358954,0,"boot"],
 ["res/game_misc/fog_pattern_overlay.lossless.png","25ef83ff1e291e1ded486f0ac36c8b193a5da38df02dfda0536e4cdb9e140f72",351197,0,"boot"],
@@ -87,11 +87,11 @@ const ASSETS=[
 ["res/sounds/ui/ui_click.mp3","2caab4369cfc7bbaee9ecdc6aa78ed8b3a7afc526a04d6ef54f751b96366eb28",2552,0,"boot",730327],
 ["res/sounds/ui/ui_swish_hide.mp3","c197744ff5c2844c3dfde6ab4c1cd1ca015d0915f37cafff0542504a4fd4b27b",2552,0,"boot",732879],
 ["res/sounds/game/pulse_charge_dispatch.mp3","8b162ce752cd3da2e5c89c9d13a2e0aba7a0d302b687ede913f6a688e5b5801b",2134,0,"background"],
-["site.css","8f869516bcf6cf76e1db7915ea1c18d6443a43ae7ea99c1d2369d9bb4e83003f",1463,0,"boot",735431],
-["res/game_misc/fog_borders.lossless.png","cbeed7119c188b16d3e8700788a5a97fd0a30bdb2e62f72e62cdfd3199689939",1215,0,"boot",736894],
-["index.html","1c217924b3af9e8689ea04494f1f9428408b6d4867e0e6112fbff6f460457ea7",775,0,"boot",738109],
-["res/game_misc/defense_view_blur.png","f4d4905a99dea04520b324c1847137a7348a8db2a394c6179d7a4d68e317fc54",564,0,"boot",738884],
-["res/game_misc/map_stripes.lossless.png","c7f082eeb41d5ea64c4d4944a7f0e5422ee8ab6ede1ed3393e404dea29c3cf54",290,0,"boot",739448],
+["site.css","22940658ef313688f704d3651ddd40c53d1154f0154631890d965a703e10936f",1485,0,"boot",735431],
+["res/game_misc/fog_borders.lossless.png","cbeed7119c188b16d3e8700788a5a97fd0a30bdb2e62f72e62cdfd3199689939",1215,0,"boot",736916],
+["index.html","2c2227981209a3535a126248bc06a10316f5db7173684868002446a7370fdede",817,0,"boot",738131],
+["res/game_misc/defense_view_blur.png","f4d4905a99dea04520b324c1847137a7348a8db2a394c6179d7a4d68e317fc54",564,0,"boot",738948],
+["res/game_misc/map_stripes.lossless.png","c7f082eeb41d5ea64c4d4944a7f0e5422ee8ab6ede1ed3393e404dea29c3cf54",290,0,"boot",739512],
 ["res/sounds/music/theme_full.mp3","303db981782e81687b1057baedeb12a6b5b8968f46776b7dc25a103c3b380d2f",4212760,0,"background"],
 ["res/sounds/music/main_menu.mp3","7c9a277e05800fea3da9168071e51ac763aa44a5718630fb1ab8f8ca3e55f59a",816476,0,"background"],
 ["res/sounds/music/gameover.mp3","4eade358549594af4c123e37d0c361ac2e08ddb123263ef268ce92310f537df7",430125,0,"background"],
@@ -156,7 +156,7 @@ const ASSETS=[
 ["res/loc/uk.js","97096bef3895f2eb2d558b7073032d69e71dd0e1d18ca2034c944b946ededf34",52171,39213,"background"],
 ["res/loc/sv.js","9309b5fb25f8405121615fa8e0f9550e89b2d91572165db42b34a71aa00e18c6",45996,0,"background"],
 ["res/loc/ja.js","2285fb91c3eec123a4ec81c91c085c46b93d9b8d927ea294262880ef3f8111bc",45653,0,"background"],
-["res/loc/zh-CN.js","d2958d937553d77c6f5f042134f2d78302ead933c63921ad1a92b2368825ce1a",45230,0,"boot",739738],
+["res/loc/zh-CN.js","d2958d937553d77c6f5f042134f2d78302ead933c63921ad1a92b2368825ce1a",45230,0,"boot",739802],
 ["res/loc/zh-TW.js","a8c0df4771648806e72cb9984c4d9a07711b4a66fff81744f46e76a16d3c17b4",45079,0,"background"],
 ["res/atlas_medium18.png","3b06a720f4950e66bd9154b6e1d947bfed6917e714ff5500fd57afd33047db8d",43516,0,"background"],
 ["res/loc/cs.js","369f1f6e5c29c5bce74205b58078a2ad852eb40996076bcc6bd27996a87fe09b",40212,0,"background"],

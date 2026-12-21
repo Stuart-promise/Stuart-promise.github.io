@@ -2,10 +2,10 @@
 html{font:16px/1.55 system-ui,"Microsoft YaHei",sans-serif;background:#211a2f;color:#fff7eb}
 body,p,h1,h2,h3{margin:0}
 [hidden]{display:none!important}
-a,button{font:inherit;cursor:pointer;color:inherit;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
-button{min-height:44px;padding:7px 16px;border:1px solid #826884;background:#3b2b48;border-radius:8px;font-weight:650}
-button:disabled{cursor:wait;opacity:.7}
-button:focus-visible,a:focus-visible{outline:3px solid #ffcb51;outline-offset:3px}
+a,game-key{font:inherit;cursor:pointer;color:inherit;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+game-key{min-height:44px;padding:7px 16px;border:1px solid #826884;background:#3b2b48;border-radius:8px;font-weight:650}
+game-key[disabled]{cursor:wait;opacity:.7}
+game-key:focus-visible,a:focus-visible{outline:3px solid #ffcb51;outline-offset:3px}
 #player{min-height:100vh;min-height:100dvh;display:grid;grid-template-columns:minmax(0,1fr);place-items:center;background:radial-gradient(ellipse at 38% 52%,#60314f,#241d37 74%)}
 #intro{width:min(990px,100%);padding:max(14px,env(safe-area-inset-top)) max(24px,env(safe-area-inset-right)) max(35px,env(safe-area-inset-bottom)) max(24px,env(safe-area-inset-left))}
 header,footer,.heading{display:flex;align-items:center;justify-content:space-between;gap:14px}
@@ -20,7 +20,7 @@ article>span{font:bold 17px Georgia,serif;color:#ffd780;letter-spacing:.035em}
 h1{font-size:clamp(34px,4.5vw,54px);line-height:1.28;letter-spacing:.03em;margin:4px 0 14px}
 .pitch{color:#eddbec;line-height:1.75}
 .gold{background:#ffce56;border:0;color:#321e26;min-height:54px;padding-inline:40px;margin:24px 0 13px;box-shadow:0 4px #d46a49;font-size:19px;font-weight:800}
-.gold:active:enabled{transform:translateY(2px);box-shadow:0 2px #d46a49}
+.gold:active:is(:enabled,game-key:not([disabled])){transform:translateY(2px);box-shadow:0 2px #d46a49}
 #note{font-size:14px;color:#e9cbda;overflow-wrap:anywhere}
 progress{width:100%;display:block;margin:8px 0;height:8px;accent-color:#ffc346}
 @media (max-width:750px) and (orientation:portrait),(max-width:500px){
@@ -42,18 +42,18 @@ progress{width:100%;display:block;margin:8px 0;height:8px;accent-color:#ffc346}
 #field{min-height:0;min-width:0;display:grid;place-items:center;overflow:hidden}
 canvas{display:block;outline:none;width:var(--w)!important;height:var(--h)!important;touch-action:none;background:#121922}
 #tools{display:flex;align-items:center;justify-content:center;gap:6px;padding:4px}
-#tools button{font-size:15px;min-width:0;max-width:108px;white-space:nowrap;padding:6px;flex:1;border-color:#67536b}
+#tools game-key{font-size:15px;min-width:0;max-width:108px;white-space:nowrap;padding:6px;flex:1;border-color:#67536b}
 #status i{width:7px;height:7px;background:#94ddba;border-radius:99px;display:inline-block;vertical-align:middle;margin-right:4px}
 #status.warn i{background:#ffc75d}
 #board.wide{grid-template:minmax(0,1fr)/var(--rail) minmax(0,1fr) var(--right)}
 #board.wide #tools{flex-direction:column}
-#board.wide #tools button{width:min(100%,88px);flex:none;font-size:14px;padding:5px 1px}
+#board.wide #tools game-key{width:min(100%,88px);flex:none;font-size:14px;padding:5px 1px}
 #rotate{display:none}
 @media(max-aspect-ratio:3/4) and (pointer:coarse){#rotate{display:block;position:absolute;left:0;right:0;bottom:15%;text-align:center;color:#d6c8dd;pointer-events:none;font-size:14px}}
 dialog{padding:0 22px 20px;width:min(440px,92vw);max-height:90vh;max-height:90dvh;border:1px solid #745775;border-radius:14px;color:#fff4ed;background:#32243c;overflow:auto;overscroll-behavior:contain}
 dialog::backdrop{background:#100c1cc7}
 .heading{position:sticky;top:0;background:#32243c;padding:10px 0;border-bottom:1px solid #745775}
-.heading button{width:44px;font:27px/1 sans-serif;padding:0}
+.heading game-key{width:44px;font:27px/1 sans-serif;padding:0}
 h2{font-size:20px}
 h3{font-size:16px;margin-top:16px;color:#ffd77c;overflow-wrap:anywhere}
 dialog p{margin:8px 0 10px;font-size:15px;line-height:1.7;overflow-wrap:anywhere}

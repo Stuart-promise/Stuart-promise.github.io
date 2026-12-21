@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-CN"><head>
+<html lang="zh-CN"><head><script src="./game-keys.js"></script>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>游戏大厅 · 234宠物之家</title>
 <link rel="stylesheet" href="./account.css?v=forum1"><link rel="stylesheet" href="./games-hall.css?v=real1">
@@ -27,7 +27,7 @@
 </section>
 <p id="library-notice" role="status" hidden></p>
 <section aria-labelledby="library"><div class="library-head"><h1 id="library">全部游戏</h1><label class="search"><span aria-hidden="true">⌕</span><input type="search" id="search" placeholder="搜索游戏名称" aria-label="搜索游戏名称"></label></div>
-<div class="filters" role="group" aria-label="游戏分类"><button type="button" aria-pressed="true" data-filter="" data-section="all">全部</button><button type="button" aria-pressed="false" data-filter="移植游戏" data-section="ported">移植游戏</button><button type="button" aria-pressed="false" data-filter="冒险经营" data-section="adventure">冒险经营</button><button type="button" aria-pressed="false" data-filter="卡牌棋类" data-section="tabletop">卡牌棋类</button><button type="button" aria-pressed="false" data-filter="益智街机" data-section="arcade">益智街机</button><button type="button" aria-pressed="false" data-filter="创作故事" data-section="stories">创作故事</button></div>
+<div class="filters" role="group" aria-label="游戏分类"><game-key type="button" aria-pressed="true" data-filter="" data-section="all">全部</game-key><game-key type="button" aria-pressed="false" data-filter="移植游戏" data-section="ported">移植游戏</game-key><game-key type="button" aria-pressed="false" data-filter="冒险经营" data-section="adventure">冒险经营</game-key><game-key type="button" aria-pressed="false" data-filter="卡牌棋类" data-section="tabletop">卡牌棋类</game-key><game-key type="button" aria-pressed="false" data-filter="益智街机" data-section="arcade">益智街机</game-key><game-key type="button" aria-pressed="false" data-filter="创作故事" data-section="stories">创作故事</game-key></div>
 <div class="results" role="status" aria-live="polite" id="count">共 46 款</div>
 <nav class="game-grid" aria-label="游戏列表">
       <a class="game-tile" data-collection="移植游戏" data-category="冒险经营" data-alias="OpenFront OpenFrontIO 领土争霸 战略 即时战略 RTS 扩张 世界地图 中国地图 大清疆域 核弹 结盟" href="./openfront/">
@@ -218,6 +218,6 @@
         <div class="tile-art art-reader" style="--ink:#715733"><span class="tile-symbol" aria-hidden="true">书</span></div>
         <div class="tile-copy"><span class="genre">创作故事</span><h3>小说阅读</h3><p>从一回故事开始，把闲暇交给书中的世界。</p></div>
       </a></nav>
-<p id="empty" hidden>没有找到匹配的游戏。<button type="button" id="reset">清除筛选</button></p>
+<p id="empty" hidden>没有找到匹配的游戏。<game-key type="button" id="reset">清除筛选</game-key></p>
 </section></main>
 </body></html>

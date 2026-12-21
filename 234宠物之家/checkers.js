@@ -59,14 +59,29 @@ function drawBoard() {
     const occupied=seat!==undefined;
     const active=activeTurn() && (targets.has(key)||seat===checkers.turn);
     const label=occupied?(seat===0?"红":"蓝")+"方棋子":"空位";
-    const group=element("g",{role:"button",tabindex:active?0:-1,"data-cell":key,"data-owner":occupied?seat:"","aria-label":label+"，坐标 "+key,"aria-disabled":String(!active),"aria-pressed":String(selected===key),class:"checker-hole"});
-    group.append(element("circle",{cx,cy,r:19,fill:occupied?"url(#"+(seat===0?"red":"blue")+")":"url(#hole)",stroke:occupied?(seat===0?"#9a2f30":"#1a5e89"):"#b5c2ac","stroke-width":occupied?2:1}));
-    if(selected===key)group.append(element("circle",{cx,cy,r:22,fill:"none",stroke:"#1d7852","stroke-width":4}));
-    if(targets.has(key))group.append(element("circle",{cx,cy,r:8,fill:"#237b50",stroke:"#f9fff0","stroke-width":2}));
-    if(key===last?.to)group.append(element("circle",{cx,cy,r:4,fill:"#fff6c8"}));
-    group.onclick=()=>choose(key);
-    group.onkeydown=event=>{if(event.key==="Enter"||event.key===" "){event.preventDefault();choose(key);}};
-    board.append(group);
+    const spot=element("foreignObject",{x:cx-25,y:cy-25,width:50,height:50});
+    const keyCanvas=document.createElement("canvas");
+    keyCanvas.width=keyCanvas.height=100;
+    keyCanvas.style.cssText="width:50px;height:50px;display:block;border-radius:50%;touch-action:manipulation";
+    keyCanvas.dataset.cell=key;
+    keyCanvas.dataset.owner=occupied?seat:"";
+    keyCanvas.setAttribute("aria-pressed",String(selected===key));
+    bindBoardKey(keyCanvas,label+"，坐标 "+key,active,()=>choose(key));
+    const pen=keyCanvas.getContext("2d");
+    pen.scale(2,2);
+    const fill=pen.createRadialGradient(19,15,1,25,25,21);
+    fill.addColorStop(0,occupied?(seat===0?"#ffb09c":"#a9e6ff"):"#b4c7b6");
+    fill.addColorStop(1,occupied?(seat===0?"#bb302e":"#196999"):"#eef3de");
+    const ring=(radius,color,edge,width)=>{
+      pen.beginPath();pen.arc(25,25,radius,0,2*Math.PI);
+      pen.fillStyle=color;pen.fill();
+      if(edge){pen.strokeStyle=edge;pen.lineWidth=width;pen.stroke()}
+    };
+    ring(19,fill,occupied?(seat===0?"#9a2f30":"#1a5e89"):"#b5c2ac",occupied?2:1);
+    if(selected===key)ring(22,"transparent","#1d7852",4);
+    if(targets.has(key))ring(8,"#237b50","#f9fff0",2);
+    if(key===last?.to)ring(4,"#fff6c8");
+    spot.append(keyCanvas);board.append(spot);
   }
   board.append(element("text",{x:360,y:30,"text-anchor":"middle",fill:"#22688d","font-size":18,"font-weight":700},"蓝方 · 10 枚"));
   board.append(element("text",{x:360,y:744,"text-anchor":"middle",fill:"#a23836","font-size":18,"font-weight":700},"红方 · 10 枚"));

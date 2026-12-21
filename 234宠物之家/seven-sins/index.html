@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="zh-CN">
-<head>
+<head><script src="../game-keys.js"></script>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#171522">
@@ -28,9 +28,9 @@
           <p class="hero-description">从日常的小选择里，看见自己的七种倾向。<br>这里没有标准答案，跟随你的真实感受。</p>
           <div class="test-meta"><span><b>28</b> 道情境题</span><span><b>≈ 4</b> 分钟</span><span><b>7</b> 维结果</span></div>
           <div class="start-actions">
-            <button id="start-test" class="primary" type="button">打开我的欲望档案 <span aria-hidden="true">↗</span></button>
-            <button id="continue-test" class="primary" type="button" hidden>继续上次测试 <span aria-hidden="true">↗</span></button>
-            <button id="clear-progress" class="text-button" type="button" hidden>清除进度，重新开始</button>
+            <game-key id="start-test" class="primary" type="button">打开我的欲望档案 <span aria-hidden="true">↗</span></game-key>
+            <game-key id="continue-test" class="primary" type="button" hidden>继续上次测试 <span aria-hidden="true">↗</span></game-key>
+            <game-key id="clear-progress" class="text-button" type="button" hidden>清除进度，重新开始</game-key>
           </div>
           <p id="saved-progress" class="saved-progress"></p>
         </div>
@@ -74,11 +74,11 @@
         <div><span class="step-number">02</span><h2>选择符合程度</h2><p>按真实感受回答，可以随时返回修改。</p></div>
         <div><span class="step-number">03</span><h2>看看七面的自己</h2><p>得到七维分布、主导倾向和一条行动建议。</p></div>
       </div>
-      <button type="button" id="enable-cloud" class="secondary" hidden>启用账号云存档</button><p class="quiet-note">趣味自我观察，非心理诊断或道德评价。默认仅在本机保存，登录后可以选择同步答案。</p>
+      <game-key type="button" id="enable-cloud" class="secondary" hidden>启用账号云存档</game-key><p class="quiet-note">趣味自我观察，非心理诊断或道德评价。默认仅在本机保存，登录后可以选择同步答案。</p>
     </section>
 
     <section id="quiz" hidden aria-labelledby="question-text">
-      <div class="quiz-top"><div><span class="eyebrow">YOUR DESIRE ARCHIVE</span><p>七宗罪<span> · 认识你的日常反应</span></p></div><button id="back-intro" class="text-button" type="button">暂时收起 ↗</button></div>
+      <div class="quiz-top"><div><span class="eyebrow">YOUR DESIRE ARCHIVE</span><p>七宗罪<span> · 认识你的日常反应</span></p></div><game-key id="back-intro" class="text-button" type="button">暂时收起 ↗</game-key></div>
       <div class="quiz-layout">
         <div class="question-panel panel">
           <div class="progress-heading"><span>QUESTION <b id="question-number">01 / 28</b></span><span id="answered-count">已答 0 / 28</span></div>
@@ -86,7 +86,7 @@
           <p class="question-context">回想最近一个月，这句话有多符合你？</p>
           <h2 id="question-text" tabindex="-1">选择最接近你真实感受的答案。</h2>
           <fieldset id="answer-options" class="answer-options" aria-labelledby="question-text"></fieldset>
-          <div class="question-actions"><button id="previous-question" class="secondary" type="button">← 上一题</button><button id="next-question" class="primary" type="button">下一题 →</button><button id="show-result" class="primary" type="button" hidden>查看我的结果 ↗</button></div>
+          <div class="question-actions"><game-key id="previous-question" class="secondary" type="button">← 上一题</game-key><game-key id="next-question" class="primary" type="button">下一题 →</game-key><game-key id="show-result" class="primary" type="button" hidden>查看我的结果 ↗</game-key></div>
           <p class="answer-note">没有正确答案，凭第一感觉选择就好。</p>
         </div>
         <aside class="question-sidebar">
@@ -105,7 +105,7 @@
         <div class="scores-panel"><div class="section-label"><span class="eyebrow">YOUR SEVEN SIDES</span><span>倾向分</span></div><div id="score-list" class="score-list"></div><p class="score-note">分数是本次回答的换算，不是人群排名，也不代表好坏。</p></div>
       </div>
       <div id="result-summary" class="result-summary"></div>
-      <div id="result-actions" class="result-actions"><button id="copy-result" class="primary" type="button">复制结果 ↗</button><button id="download-result" class="secondary" type="button">保存结果图片 ↓</button><button id="review-answers" class="secondary" type="button">回看我的答案</button><button id="retake-test" class="text-button" type="button">重新测试</button></div>
+      <div id="result-actions" class="result-actions"><game-key id="copy-result" class="primary" type="button">复制结果 ↗</game-key><game-key id="download-result" class="secondary" type="button">保存结果图片 ↓</game-key><game-key id="review-answers" class="secondary" type="button">回看我的答案</game-key><game-key id="retake-test" class="text-button" type="button">重新测试</game-key></div>
       <div class="insight-heading"><div><span class="eyebrow">READ BETWEEN THE LINES</span><h2>七个角度，慢慢读懂</h2></div><span aria-hidden="true">✦</span></div>
       <div id="insight-list" class="insight-list"></div>
       <p class="quiet-note">结果仅描述你这次的自我报告，适合轻松交流与自我观察。</p>

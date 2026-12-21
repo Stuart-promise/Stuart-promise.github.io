@@ -32,7 +32,7 @@ function chooseRecovery() {
     dialog.append(prompt);
     function choose(value) { dialog.close(); dialog.remove(); resolve(value); }
     for (const [value, label] of [['current', '继续当前存档'], ['local', '恢复上次退出时的进度']]) {
-      const button = document.createElement('button');
+      const button = document.createElement('game-key');
       button.textContent = label;
       button.onclick = () => choose(value);
       dialog.append(button);

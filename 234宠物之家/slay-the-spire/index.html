@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="zh-CN">
-<head>
+<head><script src="../game-keys.js"></script>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#151a20">
@@ -19,9 +19,9 @@
       <a href="../account.html" aria-label="登录或管理网站账号">账号</a>
       <span id="cloud" role="status"></span>
       <span id="assets-status" hidden></span>
-      <button id="type-name" type="button" hidden>输入名字</button>
-      <button id="save" type="button" hidden>同步存档</button>
-      <button id="expand" type="button">全屏</button>
+      <game-key id="type-name" type="button" hidden>输入名字</game-key>
+      <game-key id="save" type="button" hidden>同步存档</game-key>
+      <game-key id="expand" type="button">全屏</game-key>
     </nav>
     <section id="stage" aria-label="杀戮尖塔">
       <canvas id="spire-canvas" tabindex="0" width="960" height="544" aria-label="杀戮尖塔游戏画面"></canvas>
@@ -30,14 +30,14 @@
           <h1><img src="./logo.png" alt="杀戮尖塔" width="900" height="320"></h1>
           <p id="message" role="status">先准备开局资源，进入尖塔后继续下载音乐和其他语言字体。下次进入会接着已有缓存加载。</p>
           <progress id="progress" max="1" hidden aria-label="载入进度"></progress>
-          <button id="start" type="button">开始游戏</button>
+          <game-key id="start" type="button">开始游戏</game-key>
           <a class="credit" href="./notices.txt" target="_blank" rel="noopener">© Mega Crit · 移植组件许可</a>
         </div>
       </div>
     </section>
     <dialog id="keyboard"><form method="dialog">
       <label for="name">存档名称</label><input id="name" autocomplete="off" maxlength="64">
-      <div><button value="cancel">取消</button><button value="ok">确定</button></div>
+      <div><game-key value="cancel">取消</game-key><game-key value="ok">确定</game-key></div>
     </form></dialog>
   </main>
 </body>

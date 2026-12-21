@@ -15,7 +15,7 @@ body.standalone #standaloneWelcome #gameStarterButtons.gameLoaded .loadedButtons
 body.standalone #standaloneWelcome #gameStarterButtons.gameLoaded .loadedButtons select{grid-column:1/-1;min-height:46px;margin:0;width:100%;padding:9px;border:0;border-radius:7px;font-size:16px;color:#252543!important}
 #modeRecord{grid-column:1/-1;text-align:center;color:#cccbed;font-size:13px}
 #modeRecord:empty{display:none}
-body.standalone #standaloneWelcome #gameStarterButtons .loadedButtons button:is(#playButton,#tutorialButton){width:100%!important;min-height:46px;margin:0;border-radius:7px;font-size:17px;animation:none}
+body.standalone #standaloneWelcome #gameStarterButtons .loadedButtons game-key:is(#playButton,#tutorialButton){width:100%!important;min-height:46px;margin:0;border-radius:7px;font-size:17px;animation:none}
 body.standalone #standaloneWelcome #gameStarterButtons .loadedButtons #playButton{color:#15272a;text-shadow:none}
 body.standalone #pastGames {color:#eeeeff;justify-content:center}
 body.standalone #pastGames .gameslist{width:100%;max-height:min(36vh,310px);padding:0}
@@ -32,7 +32,7 @@ body.standalone #pastGames .import_savegame{width:auto;min-height:40px;padding:6
 #unlock_tips_dialog_bg #unlock_tips_dialog_inner .closeBtn{min-height:42px}
 #sandbox-toggle{pointer-events:auto;position:absolute;right:6px;top:51px;background:#207ace;border:0;border-radius:6px;color:#fff;min-width:44px;min-height:40px}
 .mobileDevice #sandbox_overlay #sandbox_controlls{right:6px;top:94px;max-height:calc(100vh - 136px);overflow:auto}
-.mobileDevice #sandbox_overlay #sandbox_controlls :is(button,select){min-height:40px;font-size:14px}
+.mobileDevice #sandbox_overlay #sandbox_controlls :is(game-key,select){min-height:40px;font-size:14px}
 #savegames_list{max-height:min(50vh,300px)}
 body.mobileDevice #tutorial_bg #tutorial_text{background:#191921f2!important}
 body.mobileDevice #tutorial_bg #tutorial_text .dialog_button{min-height:34px}

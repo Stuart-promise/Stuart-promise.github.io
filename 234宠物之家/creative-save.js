@@ -172,7 +172,7 @@
       const heading=document.createElement('strong'),p=document.createElement('p');
       heading.textContent=title;p.textContent=message;dialog.append(heading,p);
       for(const [value,label] of buttons){
-        const b=document.createElement('button');b.type='button';b.textContent=label;b.style.cssText='font:inherit;margin:3px;padding:8px';
+        const b=document.createElement('game-key');b.type='button';b.textContent=label;b.style.cssText='font:inherit;margin:3px;padding:8px';
         b.onclick=()=>{dialog.remove();resolve(value);};dialog.append(b);
       }
       dialog.oncancel=e=>e.preventDefault();document.body.append(dialog);
@@ -195,7 +195,7 @@
         const control=el.closest('a') || el;
         const old=control.parentElement?.querySelector('[data-creative-reopen]');
         if(code==='conflict'||code==='stale'){
-          if(!old){const b=document.createElement('button');b.textContent=code==='conflict'?'选择版本':'重新打开';b.type='button';b.dataset.creativeReopen='';b.onclick=()=>location.reload();control.after(b);}
+          if(!old){const b=document.createElement('game-key');b.textContent=code==='conflict'?'选择版本':'重新打开';b.type='button';b.dataset.creativeReopen='';b.onclick=()=>location.reload();control.after(b);}
         } else old?.remove();
       }
       window.dispatchEvent(new CustomEvent('creative-save-status',{detail:{module,...status}}));

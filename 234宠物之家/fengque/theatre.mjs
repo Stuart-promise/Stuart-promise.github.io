@@ -55,12 +55,12 @@ export function theatre({state,show,store,unlock,gates,price,level,start}){
  function menu(){
   stop();modal.classList.remove('cinema');
   show('椒房寒梅录','<p>已解锁 '+s.story+' / '+book.length+'　·　现银 '+s.coins+'</p>'+
-   (s.last!=null?'<button class="action" id="resume">续读 · '+book[s.last][1]+'</button>':'')+
+   (s.last!=null?'<game-key class="action" id="resume">续读 · '+book[s.last][1]+'</game-key>':'')+
    book.map(([a,name],i)=>{
     const open=i<s.story,locked=i>s.story||level()<gates[i];
     return (a!==book[i-1]?.[0]?'<h3>'+titles[a]+'</h3>':'')+
-    '<button data-part="'+i+'" class="line" '+(locked?'disabled':'')+'>'+name+'<span>'+
-     (open?s.finished[i]?'回顾':s.page[i]?'续读':'阅读':level()<gates[i]?gates[i]+' 级':i>s.story?'待前章':price(i)?'银 '+price(i):'免费')+' ›</span></button>';
+    '<game-key data-part="'+i+'" class="line" '+(locked?'disabled':'')+'>'+name+'<span>'+
+     (open?s.finished[i]?'回顾':s.page[i]?'续读':'阅读':level()<gates[i]?gates[i]+' 级':i>s.story?'待前章':price(i)?'银 '+price(i):'免费')+' ›</span></game-key>';
    }).join(''));
   if($('resume'))$('resume').onclick=()=>read(s.last,s.page[s.last]||0);
   document.querySelectorAll('[data-part]').forEach(b=>b.onclick=()=>choose(+b.dataset.part));
@@ -72,7 +72,7 @@ export function theatre({state,show,store,unlock,gates,price,level,start}){
   const cost=price(i);
   if(!cost){unlock(i);return read(i,0)}
   modal.classList.remove('cinema');
-  show(book[i][1],'<p>'+titles[book[i][0]]+'</p><p>现银 '+s.coins+' · '+(s.coins<cost?'还差 '+(cost-s.coins)+' 银，请先交付委托。':'解锁后可免费回顾。')+'</p><button class="action" id="buy" '+(s.coins<cost?'disabled':'')+'>花 '+cost+' 银解锁</button><button class="action" id="back">目录</button>');
+  show(book[i][1],'<p>'+titles[book[i][0]]+'</p><p>现银 '+s.coins+' · '+(s.coins<cost?'还差 '+(cost-s.coins)+' 银，请先交付委托。':'解锁后可免费回顾。')+'</p><game-key class="action" id="buy" '+(s.coins<cost?'disabled':'')+'>花 '+cost+' 银解锁</game-key><game-key class="action" id="back">目录</game-key>');
   $('back').onclick=menu;
   $('buy').onclick=()=>{if(unlock(i))read(i,0)};
  }
@@ -81,7 +81,7 @@ export function theatre({state,show,store,unlock,gates,price,level,start}){
   const [act,name,frames]=book[i];
   const side=[0,1,1,1,1,1,0,1];
   modal.classList.add('cinema');
-  show('椒房寒梅录','<div class="theatre">'+stage(act)+'<div class="caption">'+titles[act].split(' · ')[0]+' · '+name+'</div><section id="dialogue" aria-live="polite"></section><div class="playbar"><button id="toc">目录</button><button id="log">回看</button><button id="prior">上一句</button><button id="auto">自动</button><button id="step">继续</button></div></div>');
+  show('椒房寒梅录','<div class="theatre">'+stage(act)+'<div class="caption">'+titles[act].split(' · ')[0]+' · '+name+'</div><section id="dialogue" aria-live="polite"></section><div class="playbar"><game-key id="toc">目录</game-key><game-key id="log">回看</game-key><game-key id="prior">上一句</game-key><game-key id="auto">自动</game-key><game-key id="step">继续</game-key></div></div>');
   function advance(){
    clearTimeout(timer);
    if(pos<frames.length){pos++;paint();return}
@@ -117,7 +117,7 @@ export function theatre({state,show,store,unlock,gates,price,level,start}){
   $('auto').onclick=()=>{auto=!auto;paint()};
   $('log').onclick=()=>{
    stop();modal.classList.remove('cinema');
-   show('对白回看','<button id="returnScene" class="action">返回 · '+name+'</button>'+frames.slice(0,pos).reverse().map(([r,t])=>'<p><b>'+(roles[r]||'旁白')+'</b>　'+t+'</p>').join(''));
+   show('对白回看','<game-key id="returnScene" class="action">返回 · '+name+'</game-key>'+frames.slice(0,pos).reverse().map(([r,t])=>'<p><b>'+(roles[r]||'旁白')+'</b>　'+t+'</p>').join(''));
    $('returnScene').onclick=()=>read(i,pos);
   };
   paint();

@@ -65,7 +65,7 @@ function reset(level,saved=null){
   render();
 }
 for(let i=0;i<81;i++){
-  const button=document.createElement("button");button.type="button";
+  const button=document.createElement("game-key");button.type="button";
   button.style.borderRight=(i%9===2||i%9===5)?"2px solid #526a5a":"";
   button.style.borderBottom=(Math.floor(i/9)===2||Math.floor(i/9)===5)?"2px solid #526a5a":"";
   button.onclick=()=>{selected=i;render();};
@@ -85,7 +85,7 @@ for(let i=0;i<81;i++){
   buttons.push(button);board.append(button);
 }
 for(let n=1;n<=9;n++){
-  const button=document.createElement("button");button.textContent=n;button.type="button";button.onclick=()=>put(n);
+  const button=document.createElement("game-key");button.textContent=n;button.type="button";button.onclick=()=>put(n);
   document.getElementById("number-pad").append(button);
 }
 document.getElementById("erase").onclick=()=>put(0);

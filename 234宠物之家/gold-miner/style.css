@@ -5,10 +5,10 @@ body{margin:0;background:radial-gradient(ellipse at 12% 0%,#fff9e9,transparent 5
 header,main{width:min(1130px,94%);margin:auto}
 header nav{display:flex;align-items:center;justify-content:space-between;padding:9px 0;border-bottom:1px solid #cfbb97;font-weight:700;font-size:.95rem}
 #return-games{color:#584330;background:transparent;border-color:transparent;padding-inline:0}
-button{font:inherit;font-weight:700;cursor:pointer;touch-action:manipulation;color:inherit;padding:.52rem .85rem;background:#fff8e5;border:1px solid #b39c75;border-radius:7px}
-button,button *{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
-button:focus-visible,a:focus-visible{outline:3px solid #177b8d;outline-offset:3px}
-button:disabled{opacity:.5;cursor:default}
+game-key{font:inherit;font-weight:700;cursor:pointer;touch-action:manipulation;color:inherit;padding:.52rem .85rem;background:#fff8e5;border:1px solid #b39c75;border-radius:7px}
+game-key,game-key *{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+game-key:focus-visible,a:focus-visible{outline:3px solid #177b8d;outline-offset:3px}
+game-key[disabled]{opacity:.5;cursor:default}
 h1,h2,h3,p{margin:0}
 .heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:clamp(14px,3vw,28px) 0 15px}
 h1{font-size:clamp(2rem,4.5vw,3.5rem);line-height:1.1;font-family:"STIX Two Text","Microsoft YaHei",serif;letter-spacing:.04em;color:#51301d}
@@ -24,7 +24,7 @@ h1{font-size:clamp(2rem,4.5vw,3.5rem);line-height:1.1;font-family:"STIX Two Text
 .mine{background:#754b32;position:relative;touch-action:none;-webkit-touch-callout:none;user-select:none}
 canvas{display:block;width:100%;height:auto;aspect-ratio:800/520}
 #cast-zones{position:absolute;inset:0;display:flex}
-#cast-zones button{flex:1;min-width:0;height:100%;margin:0;padding:0;border:0;background:transparent;box-shadow:none;border-radius:0;touch-action:none}
+#cast-zones game-key{flex:1;min-width:0;height:100%;margin:0;padding:0;border:0;background:transparent;box-shadow:none;border-radius:0;touch-action:none}
 .controls{display:flex;justify-content:space-evenly;flex-wrap:wrap;padding:10px 5px;gap:10px 4px}
 .station{display:flex;gap:5px;align-items:center}
 .badge{font:800 .85rem/1.1 ui-monospace,monospace;color:#fff;border-radius:4px;padding:5px}
@@ -38,8 +38,8 @@ section,#hint-area{padding:clamp(12px,2vw,21px);display:grid;gap:10px}
 section h2{color:#5f3824;font-size:1.35rem}
 p{line-height:1.6}
 .switch{flex-wrap:wrap}
-.switch button{flex:1 0 auto;padding:.55rem .42rem;font-size:.92rem;white-space:nowrap}
-.switch button[aria-pressed=true]{background:#316352;color:#fff;border-color:#316352}
+.switch game-key{flex:1 0 auto;padding:.55rem .42rem;font-size:.92rem;white-space:nowrap}
+.switch game-key[aria-pressed=true]{background:#316352;color:#fff;border-color:#316352}
 .primary{width:100%;background:#eeaf32;border:1px solid #996923;color:#382915;box-shadow:0 2px #946b36;min-height:44px}
 .quiet{background:transparent}
 #room-setup,#invitation,#join-form,#manual-copy{display:grid;gap:8px}
@@ -48,7 +48,7 @@ p{line-height:1.6}
 #join-form label,#manual-copy{font-size:.9rem;font-weight:650}
 .join-row,.room-heading,.room-number{display:flex;align-items:center;gap:7px}
 .join-row input,#invite-url{width:100%;min-width:0;border:1px solid #ad997a;background:white;border-radius:6px;padding:.65rem .55rem;color:inherit;font:inherit}
-.join-row button{flex:none;min-height:44px}
+.join-row game-key{flex:none;min-height:44px}
 #room-panel{display:grid;gap:8px;padding:12px clamp(12px,2vw,21px);border-top:1px dashed #c8ad80;background:#f8f1dd}
 .room-heading,.room-number{justify-content:space-between}
 #room-seat{color:#316352;font-weight:750}
@@ -70,8 +70,8 @@ progress{height:16px;width:100%;accent-color:#a57820}
 .pad-heading h2{margin-bottom:8px;color:#563721;font-size:1.1rem}
 #pad-value{display:block;min-height:34px;padding:6px 4px;border-bottom:2px solid #af8851;color:#344f43;font:700 1.3rem/1 ui-monospace,monospace;letter-spacing:.08em}
 .pad-keys{grid-area:keys;display:grid;grid-template-columns:repeat(3,1fr);gap:4px}
-.pad-keys button,.pad-actions button{padding:3px 7px;min-height:36px}
-.pad-keys button{font:700 1.05rem/1.15 ui-monospace,monospace}
+.pad-keys game-key,.pad-actions game-key{padding:3px 7px;min-height:36px}
+.pad-keys game-key{font:700 1.05rem/1.15 ui-monospace,monospace}
 .pad-keys [data-digit="0"]{grid-column:span 2}
 .pad-actions{grid-area:actions;display:grid;align-content:end;gap:5px}
 @media(max-width:720px){
@@ -100,7 +100,7 @@ progress{height:16px;width:100%;accent-color:#a57820}
  header{display:flex;align-items:center;gap:12px;border-bottom:1px solid #cbb58f;padding-bottom:3px}
  header nav{padding:0;border:0}
  .brand{display:none}
- #return-games,.settings button{padding:4px 9px;font-size:14px;line-height:1.15;min-height:36px}
+ #return-games,.settings game-key{padding:4px 9px;font-size:14px;line-height:1.15;min-height:36px}
  #return-games{border-color:#bfa982;background:#fff8e5}
  .heading{flex:1;min-width:0;gap:6px;margin:0}
  .heading h1{font-size:clamp(20px,3.4vmin,26px);letter-spacing:.06em;white-space:nowrap}
@@ -125,15 +125,15 @@ progress{height:16px;width:100%;accent-color:#a57820}
  aside section,#hint-area,#room-panel{padding:7px 9px;gap:5px}
  aside h2,.pad-heading h2{font-size:17px}
  aside p,#room-status,#room-error,#manual-copy{font-size:13px;line-height:1.35}
- aside button{line-height:1.15;min-height:36px;padding:5px 8px;font-size:14px}
+ aside game-key{line-height:1.15;min-height:36px;padding:5px 8px;font-size:14px}
  .switch{display:grid;grid-template-columns:.75fr 1fr 1fr;gap:3px}
- .switch button{padding:4px 2px;font-size:13px}
+ .switch game-key{padding:4px 2px;font-size:13px}
  #room-setup,#join-form,#invitation,#manual-copy{gap:4px}
  #join-form{margin:0}
  #join-form label,.supply{font-size:13px}
  #room-input,#invite-url{display:none}
  #room-entry{display:block;flex:1;min-width:0;text-align:left;background:#fffdf6;font-variant-numeric:tabular-nums}
- .join-row button{min-height:36px}
+ .join-row game-key{min-height:36px}
  #hint-area{margin-top:auto}
  #hint-area h3{font-size:13px}
  #room-panel .room-heading{gap:3px;font-size:13px}
@@ -197,10 +197,10 @@ progress{height:16px;width:100%;accent-color:#a57820}
    aside section,#room-panel,#hint-area{padding-inline:7px}
  }
  @container (max-height:325px){
-   #return-games,.settings button{min-height:32px}
+   #return-games,.settings game-key{min-height:32px}
    #hint-area{display:none}
    aside section,#room-panel{padding-block:5px;gap:4px}
-   aside .primary,.switch button,.join-row button{min-height:33px}
+   aside .primary,.switch game-key,.join-row game-key{min-height:33px}
    .drop,.bomb{min-height:37px}
    #lobby:has(#online[aria-pressed="true"]) #brief{display:none}
    #game-stage[data-view="working"] .drop,#game-stage[data-view="working"] .bomb{min-height:44px;font-size:15px}

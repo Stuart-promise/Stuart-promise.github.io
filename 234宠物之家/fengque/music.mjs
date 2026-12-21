@@ -38,11 +38,11 @@ function enable(){
  }catch{}
 }
 for(const evt of ['pointerdown','touchend','keydown','click'])document.addEventListener(evt,enable,true);
-document.addEventListener('click',e=>{if(e.target.closest('button:not(.cell)'))sound(81)},true);
+document.addEventListener('click',e=>{if(e.target.closest('game-key:not(.cell)'))sound(81)},true);
 document.addEventListener('visibilitychange',()=>{if(ctx){if(document.hidden)ctx.suspend();else enable()}});
 export function settings(show){
  function draw(){
-  show('乐音设置','<p>宫苑、合成、剧情与手札各有曲调。</p><button class="action" id="bg">音乐 · '+(music?'开':'关')+'</button><button class="action" id="fx">音效 · '+(effects?'开':'关')+'</button>');
+  show('乐音设置','<p>宫苑、合成、剧情与手札各有曲调。</p><game-key class="action" id="bg">音乐 · '+(music?'开':'关')+'</game-key><game-key class="action" id="fx">音效 · '+(effects?'开':'关')+'</game-key>');
   document.getElementById('bg').onclick=()=>{music=!music;play();save()};
   document.getElementById('fx').onclick=()=>{effects=!effects;sound(74,81);save()};
  }

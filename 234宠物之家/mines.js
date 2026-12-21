@@ -207,7 +207,7 @@ function reset(level, saved=null) {
   gameBoard.replaceChildren();cells.length=0;
   gameBoard.style.setProperty("--mine-cols",game.cols);
   game.cells.forEach((_,i)=>{
-    const button=document.createElement("button");
+    const button=document.createElement("game-key");
     button.type="button";button.className="mine-cell";
     button.tabIndex=i===0?0:-1;
     button.onclick=()=>act(i);

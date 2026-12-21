@@ -1,9 +1,9 @@
 :root { color-scheme:light; font-family:"Microsoft YaHei",system-ui,sans-serif; color:#302b28; background:#f6f1df; }
 * { box-sizing:border-box }
 body { margin:0 }
-button,summary,a { -webkit-tap-highlight-color:transparent }
-button { font:inherit; cursor:pointer; color:inherit }
-button:focus-visible,a:focus-visible,summary:focus-visible { outline:3px solid #168298; outline-offset:4px }
+game-key,summary,a { -webkit-tap-highlight-color:transparent }
+game-key { font:inherit; cursor:pointer; color:inherit }
+game-key:focus-visible,a:focus-visible,summary:focus-visible { outline:3px solid #168298; outline-offset:4px }
 header, main { width:min(1100px,92%); margin:auto }
 header { display:flex; justify-content:space-between; align-items:center; padding:20px 0; border-bottom:2px solid #3b342d }
 a { color:inherit }
@@ -37,7 +37,7 @@ body:has(dialog[open]) { overflow:hidden }
 .player-top,.tools,.menu-keys,.controls,.actions { display:flex; align-items:center; gap:.6rem }
 .player-top { background:#792f32; color:#fff4df; justify-content:space-between; padding:10px 16px }
 .player-top h2 { font-size:clamp(1.1rem,3vw,1.6rem) }
-.player-top button,.tools button,.menu-keys button { border:1px solid currentColor; background:transparent; border-radius:5px; font-weight:650; padding:.48em .7em }
+.player-top game-key,.tools game-key,.menu-keys game-key { border:1px solid currentColor; background:transparent; border-radius:5px; font-weight:650; padding:.48em .7em }
 .console { display:grid; grid-template-columns:minmax(0,1.5fr) minmax(230px,1fr); align-items:center; gap:18px; padding:16px }
 .screen { background:#111; border:7px solid #38332e; border-radius:7px; display:grid; place-items:center; position:relative; overflow:hidden }
 canvas { display:block; width:100%; aspect-ratio:256/240; image-rendering:pixelated }
@@ -58,15 +58,15 @@ canvas { display:block; width:100%; aspect-ratio:256/240; image-rendering:pixela
 @media (any-hover:hover) and (any-pointer:fine) {
   [data-key]::after { content:attr(data-shortcut); font:600 .76rem/1.1 system-ui,sans-serif; pointer-events:none }
 }
-.dpad button,.actions button { background:#383632; color:#fff4df; border:0; font-weight:750; box-shadow:0 3px #878070; border-radius:5px }
+.dpad game-key,.actions game-key { background:#383632; color:#fff4df; border:0; font-weight:750; box-shadow:0 3px #878070; border-radius:5px }
 [data-key=UP] { grid-area:1/2 } [data-key=LEFT] { grid-area:2/1 } [data-key=RIGHT] { grid-area:2/3 } [data-key=DOWN] { grid-area:3/2 }
-.actions button { background:#973f42; width:clamp(44px,10vw,52px); aspect-ratio:1; border-radius:50% }
-.actions button:last-child { transform:translateY(-9px) }
+.actions game-key { background:#973f42; width:clamp(44px,10vw,52px); aspect-ratio:1; border-radius:50% }
+.actions game-key:last-child { transform:translateY(-9px) }
 [data-key].held { filter:brightness(1.5); box-shadow:inset 0 1px 3px #1c1815 }
 .menu-keys { justify-content:center; font-size:.9rem }
 .key-guide,.menu-guide { font-size:.88rem; color:#574b41 }
 .tools { flex-wrap:wrap }
-.tools button { font-size:.9rem }
+.tools game-key { font-size:.9rem }
 @media(max-width:660px) and (orientation:portrait) {
   .console { grid-template-columns:1fr; gap:10px; padding:10px }
   .screen { width:min(100%,49dvh); margin:auto }
@@ -83,3 +83,6 @@ canvas { display:block; width:100%; aspect-ratio:256/240; image-rendering:pixela
 }
 @media(prefers-reduced-motion:reduce) { .cart { transition:none } }
 
+
+[data-key][data-shortcut]::after{-webkit-text-fill-color:transparent}
+[data-key] svg:has(use[href$="#arrow"]){visibility:hidden}

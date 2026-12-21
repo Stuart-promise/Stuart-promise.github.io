@@ -22,7 +22,7 @@ self.installShopTouch=function(canvas,tools) {
     for(const b of tools.querySelectorAll('[data-mode]'))b.setAttribute('aria-pressed',String(b.dataset.mode===mode));
   }
   tools.addEventListener('click',e=>{
-    const b=e.target.closest('button');if(!b)return;
+    const b=e.target.closest('game-key');if(!b)return;
     if(b.dataset.more) {
       const expanded=b.getAttribute('aria-expanded')==='true';
       b.setAttribute('aria-expanded',String(!expanded));tools.querySelector('.extra').hidden=expanded;

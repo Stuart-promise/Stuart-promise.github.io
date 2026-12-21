@@ -22,7 +22,7 @@ const pipPositions = [
 ];
 const spider = '<svg class="back-emblem" aria-hidden="true" focusable="false"><use href="#spider-mark"/></svg>';
 const columns = Array.from({length:10}, (_,col) => {
-  const button = document.createElement('button');
+  const button = document.createElement('game-key');
   button.className = 'pile';
   button.type = 'button';
   button.dataset.col = col;
@@ -167,16 +167,19 @@ function choose(col,row) {
   }
   paintChoices();
 }
-function locationOf(target) {
+function locationOf(target,x,y) {
   const pile = target?.closest?.('.pile');
   if (!board || !pile || !tableau.contains(pile)) return null;
   const col = Number(pile.dataset.col);
-  const face = target.closest('.playing-card');
+  const face = Array.from(pile.querySelectorAll('.playing-card')).reverse().find(card=>{
+    const r=card.getBoundingClientRect();
+    return x>=r.left && x<=r.right && y>=r.top && y<=r.bottom;
+  });
   return {col,row:face ? Number(face.dataset.row) : board.columns[col].length-1};
 }
 tableau.addEventListener('click',event => {
   if (event.detail && (performance.now()<blockMouseClickUntil || event.pointerType==='touch' || event.sourceCapabilities?.firesTouchEvents || performance.now()-lastTouchAt<380)) return;
-  const spot = locationOf(event.target);
+  const spot = locationOf(event.target,event.clientX,event.clientY);
   if (spot) choose(spot.col,spot.row);
 });
 for (const event of ['contextmenu','selectstart','dragstart','copy']) {
@@ -243,7 +246,7 @@ function finishDrag(active,x,y) {
 }
 tableau.addEventListener('pointerdown',event => {
   if (!board || isWon(board) || event.pointerType==='touch' || event.button!==0) return;
-  const point = locationOf(event.target);
+  const point = locationOf(event.target,event.clientX,event.clientY);
   if (!point || !canPick(board,point.col,point.row)) return;
   cancelPress();
   press = newPress(point,event.clientX,event.clientY);
@@ -269,7 +272,7 @@ scrollArea.addEventListener('touchstart',event => {
   cancelPress();
   if (!board || isWon(board) || event.touches.length!==1) return;
   if (event.cancelable) event.preventDefault();
-  const touch=event.touches[0], point=locationOf(event.target);
+  const touch=event.touches[0], point=locationOf(event.target,touch.clientX,touch.clientY);
   press = newPress(point,touch.clientX,touch.clientY);
   press.touch = touch.identifier;
   lastTouchAt = performance.now();

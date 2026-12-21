@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="zh-CN">
-<head>
+<head><script src="../game-keys.js"></script>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#14271e">
@@ -18,7 +18,7 @@
   <section id="lobby">
     <nav class="bar">
       <a href="../games.html">‹ 游戏大厅</a>
-      <button data-guide>中文指南</button>
+      <game-key data-guide>中文指南</game-key>
     </nav>
     <div class="card">
       <div class="poster" aria-hidden="true">
@@ -31,7 +31,7 @@
         <span class="edition">年度版 · 英文</span>
         <h1>植物大战僵尸</h1>
         <p class="pitch">收集阳光，种下第一株豌豆射手。<br>你的草坪，由你来守。</p>
-        <button id="start" class="primary" disabled>开始游戏</button>
+        <game-key id="start" class="primary" disabled>开始游戏</game-key>
         <progress id="progress" hidden aria-label="开局加载进度"></progress>
         <p id="message" role="status">先加载开局资源，其余边玩边下载。</p>
         <div class="account-line"><span id="identity">正在读取账号…</span> <a id="account" href="../account.html">登录网站</a></div>
@@ -41,10 +41,10 @@
   </section>
   <section id="board" hidden>
     <nav id="tools" aria-label="游戏工具">
-      <button id="leave" aria-label="存档并返回游戏大厅">‹ 大厅</button>
-      <button id="help" data-guide>指南</button>
-      <button id="storage"><i></i>存档</button>
-      <button id="full">全屏</button>
+      <game-key id="leave" aria-label="存档并返回游戏大厅">‹ 大厅</game-key>
+      <game-key id="help" data-guide>指南</game-key>
+      <game-key id="storage"><i></i>存档</game-key>
+      <game-key id="full">全屏</game-key>
     </nav>
     <div id="field">
       <canvas id="canvas" width="800" height="600" tabindex="0" aria-label="植物大战僵尸"></canvas>
@@ -53,14 +53,14 @@
     <section class="veil" id="blocking" hidden>
       <div><strong id="blocking-title"></strong>
         <p id="blocking-status" role="status"></p>
-        <button id="unblock" hidden>重试</button>
+        <game-key id="unblock" hidden>重试</game-key>
         <a id="escape" hidden href="../games.html">返回大厅</a>
       </div>
     </section>
   </section>
   <textarea id="pvz-soft-keyboard" tabindex="-1" aria-label="游戏角色名称" autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="done"></textarea>
   <dialog id="panel">
-    <div class="panel-head"><h2 id="panel-title"></h2><button id="dismiss" aria-label="关闭">×</button></div>
+    <div class="panel-head"><h2 id="panel-title"></h2><game-key id="dismiss" aria-label="关闭">×</game-key></div>
     <section id="guide" hidden>
       <h3>第一关怎么打</h3>
       <p>点 <b>Start Adventure</b> 进入冒险。先点左上角的豌豆射手卡片，再点草地种下。点落下的太阳收集阳光，同一行的植物会自动攻击。</p>
@@ -84,11 +84,11 @@
     <section id="details" hidden>
       <h3 id="details-name">游戏进度</h3>
       <p id="save-status" role="status"></p>
-      <button id="flush">立即保存</button>
+      <game-key id="flush">立即保存</game-key>
       <h3>资源缓存</h3>
       <progress id="cache-progress" hidden aria-label="全部资源进度"></progress>
       <p id="cache-status"></p>
-      <button id="retry" hidden>继续下载</button>
+      <game-key id="retry" hidden>继续下载</game-key>
       <p id="cache-warning" hidden></p>
     </section>
   </dialog>

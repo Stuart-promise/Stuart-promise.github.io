@@ -12,11 +12,11 @@ a:hover { color: white; text-decoration: underline; }
 .mode-bar div { display:flex; gap:4px; align-items:center; padding:3px; border-radius:12px; background:#082731; }
 .mode-bar a,.mode-bar [aria-current] { display:inline-flex; align-items:center; min-height:38px; padding:4px 13px; border-radius:9px; font-size:14px; text-decoration:none; }
 .mode-bar [aria-current] { color:#082d36; background:#c7e7dc; font-weight:700; }
-.mode-bar button { font-size:13px; }
+.mode-bar game-key { font-size:13px; }
 @media (orientation:landscape) and (max-height:560px) {
   .mode-bar { margin-bottom:3px; }
   .mode-bar div { padding:1px; }
-  .mode-bar a,.mode-bar [aria-current],.mode-bar button { min-height:32px; }
+  .mode-bar a,.mode-bar [aria-current],.mode-bar game-key { min-height:32px; }
   body:has(.mode-bar) #sea { height:max(140px,calc(100svh - 135px - env(safe-area-inset-top) - env(safe-area-inset-bottom))); }
 }
 .machine { border: 1px solid #567779; border-radius: 18px; overflow: hidden; background: #082b36; box-shadow: 0 20px 65px #00101770; }
@@ -33,12 +33,12 @@ small { font-size: 12px; color: #bfd5ce; line-height: 1.4; }
 strong { font-size: clamp(18px,2.5vw,25px); line-height: 1.2; font-variant-numeric: tabular-nums; color: #ffe7a0; }
 .level { text-align: center; }
 .maximum { color: #a8c1bf; font-size: .61em; }
-button { font: inherit; color: #ebf7f0; background: #1b4b54; border: 1px solid #65858a; border-radius: 9px; min-height: 44px; min-width: 44px; padding: 0 12px; cursor: pointer; touch-action: manipulation; }
-.levels button { font-size: 23px; padding: 0; }
-button:hover:enabled { background: #2e6269; }
-button:disabled { opacity: .5; cursor: default; }
+game-key { font: inherit; color: #ebf7f0; background: #1b4b54; border: 1px solid #65858a; border-radius: 9px; min-height: 44px; min-width: 44px; padding: 0 12px; cursor: pointer; touch-action: manipulation; }
+.levels game-key { font-size: 23px; padding: 0; }
+game-key:hover:is(:enabled,game-key:not([disabled])) { background: #2e6269; }
+game-key[disabled] { opacity: .5; cursor: default; }
 #continue { color: #242f31; background: #eaca7b; border-color: #f4dfa1; font-weight: 700; }
-a:focus-visible,button:focus-visible,canvas:focus-visible { outline: 3px solid #f4cb70; outline-offset: -3px; }
+a:focus-visible,game-key:focus-visible,canvas:focus-visible { outline: 3px solid #f4cb70; outline-offset: -3px; }
 footer { gap: 16px; justify-content: space-between; padding: 13px 3px; font-size: 13px; line-height: 1.5; color: #b5cfcc; }
 footer a { flex: none; }
 @media (max-width: 560px) {

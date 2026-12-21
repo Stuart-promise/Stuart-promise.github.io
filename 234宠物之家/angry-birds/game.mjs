@@ -726,7 +726,7 @@ function refreshTypes() {
     }
 }
 for (const [type,data] of Object.entries(birdTypes)) {
-    const btn = document.createElement('button');
+    const btn = document.createElement('game-key');
     const dot = document.createElement('span');
     dot.className='swatch'; dot.style.backgroundColor=data.color;
     btn.dataset.type=type; btn.setAttribute('aria-label',data.name+' · '+data.label);
@@ -745,7 +745,7 @@ function pick() {
     const grid=$('level-grid');
     grid.replaceChildren();
     for (let i=1;i<=20;i++) {
-        const btn=document.createElement('button');
+        const btn=document.createElement('game-key');
         btn.textContent=String(i); btn.disabled=i>progress.unlocked;
         btn.setAttribute('aria-label','第 '+i+' 关');
         if (progress.levels[i]) {

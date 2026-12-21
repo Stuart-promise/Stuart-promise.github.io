@@ -2,8 +2,9 @@ self.gameFiles = [
 ["../account.css", "15f8524211aec13ea41c0eb719034892f9f480046c0e9f3de37221c2f7f057a9"],
 ["../account.js", "7f199502f2b334065ae639a9049672ee49687bca54a1dc5cd2e124c84bc7eaf3"],
 ["../game-assets.js", "1a50df83450c74b2cc770b9441cb472028e61940c66715101e8886c378d36e1b"],
-["../game-touch.css", "70a98791c977d8feb62017bb2992558865e122bc1f21f6795af7dc2d6b0a139d"],
-["../game-touch.js", "6e49c84c546c8cfe4d67dfa2e2d07e8cf33104575e940a0923d97b2775807b72"],
+["../game-keys.js", "e81c17a95031290daec9af152babc53a88af36d675777a9abc75bccea6fd4c76"],
+["../game-touch.css", "98a9af3b59fc0b0d1900ac8c622f0160cffbb0a95c2cfd32d897c5dac6be4ee9"],
+["../game-touch.js", "62b7137ea3207582b056bad89cba22599777de527a3d83a4a88b5add26247f3a"],
 ["books/fengshen/001.json", "8991f623deeb431a244fa257a0d8769b9908675cf26e2ed3304333bceb9bcef4"],
 ["books/fengshen/002.json", "0ab42c11e253cce7aa121259d5e497d400a7dbfa5514f70c62bbfef960788b00"],
 ["books/fengshen/003.json", "a6f64819a3d5e8d4b482ac0142fa37a987420224f99e1d0dd39d8585e0402ab8"],
@@ -825,11 +826,11 @@ self.gameFiles = [
 ["books/xiyou/099.json", "a0380629bdee9aff2e642a153e14fd0ab27de86e2b6f49cc17835d1d49078037"],
 ["books/xiyou/100.json", "9440ec9ea5c84383652d3970ba0a69bff2c7ff004b548932f2340e8f35caf536"],
 ["books/xiyou/source-notice.txt", "e3524280ac478ee49ad7e2236e34f45bdad4d86ad5c182639b9b200f6221a632"],
-["index.html", "5886bc743c5396e620d4961edaedd55a5a272c18960e20b3d77eb75bdbea7f0e"],
+["index.html", "61dc93b69e3b750da1e1a6bd3f99c00e294c9d571aef2e23c609d6952a4c0fd1"],
 ["reader-motion.css", "f724ac3166880f89c792f12d33eee60e0cb6ac5660d244123d9dad3aaa2a2b2c"],
 ["reader-motion.mjs", "3912f3cd65d8626c73b11d160dd2cced5448c0b7f872cead5d7152d39e0f1463"],
-["reader.mjs", "48498ae18bc2685bfa35b1658aac758fa25c0f2cc4ffa9242346e8339098c576"],
-["style.css", "a013edefab2696ff17179ef30b0f5a31bbe0dbf12794fb386e296c0e798c9ee1"],
-["web-library.css", "2bd19532acf00d19ae653fae922f240291816c0054d4e8c1265ac8f63069f424"],
-["web-library.mjs", "8f713b3ca85c4ea3893da83ee931778723b5ae41a33a7bffab6eabf3dae7abd9"]
+["reader.mjs", "a92430853c5ffa54d8949f295cbeb7d9b1ba57c40185a5986f66c067c00d826c"],
+["style.css", "7727b1a006676ca4b7a9ad6f6e6e54b2916b9f24b36315367466601ddfe945c0"],
+["web-library.css", "7da05446d41db16c55ecbfdc0adae23f6e7c046a49da31d6acc06fd3edefe6e8"],
+["web-library.mjs", "f24dd6495d953812f27cb088ea118b1888ff0a225310485f3dc4e1519cf3db27"]
 ];

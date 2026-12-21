@@ -11,7 +11,7 @@
     wrapper.className = 'game-entry';
     tile.before(wrapper);
     wrapper.append(tile);
-    const star = document.createElement('button');
+    const star = document.createElement('game-key');
     star.type = 'button';
     star.className = 'favorite-star';
     wrapper.append(star);

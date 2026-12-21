@@ -1,5 +1,5 @@
-const BUILD="4ce876daada34edfd49f9c06";
-const FILES=["./","./player.css","./player.mjs","./unity.js","./prepare.js","./manifest.mjs","./controls.mjs","./storage.mjs","./audio.mjs","./audio-index.mjs","./brotli.js","./cloud.mjs","./art/title_text_test.webp","./art/title_background.webp","../game-touch.js?v=1","../game-touch.css?v=1","../account.js?v=hall1","../account.css?v=forum1","../creative-save.js?v=1","../creative-codec/fflate-0.8.2.js"];
+const BUILD="96c7a61ce7c2e6dad4325f5a";
+const FILES=["./","./player.css","./player.mjs","./unity.js","./prepare.js","./manifest.mjs","./controls.mjs","./storage.mjs","./audio.mjs","./audio-index.mjs","./brotli.js","./cloud.mjs","./art/title_text_test.webp","./art/title_background.webp","../game-touch.js?v=1","../game-touch.css?v=1","../account.js?v=hall1","../account.css?v=forum1","../creative-save.js?v=1","../creative-codec/fflate-0.8.2.js","../game-keys.js"];
 const root = self.registration.scope;
 const prefix='pet234-ck-shell:'+root+':';
 const shell=prefix+BUILD;

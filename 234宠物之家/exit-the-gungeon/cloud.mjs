@@ -55,7 +55,7 @@ function chooseRecovery() {
     prompt.textContent = '上次退出时还有一份未同步的进度。当前存档也已更新，请选择要继续的版本。';
     dialog.append(prompt);
     for (const [value, title] of [['current', '继续当前存档'], ['local', '恢复上次退出的进度']]) {
-      const button = document.createElement('button');
+      const button = document.createElement('game-key');
       button.type = 'button';
       button.style.cssText = 'margin:4px;padding:10px;font:inherit';
       button.textContent = title;

@@ -24,7 +24,7 @@ export function mountMap(open){
  }
  land.onpointerdown=e=>{
   if(pan||e.button!==0)return;
-  pan={id:e.pointerId,a:e.clientX,b:e.clientY,x,y,target:e.target.closest('button')};
+  pan={id:e.pointerId,a:e.clientX,b:e.clientY,x,y,target:e.target.closest('game-key')};
   moved=false;e.target.setPointerCapture(e.pointerId);
  };
  land.onpointermove=e=>{
@@ -39,7 +39,7 @@ export function mountMap(open){
   moved=p.moved;
  };
  land.onlostpointercapture=land.onpointercancel=e=>{if(pan?.id===e.pointerId)pan=null};
- land.onclick=e=>{if((!moved||!e.detail)&&e.target.closest('button'))open(+e.target.closest('button').dataset.site)};
+ land.onclick=e=>{if((!moved||!e.detail)&&e.target.closest('game-key'))open(+e.target.closest('game-key').dataset.site)};
  window.addEventListener('resize',()=>{if(!view.hidden)move(x,y)});
  focus(0);
  return {focus,refresh:()=>move(x,y)};

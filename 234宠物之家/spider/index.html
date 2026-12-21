@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="zh-CN">
-<head>
+<head><script src="../game-keys.js"></script>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#112a25">
@@ -37,17 +37,17 @@
         <div><h1>蜘蛛纸牌</h1><p class="game-meta"><span id="difficulty-label">一色</span><i aria-hidden="true"></i><span id="moves">0 步</span></p></div>
       </div>
       <div class="actions" aria-label="游戏操作">
-        <button id="undo" disabled><svg class="icon"><use href="#icon-undo"/></svg>撤销</button>
-        <button id="hint" disabled><svg class="icon"><use href="#icon-hint"/></svg>提示</button>
-        <button id="new-game" class="gold-button" disabled><svg class="icon"><use href="#icon-plus"/></svg>新局</button>
+        <game-key id="undo" disabled><svg class="icon"><use href="#icon-undo"/></svg>撤销</game-key>
+        <game-key id="hint" disabled><svg class="icon"><use href="#icon-hint"/></svg>提示</game-key>
+        <game-key id="new-game" class="gold-button" disabled><svg class="icon"><use href="#icon-plus"/></svg>新局</game-key>
       </div>
     </div>
     <section class="table" aria-label="牌桌">
       <div class="table-tools">
-        <button id="deal" class="stock" disabled aria-label="发一行牌">
+        <game-key id="deal" class="stock" disabled aria-label="发一行牌">
           <span class="stock-cards" aria-hidden="true"><i></i><i></i><i><svg><use href="#spider-mark"/></svg></i></span>
           <span class="stock-copy"><strong>发一行</strong><small id="stock-left">剩余 5 行</small></span>
-        </button>
+        </game-key>
         <div class="foundation" aria-label="收齐的牌组">
           <div class="foundation-label">已收齐 <b id="completed-count">0 / 8</b></div>
           <div id="foundation-slots" aria-hidden="true"></div>
@@ -59,8 +59,8 @@
       <div class="table-note">
         <span id="notice" role="status" aria-live="polite">正在打开牌局…</span>
         <div class="table-links">
-          <button id="scale" type="button" aria-pressed="false"><svg class="icon"><use href="#icon-scale"/></svg>大牌</button>
-          <button id="rules" type="button"><svg class="icon"><use href="#icon-help"/></svg>玩法</button>
+          <game-key id="scale" type="button" aria-pressed="false"><svg class="icon"><use href="#icon-scale"/></svg>大牌</game-key>
+          <game-key id="rules" type="button"><svg class="icon"><use href="#icon-help"/></svg>玩法</game-key>
         </div>
       </div>
     </section>
@@ -72,7 +72,7 @@
       <label for="suits">选择花色</label>
       <select id="suits"><option value="1">一色 · 黑桃</option><option value="2">双色 · 黑桃、红心</option><option value="4">四色 · 全部花色</option></select>
       <p>开始后将替换当前牌局。</p>
-      <div class="dialog-actions"><button type="button" data-close>取消</button><button id="start-game" type="submit" class="gold-button">开始</button></div>
+      <div class="dialog-actions"><game-key type="button" data-close>取消</game-key><game-key id="start-game" type="submit" class="gold-button">开始</game-key></div>
     </form>
   </dialog>
   <dialog id="rules-dialog" aria-labelledby="rules-title">
@@ -83,12 +83,12 @@
       <li>十列都有牌时，点「发一行」会给每列各发一张。点「撤销」可以收回上一步。</li>
     </ul>
     <p>点选一张牌，再点目标列。电脑可拖动，手机也可按住后拖动。键盘用左右键换列、上下键选牌、回车确认。</p>
-    <div class="dialog-actions"><button class="gold-button" data-close>知道了</button></div>
+    <div class="dialog-actions"><game-key class="gold-button" data-close>知道了</game-key></div>
   </dialog>
   <dialog id="win-dialog" aria-labelledby="win-title">
     <span class="win-seal" aria-hidden="true"><svg><use href="#spider-mark"/></svg></span>
     <h2 id="win-title">八组收齐！</h2><p id="win-detail"></p>
-    <div class="dialog-actions"><button data-close>查看牌桌</button><button id="play-again" class="gold-button">再开一局</button></div>
+    <div class="dialog-actions"><game-key data-close>查看牌桌</game-key><game-key id="play-again" class="gold-button">再开一局</game-key></div>
   </dialog>
 </body>
 </html>

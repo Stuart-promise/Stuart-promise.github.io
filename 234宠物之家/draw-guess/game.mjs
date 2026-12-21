@@ -71,7 +71,7 @@ function syncButtons() {
   $('submit-guess').disabled=busy || !state || state.phase!=='drawing' || activePainter(state);
   $('clear').disabled=busy || !activePainter(state);
   $('rematch').disabled=busy || state?.rematchVotes?.includes(state.you);
-  for (const b of $('incoming').querySelectorAll('button')) b.disabled=busy;
+  for (const b of $('incoming').querySelectorAll('game-key')) b.disabled=busy;
 }
 
 function renderState(previous) {
@@ -145,7 +145,7 @@ async function userAction(fn) {
 
 const colors=[['墨黑','#243a35'],['红色','#bd4b45'],['橙色','#ba7518'],['绿色','#388052'],['蓝色','#296ea0'],['紫色','#8556a0']];
 for (const [label,color] of colors) {
-  const b=document.createElement('button'); b.type='button'; b.className='swatch';
+  const b=document.createElement('game-key'); b.type='button'; b.className='swatch';
   b.style.setProperty('--color',color); b.title=b.ariaLabel=label;
   b.setAttribute('aria-pressed',String(color===board.color));
   b.onclick=()=>{ board.color=color; for(const s of $('colors').children) s.setAttribute('aria-pressed',String(s===b)); };
@@ -224,7 +224,7 @@ function renderInvites(invites) {
     item.append(node('strong',inv.from.nickname+' 邀请你一起玩'),node('small',
       new Date(inv.expiresAt*1000).toLocaleTimeString('zh-CN',{hour:'2-digit',minute:'2-digit'})+' 前有效'));
     for(const [label,type] of [['接受邀请','accept'],['婉拒','decline']]){
-      const b=node('button',label); b.type='button'; if(type==='accept') b.className='primary';
+      const b=node('game-key',label); b.type='button'; if(type==='accept') b.className='primary';
       b.onclick=()=>userAction(async()=>{requestEpoch++; await action({type},inv.roomId);});
       actions.append(b);
     }

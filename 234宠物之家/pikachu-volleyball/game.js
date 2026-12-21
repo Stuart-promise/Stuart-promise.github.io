@@ -18,7 +18,7 @@
   });
   window.addEventListener("keyup", e => keys.delete(e.code));
 
-  for (const btn of document.querySelectorAll(".da-touch button[data-key]")) {
+  for (const btn of document.querySelectorAll(".da-touch game-key[data-key]")) {
     const k = btn.dataset.key;
     const set = v => { touchInput[k] = v; btn.classList.toggle("held", v); };
     btn.addEventListener("pointerdown", e => { e.preventDefault(); btn.setPointerCapture(e.pointerId); set(true); });

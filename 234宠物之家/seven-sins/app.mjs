@@ -62,7 +62,7 @@ function renderProgress(){
   $('show-result').disabled=total!==QUESTIONS.length;
   $('show-result').textContent=total===QUESTIONS.length?'展开我的七面图谱 ↗':'完成全部题目后查看结果';
   $('question-nav').replaceChildren(...QUESTIONS.map((question,i)=>{
-    const button=el('button','question-dot'+(own(answers,question.id)?' answered':'')+(i===index?' current':''),i+1);
+    const button=el('game-key','question-dot'+(own(answers,question.id)?' answered':'')+(i===index?' current':''),i+1);
     button.type='button';button.setAttribute('aria-label','第 '+(i+1)+' 题，'+(own(answers,question.id)?'已回答':'未回答'));
     if(i===index)button.setAttribute('aria-current','step');
     button.onclick=()=>{if(!checkScope())return;index=i;save();renderQuestion();focusOn('question-text');};

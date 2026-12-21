@@ -4,14 +4,14 @@ body{margin:0;min-height:100vh}
 [hidden]{display:none!important}
 h1,h2,h3,p,ul,fieldset{margin:0}
 a{color:var(--green);text-underline-offset:3px}
-button,input,select,.button{font:inherit;line-height:1.4}
-button,.button,select,input{border:1px solid #9eada0;border-radius:9px;min-height:43px}
-button,.button{display:inline-flex;align-items:center;justify-content:center;padding:8px 15px;font-weight:650;background:#fffef9;color:var(--ink);cursor:pointer;text-decoration:none}
-button:hover,.button:hover{border-color:var(--green);background:#edf4eb}
-button:disabled,select:disabled{opacity:.6;cursor:default}
+game-key,input,select,.button{font:inherit;line-height:1.4}
+game-key,.button,select,input{border:1px solid #9eada0;border-radius:9px;min-height:43px}
+game-key,.button{display:inline-flex;align-items:center;justify-content:center;padding:8px 15px;font-weight:650;background:#fffef9;color:var(--ink);cursor:pointer;text-decoration:none}
+game-key:hover,.button:hover{border-color:var(--green);background:#edf4eb}
+game-key[disabled],select:is(:disabled,game-key[disabled]){opacity:.6;cursor:default}
 .primary{background:var(--green);color:white;border-color:var(--green)}
 .primary:hover{background:#184939;color:white}
-:is(a,button,input,select):focus-visible{outline:3px solid #52866e;outline-offset:2px}
+:is(a,game-key,input,select):focus-visible{outline:3px solid #52866e;outline-offset:2px}
 .site-head{padding:12px max(4vw,calc((100vw - 1080px)/2));border-bottom:1px solid var(--line);background:var(--paper)}
 .site-head nav{display:flex;align-items:center;justify-content:space-between;gap:12px}.site-head a{text-decoration:none;font-size:14px}.brand{font-weight:750}
 main{width:min(1080px,92vw);margin:30px auto 60px}
@@ -32,7 +32,7 @@ select,input{padding:7px 10px;color:var(--ink);background:white;max-width:100%}
 .actions,.guess-line{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .actions{margin-top:12px}.actions a{font-size:14px}.invite-card+.invite-card{border-top:1px solid var(--line);margin-top:12px;padding-top:12px}
 .invite-card strong{overflow-wrap:anywhere}.invite-card small{display:block;color:var(--muted);margin-top:4px}
-#guest .button,#waiting button{margin-top:12px}
+#guest .button,#waiting game-key{margin-top:12px}
 .game-head,.bottom{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:9px 0 12px}
 #round,.clock{font-weight:700;color:var(--green)}#round{font-size:13px;margin-bottom:3px}.clock{font-size:17px;font-variant-numeric:tabular-nums;white-space:nowrap}
 .game-grid{grid-template-columns:minmax(0,2.3fr) minmax(230px,1fr);align-items:start}

@@ -66,7 +66,7 @@
   function choose(title,text,choices){return new Promise(resolve=>{
     const dialog=document.createElement('dialog');dialog.style.cssText='max-width:520px;background:#fdfcf5;color:#233c31;border:1px solid #9db09d;border-radius:16px;padding:24px;font:16px/1.7 system-ui';
     const h=document.createElement('h2'),p=document.createElement('p');h.textContent=title;p.textContent=text;dialog.append(h,p);
-    for(const [value,label] of choices){const b=document.createElement('button');b.textContent=label;b.style.margin='6px';b.onclick=()=>{dialog.close();dialog.remove();resolve(value);};dialog.append(b);}
+    for(const [value,label] of choices){const b=document.createElement('game-key');b.textContent=label;b.style.margin='6px';b.onclick=()=>{dialog.close();dialog.remove();resolve(value);};dialog.append(b);}
     dialog.oncancel=e=>e.preventDefault();document.body.append(dialog);dialog.showModal();
   });}
   async function holdLock(){

@@ -28,7 +28,7 @@ function chooseConflict({local, remote}) {
       dialog.close(); dialog.remove(); resolve(choice);
     }
     for (const [value, title, save] of [['local', '本机', local], ['cloud', '云端', remote]]) {
-      const button = document.createElement('button');
+      const button = document.createElement('game-key');
       button.textContent = title + '（' + progress(save) + '）';
       button.onclick = () => finish(value);
       dialog.append(button);

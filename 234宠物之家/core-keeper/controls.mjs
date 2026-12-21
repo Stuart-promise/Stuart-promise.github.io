@@ -16,40 +16,40 @@ const css=`
 :host{position:absolute;inset:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);pointer-events:none;z-index:2;--u:57px;--stick:148px;color:#fff}
 :host([hidden]),[hidden]{display:none!important}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:none}
-button,.stick{touch-action:none;appearance:none;pointer-events:auto;cursor:pointer;text-align:center;color:#fff;background:#112032bf;border:1.5px solid #bedaff78;box-shadow:inset 0 -3px #08131c4f,0 1px 6px #0005}
-button{font:650 clamp(12px,calc(.248 * var(--u)),19px)/1.1 system-ui,sans-serif;white-space:nowrap;text-shadow:0 1px 3px #0009;padding:0;min-width:min(40px,var(--u));border-radius:13px}
-button::after{content:attr(aria-label)}
-button[aria-pressed=true],button.pressed{color:#fff3b4;border-color:#ffdc7d;background:#6a4411dd}
+game-key,.stick{touch-action:none;appearance:none;pointer-events:auto;cursor:pointer;text-align:center;color:#fff;background:#112032bf;border:1.5px solid #bedaff78;box-shadow:inset 0 -3px #08131c4f,0 1px 6px #0005}
+game-key{font:650 clamp(12px,calc(.248 * var(--u)),19px)/1.1 system-ui,sans-serif;white-space:nowrap;text-shadow:0 1px 3px #0009;padding:0;min-width:min(40px,var(--u));border-radius:13px}
+game-key::after{content:attr(aria-label);-webkit-text-fill-color:transparent}
+game-key[aria-pressed=true],game-key.pressed{color:#fff3b4;border-color:#ffdc7d;background:#6a4411dd}
 .stick{position:absolute;bottom:7%;left:max(12px,calc(15% - var(--stick) / 2));width:var(--stick);height:var(--stick);border-radius:50%;background:#142a3b65}
 .stick i{inset:0;position:absolute;pointer-events:none;transform:rotate(calc(90deg * var(--n)))}
 .stick i::before,.aim::before{content:"";position:absolute;display:block;clip-path:polygon(50% 0,100% 100%,0 100%);width:7.5%;height:5%;top:8%;left:46.25%;background:#cbf3ffcd}
 .stick b{position:absolute;inset:30%;border-radius:50%;border:2px solid #d6fbffc4;background:#679cb5b8;pointer-events:none}
-.pad button{position:absolute;border-radius:50%;right:calc(var(--x)*var(--u));bottom:calc(var(--y)*var(--u));width:calc(var(--s,1)*var(--u));height:calc(var(--s,1)*var(--u));transform:translate(50%,50%)}
+.pad game-key{position:absolute;border-radius:50%;right:calc(var(--x)*var(--u));bottom:calc(var(--y)*var(--u));width:calc(var(--s,1)*var(--u));height:calc(var(--s,1)*var(--u));transform:translate(50%,50%)}
 .pad .dig{--x:1.48;--y:1.4;--s:1.55;background:#724418bf;border-color:#ffd280b5;color:#fff3d8}
 .pad .place{--x:2.93;--y:1.12;--s:1.15;background:#0d5b60bf;border-color:#70f2d6b5;color:#dcfff9}
 .pad .off{--x:.81;--y:2.71}
 .pad .use{--x:2.27;--y:2.68;--s:1.15;background:#424981c4;border-color:#c6ceffb8}
 .pad .torch{--x:3.46;--y:2.28;--s:.93}
 .aim::before{width:14%;height:10%;top:6%;left:43%;transform:rotate(var(--heading));transform-origin:50% 440%;background:currentColor}
-button.pressed,.stick.pressed{border-color:white!important;box-shadow:inset 0 0 0 3px #ffffff48}
+game-key.pressed,.stick.pressed{border-color:white!important;box-shadow:inset 0 0 0 3px #ffffff48}
 .rail,.extras,.keys,.quick{display:flex;position:absolute;gap:4px}
 .rail{right:5px;top:50%;transform:translateY(-50%);flex-direction:column}
-.rail button,.quick button,.extras button,.keys button{min-height:clamp(34px,calc(.75*var(--u)),62px);min-width:clamp(43px,.94*var(--u),83px)}
+.rail game-key,.quick game-key,.extras game-key,.keys game-key{min-height:clamp(34px,calc(.75*var(--u)),62px);min-width:clamp(43px,.94*var(--u),83px)}
 :host([mode="1"]:not([fold])) .rail{top:auto;bottom:calc(3.46*var(--u));transform:none;flex-direction:row}
 .quick{left:15%;bottom:calc(9% + var(--stick));transform:translateX(-50%)}
 .extras,.keys{top:8px;left:50%;transform:translateX(-50%);max-width:86%;width:max-content;justify-content:center;flex-wrap:wrap;background:#0a141ddf;padding:6px;border-radius:17px;pointer-events:auto}
-.keys button{min-width:31px;background:#d7edff;color:#112032}
+.keys game-key{min-width:31px;background:#d7edff;color:#112032}
 .keys .sharp{background:#112032;color:#d7edff}
 :host(:not([extra])) .extras,:host(:not([keys])) .keys,:host(:not([mode="1"])) .game,:host([fold]) .game{display:none}
 :host([short]) .quick{left:19%}
 :host([portrait]) .quick{left:22%}
-:host([portrait]) .pad button{margin-bottom:10%}
+:host([portrait]) .pad game-key{margin-bottom:10%}
 :host([portrait]:not([fold])[mode="1"]) .rail{bottom:calc(3.65 * var(--u) + 8%)}
 .overlay{position:absolute;inset:0;background:#07121ca8;display:grid;place-items:center;pointer-events:auto;z-index:3}
 form{max-width:min(94%,410px);display:grid;grid-template-columns:1fr 1fr;padding:14px;gap:10px;border:1px solid #8fbcd277;background:#111e2c;border-radius:14px}
 form input{grid-column:1/-1;width:100%;min-width:0;padding:10px 12px;border:1px solid #71babb66;border-radius:8px;background:#06101c;color:white;font:18px system-ui;touch-action:auto;user-select:text;-webkit-user-select:text}
-form button{height:40px}
-form button:last-child,.rail .ok{background:#1a6466}
+form game-key{height:40px}
+form game-key:last-child,.rail .ok{background:#1a6466}
 `;
 
 export function initCoreInput(canvas,shell=canvas.parentElement){
@@ -65,7 +65,7 @@ export function initCoreInput(canvas,shell=canvas.parentElement){
     <div class="rail"></div><div class="extras"></div><div class="keys"></div>
     <div class="overlay" hidden>
       <form><input aria-label="游戏文字" placeholder="输入文字" autocomplete="off" enterkeyhint="done">
-        <button type="button" aria-label="取消"></button><button type="submit" aria-label="完成"></button>
+        <game-key type="button" aria-label="取消"></game-key><game-key type="submit" aria-label="完成"></game-key>
       </form>
     </div>`;
   const $=s=>shadow.querySelector(s),stick=$('.stick'),knob=$('.stick b');
@@ -80,8 +80,8 @@ export function initCoreInput(canvas,shell=canvas.parentElement){
   const cancel=e=>{if(e.cancelable)e.preventDefault()};
   function buttons(parent,names){
     const list=names.map(name=>{
-      const b=document.createElement('button');
-      b.className=name;b.type='button'; b.dataset.act=name;
+      const b=document.createElement('game-key');
+      b.className=name;b.type='button'; b.dataset.act=name;b.dataset.pressKey="";
       b.setAttribute('aria-label',labels[name]||name);
       if(name.endsWith('S'))b.classList.add('sharp');
       return b;
@@ -141,7 +141,7 @@ export function initCoreInput(canvas,shell=canvas.parentElement){
     canvas.focus({preventScroll:true});
   }
   listen($('form'),'submit',e=>{cancel(e);finish(true)});
-  listen($('form button'),'click',()=>finish(false));
+  listen($('form game-key'),'click',()=>finish(false));
   // A click synthesized from the tap that opened the keyboard can land on
   // the backdrop. Only dismiss when a new gesture starts on the backdrop.
   listen(overlay,'pointerdown',e=>{if(e.target===overlay){cancel(e);finish(false)}});

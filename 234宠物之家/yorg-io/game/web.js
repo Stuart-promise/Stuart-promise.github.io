@@ -23,7 +23,7 @@
     if (config.mobileDevice) {
       const tooltip=state.gui.uiBuildingTooltip.tooltipGroup;
       tooltip.parent.bringToTop(tooltip);
-      const button=document.createElement("button");
+      const button=document.createElement("game-key");
       button.id="sandbox-toggle";
       button.textContent=chinese?"沙盒":"Sandbox";
       $("sandbox_overlay").append(button);
@@ -127,7 +127,7 @@
 
   // Make the native drag-and-drop importer usable on touch devices too.
   const drop=$('load_game_dragdrop_area');
-  const importButton=document.createElement('button'), file=document.createElement('input');
+  const importButton=document.createElement('game-key'), file=document.createElement('input');
   importButton.className='dialog_button';
   importButton.textContent=storage.getItem('languageOverride')==='zh-cn'?'选择存档文件':'Choose file';
   file.type='file';

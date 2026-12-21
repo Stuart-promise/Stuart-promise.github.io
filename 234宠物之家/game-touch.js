@@ -4,6 +4,7 @@
   addEventListener('touchstart', () => { touchAt = performance.now(); }, {capture:true, passive:true});
   function gameSurface(event) {
     return (event.pointerType === 'touch' || performance.now() - touchAt < 1500 || matchMedia('(pointer:coarse)').matches)
+      && event.composedPath().some(node => node instanceof Element && node.matches('game-key,canvas,[data-act],[data-action],[data-key],.stick'))
       && !event.composedPath().some(node => node instanceof Element && node.matches(editable));
   }
   for (const type of ['contextmenu','selectstart']) {

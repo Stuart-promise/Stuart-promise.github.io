@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="zh-CN">
-<head>
+<head><script src="../game-keys.js"></script>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#1c1109">
@@ -22,7 +22,7 @@
     </div>
     <div class="mm-header-tools">
       <a class="mm-cloud-pill" id="cloud-pill" href="../account.html?from=marble-machine">连接云存档…</a>
-      <button type="button" class="mm-tool-btn" id="sound-toggle" aria-pressed="true">音效开</button>
+      <game-key type="button" class="mm-tool-btn" id="sound-toggle" aria-pressed="true">音效开</game-key>
     </div>
   </header>
 
@@ -50,7 +50,7 @@
             </div>
             <div class="mm-power-track"><div class="mm-power-fill" id="power-fill"></div></div>
           </div>
-          <button type="button" class="mm-launch-btn" id="launch-btn">按住拉杆蓄力 · 松手发射</button>
+          <game-key type="button" class="mm-launch-btn" id="launch-btn">按住拉杆蓄力 · 松手发射</game-key>
         </div>
         <p class="mm-status-line" id="game-status" role="status" aria-live="polite">
           先领取今日 100 枚免费弹珠，选择投放数量，拉动右侧拉杆（或长按发射键 / 空格键）射出弹珠！
@@ -68,10 +68,10 @@
               <span>枚弹珠</span>
             </div>
           </div>
-          <button type="button" class="mm-claim-btn" id="claim-daily">
+          <game-key type="button" class="mm-claim-btn" id="claim-daily">
             <span class="mm-claim-icon" aria-hidden="true">🎁</span>
             <span id="claim-label">领取今日 +100</span>
-          </button>
+          </game-key>
         </div>
         <p class="mm-muted" id="daily-note">每日北京时间 00:00 可免费领取 100 枚弹珠，云端自动记录。</p>
       </section>
@@ -82,23 +82,23 @@
           <span class="mm-chip-note" id="bet-hint">最多可投 0 枚</span>
         </div>
         <div class="mm-stepper">
-          <button type="button" class="mm-step-btn" id="bet-minus" aria-label="减少投放数量">−</button>
+          <game-key type="button" class="mm-step-btn" id="bet-minus" aria-label="减少投放数量">−</game-key>
           <label class="mm-bet-input-wrap" aria-label="自定义投放弹珠数">
             <input id="bet-input" type="number" inputmode="numeric" min="1" max="99999" value="5">
             <span>枚</span>
           </label>
-          <button type="button" class="mm-step-btn" id="bet-plus" aria-label="增加投放数量">+</button>
+          <game-key type="button" class="mm-step-btn" id="bet-plus" aria-label="增加投放数量">+</game-key>
         </div>
         <div class="mm-presets" role="group" aria-label="快捷投放数量">
-          <button type="button" data-bet="1">1 枚</button>
-          <button type="button" data-bet="5">5 枚</button>
-          <button type="button" data-bet="10">10 枚</button>
-          <button type="button" data-bet="20">20 枚</button>
-          <button type="button" data-bet="50">50 枚</button>
-          <button type="button" data-bet="all">全投</button>
+          <game-key type="button" data-bet="1">1 枚</game-key>
+          <game-key type="button" data-bet="5">5 枚</game-key>
+          <game-key type="button" data-bet="10">10 枚</game-key>
+          <game-key type="button" data-bet="20">20 枚</game-key>
+          <game-key type="button" data-bet="50">50 枚</game-key>
+          <game-key type="button" data-bet="all">全投</game-key>
         </div>
         <div class="mm-arm-row">
-          <button type="button" class="mm-arm-btn" id="arm-btn">投入弹珠并亮灯</button>
+          <game-key type="button" class="mm-arm-btn" id="arm-btn">投入弹珠并亮灯</game-key>
           <span class="mm-arm-tip">也可直接拉杆自动投入并发射</span>
         </div>
       </section>
@@ -129,7 +129,7 @@
       <section class="mm-card mm-stats-card">
         <div class="mm-card-head">
           <h2>战绩与云存档</h2>
-          <button type="button" class="mm-sync-btn" id="sync-btn" hidden>立即同步</button>
+          <game-key type="button" class="mm-sync-btn" id="sync-btn" hidden>立即同步</game-key>
         </div>
         <div class="mm-stats-grid">
           <div><span>最高持有</span><strong id="stat-best">0</strong></div>
