@@ -204,16 +204,21 @@ async function action(a,v){
  case 'auto':return update('auto',{allow:true})
  case 'review':return modal('生成消费回顾','<p>仅将 '+esc(dates(v).period)+' 的收支分类和汇总金额发送给 DeepSeek，不含备注或个人资料。报告保存到私人账本。</p>'+key('analyze','同意并生成','primary',v))
  case 'analyze':toast('正在分析…');if(await api('analysis',{allow:true,...dates(v)}))await update();return
- case 'import':return modal('导入 CSV','<p>在京东云使用 ezBookkeeping 解析原始文件，只导入收支流水，不发送给 AI。请核对日期、金额与重复项。</p><label>来源<select id="kind"><option value="wechat_pay_app_csv">微信支付</option><option value="alipay_app_csv">支付宝 App</option><option value="alipay_web_csv">支付宝网页版</option><option value="ezbookkeeping_csv">ezBookkeeping</option></select></label><input type="file" id="csv" accept=".csv" aria-label="选择账单">'+key('preview','预览账单','primary'))
+ case 'import':return modal('导入 CSV','<p>支付宝账单请先解压到手机「文件」，再选择其中的 CSV。仅私人账本支持导入，文件在本站云端解析，不发送给 AI。</p><label>来源<select id="kind"><option value="auto">自动识别支付宝 / 微信</option><option value="wechat_pay_app_csv">微信支付</option><option value="alipay_app_csv">支付宝 App</option><option value="alipay_web_csv">支付宝网页版</option><option value="ezbookkeeping_csv">ezBookkeeping</option></select></label><input type="file" id="csv" aria-label="选择账单">'+key('preview','预览账单','primary'))
  case 'preview':{
   const f=$('#csv').files[0]
-  if(!f||f.size>1800000)throw Error('请选择 1.8 MB 以内的 CSV 文件')
+  if(!f)throw Error('请先选择手机中的 CSV 文件')
+  if(/\.(zip|rar|7z)$/i.test(f.name))throw Error('请先解压缩，再选择里面的 CSV 文件')
+  if(/\.(pdf|xlsx?|png|jpe?g)$/i.test(f.name))throw Error('请选择 CSV 格式的交易明细')
+  if(!f.size||f.size>1800000)throw Error('文件为空或超过 1.8 MB，请分月导出 CSV')
+  toast('正在识别账单…')
   const kind=read('kind')
   const file=await new Promise((resolve,reject)=>{const r=new FileReader();r.onload=()=>resolve(r.result.split(',')[1]);r.onerror=()=>reject(Error('读取失败'));r.readAsDataURL(f)})
   const parsed=await api('preview',{file,kind})
   if(!parsed||!box.open)return
+  const source=(parsed.kind||kind).includes('alipay')?'支付宝':'微信'
   const list=parsed.items.slice(0,100)
-  modal('核对账单','<p>解析 '+parsed.total+' 条记录，过滤已导入及非收支项后剩 '+parsed.items.length+' 条。每批最多 100 条，请确认是否与已有流水重复。</p><label>记入账户<select id="source">'+options(Object.keys(data.wallets),kind.includes('alipay')?'支付宝':'微信')+'</select></label>'+key('select','全选或取消')+list.map((x,i)=>'<label><input type="checkbox" name="batch" value="'+i+'">'+esc(x.day+' '+x.cat+' '+(x.type===2?'+':'−')+currency(x.amount)+' '+x.note)+'</label>').join('')+(list.length?key('commit','确认导入勾选记录','primary'):''))
+  modal('核对账单','<p>解析 '+parsed.total+' 条记录，过滤已导入及非收支项后剩 '+parsed.items.length+' 条。每批最多 100 条，剩余记录可再次选择同一文件导入。请核对金额和重复项。</p><label>记入账户<select id="source">'+options(Object.keys(data.wallets),source)+'</select></label>'+key('select','全选或取消')+list.map((x,i)=>'<label><input type="checkbox" name="batch" value="'+i+'">'+esc(x.day+' '+x.cat+' '+(x.type===2?'+':'−')+currency(x.amount)+' '+x.note)+'</label>').join('')+(list.length?key('commit','确认导入勾选记录','primary'):''))
   imported=list;return
  }
  case 'select':{const all=[...sheet.querySelectorAll('[name=batch]')],value=all.some(x=>!x.checked);all.forEach(x=>x.checked=value);return}
