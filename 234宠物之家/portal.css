@@ -136,3 +136,8 @@ h1, h2, h3, p { margin: 0; }
   #portal-search { padding: 15px; margin-top: 12px; }
 }
 @media (pointer: coarse) { .search-launch kbd { display: none; } }
+
+.community-grid:has(.ledger-entry) .ledger-entry .community-icon {background:#daf0ec;color:#1b665c}
+@media(min-width:901px){.community-grid:has(.ledger-entry){grid-template-columns:repeat(5,minmax(0,1fr))}}
+@media(min-width:901px) and (max-width:1190px){.community-grid:has(.ledger-entry) .community-link{gap:8px;padding:16px 10px}.community-grid:has(.ledger-entry) .community-link>.portal-icon{display:none}}
+@media(max-width:900px){.community-grid:has(.ledger-entry) .community-link:last-child{grid-column:1/-1}.community-grid:has(.ledger-entry) .community-link:last-child::before{display:none}}
