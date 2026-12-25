@@ -1,3 +1,4 @@
+import {readBill} from './bill-file.js'
 const $=s=>document.querySelector(s), app=$('#app'),nav=$('nav'),box=$('dialog'),sheet=$('#sheet'),out=$('output')
 const esc=v=>String(v??'').replace(/[&<>"']/g,s=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[s]))
 const key=(a,t,cls='',v='')=>'<game-key type="button" data-do="'+a+'" data-v="'+esc(v)+'" class="'+cls+'">'+esc(t)+'</game-key>'
@@ -87,7 +88,7 @@ function render(){
  }else{
   h+=panel('账本与成员','<h2>'+esc(d.name)+'</h2><p>'+esc(Object.values(d.members).join('、'))+'</p><div class="tools">'+key('books','切换账本')+key('new','新建共享账本')+(d.shared&&d.owner?key('invite','邀请好友'):'')+key('wallets','管理账户')+'</div>')
   if(d.shared)h+=settle()
-  h+=panel('数据与隐私','<div class="tools">'+(d.shared?'':key('import','导入 CSV'))+key('export','导出 Excel')+key('bin','回收站')+key('hide',hide?'显示金额':'隐藏金额')+key('pin',d.pin?'更改密码':'设置独立密码')+(d.pin?key('lock','立即锁定'):'')+key('sync','刷新云账本')+'</div><p>云端每日自动备份。AI 默认关闭，可单独授权或在统计页开启自动报告。导出文件含明文金额，请妥善保管。</p>')
+  h+=panel('数据与隐私','<div class="tools">'+(d.shared?'':key('import','导入账单'))+key('export','导出 Excel')+key('bin','回收站')+key('hide',hide?'显示金额':'隐藏金额')+key('pin',d.pin?'更改密码':'设置独立密码')+(d.pin?key('lock','立即锁定'):'')+key('sync','刷新云账本')+'</div><p>云端每日自动备份。AI 默认关闭，可单独授权或在统计页开启自动报告。导出文件含明文金额，请妥善保管。</p>')
   h+='<p>账务引擎 <a href="https://github.com/mayswind/ezbookkeeping">ezBookkeeping 2.2.0</a> · <a href="ezBookkeeping-LICENSE.txt">MIT 许可</a></p>'
  }
  app.innerHTML=h
@@ -204,16 +205,13 @@ async function action(a,v){
  case 'auto':return update('auto',{allow:true})
  case 'review':return modal('生成消费回顾','<p>仅将 '+esc(dates(v).period)+' 的收支分类和汇总金额发送给 DeepSeek，不含备注或个人资料。报告保存到私人账本。</p>'+key('analyze','同意并生成','primary',v))
  case 'analyze':toast('正在分析…');if(await api('analysis',{allow:true,...dates(v)}))await update();return
- case 'import':return modal('导入 CSV','<p>支付宝账单请先解压到手机「文件」，再选择其中的 CSV。仅私人账本支持导入，文件在本站云端解析，不发送给 AI。</p><label>来源<select id="kind"><option value="auto">自动识别支付宝 / 微信</option><option value="wechat_pay_app_csv">微信支付</option><option value="alipay_app_csv">支付宝 App</option><option value="alipay_web_csv">支付宝网页版</option><option value="ezbookkeeping_csv">ezBookkeeping</option></select></label><input type="file" id="csv" aria-label="选择账单">'+key('preview','预览账单','primary'))
+ case 'import':return modal('导入账单','<p>按内容识别 CSV、XLS 和 XLSX。请先解压账单，Excel 只读取第一张符合条件的明细表。流水由本站解析，不发送给 AI。</p><label>来源<select id="kind"><option value="auto">自动识别支付宝 / 微信</option><option value="wechat_pay_app_csv">微信支付</option><option value="alipay_app_csv">支付宝 App</option><option value="alipay_web_csv">支付宝网页版</option><option value="ezbookkeeping_csv">ezBookkeeping</option></select></label><input type="file" id="csv" aria-label="选择账单">'+key('preview','预览账单','primary'))
  case 'preview':{
   const f=$('#csv').files[0]
-  if(!f)throw Error('请先选择手机中的 CSV 文件')
-  if(/\.(zip|rar|7z)$/i.test(f.name))throw Error('请先解压缩，再选择里面的 CSV 文件')
-  if(/\.(pdf|xlsx?|png|jpe?g)$/i.test(f.name))throw Error('请选择 CSV 格式的交易明细')
-  if(!f.size||f.size>1800000)throw Error('文件为空或超过 1.8 MB，请分月导出 CSV')
-  toast('正在识别账单…')
   const kind=read('kind')
-  const file=await new Promise((resolve,reject)=>{const r=new FileReader();r.onload=()=>resolve(r.result.split(',')[1]);r.onerror=()=>reject(Error('读取失败'));r.readAsDataURL(f)})
+  toast('正在读取文件内容…')
+  const file=await readBill(f)
+  if(!box.open||$('#csv')?.files[0]!==f)return
   const parsed=await api('preview',{file,kind})
   if(!parsed||!box.open)return
   const source=(parsed.kind||kind).includes('alipay')?'支付宝':'微信'
