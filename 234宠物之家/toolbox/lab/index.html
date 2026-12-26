@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="icon" href="data:,"><title>趣味实验室 · 234宠物之家</title>
+<style>
+[hidden]{display:none!important}*{box-sizing:border-box}body{margin:auto;width:min(1120px,92%);color:#193d35;background:#f5f4ed;font:16px/1.6 system-ui,"Microsoft Yahei",sans-serif}nav,.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}nav{padding:18px 0;border-bottom:1px solid #d8dfd6;justify-content:space-between}a{color:#116552;text-decoration:none}a:hover{text-decoration:underline}header{padding:32px 0 24px}h1,h2,p{margin:0}h1{font-size:clamp(28px,5vw,44px);letter-spacing:-1px}h2{font-size:21px}small,p,footer,output{color:#576e65;font-size:14px}header small{letter-spacing:2px;font-weight:bold;color:#ab502f}
+#grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr));gap:18px}
+#grid a,.panel,aside{background:#fffefa;border:1px solid #dbe2d8;border-radius:22px;padding:20px;min-width:0;box-shadow:0 5px 14px #203c2a06}
+#grid a{transition:transform .2s;color:inherit}#grid a:hover{transform:translateY(-3px);text-decoration:none}#grid b{float:right;color:#17846c}#grid canvas{display:block;width:100%;border-radius:14px;margin-bottom:14px}
+main{display:grid;grid-template-columns:minmax(265px,330px) minmax(0,1fr);gap:18px;align-items:start}
+aside,label,.panel{display:grid;gap:14px}label{gap:4px;font-size:14px;font-weight:600;min-width:0}
+textarea,input,select{font:inherit;width:100%;background:#f8faf6;color:#183e34;border:1px solid #ccd8ce;border-radius:10px;padding:9px;min-width:0}textarea{resize:vertical}input[type=range]{padding:0;accent-color:#18735c}input[type=color]{height:42px;padding:4px}
+.tk-key{touch-action:manipulation;user-select:none;-webkit-touch-callout:none;cursor:pointer;border-radius:12px;max-width:100%}.tk-key:focus-visible{outline:3px solid #e48c36;outline-offset:2px}
+#screen{display:grid;place-items:center;position:relative;overflow:hidden;background:#e4ebe6;border-radius:14px;min-width:0}
+#screen>canvas,#screen>img{display:block;max-width:100%;height:auto}#screen>canvas{width:100%}
+#screen.big{position:fixed;inset:0;background:#020815;border-radius:0;z-index:5}#screen.big>canvas{width:100%;height:100%;object-fit:contain}
+#screen .tk-key{position:absolute;right:10px;top:max(10px,env(safe-area-inset-top));width:84px;height:40px;opacity:.82}
+#msg{color:#a34723;white-space:pre-line;overflow-wrap:anywhere}#notes{white-space:pre-wrap;overflow-wrap:anywhere}footer{margin:36px 0}section>h2{margin:22px 0 10px}#pano{width:100%;height:clamp(280px,52vh,650px);touch-action:none}.big #pano{height:100%}article{white-space:pre-wrap;overflow-wrap:anywhere;border-bottom:1px solid #ddd;padding:12px 0}
+@media(max-width:760px){main{grid-template-columns:100%}header{padding:16px 0}aside,.panel{padding:14px;gap:10px}.panel{grid-row:1}main[data-id=capsule] .panel,main[data-id=sheet] .panel{grid-row:auto}#grid{gap:12px}#grid a{padding:14px}#grid canvas{max-height:150px;object-fit:cover}}
+@media screen{main:is([data-id=join],[data-id=privacy],[data-id=bead],[data-id=id],[data-id=sheet]) #screen{max-height:62vh;overflow:auto;align-items:start}}
+@media print{body{width:100%;background:white}nav,header,aside,footer,.row,#notes,#msg{display:none}main,.panel,#screen{display:block;background:white;padding:0;border:none;box-shadow:none}#screen canvas{max-height:280mm;object-fit:contain}@page{size:A4;margin:8mm}}
+</style></head><body>
+<nav><a href="../">← 百宝箱</a><a id="back" href="../tools/">小工具 ↗</a></nav>
+<header><small id="tag">234 PET HOUSE　/　创意工坊</small><h1>趣味实验室</h1><p id="desc">让照片、文字和指尖变出新花样。素材只在当前浏览器处理。</p></header>
+<div id="grid"></div><footer>234 宠物之家　·　<a href="./vendor/gifenc.txt">gifenc</a>　<a href="./vendor/pannellum.txt">Pannellum</a>　<a href="./vendor/pinyin-pro.txt">pinyin-pro</a>　<a href="./vendor/exifr.txt">exifr</a></footer>
+<script type="module" src="main.js"></script></body></html>

@@ -34,6 +34,12 @@
   ['图片压缩','图片格式转换','批量调整图片尺寸','随机抽签','随机点名'].forEach((name,i) =>
     add('./toolbox/tools/#'+['compress','convert','resize','draw','name'][i],name,'小工具',i<3?'JPG PNG WebP':'名单'));
   add('./astro/', '星空观测站', '学习空间', '天文实验室 太阳系 八大行星 星空 月相 日出 日落 日食 月食 星图');
+  add('./toolbox/lab/', '趣味实验室', '百宝箱', '创意工坊');
+  [['bead','拼豆图纸','像素画 字符画 色卡'],['gif','动态表情包','GIF 动图'],['led','手持弹幕','LED 应援'],
+   ['fire','烟花秀','祝福链接'],['cloud','文字云','词频 词云'],['pano','全景照片','360 VR'],
+   ['sheet','练字字帖','拼音 田字格 描红'],['id','证件照排版','一寸 二寸'],['join','长图拼接','截图'],
+   ['meter','口袋测量仪','手机尺子 水平仪 指南针'],['privacy','照片隐私检查','EXIF GPS'],['capsule','时光胶囊','未来 信件']]
+   .forEach(([id,name,tags],i)=>add('./toolbox/lab/?tool='+id,name,i<6?'趣味实验室':'小工具',tags));
   const shortcuts = [...catalog.values()].filter(entry =>
     ['智能解题', '学科实验室', '游戏大厅', '小说阅读', '小院论坛', '好友小院'].includes(entry.title)
   );

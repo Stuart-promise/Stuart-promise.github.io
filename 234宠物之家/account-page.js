@@ -118,6 +118,7 @@ const destinations = new Map([
   ['games', ['./games.html', '返回游戏大厅']],
   ['chess', ['./chess/?online=1', '返回国际象棋']],
   ['maze-race', ['./maze-race/', '返回双人迷宫竞速']],
+  ['capsule', ['./toolbox/lab/?tool=capsule', '返回时光胶囊']],
   ['toolbox', ['./toolbox/', '返回百宝箱']],
   ['tv', ['./toolbox/tv/', '返回在线电视']],
   ['training', ['./toolbox/training/', '返回前额叶训练']],
