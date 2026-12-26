@@ -33,6 +33,7 @@
   add('./toolbox/tools/#pdf', 'PDF 工具箱（BentoPDF）', '小工具', 'BentoPDF PDF 合并 拆分 提取 旋转 整理 裁剪 拼版 压缩 水印 页码 签名 加密 解密 元数据 转图片 图片转PDF 提取文本');
   ['图片压缩','图片格式转换','批量调整图片尺寸','随机抽签','随机点名'].forEach((name,i) =>
     add('./toolbox/tools/#'+['compress','convert','resize','draw','name'][i],name,'小工具',i<3?'JPG PNG WebP':'名单'));
+  add('./astro/', '星空观测站', '学习空间', '天文实验室 太阳系 八大行星 星空 月相 日出 日落 日食 月食 星图');
   const shortcuts = [...catalog.values()].filter(entry =>
     ['智能解题', '学科实验室', '游戏大厅', '小说阅读', '小院论坛', '好友小院'].includes(entry.title)
   );

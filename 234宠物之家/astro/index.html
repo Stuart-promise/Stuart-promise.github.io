@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="icon" href="data:,">
+<title>星空观测站 · 234宠物之家</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1480px;padding:0 3%;background:#070e1c;color:#edf5ff;font:15px/1.6 system-ui,sans-serif;color-scheme:dark}
+header,nav,.row,.stats{display:flex;align-items:center;gap:8px}header{height:82px;justify-content:space-between}h1{font-size:22px;letter-spacing:2px}a,small,label,p{color:#a7bad0}a{text-decoration:none}a:hover{color:white}
+main{display:grid;grid-template-columns:minmax(0,1fr) 318px;gap:16px}
+section,aside{border:1px solid #25354e;background:#0f1b2e;border-radius:20px;overflow:hidden}
+section{display:flex;flex-direction:column}article{position:relative;flex:1;min-height:460px;background:radial-gradient(ellipse at 60% 40%,#14294a,transparent 64%),#040a17}
+#view{position:absolute;width:100%;height:100%;cursor:grab;touch-action:none}
+nav{position:absolute;top:14px;left:14px;right:14px}nav :last-child{margin-left:auto}
+canvas[role]{width:74px;height:40px;cursor:pointer;border-radius:12px;touch-action:manipulation}canvas:focus-visible{outline:3px solid #ffc977}canvas{user-select:none;-webkit-touch-callout:none}
+#hint{position:absolute;bottom:8px;left:0;width:100%;text-align:center;pointer-events:none;font-size:12px;color:#adc2d9}
+footer,aside{padding:18px}footer{border-top:1px solid #243650}#time{font:600 19px monospace;letter-spacing:1px;color:#ffda99}
+.row{flex-wrap:wrap;margin-top:10px}.row canvas{flex:1;min-width:44px;width:0}input,select{font:inherit;min-width:0;padding:7px;border-radius:9px;border:1px solid #354966;background:#17283f;color:white}#date{flex:1;width:175px}#speed{max-width:112px}h2{font-size:16px;margin:0 0 10px;color:#97e5de}hr{border:0;border-top:1px solid #263952;margin:17px 0}#city{width:100%}label{font-size:13px;flex:1}input[type=number]{width:100%}.stats{justify-content:space-between;margin-top:8px}.stats b{font:600 21px monospace}#moon{width:62px;height:62px}p{margin:6px 0;font-size:13px}#events{font-size:14px;line-height:2}#detail{min-height:49px}body>p{padding:10px 0 24px}
+@media(max-width:900px){main{grid-template-columns:100%}article{min-height:clamp(360px,60svh,600px)}header{height:60px}footer{padding:12px}h1{font-size:18px}#time{font-size:16px}.row{gap:5px}#date{width:160px;font-size:14px}#speed{font-size:14px}nav{top:8px;left:8px;right:8px}}
+@media(max-height:500px){header{height:46px}article{min-height:88svh}}
+</style>
+<header><h1>✧ 星空观测站</h1><a href="../study.html#labs-title">返回学习空间 ↗</a></header>
+<main><section><article><canvas tabindex="0" aria-label="天文视图，方向键旋转，加减键缩放，数字 0 到 8 选择太阳和行星" id="view"></canvas><nav></nav><div id="hint"></div></article>
+<footer><span id="time"></span>　<small>北京时间</small>
+<div class="row"><input type="datetime-local" aria-label="观测时间，北京时间" id="date" min="1900-01-01T00:00" max="2100-12-31T23:59"><select aria-label="模拟速度" id="speed"><option value="1">实时速度</option><option value="3600">每秒 1 小时</option><option selected value="86400">每秒 1 天</option><option value="604800">每秒 7 天</option></select></div>
+<div class="row" id="controls"></div></footer></section>
+<aside><h2>观测地点</h2><select aria-label="城市" id="city"></select>
+<div class="row"><label>北纬 °<input type="number" step="any" id="lat" min="-90" max="90"></label><label>东经 °<input type="number" step="any" id="lon" min="-180" max="180"></label></div>
+<hr><h2>太阳与月亮</h2><div class="stats"><div>日出<br><b id="rise"></b></div><div>日落<br><b id="set"></b></div><canvas id="moon" width="124" height="124" aria-hidden="true"></canvas></div><p id="phase"></p>
+<hr><h2>日月食预报</h2><div id="events"></div><p>当地日食列出可见过程的食甚时间。月食为全球预报，标注食甚时月亮是否在地平线上方。</p>
+<hr><h2 id="title">太阳系</h2><div id="detail"></div><p id="note"></p></aside></main>
+<p>时间均为 UTC+8，位置只在本机计算。观测太阳请使用合格的专用滤镜。<br>计算与投影 · <a href="https://github.com/cosinekitty/astronomy">Astronomy Engine</a> / <a href="./three-license.txt">Three.js</a>　星表 · <a href="./sky-license.txt">D3-Celestial</a>（筛选至 5.5 等）</p>
+<script type="module" src="app.js"></script></html>
