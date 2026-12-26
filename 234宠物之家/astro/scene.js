@@ -1,8 +1,9 @@
+import {dome} from './dome.js'
 import * as A from './engine.js'
 const stars=await (await fetch('./stars.json')).json()
 const rad=Math.PI/180,tau=2*Math.PI
 const names={32349:'天狼星',30438:'老人星',69673:'大角星',91262:'织女星',24608:'五车二',24436:'参宿七',27989:'参宿四',11767:'北极星',97649:'牛郎星',102098:'天津四',65474:'角宿一',80763:'心宿二',37826:'北河三',49669:'轩辕十四',37279:'南河三',21421:'毕宿五'}
-const catalog=stars.map(([id,ra,dec,mag,bv])=>[Math.cos(ra*rad)*Math.cos(dec*rad),Math.sin(ra*rad)*Math.cos(dec*rad),Math.sin(dec*rad),mag,bv,names[id]])
+const catalog=stars.map(([id,ra,dec,mag,bv])=>[Math.cos(ra*rad)*Math.cos(dec*rad),Math.sin(ra*rad)*Math.cos(dec*rad),Math.sin(dec*rad),mag,bv,names[id],id])
 export const bodies=[
  ['Sun','太阳','#ffba50',23,0,0],['Mercury','水星','#bcaca1',5,88,.387],
  ['Venus','金星','#f3c188',8,224.7,.723],['Earth','地球','#469cff',9,365.26,1],
@@ -84,33 +85,7 @@ export function render(el,s,date,obs){
   const b=bodies[s.selected]
   s.info=s.selected?'距太阳 '+A.HelioVector(b[0],date).Length().toFixed(3)+' AU · 公转约 '+b[4]+' 天':'太阳系中心的恒星，光到达地球约需 8 分 20 秒。'
  }else{
-  disk(c,cx,cy,R,'#081729')
-  for(let j=1;j<=3;j++){c.beginPath();c.arc(cx,cy,R*j/3,0,tau);c.strokeStyle=j===3?'#709ac3':'#213752';c.stroke()}
-  function xy(az,alt){
-   const a=az+s.yaw,r=R*(1-alt/90)
-   return [cx-Math.sin(a)*r,cy-Math.cos(a)*r]
-  }
-  ;['北','东','南','西'].forEach((v,i)=>label(...xy(i*Math.PI/2,-1100/R),v,'#8de3d8',true))
-  const m=A.Rotation_EQJ_HOR(date,obs).rot
-  const bright=[]
-  for(const [x,y,z,mag,bv,name] of catalog){
-   const f=j=>x*m[0][j]+y*m[1][j]+z*m[2][j],up=f(2)
-   if(up<0)continue
-   const [u,v]=xy(Math.atan2(-f(1),f(0)),Math.asin(up)/rad)
-   disk(c,u,v,Math.max(.42,1.55-mag*.24),bv>1?'#ffd4aa':mag>4?'#afc8ed88':'#d7e9ff')
-   if(name)bright.push([u,v+12,name])
-  }
-  const visible=[]
-  bodies.forEach(([name,cn,color],i)=>{
-   if(i===3)return
-   const q=A.Equator(name,date,obs,true,true),p=A.Horizon(date,obs,q.ra,q.dec,'normal')
-   if(p.altitude<0)return
-   const [x,y]=xy(p.azimuth*rad,p.altitude)
-   disk(c,x,y,i===0||i===9?6:3,color);label(x,y-13,cn,color,true)
-   visible.push(cn+' '+Math.round(p.altitude)+'°')
-  })
-  bright.forEach(([x,y,n])=>label(x,y,n))
-  s.info='地平线上方 · 高度角 '+(visible.join('，')||'暂无日月与行星')
+  return dome(c,s,date,obs,catalog,bodies,A,w,h,disk)
  }
  return hits
 }

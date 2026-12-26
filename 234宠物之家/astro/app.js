@@ -1,5 +1,5 @@
 import * as A from './engine.js'
-import {render,bodies} from './scene.js'
+import {render,bodies} from './scene.js?v=dome1'
 const $=s=>document.querySelector(s), view=$('#view'), day=86400000
 const format=t=>new Date(+t+28800000).toISOString().slice(0,19).replace('T',' ')
 const state={sky:false,yaw:-.5,pitch:.82,zoom:1,selected:3}
@@ -42,7 +42,19 @@ function key(parent,name,fn,on){
  el.onclick=e=>{if(!e.detail)act()}
  new ResizeObserver(draw).observe(el);redraw.push(draw)
 }
-function home(sky){Object.assign(state,{sky,yaw:sky?0:-.5,pitch:.82,zoom:1})}
+const walking=new Set()
+function home(sky){
+ walking.clear()
+ Object.assign(state,{sky,yaw:sky?0:-.5,pitch:sky?.38:.82,zoom:1,east:0,north:0,target:null})
+}
+function walk(right,forward){
+ const a=state.yaw
+ state.east+=right*Math.cos(a)+forward*Math.sin(a)
+ state.north+=forward*Math.cos(a)-right*Math.sin(a)
+ const k=Math.max(1,Math.hypot(state.east,state.north)/12)
+ state.east/=k;state.north/=k;dirty=true
+}
+if(location.hash==='#sky')home(true)
 key('nav','太阳系',()=>home(false),()=>!state.sky)
 key('nav','本地星空',()=>home(true),()=>state.sky)
 key('nav','复位',()=>home(state.sky))
@@ -55,35 +67,52 @@ $('#date').onchange=e=>{
 }
 const points=new Map()
 let tap,hits=[]
-function rotate(x,y){state.yaw+=x*.009;state.pitch=Math.max(-1.5,Math.min(1.5,state.pitch+y*.008));dirty=true}
+function rotate(x,y){
+ if(state.sky){
+  const rate=1/(Math.max(view.clientHeight*.62,view.clientWidth*.32)*state.zoom)
+  state.yaw-=x*rate
+  state.pitch=Math.max(-.55,Math.min(Math.PI/2,state.pitch+y*rate))
+  dirty=true;return
+ }
+ state.yaw+=x*.009;state.pitch=Math.max(-1.5,Math.min(1.5,state.pitch+y*.008));dirty=true}
 view.onpointerdown=e=>{
- view.setPointerCapture(e.pointerId);points.set(e.pointerId,e);tap=points.size===1?e:null
+ view.focus({preventScroll:true});view.setPointerCapture(e.pointerId);points.set(e.pointerId,e);tap=points.size===1?e:null
 }
 const dist=(a,b)=>Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY)
 view.onpointermove=e=>{
  const old=points.get(e.pointerId);if(!old)return
  if(tap&&dist(tap,e)>5)tap=null
  const other=[...points.values()].find(p=>p!==old)
- if(other)zoom(dist(e,other)/Math.max(1,dist(old,other)))
+ if(other){
+  if(state.sky)walk((e.clientX-old.clientX)*.016,(old.clientY-e.clientY)*.016)
+  zoom(dist(e,other)/Math.max(1,dist(old,other)))
+ }
  else rotate(e.clientX-old.clientX,e.clientY-old.clientY)
  points.set(e.pointerId,e)
 }
 view.onpointerup=e=>{
  if(tap&&tap.pointerId===e.pointerId){
  const h=hits.map(([x,y,i])=>[Math.hypot(x-e.offsetX,y-e.offsetY),i]).sort((a,b)=>a[0]-b[0])[0]
- if(h&&h[0]<28){state.selected=h[1];dirty=true}
+ if(state.sky){state.target=h&&h[0]<18?h[1]:null;dirty=true}
+ else if(h&&h[0]<28){state.selected=h[1];dirty=true}
  }
  points.delete(e.pointerId);tap=null
 }
 view.onlostpointercapture=view.onpointercancel=e=>{points.delete(e.pointerId);tap=null}
-function clear(){points.clear();tap=null;dirty=true}
+function clear(){walking.clear();points.clear();tap=null;dirty=true}
 window.addEventListener('blur',clear);window.addEventListener('orientationchange',clear)
 view.oncontextmenu=e=>e.preventDefault()
 view.onwheel=e=>{e.preventDefault();zoom(Math.exp(-e.deltaY*.001))}
+view.onblur=clear
+view.onkeyup=e=>walking.delete(e.code)
 view.onkeydown=e=>{
+ if(state.sky){
+  if(['KeyW','KeyA','KeyS','KeyD'].includes(e.code)){walking.add(e.code);e.preventDefault();return}
+  if(e.key==='Enter'||e.key==='Escape'){state.target=e.key==='Enter'?state.center:null;dirty=true;e.preventDefault();return}
+ }
  const d={ArrowLeft:[-10,0],ArrowRight:[10,0],ArrowUp:[0,-10],ArrowDown:[0,10]}[e.key]
  if(!state.sky&&/^[0-8]$/.test(e.key)){state.selected=+e.key;dirty=true}
- else if(d)rotate(...d);else if('+-='.includes(e.key))zoom(e.key==='-'?.8:1.25);else return
+ else if(d)rotate(...(state.sky?d.map(v=>-v*2):d));else if('+-='.includes(e.key))zoom(e.key==='-'?.8:1.25);else return
  e.preventDefault()
 }
 new ResizeObserver(clear).observe(view)
@@ -125,6 +154,10 @@ function moon(date){
 let lastForecast=0
 function frame(now){
  const dt=Math.min(now-prev,250);prev=now
+ if(state.sky&&walking.size){
+  const speed=Math.min(50,dt)*.003
+  walk((walking.has('KeyD')-walking.has('KeyA'))*speed,(walking.has('KeyW')-walking.has('KeyS'))*speed)
+ }
  if(run===2)t=Date.now();else t+=dt*run*Number($('#speed').value)
  if(t<Date.parse('1899-12-31T16:00Z')||t>Date.parse('2100-12-31T15:59:59Z')){
  t=Math.max(Date.parse('1899-12-31T16:00Z'),Math.min(t,Date.parse('2100-12-31T15:59:59Z')));run=0;dirty=true;redraw.forEach(f=>f())
@@ -135,10 +168,10 @@ function frame(now){
  if(document.activeElement!==$('#date'))$('#date').value=format(date).slice(0,16).replace(' ','T')
  if(dirty||now-lastForecast>300){forecast(date);moon(date);lastForecast=now}
  hits=render(view,state,date,observer)
- $('#hint').textContent=state.sky?'仰视星图 · 拖动旋转 · 双指缩放':'拖动旋转 · 双指缩放 · 点选行星或按 0–8'
- $('#title').textContent=state.sky?'地平星图':bodies[state.selected][1]
+ $('#hint').textContent=state.sky?'拖动转头 · 双指移动或缩放 · 点选星体':'拖动旋转 · 双指缩放 · 点选行星或按 0–8'
+ $('#title').textContent=state.sky?'地面观星':bodies[state.selected][1]
  $('#detail').textContent=state.info
- $('#note').textContent=state.sky?'圆心为天顶，外圈为地平线。全天显示恒星位置，未模拟日光、天气与光污染。':'行星大小和轨道间距为示意，方向取自星历。距离单位 AU 为日地平均距离。'
+ $('#note').textContent=state.sky?'点击画面后用 WASD 行走，方向键转头，回车选星，Esc 取消。北为 0°，东为 90°，高度每格 15°。全天显示恒星位置，未模拟日光、天气与光污染。':'行星大小和轨道间距为示意，方向取自星历。距离单位 AU 为日地平均距离。'
  updated=now;dirty=false
  }
  requestAnimationFrame(frame)

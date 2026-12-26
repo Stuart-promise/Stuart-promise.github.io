@@ -7,7 +7,7 @@ header,nav,.row,.stats{display:flex;align-items:center;gap:8px}header{height:82p
 main{display:grid;grid-template-columns:minmax(0,1fr) 318px;gap:16px}
 section,aside{border:1px solid #25354e;background:#0f1b2e;border-radius:20px;overflow:hidden}
 section{display:flex;flex-direction:column}article{position:relative;flex:1;min-height:460px;background:radial-gradient(ellipse at 60% 40%,#14294a,transparent 64%),#040a17}
-#view{position:absolute;width:100%;height:100%;cursor:grab;touch-action:none}
+#view:focus-visible{outline-offset:-3px}#view{position:absolute;width:100%;height:100%;cursor:grab;touch-action:none}
 nav{position:absolute;top:14px;left:14px;right:14px}nav :last-child{margin-left:auto}
 canvas[role]{width:74px;height:40px;cursor:pointer;border-radius:12px;touch-action:manipulation}canvas:focus-visible{outline:3px solid #ffc977}canvas{user-select:none;-webkit-touch-callout:none}
 #hint{position:absolute;bottom:8px;left:0;width:100%;text-align:center;pointer-events:none;font-size:12px;color:#adc2d9}
@@ -17,7 +17,7 @@ footer,aside{padding:18px}footer{border-top:1px solid #243650}#time{font:600 19p
 @media(max-height:500px){header{height:46px}article{min-height:88svh}}
 </style>
 <header><h1>✧ 星空观测站</h1><a href="../study.html#labs-title">返回学习空间 ↗</a></header>
-<main><section><article><canvas tabindex="0" aria-label="天文视图，方向键旋转，加减键缩放，数字 0 到 8 选择太阳和行星" id="view"></canvas><nav></nav><div id="hint"></div></article>
+<main><section><article><canvas tabindex="0" aria-label="天文视图，方向键旋转，星空下 WASD 行走，回车选择中心附近星体，加减键缩放，数字 0 到 8 选择太阳和行星" id="view"></canvas><nav></nav><div id="hint"></div></article>
 <footer><span id="time"></span>　<small>北京时间</small>
 <div class="row"><input type="datetime-local" aria-label="观测时间，北京时间" id="date" min="1900-01-01T00:00" max="2100-12-31T23:59"><select aria-label="模拟速度" id="speed"><option value="1">实时速度</option><option value="3600">每秒 1 小时</option><option selected value="86400">每秒 1 天</option><option value="604800">每秒 7 天</option></select></div>
 <div class="row" id="controls"></div></footer></section>
@@ -27,4 +27,4 @@ footer,aside{padding:18px}footer{border-top:1px solid #243650}#time{font:600 19p
 <hr><h2>日月食预报</h2><div id="events"></div><p>当地日食列出可见过程的食甚时间。月食为全球预报，标注食甚时月亮是否在地平线上方。</p>
 <hr><h2 id="title">太阳系</h2><div id="detail"></div><p id="note"></p></aside></main>
 <p>时间均为 UTC+8，位置只在本机计算。观测太阳请使用合格的专用滤镜。<br>计算与投影 · <a href="https://github.com/cosinekitty/astronomy">Astronomy Engine</a> / <a href="./three-license.txt">Three.js</a>　星表 · <a href="./sky-license.txt">D3-Celestial</a>（筛选至 5.5 等）</p>
-<script type="module" src="app.js"></script></html>
+<script type="module" src="app.js?v=dome1"></script></html>
