@@ -50,7 +50,7 @@
   const gameEntries = new Set((
     'core-keeper exit-the-gungeon luck-be-a-landlord yorg-io-3 yorg-io plants-vs-zombies brotato balatro ' +
     'patricks-parabox probably-stolen spider arcade slay-the-spire stardew-valley ' +
-    'fish-joy fruit-ninja angry-birds coin-tycoon gold-miner fengque uno ddz gomoku xiangqi mines sudoku blocks ' +
+    'fish-joy fruit-ninja angry-birds coin-tycoon gold-miner fengque uno ddz mahjong gomoku xiangqi mines sudoku blocks ' +
     'chess maze-race word-match draw-guess flight checkers animal2048 animal-drop seven-sins reader marble-machine evolve'
   ).split(' '));
   if (window.top === window && location.pathname.startsWith(base.pathname)) {
