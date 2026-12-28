@@ -91,3 +91,19 @@ body.seated{width:100%;overflow:hidden;height:100dvh}
  .mj.seated #actions{bottom:22%}
 
 }
+/* Host controls are attached to the corresponding empty or computer seat. */
+#players .player canvas[role=button]{max-width:126px;margin:8px auto 0;touch-action:none}
+body:not(.seated) #players .player{display:block}
+.seated:not(.mj):not(.playing) .self{bottom:10%}
+.seated:not(.mj):not(.playing) .self .out{bottom:calc(100% + 24cqh)}
+#seat-tools{position:absolute;z-index:3;bottom:8%;left:3.5%}
+.mj #seat-tools{top:2%;bottom:auto;left:auto;right:3.5%}
+#seat-tools canvas{height:clamp(30px,7cqh,42px)!important}
+#bot-dialog{width:min(360px,92vw);padding:18px;gap:10px}
+#bot-dialog h2{font-size:19px;margin:0}
+#bot-list{display:grid;gap:8px}
+.bot-slot{display:grid;grid-template-columns:1fr 100px;gap:10px;align-items:center;font-size:14px}
+@media(max-width:520px){
+ body:not(.seated).mj #players{grid-template-columns:repeat(2,minmax(0,1fr))}
+ body:not(.seated) #players .player{padding:6px 3px}
+}

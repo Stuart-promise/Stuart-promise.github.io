@@ -136,7 +136,8 @@ const picked=new Set()
 let hintIndex=0
 function key(parent,label,fn,width=80,primary=false){
  const k=createKey({label,width,height:42,variant:primary?'primary':'subtle',accent:'#8b411e'},()=>{note('');fn()})
- $(parent).append(k)
+ const holder=typeof parent==='string'?$(parent):parent
+ holder.append(k)
  k.addEventListener('touchend',e=>{if(e.cancelable)e.preventDefault()},{passive:false})
  return k
 }
@@ -208,11 +209,56 @@ function paintHand(){
  $('mine').textContent=picked.size?'已选 '+picked.size+' 张':''
  play.update({disabled:!canAct()||!picked.size||state.turn!==state.you||state.paused})
 }
+const editSeats=key('seat-tools','调整电脑',()=>openDialog('bot-dialog'),96)
+key('bot-close','返回牌桌',()=>closeDialog('bot-dialog'), '100%')
+const seatKeys=new Map()
+function seats(s){
+ const done=s.phase==='finished'
+ const host=s.host===s.you&&s.phase!=='playing'
+ const available=host&&s.players.some(p=>!p||p.bot)
+ $('seat-tools').hidden=!available||!done
+ editSeats.update({disabled:!canAct()})
+ if(!done&&s.phase==='lobby'&&live()){
+  const free=s.players.filter(p=>!p).length
+  const waiting=s.players.filter(p=>p?.online&&!p.ready).length
+  $('status').textContent=s.players.some(p=>p&&!p.online)?'等待玩家重连':free?'还有 '+free+' 个空位':
+   waiting?(!me().ready?'等待你准备':'等待其他玩家准备'):host?'准备完毕，可以发牌':'等待房主发牌'
+  if(!mj)$('last').textContent=free?'好友可通过房间码加入':''
+ }
+ if(!available||!done)closeDialog('bot-dialog')
+ const list=$('bot-list')
+ list.replaceChildren()
+ if(!available)return
+ s.players.forEach((p,i)=>{
+  if(p&&!p.bot)return
+  const add=!p
+  const label=add?'添加电脑':'移除电脑'
+  const title=(i+1)+' 号位'
+  const slot=done?element('div','bot-slot'):$('players').children[i]
+  if(done){
+   slot.append(element('span','',title+' · '+(p?.name||'空位')))
+   list.append(slot)
+  }
+  const id=i+':'+add
+  if(!seatKeys.has(id)){
+   const k=key(slot,label,()=>{
+    if(!canAct()||state.host!==state.you||state.phase==='playing')return
+    closeDialog('bot-dialog')
+    action('bot',{seat:i,add})
+   },'100%',add)
+   seatKeys.set(id,k)
+  }
+  const k=seatKeys.get(id)
+  slot.append(k)
+  k.update({disabled:!canAct(),ariaLabel:title+' '+label})
+ })
+}
 function render(){
  const idle=connection==='idle'
  $('entry').hidden=!!state;$('room').hidden=!state
  create.update({disabled:!idle});join.update({disabled:!idle})
  if(!state){
+  closeDialog('bot-dialog')
   document.body.classList.remove('playing','seated')
   $('hand').replaceChildren();handKey='';picked.clear()
   if(!idle)note(connection==='connecting'?'正在入座…':'正在恢复座位…')
@@ -223,6 +269,7 @@ function render(){
  document.body.classList.toggle('playing',playing)
  if(mj){
   renderMahjong({s,active:canAct()&&!s.paused,live:live(),action,key,ready,start,picked})
+  seats(s)
   return
  }
  const name=i=>s.players[i]?.name||'空位'
@@ -254,6 +301,7 @@ function render(){
   }
   return el
  }))
+ seats(s)
  $('bottom').replaceChildren(...(s.bottom||[]).map(i=>card(i)))
 
  const who=mine?'轮到你':name(s.turn)
