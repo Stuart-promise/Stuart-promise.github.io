@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>三人斗地主 · 234宠物之家</title><link rel="icon" href="data:,">
+<link rel="stylesheet" href="table.css">
+<script src="../room-config.js"></script><script data-game-account src="../account.js?v=ddz1"></script>
+</head><body>
+<header><a href="../games.html">‹ 游戏大厅</a><b>♠　小院牌社</b><div id="full"></div></header>
+<main>
+<div id="notice" role="status"></div>
+<section id="entry">
+ <div class="hero"><div class="poster" aria-hidden="true"><i>Q<br>♥</i><i>K<br>♠</i><i>A<br>♦</i></div>
+ <small>好友专桌　 /　 3 人联机</small><h1>三人斗地主</h1>
+ <p>约两位好友，叫分定地主。出牌赢局分，不消耗账号积分。</p></div>
+ <div class="box"><h2>入座</h2><label>牌桌昵称<input id="nickname" maxlength="16" placeholder="输入昵称，可留空" autocomplete="off"></label>
+ <div id="create"></div><hr>
+ <label>已有房间码<input id="room-input" inputmode="numeric" maxlength="7" placeholder="6 位数字" autocomplete="off"></label>
+ <div id="join"></div><small>无需注册即可同桌 · 断线保留座位 90 秒</small></div>
+</section>
+<section id="room" hidden>
+ <div class="bar"><strong id="code"></strong><div class="row" id="share"></div></div>
+ <input id="invite-fallback" readonly hidden aria-label="邀请链接">
+ <div id="social" class="row" hidden><select id="friend" aria-label="站内好友"></select></div>
+ <div class="felt">
+  <div id="players"></div>
+  <div class="center"><div id="bottom"></div><div id="status" aria-live="polite"></div>
+  <div id="trick"></div><div id="last"></div></div>
+  <div id="actions" class="row"></div>
+  <div id="hand" aria-label="我的手牌"></div>
+  <div id="mine"></div>
+ </div>
+ <div id="history"></div>
+</section>
+<section id="help"><h3>牌桌规则</h3>
+<p>三人准备后房主发牌，每人 17 张。随机一位先叫分，轮流叫更高分或不叫。叫 3 分立即成为地主，三人都不叫则重发。地主获得 3 张底牌并先出。</p>
+<p>点牌选中，再点取消。顺子至少 5 张，连对至少 3 对，飞机至少 2 组三张，可带等量单张或对子。支持三带一、三带二、四带二、四带两对。2 和王不参与连续牌型。两人不出后重新领出。</p>
+<p>地主先出完则地主胜，否则两名农民胜。炸弹、王炸、春天和反春各翻倍。每位农民的局分为叫分乘倍数，地主按两份计。只记本局。</p>
+<small>牌型与提示采用 <a href="https://github.com/kwai/DouZero">DouZero</a> 的规则代码 · <a href="LICENSE.txt">Apache 2.0</a></small></section>
+</main>
+<dialog id="leave-dialog"><h2>离开牌桌？</h2><p>主动离开会取消正在进行的牌局。</p><div class="row" id="confirm"></div></dialog>
+<script type="module" src="app.mjs"></script></body></html>

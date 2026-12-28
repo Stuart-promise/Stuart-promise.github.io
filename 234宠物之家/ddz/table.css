@@ -1,0 +1,35 @@
+*{box-sizing:border-box}body{margin:0 auto;width:min(1120px,94%);font:16px/1.55 system-ui,"Microsoft YaHei",sans-serif;color:#fff7df;background:radial-gradient(ellipse at top,#17594b,#082e2b 60%,#062421) #062421}
+[hidden]{display:none!important}header,.bar,.row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}header,.bar{justify-content:space-between;padding:12px 0}header{border-bottom:1px solid #ffffff21;letter-spacing:1px}a{color:#ffdc96;text-decoration:none}h1,h2,h3,p{margin:0 0 10px}small,p{color:#c1dcd0}h1{font-size:clamp(36px,6vw,74px);letter-spacing:3px;margin:8px 0;line-height:1.2}
+#notice:not(:empty){padding:8px;color:#ffda91;text-align:center;background:#052922;border-radius:12px}
+#entry{display:grid;grid-template-columns:1.3fr 1fr;gap:6%;padding:6% 4%;align-items:center}.hero{text-align:center}
+.poster{height:210px;display:flex;justify-content:center;align-items:center;margin-bottom:14px}
+i{display:block;width:125px;height:172px;text-align:left;background:linear-gradient(120deg,white,#ffecca);font:900 40px/1 Georgia;padding:15px;color:#bd342f;box-shadow:0 12px 22px #09221f55;border-radius:13px;transform:rotate(-19deg);margin:0 -20px}
+i:nth-child(2){transform:translateY(-18px);color:#133d36}i:last-child{transform:rotate(19deg)}
+.box,dialog{border-radius:24px;border:1px solid #c3dfc760;background:#123e36;color:#fff6d7;padding:26px;display:grid;gap:14px;min-width:0}
+dialog:not([open]){display:none}dialog::backdrop{background:#031919b5}
+label{display:grid;gap:6px}input,select{font:inherit;max-width:100%;min-width:0;border-radius:12px;padding:11px;background:#fffdf3;border:0;color:#193a32}
+hr{margin:4px 0;border:0;border-top:1px solid #ffffff33}
+#help{padding:18px 0 42px;font-size:14px;border-top:1px solid #ffffff22}
+canvas{display:block}canvas[role=button]{cursor:pointer;touch-action:manipulation;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;border-radius:10px}
+canvas:focus-visible{outline:3px solid #f9c46a;outline-offset:1px}canvas[aria-disabled=true]{cursor:default}
+#code{font-size:21px;letter-spacing:2px;color:#ffda91}#social{padding-bottom:10px}#friend{max-width:58%}
+.felt{padding:18px;background:radial-gradient(ellipse,#267963,#104c43);border:5px solid #987750;outline:1px solid #dfbb82;box-shadow:inset 0 0 42px #00191573;border-radius:32px;text-align:center}
+#players{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.player{border:1px solid #ffffff38;background:#082e2d7a;border-radius:16px;padding:10px;min-width:0}
+.player b,.player span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.player span,#mine,#last{color:#cde8da;font-size:14px}.turn{border-color:#ffd386;box-shadow:0 0 0 2px #ffd386;color:#ffdf97}
+.center{display:grid;align-content:center;min-height:210px;gap:8px;padding:12px 0}
+#bottom,#trick,#hand,#actions{display:flex;flex-wrap:wrap;justify-content:center;gap:5px}
+#status{font-weight:700;font-size:20px;color:#ffe5a6}#trick canvas{width:37px;height:52px}#bottom canvas{width:30px;height:42px}
+#hand{margin:18px auto 8px;gap:16px 4px}#hand canvas{width:min(64px,calc((100% - 38px)/10));height:auto;transition:transform .1s}
+#hand canvas[aria-pressed=true]{transform:translateY(-11px);box-shadow:0 0 0 3px #ffe096}
+#history{font-size:14px;line-height:1.8;color:#bddad0;margin:14px 0;overflow-wrap:anywhere}
+@media(max-width:740px){#entry{grid-template-columns:1fr;padding:22px 0;gap:16px}.poster{height:98px;margin:0 auto 14px}i{width:65px;height:86px;font-size:22px;padding:7px;margin:0 -9px;border-radius:7px}i:nth-child(2){transform:translateY(-7px)}.hero p{font-size:14px}.box{padding:18px;gap:10px}header{font-size:14px;padding:6px 0}.felt{padding:10px 6px;border-width:3px;border-radius:19px}#players{gap:5px}.player{padding:7px 2px;font-size:13px}.player span,#last,#mine{font-size:12px}#status{font-size:16px}#hand canvas{border-radius:5px;width:calc((100% - 28px)/7)}#trick canvas{width:27px;height:38px}.center{min-height:155px;gap:5px}#share,#actions{gap:5px}.bar{padding:7px 0}#code{font-size:16px}}
+@media(orientation:landscape) and (max-height:540px){body{width:98%}header{padding:2px 0}.bar{padding:3px 0}.felt{padding:6px}.player{padding:3px;display:flex;justify-content:space-around;font-size:13px}.center{min-height:84px;gap:3px;padding:4px 0}#hand{gap:12px 2px}#hand canvas{width:calc((100% - 40px)/20);border-radius:4px}#bottom canvas{height:28px;width:20px}#trick canvas{width:22px;height:31px}#status{font-size:15px}#mine{font-size:12px}}
+
+@media(orientation:landscape) and (max-height:540px){
+ .playing header{display:none}.playing .center{display:flex;align-items:center;flex-wrap:wrap;justify-content:center;gap:6px 12px;min-height:66px}
+ .playing #last{max-width:35%;overflow-wrap:anywhere}
+ .playing #trick{order:3;gap:2px}.playing #hand{margin:13px auto 3px}
+ .playing #hand canvas{max-height:55px}
+}
