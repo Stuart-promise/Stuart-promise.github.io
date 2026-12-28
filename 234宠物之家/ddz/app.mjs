@@ -1,3 +1,4 @@
+import {changed,initSound,pick} from './audio.mjs'
 const $=id=>document.getElementById(id);
 const KEY='pet234:ddz:resume:v1';
 let socket=null,state=null,credentials=null,connection='idle',generation=0,pending=null;
@@ -51,7 +52,7 @@ function connect(mode,code){
     url.protocol=url.protocol==='https:'?'wss:':'ws:';
     socket=new WebSocket(url);
   }catch{stop('房间服务未能加载，请刷新页面后重试。');return;}
-  const current=socket;let welcomed=false;
+  const current=socket;let welcomed=false,firstState=true;
   connectTimeout=setTimeout(()=>{if(run!==generation)return;current.close();if(credentials)reconnect();else stop('连接房间超时，请检查网络后重试。');},12000);
   current.onopen=()=>{
     if(run!==generation)return;lastMessage=Date.now();
@@ -79,7 +80,8 @@ function connect(mode,code){
         hintIndex=0
       }
       if(!state&&mode==='join')acceptSeat(packet.code)
-      state=packet;receivedAt=Date.now();
+      const before=state;state=packet;receivedAt=Date.now();
+      if(!firstState)changed(before,packet);firstState=false;
       render();
       if(storeWarning){note('浏览器不允许保存临时座位，当前可正常玩；刷新页面后可能无法恢复。');storeWarning=false;}
     }else if(packet.type==='ack'){
@@ -136,6 +138,7 @@ function key(parent,label,fn,width=80,primary=false){
  k.addEventListener('touchend',e=>{if(e.cancelable)e.preventDefault()},{passive:false})
  return k
 }
+initSound(key)
 const create=key('create','创建三人房间',()=>connect('create'),'100%',true)
 const join=key('join','加入牌桌',()=>connect('join',$('room-input').value),'100%')
 key('full','全屏',full,64)
@@ -182,7 +185,7 @@ function card(i,interactive=false){
  el.setAttribute('aria-label',(joker?'':['黑桃','红桃','梅花','方块'][i%4])+face(i))
  if(interactive){
   el.setAttribute('role','button');el.tabIndex=0;el.dataset.card=i
-  const toggle=()=>{if(!state?.hand.includes(i))return;picked.has(i)?picked.delete(i):picked.add(i);paintHand()}
+  const toggle=()=>{if(!state?.hand.includes(i))return;picked.has(i)?picked.delete(i):picked.add(i);paintHand();pick(picked.has(i))}
   el.oncontextmenu=e=>e.preventDefault()
   el.onpointerdown=e=>{if(down==null&&!e.button){el.setPointerCapture(e.pointerId);down=e.pointerId;draw()}}
   el.onpointerup=e=>{if(down===e.pointerId){down=null;draw();if(document.elementFromPoint(e.clientX,e.clientY)===el)toggle()}}
