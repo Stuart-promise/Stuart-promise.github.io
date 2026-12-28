@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>四人麻将 · 234宠物之家</title><link rel="icon" href="data:,">
+<link rel="stylesheet" href="../ddz/table.css?v=land1">
+<script src="../room-config.js"></script><script data-game-account src="../account.js?v=ddz1"></script>
+<link rel="stylesheet" href="../ddz/land.css?v=1"></head><body class="mj">
+<header><a href="../games.html">‹ 游戏大厅</a><b>小院雀馆</b><div id="full"></div></header>
+<main>
+<div class="row" id="sound" role="group" aria-label="牌桌声音"></div>
+<div id="notice" role="status"></div>
+<section id="entry">
+ <div class="hero"><div class="poster" aria-hidden="true"><i>五<br>萬</i><i>發</i><i>中</i></div>
+ <small>好友联机</small><h1>四人麻将</h1>
+ <p>四人联机，轮流坐庄。单局计分，不扣账号积分。</p></div>
+ <div class="box"><h2>入座</h2><label>牌桌昵称<input id="nickname" maxlength="16" placeholder="输入昵称，可留空" autocomplete="off"></label>
+ <label>开房玩法<select id="rule"><option value="classic">经典推倒胡 · 136 张</option><option value="self">只许自摸 · 136 张</option><option value="simple">无字牌 · 108 张 · 不吃</option></select></label><div id="create"></div><hr>
+ <label>已有房间码<input id="room-input" inputmode="numeric" maxlength="7" placeholder="6 位数字" autocomplete="off"></label>
+ <div id="join"></div><small>游客可加入 · 断线后保留座位 90 秒</small></div>
+</section>
+<section id="room" hidden>
+ <div class="bar"><strong id="code"></strong><div class="row" id="share"></div></div>
+ <input id="invite-fallback" readonly hidden aria-label="邀请链接">
+ <div id="social" class="row" hidden><select id="friend" aria-label="站内好友"></select></div>
+ <div class="felt">
+  <div id="players"></div>
+  <div class="center"><div id="bottom"></div><div id="status" aria-live="polite"></div>
+  <div id="last"></div></div>
+  <div id="actions" class="row"></div>
+  <div id="hand" aria-label="我的手牌"></div>
+  <div id="mine"></div>
+ </div>
+ <div id="history"></div>
+</section>
+<section id="help"><h3>牌桌规则</h3>
+<p><strong>经典推倒胡</strong>　万、筒、条和字牌共 136 张。可吃上家、碰、杠、自摸或胡别人打出的牌。</p>
+<p><strong>只许自摸</strong>　同样使用 136 张牌，可吃碰杠，只能胡自己摸到的牌。</p>
+<p><strong>无字牌</strong>　只用万、筒、条，共 108 张。可碰、杠、自摸或接炮，不能吃。</p>
+<p>庄家先打，之后按座次自动摸牌。选牌后按「打出」。响应顺序为胡、碰杠、吃，多人可胡时按出牌顺序由近到远，仅一人胡。杠后补摸，不抢杠，暗杠亮明。</p>
+<p>四组顺子或刻子（含杠）加一对将牌即可胡，也可胡七对、十三幺。自摸每家付 1 分，接炮由放炮者付 1 分。牌墙摸完且无人胡牌则流局。</p>
+<small>胡牌判定采用 <a href="https://github.com/MahjongRepository/mahjong">MahjongRepository/mahjong</a> · <a href="LICENSE.txt">MIT</a></small></section>
+</main>
+<dialog id="leave-dialog"><h2>离开牌桌？</h2><p>主动离开会取消正在进行的牌局。</p><div class="row" id="confirm"></div></dialog>
+<script type="module" src="../ddz/app.mjs?v=land1"></script></body></html>

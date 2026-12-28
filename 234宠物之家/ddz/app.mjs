@@ -1,6 +1,8 @@
 import {changed,initSound,pick} from './audio.mjs'
 const $=id=>document.getElementById(id);
-const KEY='pet234:ddz:resume:v1';
+import {renderMahjong} from '../mahjong/board.mjs'
+const mj=document.body.classList.contains('mj')
+const KEY=mj?'pet234:mahjong:resume:v1':'pet234:ddz:resume:v1';
 let socket=null,state=null,credentials=null,connection='idle',generation=0,pending=null;
 let heartbeat,connectTimeout,retryTimer,actionTimeout,retryDeadline=0,retryCount=0,lastMessage=0,receivedAt=0;
 let handKey='',suspended=false,nicknameEdited=false,storeWarning=false;
@@ -40,14 +42,14 @@ function connect(mode,code){
     if(!globalThis.crypto?.getRandomValues){note('请使用支持安全随机数的新版浏览器。');return;}
     pending=null;state=null;retryDeadline=0;retryCount=0;note('');credentials=null;persist();
     code=codeOf(code);
-    connect.hello={type:'hello',version:1,mode,name,...(mode==='join'?{code}:{})};
+    connect.hello={type:'hello',version:1,mode,name,...(mj?{rule:$('rule').value}:{}),...(mode==='join'?{code}:{})};
   }else if(!credentials)return;
   ++generation;const run=generation;clearTimers();const old=socket;socket=null;if(old)old.close();
   if(mode==='resume'&&!retryDeadline)retryDeadline=Date.now()+90000;
   connection=mode==='resume'?'reconnecting':'connecting';render();
   let url;
   try{
-    url=new URL('/v1/uno/ddz/ws',window.ROOM_SERVER);
+    url=new URL(mj?'/v1/uno/mahjong/ws':'/v1/uno/ddz/ws',window.ROOM_SERVER);
     if(!['https:','http:'].includes(url.protocol)||(location.protocol==='https:'&&url.protocol!=='https:'))throw Error();
     url.protocol=url.protocol==='https:'?'wss:':'ws:';
     socket=new WebSocket(url);
@@ -74,14 +76,14 @@ function connect(mode,code){
       clearTimeout(connectTimeout);connection='online';retryCount=0;retryDeadline=0;
       if(pending&&packet.revision>=pending.revision+1){pending=null;clearTimeout(actionTimeout);}
       if(state?.phase==='playing'&&packet.phase==='lobby')note(packet.log?.[packet.log.length-1]?.text||'本局已取消，三人重新准备后可开局。');
-      if(!state)note('');
+      if(!state||state.phase!==packet.phase)note('');
       if(state?.revision!==packet.revision){
         if(state?.hand.join(',')!==packet.hand.join(',')||state?.phase!==packet.phase)picked.clear()
         hintIndex=0
       }
-      if(!state&&mode==='join')acceptSeat(packet.code)
+      if(!mj&&!state&&mode==='join')acceptSeat(packet.code)
       const before=state;state=packet;receivedAt=Date.now();
-      if(!firstState)changed(before,packet);firstState=false;
+      if(!mj&&!firstState)changed(before,packet);firstState=false;
       render();
       if(storeWarning){note('浏览器不允许保存临时座位，当前可正常玩；刷新页面后可能无法恢复。');storeWarning=false;}
     }else if(packet.type==='ack'){
@@ -108,7 +110,7 @@ function action(actionName,extra={}){
 }
 function invite(){const url=new URL('./',location.href);url.searchParams.set('room',credentials.code);return url.href;}
 async function copy(text){
-  try{await navigator.clipboard.writeText(text);$('invite-fallback').hidden=true;note(/^d{6}$/.test(text)?'房间码已复制':'邀请链接已复制');}
+  try{await navigator.clipboard.writeText(text);$('invite-fallback').hidden=true;note(/^\d{6}$/.test(text)?'房间码已复制':'邀请链接已复制');}
   catch{$('invite-fallback').value=text;$('invite-fallback').hidden=false;$('invite-fallback').focus();$('invite-fallback').select();note('自动复制失败，可手动复制下方内容。');}
 }
 function leave(){
@@ -138,8 +140,9 @@ function key(parent,label,fn,width=80,primary=false){
  k.addEventListener('touchend',e=>{if(e.cancelable)e.preventDefault()},{passive:false})
  return k
 }
-initSound(key)
-const create=key('create','创建三人房间',()=>connect('create'),'100%',true)
+if(!mj)initSound(key)
+document.addEventListener('contextmenu',e=>{if(e.target.matches('canvas[role=button]'))e.preventDefault()})
+const create=key('create',mj?'创建四人房间':'创建三人房间',()=>connect('create'),'100%',true)
 const join=key('join','加入牌桌',()=>connect('join',$('room-input').value),'100%')
 key('full','全屏',full,64)
 key('share','复制邀请',()=>copy(invite()),88)
@@ -149,11 +152,11 @@ key('confirm','留下',()=>closeDialog('leave-dialog'))
 key('confirm','确认离开',leave,92,true)
 const ready=key('actions','准备',()=>action('ready',{ready:!me().ready}),102,true)
 const start=key('actions','开始发牌',()=>action('start'),100)
-const bids=['不叫','1 分','2 分','3 分'].map((name,bid)=>key('actions',name,()=>action('bid',{bid}),65,bid===3))
-const pass=key('actions','不出',()=>action('pass'),64)
-const suggest=key('actions','提示',hint,64)
-const clear=key('actions','重选',()=>{picked.clear();paintHand()},64)
-const play=key('actions','出牌',()=>action('play',{cards:[...picked]}),78,true)
+const bids=mj?[]:['不叫','1 分','2 分','3 分'].map((name,bid)=>key('actions',name,()=>action('bid',{bid}),65,bid===3))
+const pass=!mj&&key('actions','不出',()=>action('pass'),64)
+const suggest=!mj&&key('actions','提示',hint,64)
+const clear=!mj&&key('actions','重选',()=>{picked.clear();paintHand()},64)
+const play=!mj&&key('actions','出牌',()=>action('play',{cards:[...picked]}),78,true)
 $('nickname').oninput=()=>nicknameEdited=true
 $('room-input').oninput=()=>{$('room-input').value=codeOf($('room-input').value).replace(/\D/g,'').slice(0,6)}
 $('room-input').onkeydown=e=>{if(e.key==='Enter'&&connection==='idle')connect('join',$('room-input').value)}
@@ -202,7 +205,7 @@ window.addEventListener('blur',()=>{for(const el of document.querySelectorAll('#
 function paintHand(){
  for(const el of $('hand').children)el.repaint()
  if(!state)return
- $('mine').textContent=state.hand.length?'我的手牌 '+state.hand.length+' 张　·　已选 '+picked.size+' 张':''
+ $('mine').textContent=picked.size?'已选 '+picked.size+' 张':''
  play.update({disabled:!canAct()||!picked.size||state.turn!==state.you||state.paused})
 }
 function render(){
@@ -210,26 +213,50 @@ function render(){
  $('entry').hidden=!!state;$('room').hidden=!state
  create.update({disabled:!idle});join.update({disabled:!idle})
  if(!state){
-  document.body.classList.remove('playing')
+  document.body.classList.remove('playing','seated')
   $('hand').replaceChildren();handKey='';picked.clear()
   if(!idle)note(connection==='connecting'?'正在入座…':'正在恢复座位…')
   return
  }
  const s=state,playing=s.phase==='playing',bidding=playing&&s.landlord==null,done=s.phase==='finished',mine=s.turn===s.you
+ document.body.classList.toggle('seated',playing||done)
+ document.body.classList.toggle('playing',playing)
+ if(mj){
+  renderMahjong({s,active:canAct()&&!s.paused,live:live(),action,key,ready,start,picked})
+  return
+ }
  const name=i=>s.players[i]?.name||'空位'
  const role=i=>s.landlord==null?'':s.landlord===i?'地主':'农民'
  $('code').textContent='房间 '+s.code
- $('social').hidden=playing||!PetAccount.session||s.players.every(Boolean)
+ $('social').hidden=playing||done||!PetAccount.session||s.players.every(Boolean)
  $('players').replaceChildren(...s.players.map((p,i)=>{
   const el=element('div','player'+(s.turn===i?' turn':''))
   el.append(element('b','',(i+1)+' · '+name(i)+(i===s.you?'（我）':'')))
   const detail=p?(!p.online?'断线':playing?role(i)+' '+p.count+' 张':(done?role(i)+' '+(s.scores[i]>0?'+':'')+s.scores[i]+'　':'')+(p.ready?'已准备':'未准备')):'等待入座'
-  el.append(element('span','',(i===s.host?'房主 · ':'')+detail));return el
+  el.append(element('span','',(i===s.host?'房主 · ':'')+detail))
+  const side=['self','right','left'][(i-s.you+3)%3]
+  el.classList.add(side)
+  if(playing&&side!=='self'){
+   const back=element('div','backs')
+   back.setAttribute('aria-hidden','true')
+   for(let j=0;j<p.count;j++)back.append(element('em'))
+   el.append(back)
+  }
+  const play=s.plays?.[i]??(i===s.leader?s.trick:null)
+  if(play){
+   const out=element('div','out')
+   if(!play.length)out.textContent='不出'
+   else {
+    out.style.setProperty('--cols',Math.min(10,play.length))
+    out.append(...play.map(t=>card(t)))
+   }
+   el.append(out)
+  }
+  return el
  }))
  $('bottom').replaceChildren(...(s.bottom||[]).map(i=>card(i)))
- $('trick').replaceChildren(...(s.trick||[]).map(i=>card(i)))
+
  const who=mine?'轮到你':name(s.turn)
- document.body.classList.toggle('playing',playing)
  const status=!live()?'正在重连…':s.paused?'有人断线，保留座位 90 秒':done?
   ((s.winner===s.landlord)===(s.you===s.landlord)?'你赢了！':'本局落败 · ')+(s.winner===s.landlord?'地主胜':'农民胜')+' '+s.spring:
   !playing?(s.canStart?'准备完毕，请房主发牌':s.players.every(p=>p?.ready)?'等待房主发牌':'等待三人入座并准备'):
@@ -244,6 +271,7 @@ function render(){
  for(const k of [pass,suggest,clear,play]){
   k.hidden=!playing||bidding||!mine;k.update({disabled:!canAct()||s.paused||k===pass&&s.leader==null})
  }
+ $('hand').style.setProperty('--cards',Math.max(1,s.hand.length))
  const signature=s.hand.join(',')
  if(handKey!==signature){handKey=signature;$('hand').replaceChildren(...s.hand.map(i=>card(i,true)))}
  paintHand()
@@ -258,6 +286,7 @@ async function acceptSeat(code){
   }
  }catch{/* Joining by room code also works without an account. */}
 }
+if(!mj){
 key('social','邀请好友',async()=>{
  const uid=Number($('friend').value)
  if(!uid||!state)return note('请先选择一位好友。')
@@ -272,7 +301,7 @@ PetAccount.ready.then(async()=>{
  const {friends}=await PetAccount.request('/v1/social')
  for(const f of friends)$('friend').add(new Option(f.remark||f.nickname,String(f.uid)))
 }).catch(()=>{})
-
+}
 
 if(/^\d{6}$/.test(invited)){$('room-input').value=invited;note('已填入房间码，昵称选填。');}
 credentials=readSaved();

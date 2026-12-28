@@ -50,7 +50,7 @@
       title: 'h3, strong', description: 'p, small'
     },
     {
-      path: './games.html?v=ddz1', selector: 'a.game-tile', group: '游戏大厅',
+      path: './games.html?v=mahjong1', selector: 'a.game-tile', group: '游戏大厅',
       title: 'h3', description: 'p'
     },
     {

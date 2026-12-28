@@ -1,0 +1,93 @@
+/* During play the table owns the viewport, including portrait WebViews. */
+body.seated{width:100%;overflow:hidden;height:100dvh}
+.seated header,.seated #help,.seated #history,.seated #social,.seated #share canvas:not(:last-child){display:none}
+.seated main{position:fixed;inset:0;container-type:size;width:100dvw;height:100dvh;isolation:isolate}
+@media(orientation:portrait){
+ .seated main{inset:0 auto auto 100%;width:100dvh;height:100dvw;transform-origin:0 0;transform:rotate(90deg)}
+ .seated dialog{transform:rotate(90deg)}
+}
+.seated .felt{position:absolute;inset:0;padding:0;border:0;border-radius:0;outline:none;background:radial-gradient(ellipse at 50% 26%,#22735e,#105349 57%,#08312e);box-shadow:inset 0 0 0 3px #ae905d,inset 0 0 80px #021d1d90}
+.seated .felt:before{content:"";position:absolute;inset:5% 4%;border:1px solid #eed89333;border-radius:36% / 44%;pointer-events:none}
+.seated .bar,.seated #sound{position:absolute;top:1.5cqh;margin:0;padding:0;z-index:3;gap:6px}
+.seated .bar{left:3.5%;flex-direction:row-reverse}
+.seated #sound{right:3.5%;float:none}
+.seated #code{font-size:clamp(11px,2.5cqh,16px);letter-spacing:.5px}
+.seated .row canvas{height:clamp(30px,8.5cqh,44px)!important;touch-action:none}
+.seated #notice:not(:empty){position:absolute;left:50%;top:10%;transform:translateX(-50%);z-index:5;padding:3px 10px;font-size:13px;pointer-events:none}
+.seated #players{display:contents}
+.seated .player{position:absolute;display:block;width:23%;padding:.6cqh .5cqw;border-radius:12px;line-height:1.25;font-size:clamp(12px,3.1cqh,21px)}
+.seated .player b,.seated .player span{display:block}
+.seated .player span,.seated #mine,.seated #last,.seated #bottom{font-size:clamp(11px,2.6cqh,16px)}
+.seated .left{top:16%;left:4%}.seated .right{top:16%;right:4%}
+.seated .self{bottom:23%;left:50%;transform:translateX(-50%);width:28%}
+.seated .self b,.seated .self span{display:inline-block;vertical-align:middle;max-width:50%}
+.seated .player b{padding:0 .5cqw}
+.seated .turn{background:#482e17c9;border-color:#ffdb89;color:#ffdf97;box-shadow:0 0 0 1px #ffce78,0 0 22px #ffd26930}
+.seated .center,.playing.seated .center{position:absolute;display:flex;flex-direction:column;flex-wrap:nowrap;justify-content:center;align-items:center;min-height:0;width:38%;top:3%;left:31%;padding:0;gap:.5cqh}
+.seated #status,.seated #last,.playing.seated #last{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;line-height:1.35}
+.seated #status{font-size:clamp(14px,3.6cqh,24px)}
+.seated #bottom canvas{width:7cqh;height:10cqh;max-width:5cqw}
+.seated #actions{position:absolute;bottom:30%;left:50%;transform:translateX(-50%);gap:6px;flex-wrap:nowrap;z-index:2}
+.seated:not(.playing) #actions{bottom:26%}
+.seated:not(.playing) .self{bottom:15%}
+.seated:not(.playing) #hand,.seated:not(.playing) #mine{display:none}
+.seated #hand,.playing.seated #hand{position:absolute;width:94%;bottom:2.5%;left:3%;margin:0;flex-wrap:nowrap;gap:.24cqw;align-items:end}
+.seated #hand canvas,.playing.seated #hand canvas{width:min(13cqh,calc(92cqw / var(--cards,14) - .24cqw));height:auto;max-height:none;touch-action:none;border-radius:6px}
+.seated #hand canvas[aria-pressed=true]{transform:translateY(-2.2cqh)}
+.seated #mine{position:absolute;left:68%;bottom:24%}
+.out{position:absolute;top:calc(100% + 2cqh);width:max-content;left:50%;transform:translateX(-50%);display:grid;grid-template-columns:repeat(var(--cols,1),auto);gap:2px;color:#ffda91;font-weight:700}
+.out canvas{width:min(2.65cqw,6.5cqh);height:auto}
+.out:has(canvas:nth-child(-n+5):last-child) canvas{width:min(4.4cqw,10cqh)}
+.backs{position:absolute;top:calc(100% + 1.8cqh);left:50%;transform:translateX(-50%);display:flex;justify-content:center}
+.backs em{height:7.5cqh;width:5cqh;border:1px solid #ffeed2;border-radius:4px;background:repeating-linear-gradient(45deg,#a44a33 0 2px,#d57955 2px 4px);box-shadow:0 2px 4px #10322966}
+.backs em+em{margin-left:calc(.94cqw - 5cqh)}
+.backs+.out{top:calc(100% + 12cqh)}
+.seated #hand canvas,.out canvas,.seated #bottom canvas{filter:drop-shadow(0 2px 1px #012c2599)}
+.seated .row canvas:focus-visible{outline-offset:1px}
+.seated:not(.mj) .self{bottom:23.3%}
+.seated:not(.mj).playing #actions{bottom:32%}
+.self .out{top:auto;bottom:calc(100% + 13cqh)}
+.seated:not(.playing) .self .out{bottom:calc(100% + 17cqh)}
+.seated:not(.mj) .self{width:33%}
+.seated:not(.mj) .self b{max-width:44%}
+.seated:not(.mj) .self span{max-width:56%}
+.mj .poster i{display:grid;place-content:center;text-align:center;font-family:KaiTi,serif;font-size:clamp(30px,5vw,62px);box-shadow:0 6px #b8a27c,0 14px #35836c,0 22px 28px #05282280}
+.mj #players{grid-template-columns:repeat(4,minmax(0,1fr))}
+.mj.seated .player{display:contents}
+.mj.seated .badge{position:absolute;width:23%;padding:.4cqh .3cqw;border:1px solid #ffffff38;background:#082e2daa;border-radius:12px}
+.mj.seated .turn .badge{border-color:#ffdc8a;background:#50371f}
+.mj.seated .across .badge{top:2%;left:38.5%}
+.mj.seated .left .badge,.mj.seated .right .badge{top:19%}
+.mj.seated .left .badge{left:3%}.mj.seated .right .badge{right:3%}
+.mj.seated .self .badge{bottom:22%;left:2%;width:26%}
+.mj.seated .center{width:33%;left:33.5%;top:46%;transform:translateY(-50%);color:#f4ddab;line-height:1.2;border:1px solid #ffe5ab52;border-radius:14px;background:#07312e88;padding:.8cqh}
+.mj.seated #actions{bottom:22%;left:60%}
+.mj.seated #mine{left:29%;bottom:23%}
+.mj.seated #hand canvas{width:min(13.3cqh,6cqw)}
+.mj #hand.drawn canvas:last-child{margin-left:1.2cqw}
+.river,.open{position:absolute;display:flex;gap:1px;flex-wrap:wrap;justify-content:center;width:27cqw}
+.open{gap:3px}
+.group{display:flex;gap:1px}
+.river canvas{width:min(2.5cqw,4.7cqh);height:auto}
+.open canvas{width:min(1.55cqw,4cqh);height:auto}
+.river .latest{outline:2px solid #ffb634;transform:translateY(-2px)}
+.left .river,.left .open{left:1%}.right .river,.right .open{right:1%}
+.left .river,.right .river{top:36%}
+.left .open,.right .open{top:30%}
+.across .river,.self .river{width:42%;left:29%}
+.across .open{left:30%;width:40%;top:12%}
+.across .river{top:18%}
+.self .river{bottom:32%}
+.self .open{left:1%;bottom:30%}
+.mj.seated:not(.playing) .self .badge{bottom:10%}
+.mj.seated:not(.playing) #actions{bottom:12%}
+.mj.seated:not(.playing) .self .river{bottom:23%}
+@container (max-height:440px){
+ .seated #sound canvas{width:65px!important}
+ .seated #sound{gap:2px;right:1.5%}
+ .seated .bar{left:1.5%}
+ .seated .player span{font-size:11px}
+ .seated #actions{bottom:31%}
+ .mj.seated #actions{bottom:22%}
+
+}
