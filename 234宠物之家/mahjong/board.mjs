@@ -7,7 +7,8 @@ function node(cls,text=''){
  return el
 }
 const colors=['#0a4d47','#bd392e','#25478c']
-function tile(t,select,index){
+import {pick} from '../ddz/audio.mjs?v=score1'
+export function tile(t,select,index){
  const el=document.createElement('canvas'),c=el.getContext('2d')
  const n=t%9+1
  el.width=120;el.height=162
@@ -76,7 +77,7 @@ function optionLabel(a){
  return a.length>2?a.slice(0,2)+' '+tileName(Number(a.slice(2))):a
 }
 let handId='',refresh
-export function renderMahjong({s,active,live,action,key,ready,start,picked}){
+export function renderMahjong({s,points,active,live,action,key,ready,start,picked}){
  const playing=s.phase==='playing',done=s.phase==='finished'
  const name=i=>s.players[i]?.name||'空位'
  $('code').textContent='房间 '+s.code+(playing||done?'':' · '+rules[s.rule])
@@ -90,24 +91,28 @@ export function renderMahjong({s,active,live,action,key,ready,start,picked}){
   !playing?(s.canStart?'准备完毕，房主可发牌':'等待四人准备'):
   (s.turn===s.you?'轮到你':name(s.turn))+(s.claims?'回应':'出牌')
  $('bottom').textContent=playing||done?rules[s.rule]+' · 余 '+s.wall+' 张':''
- $('last').textContent=s.last&&playing?name(s.last[0])+' 打出 '+tileName(s.last[1]):''
+ $('last').textContent=done?'我的积分 '+points(s.players[s.you],s,s.you):s.last&&playing?name(s.last[0])+' 打出 '+tileName(s.last[1]):''
  $('history').replaceChildren(...s.log.slice(-4).reverse().map(l=>node('',l.text)))
  $('players').replaceChildren(...s.players.map((p,i)=>{
   const side=['self','right','across','left'][(i-s.you+4)%4]
   const seat=node('player '+side+(s.turn===i?' turn':''))
   const b=document.createElement('b'),info=document.createElement('span')
   b.textContent=(i===s.dealer?'庄 · ':'')+name(i)+(i===s.you?'（我）':'')
-  info.textContent=!p?'等待入座':!p.online?'断线':playing?p.count+' 张':
-   (done?(s.scores[i]>0?'+':'')+s.scores[i]+' 分 · ':'')+(i===s.host?'房主 · ':'')+(p.ready?'已准备':'未准备')
+  info.textContent=!p?'等待入座':!p.online?'断线':playing?p.count+' 张 · '+points(p,s,i):
+   done?points(p,s,i):(i===s.host?'房主 · ':'')+(p.ready?'已准备':'未准备')
   const badge=node('badge')
   badge.append(b,info)
+  if(p&&!playing&&!done)badge.append(node('balance',points(p,s,i)))
   seat.append(badge)
   if(playing||done){
    const river=node('river')
-   const list=done?s.revealed[i]:s.rivers[i]
+   const records=s.record?.[i]
+   const list=records?records.map(r=>r[0]):s.rivers[i]
+   river.classList.toggle('dense',list.length>18)
    list.forEach((t,j)=>{
     const el=tile(t)
-    if(!done&&i===s.last?.[0]&&j===list.length-1)el.className='latest'
+    if(records?.[j]?.[1]==='taken')el.className='claimed'
+    else if(!done&&i===s.last?.[0]&&j===list.length-1)el.className='latest'
     river.append(el)
    })
    const open=node('open')
@@ -123,7 +128,7 @@ export function renderMahjong({s,active,live,action,key,ready,start,picked}){
  if(id!==handId||$('hand').childElementCount!==s.hand.length){
   picked.clear();handId=id
   $('hand').replaceChildren(...s.hand.map((t,i)=>tile(t,j=>{
-   const was=picked.has(j);picked.clear();if(!was)picked.add(j);refresh()
+   const was=picked.has(j);picked.clear();if(!was)picked.add(j);pick(!was);refresh()
   },i)))
  }
  $('hand').classList.toggle('drawn',!!s.drawn&&s.turn===s.you)

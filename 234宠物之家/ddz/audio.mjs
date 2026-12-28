@@ -1,6 +1,9 @@
 // Public table events only. Repeated sync packets and seat recovery stay silent.
-const storage='pet234:ddz:sound:1'
-const enabled={music:true,effects:true,reader:true}
+const mj=document.body.classList.contains('mj')
+const storage=mj?'pet234:mahjong:sound:1':'pet234:ddz:sound:1'
+const tracks=mj?{table:'bamboo',pick:'slide',slap:'drop',wash:'wash'}:{table:'courtyard',pick:'slide',slap:'drop',blast:'blast',fly:'fly'}
+const folder=new URL(mj?'../mahjong/':'./',import.meta.url)
+const enabled={music:true,effects:true,reader:false}
 try{
  const saved=JSON.parse(localStorage.getItem(storage))
  for(const name in enabled)if(typeof saved?.[name]==='boolean')enabled[name]=saved[name]
@@ -15,21 +18,21 @@ function haltEffects(){
 function update(){
  if(!ctx)return
  if(!enabled.effects)haltEffects()
- const volume=enabled.music ? .32 : 0
+ const volume=enabled.music ? (mj ? .20 : .26) : 0
  music.gain.setTargetAtTime(volume,ctx.currentTime,.04)
  fx.gain.value=enabled.effects?1:0
  if(enabled.music&&samples.table&&!loop){
   loop=ctx.createBufferSource()
   loop.buffer=samples.table
   loop.loop=true
-  loop.loopStart=20
-  loop.loopEnd=Math.min(40,loop.buffer.duration)
+  loop.loopStart=0
+  loop.loopEnd=loop.buffer.duration
   loop.connect(music);loop.start()
  }
 }
 function load(name){
  if(jobs[name])return
- jobs[name]=fetch(new URL(name+'.mp3',import.meta.url)).then(r=>{
+ jobs[name]=fetch(new URL(tracks[name]+'.mp3',folder)).then(r=>{
   if(!r.ok)throw Error()
   return r.arrayBuffer()
  }).then(data=>ctx.decodeAudioData(data)).then(buffer=>{
@@ -48,7 +51,7 @@ function unlock(){
    update()
   }
   if(ctx.state!=='running')ctx.resume().catch(()=>{})
-  if(enabled.effects)for(const n of ['pick','slap','blast','fly'])load(n)
+  if(enabled.effects)for(const n of Object.keys(tracks))if(n!=='table')load(n)
   if(enabled.music)load('table')
  }catch{}
 }
@@ -61,21 +64,24 @@ function effect(name,volume=.6,rate=1,delay=0){
  source.onended=()=>voices.delete(source)
  source.start(ctx.currentTime+delay)
 }
-export function pick(on){effect('pick',.35,on?1.45:1.12)}
+export function pick(on){effect('pick',mj ? .18 : .27,on?1.12:.95)}
 function deal(){
- for(let i=0;i<10;i++)effect('pick',.36,1.04+(i%4)*.09,i*.063)
- effect('slap',.6,1,.66)
+ if(mj){effect('wash',.54);return}
+ for(let i=0;i<6;i++)effect('pick',.21,1+(i%3)*.065,i*.082)
+ effect('slap',.38,1,.54)
 }
-function chime(freq,delay=0,length=.18,volume=.085){
- if(!enabled.effects||!visible()||ctx?.state!=='running')return
- const tone=ctx.createOscillator(),gain=ctx.createGain(),t=ctx.currentTime+delay
- tone.frequency.value=freq;tone.type='triangle'
- gain.gain.setValueAtTime(.0001,t)
- gain.gain.exponentialRampToValueAtTime(volume,t+.008)
- gain.gain.exponentialRampToValueAtTime(.0001,t+length)
- tone.connect(gain).connect(fx)
- voices.add(tone);tone.onended=()=>voices.delete(tone)
- tone.start(t);tone.stop(t+length)
+function tileSound(prev,s){
+ const i=prev.turn
+ const from=prev.record?.[i]?.length||0
+ const verb=s.log.at(-1)?.text.slice(prev.players[i].name.length+1)||''
+ if(s.record?.[i]?.length>from)effect('slap',.53,.94+Math.random()*.11)
+ else if(verb.startsWith('过'))effect('pick',.12,.91)
+ else if(/^(吃|碰|杠|补杠|暗杠)/.test(verb)){
+  effect('pick',.49,.9)
+  effect('slap',.46,1.09,.18)
+  if(verb.includes('杠'))effect('slap',.39,.84,.32)
+ }
+ if(s.phase==='finished')effect('wash',.52,s.winner===s.you?1.14:.84,.15)
 }
 // Read dynamic public card names only with an installed Mandarin voice.
 let reader
@@ -109,39 +115,35 @@ export function changed(prev,s){
  if(s.phase==='lobby'){if(prev.phase==='playing'){clearRead();haltEffects()}return}
  if(s.round!==prev.round){clearRead();deal();return}
  if(prev.phase!=='playing')return
+ if(mj){tileSound(prev,s);return}
  if(prev.landlord==null){
   if(s.landlord==null&&prev.hand.join()!==s.hand.join()){deal();return}
   const up=s.bid>prev.bid
-  effect('pick',.55,up?1.35:1)
-  chime(up?520+s.bid*100:340,.06)
+  effect('pick',.28,up?1.15:.86)
   read(up?['','一分','两分','三分'][s.bid]:'不叫')
-  if(s.landlord!=null)effect('slap',.85,.86,.32)
+  if(s.landlord!=null)effect('slap',.46,.82,.24)
  }else if(s.leader===prev.turn&&s.trick.length){
-  effect('slap',.74,s.trick.length>2 ? .93 : 1.15)
-  if(s.kind==='炸弹'||s.kind==='王炸'){
-   effect('blast',.88,.93,.09)
-   if(s.kind==='王炸')effect('blast',.78,.72,.32)
-  }else if(s.kind.startsWith('飞机')){
-   effect('fly',.39,1,.04)
-  }else if(['连对','顺子'].includes(s.kind)){
-   for(let i=0;i<5;i++)effect('pick',.25,.9+i*.18,.05*i)
+  effect('slap',.61,s.trick.length>2 ? .88 : 1.03)
+  if(s.kind==='炸弹'||s.kind==='王炸')effect('blast',.41,.91,.05)
+  else if(s.kind.startsWith('飞机'))effect('fly',.24,1,.04)
+  else if(['连对','顺子'].includes(s.kind)){
+   for(let i=0;i<4;i++)effect('pick',.19,.98+i*.06,.067*i)
   }
   const left=s.players[prev.turn].count
   read(callout(s)+(left===1?'，还剩一张':left===2?'，还剩两张':''))
-  if(left===1||left===2){chime(920,.35);chime(920,.55)}
  }else if(prev.turn!==s.turn){
-  effect('pick',.35,.76);read('不出')
+  effect('pick',.16,.84);read('不出')
  }
  if(s.phase==='finished'){
-  const won=s.scores[s.you]>0
-  const tones=won?[523,659,784,1046]:[392,330,262]
-  tones.forEach((f,i)=>chime(f,.5+i*.125,.52,.15))
+  effect('pick',.34,.91,.34)
+  effect('slap',.31,.75,.52)
   read((s.spring?s.spring+'，':'')+(s.winner===s.landlord?'地主胜':'农民胜'),650)
- }else if(s.you===s.turn)chime(698,.28,.23,.07)
+ }
 }
 export function initSound(key){
  const names={music:'音乐',effects:'音效',reader:'报牌'}
  for(const [id,name] of Object.entries(names)){
+  if(mj&&id==='reader')continue
   const k=key('sound',name,()=>{
    enabled[id]=!enabled[id]
    try{localStorage.setItem(storage,JSON.stringify(enabled))}catch{}

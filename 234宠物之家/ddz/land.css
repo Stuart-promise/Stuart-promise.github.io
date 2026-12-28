@@ -96,8 +96,8 @@ body.seated{width:100%;overflow:hidden;height:100dvh}
 body:not(.seated) #players .player{display:block}
 .seated:not(.mj):not(.playing) .self{bottom:10%}
 .seated:not(.mj):not(.playing) .self .out{bottom:calc(100% + 24cqh)}
-#seat-tools{position:absolute;z-index:3;bottom:8%;left:3.5%}
-.mj #seat-tools{top:2%;bottom:auto;left:auto;right:3.5%}
+#seat-tools{position:absolute;z-index:3;bottom:8%;right:3.5%}
+.mj #seat-tools{right:3.5%}
 #seat-tools canvas{height:clamp(30px,7cqh,42px)!important}
 #bot-dialog{width:min(360px,92vw);padding:18px;gap:10px}
 #bot-dialog h2{font-size:19px;margin:0}
@@ -106,4 +106,35 @@ body:not(.seated) #players .player{display:block}
 @media(max-width:520px){
  body:not(.seated).mj #players{grid-template-columns:repeat(2,minmax(0,1fr))}
  body:not(.seated) #players .player{padding:6px 3px}
+}
+.balance{display:block;color:#ffe6aa;font-size:13px}
+#ledger{width:min(760px,92vw);max-height:92dvh;grid-template-rows:auto minmax(0,1fr) auto;padding:15px;gap:10px}
+#ledger h2{font-size:18px;margin:0}
+#details{overflow:auto;overscroll-behavior:contain}
+.record-row{border-top:1px solid #ffffff30;padding:7px 3px;font-size:14px;color:#ffdf9c}
+.record-cards,.run{display:flex;align-items:center;gap:2px;flex-wrap:wrap}
+.record-cards{color:#cae6dc;margin-top:4px;gap:6px}
+.mj .record-cards{gap:3px}
+.record-cards canvas{width:30px}
+.claimed{opacity:.67;box-shadow:0 2px #faae32;border-radius:3px}
+.river.dense canvas{width:min(1.85cqw,3.9cqh)}
+.seated .bar #records canvas{height:clamp(30px,8.5cqh,44px)!important}
+.seated:not(.mj) .self b{max-width:36%}
+.seated:not(.mj) .self span{max-width:64%}
+.trail{position:absolute;display:grid;grid-template-columns:repeat(10,1fr);width:26cqw;gap:1px;top:calc(100% + 1.5cqh);left:50%;transform:translateX(-50%);pointer-events:auto}
+.seated .player .trail span{display:block;font:bold min(1.95cqw,3.75cqh)/1.25 system-ui;background:#fff4dc;color:#142d36;border-radius:3px;max-width:none}
+.seated .player .trail .red{color:#b82625}
+.trail+.out{top:calc(100% + 13cqh)}
+.self .trail{left:auto;right:calc(100% + 1.4cqw);top:auto;bottom:0;transform:none}
+.self .trail+.out{top:auto}
+.mj:not(.playing) #seat-tools{top:auto;bottom:10%}
+@media(orientation:portrait){
+ .seated #ledger{width:min(740px,92dvh);max-width:92dvh;max-height:92dvw;position:fixed;inset:50% auto auto 50%;margin:0;transform:translate(-50%,-50%) rotate(90deg)}
+}
+@container(max-width:740px){
+ .seated #code{letter-spacing:0;font-size:10px}
+ .seated .bar{gap:3px}
+ .seated .bar #records canvas{width:48px!important}
+ .seated .self span{font-size:10px}
+ .seated #sound canvas{width:58px!important}
 }

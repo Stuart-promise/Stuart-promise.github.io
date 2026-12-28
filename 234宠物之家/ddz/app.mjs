@@ -1,6 +1,6 @@
-import {changed,initSound,pick} from './audio.mjs'
+import {changed,initSound,pick} from './audio.mjs?v=score1'
 const $=id=>document.getElementById(id);
-import {renderMahjong} from '../mahjong/board.mjs'
+import {renderMahjong,tile} from '../mahjong/board.mjs?v=score1'
 const mj=document.body.classList.contains('mj')
 const KEY=mj?'pet234:mahjong:resume:v1':'pet234:ddz:resume:v1';
 let socket=null,state=null,credentials=null,connection='idle',generation=0,pending=null;
@@ -14,6 +14,22 @@ const me=()=>state?.players?.[state.you];
 const live=()=>connection==='online'&&socket?.readyState===WebSocket.OPEN;
 const canAct=()=>live()&&!pending&&!!state;
 function randomId(){const bytes=crypto.getRandomValues(new Uint8Array(16));return Array.from(bytes,b=>b.toString(16).padStart(2,'0')).join('');}
+let guestKey
+function scoreAuth(){
+ const token=window.PetAccount?.session?.token
+ if(token&&new URL(window.ROOM_SERVER).origin==='https://111.228.4.20')return {accountToken:token}
+ const key='pet234:tables:guest:1'
+ if(!guestKey){
+  try{
+   guestKey=localStorage.getItem(key)
+   if(!/^[0-9a-f]{32}$/.test(guestKey||'')){
+    guestKey=randomId()
+    localStorage.setItem(key,guestKey)
+   }
+  }catch{guestKey=randomId();storeWarning=true}
+ }
+ return {guestKey}
+}
 function persist(){try{if(credentials)sessionStorage.setItem(KEY,JSON.stringify(credentials));else sessionStorage.removeItem(KEY);}catch{storeWarning=true;}}
 function readSaved(){try{const value=JSON.parse(sessionStorage.getItem(KEY));return value&&/^\d{6}$/.test(value.code)&&typeof value.token==='string'&&value.token.length>=24&&value.token.length<256?{code:value.code,token:value.token,name:String(value.name||'')}:null;}catch{return null;}}
 function closeDialog(id){const dialog=$(id);if(typeof dialog.close==='function')dialog.close();else dialog.removeAttribute('open');}
@@ -58,7 +74,8 @@ function connect(mode,code){
   connectTimeout=setTimeout(()=>{if(run!==generation)return;current.close();if(credentials)reconnect();else stop('连接房间超时，请检查网络后重试。');},12000);
   current.onopen=()=>{
     if(run!==generation)return;lastMessage=Date.now();
-    send(mode==='resume'?{type:'hello',version:1,mode:'resume',code:credentials.code,token:credentials.token}:connect.hello);
+    const hello=mode==='resume'?{type:'hello',version:1,mode:'resume',code:credentials.code,token:credentials.token}:connect.hello
+    send({...hello,...scoreAuth()});
     heartbeat=setInterval(()=>{
       if(run!==generation)return;
       if(Date.now()-lastMessage>50000){current.close();return;}
@@ -83,7 +100,7 @@ function connect(mode,code){
       }
       if(!mj&&!state&&mode==='join')acceptSeat(packet.code)
       const before=state;state=packet;receivedAt=Date.now();
-      if(!mj&&!firstState)changed(before,packet);firstState=false;
+      if(!firstState)changed(before,packet);firstState=false;
       render();
       if(storeWarning){note('浏览器不允许保存临时座位，当前可正常玩；刷新页面后可能无法恢复。');storeWarning=false;}
     }else if(packet.type==='ack'){
@@ -141,7 +158,7 @@ function key(parent,label,fn,width=80,primary=false){
  k.addEventListener('touchend',e=>{if(e.cancelable)e.preventDefault()},{passive:false})
  return k
 }
-if(!mj)initSound(key)
+initSound(key)
 document.addEventListener('contextmenu',e=>{if(e.target.matches('canvas[role=button]'))e.preventDefault()})
 const create=key('create',mj?'创建四人房间':'创建三人房间',()=>connect('create'),'100%',true)
 const join=key('join','加入牌桌',()=>connect('join',$('room-input').value),'100%')
@@ -253,22 +270,72 @@ function seats(s){
   k.update({disabled:!canAct(),ariaLabel:title+' '+label})
  })
 }
+const showRecords=key('records','牌谱',()=>{updateDetails(state);openDialog('ledger')},63)
+key('back','返回牌桌',()=>closeDialog('ledger'),'100%')
+function points(p,s,i){
+ const n=s.scores?.[i]||0
+ const delta=s.phase==='finished'?' ('+(n>0?'+':'')+n+')':''
+ return (p.points??1000)+' 分'+delta
+}
+function updateDetails(s){
+ const rows=s.players.map((p,i)=>{
+  const row=element('section','record-row')
+  row.append(element('strong','',p.name+(i===s.you?'（我）':'')+' · '+points(p,s,i)))
+  const trail=element('div','record-cards')
+  for(const group of s.record?.[i]||[]){
+   const block=element('div','run')
+   if(mj){
+    block.append(tile(group[0]))
+    if(group[1]==='taken')block.classList.add('claimed')
+   }else block.append(...group.map(id=>card(id)))
+   trail.append(block)
+  }
+  if(!trail.childElementCount)trail.textContent='尚未出牌'
+  row.append(trail)
+  if(mj&&s.revealed){
+   const rest=element('div','record-cards','手牌')
+   rest.append(...s.revealed[i].map(t=>tile(t)))
+   row.append(rest)
+  }
+  return row
+ })
+ $('details').replaceChildren(...rows)
+}
+function played(el,s,i){
+ const groups=s.record?.[i]||[]
+ if(!groups.length)return
+ const history=element('div','trail')
+ history.setAttribute('aria-label','已出牌')
+ for(const id of groups.flat()){
+  const chip=element('span',id%2?'red':'',id>51?(id===53?'大':'小'):face(id))
+  chip.title=id>51?face(id):'♠♥♣♦'[id%4]+face(id)
+  history.append(chip)
+ }
+ el.append(history)
+}
 function render(){
  const idle=connection==='idle'
  $('entry').hidden=!!state;$('room').hidden=!state
  create.update({disabled:!idle});join.update({disabled:!idle})
  if(!state){
   closeDialog('bot-dialog')
+  closeDialog('ledger')
   document.body.classList.remove('playing','seated')
   $('hand').replaceChildren();handKey='';picked.clear()
   if(!idle)note(connection==='connecting'?'正在入座…':'正在恢复座位…')
   return
  }
  const s=state,playing=s.phase==='playing',bidding=playing&&s.landlord==null,done=s.phase==='finished',mine=s.turn===s.you
+ $('records').hidden=!playing&&!done
+ if(s.saveFailed)note('积分保存失败，本局仅显示局分。')
+ if($('ledger').open){
+  if(!playing&&!done)closeDialog('ledger')
+  else updateDetails(s)
+ }
  document.body.classList.toggle('seated',playing||done)
  document.body.classList.toggle('playing',playing)
  if(mj){
-  renderMahjong({s,active:canAct()&&!s.paused,live:live(),action,key,ready,start,picked})
+  renderMahjong({s,points,active:canAct()&&!s.paused,live:live(),action,key,ready,start,picked})
   seats(s)
   return
  }
@@ -279,16 +346,20 @@ function render(){
  $('players').replaceChildren(...s.players.map((p,i)=>{
   const el=element('div','player'+(s.turn===i?' turn':''))
   el.append(element('b','',(i+1)+' · '+name(i)+(i===s.you?'（我）':'')))
-  const detail=p?(!p.online?'断线':playing?role(i)+' '+p.count+' 张':(done?role(i)+' '+(s.scores[i]>0?'+':'')+s.scores[i]+'　':'')+(p.ready?'已准备':'未准备')):'等待入座'
-  el.append(element('span','',(i===s.host?'房主 · ':'')+detail))
+  const detail=!p?'等待入座':!p.online?'断线':playing?
+   role(i)+' '+p.count+' 张 · '+points(p,s,i):done?role(i)+' '+points(p,s,i):
+   (i===s.host?'房主 · ':'')+(p.ready?'已准备':'未准备')
+  el.append(element('span','',detail))
+  if(p&&!playing&&!done)el.append(element('small','balance',points(p,s,i)))
   const side=['self','right','left'][(i-s.you+3)%3]
   el.classList.add(side)
-  if(playing&&side!=='self'){
+  if(playing&&side!=='self'&&!s.record?.[i]?.length){
    const back=element('div','backs')
    back.setAttribute('aria-hidden','true')
    for(let j=0;j<p.count;j++)back.append(element('em'))
    el.append(back)
   }
+  if(playing||done)played(el,s,i)
   const play=s.plays?.[i]??(i===s.leader?s.trick:null)
   if(play){
    const out=element('div','out')
@@ -310,7 +381,7 @@ function render(){
   !playing?(s.canStart?'准备完毕，请房主发牌':s.players.every(p=>p?.ready)?'等待房主发牌':'等待三人入座并准备'):
   bidding?who+'叫分 · 当前 '+s.bid+' 分':who+(s.leader==null?'领出':'出牌')+' · '+s.bid+' 分 × '+s.multiplier
  $('status').textContent=status
- $('last').textContent=s.leader!=null?name(s.leader)+' · '+s.kind:playing?s.log.at(-1)?.text:'邀请链接仅发给同桌好友'
+ $('last').textContent=done?'我的积分 '+points(me(),s,s.you):s.leader!=null?name(s.leader)+' · '+s.kind:playing?s.log.at(-1)?.text:'邀请链接仅发给同桌好友'
  $('history').replaceChildren(...s.log.slice(-4).reverse().map(l=>element('div','',l.text)))
  const label=me().ready?'取消准备':done?'再来一局':'准备'
  ready.hidden=playing;ready.update({label,ariaLabel:label,disabled:!canAct()})
