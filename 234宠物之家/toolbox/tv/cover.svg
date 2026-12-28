@@ -49,5 +49,5 @@
     <rect x="802" y="476" width="126" height="36" rx="10" fill="#1e293b"/>
   </g>
   <text x="124" y="636" fill="#f8fafc" font-family="system-ui, Microsoft YaHei, sans-serif" font-size="38" font-weight="800" letter-spacing="2">在线电视 · 官方直播遥控台</text>
-  <text x="124" y="674" fill="#94a3b8" font-family="system-ui, Microsoft YaHei, sans-serif" font-size="20">央视 20 台 + 卫视 21 台 · 实时官方 EPG 节目单 · 复用窗口快捷换台</text>
+  <text x="124" y="674" fill="#94a3b8" font-family="system-ui, Microsoft YaHei, sans-serif" font-size="20">央视 20 台 · 卫视 21 台 · 实时节目单 · 数字键换台</text>
 </svg>

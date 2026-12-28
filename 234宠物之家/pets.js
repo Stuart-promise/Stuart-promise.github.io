@@ -106,7 +106,7 @@
   $('pet-adopt').onclick=()=>{
     if(!A.session){location.assign('./account.html?from=pets&section=pet-adopt');return;}
     selected=null;category=find(state?.pet?.species)?.category||'land';preview=state?.pet?.stage||'baby';
-    $('pet-picker-note').textContent=state?.pet?'更换花费 500 积分，等级、属性、经验、未分配点数全部保留。':'第一次相遇，免费领养。所有动物初始属性相同。';
+    $('pet-picker-note').textContent=state?.pet?'更换花费 500 积分，等级、属性、经验、未分配点数全部保留。':'首只宠物免费，所有宠物的初始属性相同。';
     syncTabs();pickerGrid();updateSelection();$('pet-picker').showModal();
   };
   function syncTabs(){document.querySelectorAll('[data-category]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.category===category)));document.querySelectorAll('[data-preview]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.preview===preview)));}
@@ -136,5 +136,5 @@
   $('pet-history').addEventListener('toggle',()=>{if($('pet-history').open)loadHistory();});
   window.addEventListener('pet-account-profile',e=>{if(state){state.profile=e.detail;draw();}});
   document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!busy&&A.session)loadState().catch(()=>{});});
-  (async()=>{await A.ready;try{catalog=await A.request('/v1/pets/catalog');foodList();await loadState();if(A.session)notice(pending?'有一笔操作尚未确认，请点击“重试上次操作”，不会重复扣分。':state.pet?'成长已同步。休息一下，来摸摸小伙伴吧。':'欢迎来到宠物小屋，第一只宠物免费领养。');}catch(e){notice('暂时连接不到宠物服务器，请稍后点击“刷新状态”。',true);draw();}})();
+  (async()=>{await A.ready;try{catalog=await A.request('/v1/pets/catalog');foodList();await loadState();if(A.session)notice(pending?'有一笔操作尚未确认，请点击“重试上次操作”，不会重复扣分。':state.pet?'宠物成长记录已同步。':'首只宠物免费领养。');}catch(e){notice('暂时连接不到宠物服务器，请稍后点击“刷新状态”。',true);draw();}})();
 })();

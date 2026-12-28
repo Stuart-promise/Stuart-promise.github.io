@@ -25,7 +25,7 @@
         <div class="hero-copy">
           <div class="edition"><span>一张牌桌，刚好三个人</span><i aria-hidden="true"></i> VOL. 03</div>
           <h1 id="page-title"><span>UNO</span><small>三人好友局<span aria-hidden="true">✦</span></small></h1>
-          <p class="hero-line">把最后一张留给运气，<br>把好时光留给朋友。</p>
+          <p class="hero-line">跟颜色，跟数字，<br>先出完手牌就赢。</p>
           <div class="hero-tags"><span>三人在线</span><span>手机 · 电脑</span><span>经典 108 张</span></div>
         </div>
         <div class="hero-art" aria-hidden="true">
@@ -41,9 +41,9 @@
         <div class="nickname-row"><div><span class="eyebrow">TAKE YOUR SEAT</span><h2>今晚，谁先出完牌？</h2></div><label class="field nickname-field" for="nickname"><span>你的昵称 <small>选填</small></span><input id="nickname" type="text" maxlength="16" placeholder="让朋友认出你" autocomplete="nickname"></label></div>
         <div class="lobby-options">
           <div class="create-option"><span class="option-number">01</span><div><h3>我来开一桌</h3><p>创建房间，把邀请链接发给两位好友。</p></div><game-key id="create-room" class="primary" type="button">创建三人房间 <span aria-hidden="true">↗</span></game-key></div>
-          <form id="join-form" class="join-option"><span class="option-number">02</span><div><h3>朋友已经在等</h3><p>输入六位房间码，坐到同一张牌桌。</p></div><div class="join-controls"><label class="sr-only" for="room-input">六位房间码</label><input id="room-input" type="text" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" placeholder="6 位房间码" autocomplete="off" enterkeyhint="go"><game-key id="join-room" class="secondary" type="submit">加入 →</game-key></div></form>
+          <form id="join-form" class="join-option"><span class="option-number">02</span><div><h3>朋友已经在等</h3><p>凭 6 位房间码加入。</p></div><div class="join-controls"><label class="sr-only" for="room-input">六位房间码</label><input id="room-input" type="text" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" placeholder="6 位房间码" autocomplete="off" enterkeyhint="go"><game-key id="join-room" class="secondary" type="submit">加入 →</game-key></div></form>
         </div>
-        <p class="lobby-note"><span aria-hidden="true">✦</span> 三位真人就座后开局。无需登录，邀请链接里只包含房间码。</p>
+        <p class="lobby-note"><span aria-hidden="true">✦</span> 三人联机，无需登录。邀请链接仅包含房间码。</p>
       </div>
     </section>
 
@@ -86,7 +86,7 @@
       <span class="winner-spark" aria-hidden="true">✦</span><span class="eyebrow">FIRST TO EMPTY, FIRST TO CELEBRATE</span><h2><span id="winner-name">好友</span> 出完了！</h2><p id="result-detail">这一局先到这里，下一局再分高下。</p><game-key id="play-again" class="primary" type="button">再来一局 ↗</game-key><small>三人都准备好后，房主可以开始新一局。</small>
     </section>
 
-    <details class="rules" id="rules"><summary><span>第一次来？看看这桌的规则</span><b aria-hidden="true">+</b></summary><div class="rules-body">
+    <details class="rules" id="rules"><summary><span>牌桌规则</span><b aria-hidden="true">+</b></summary><div class="rules-body">
       <div class="rules-grid"><div><h3>01 · 先出完，先获胜</h3><p>三人各拿 7 张牌，按当前方向轮流出牌。出与桌面牌同颜色、同数字或同功能的牌，也可以出万能牌。</p></div><div><h3>02 · 功能牌改变节奏</h3><p>跳过牌让下家停一轮；反转牌改变方向；+2 和 +4 让下家抽牌并跳过回合。本桌不叠加罚牌。</p></div><div><h3>03 · 没有能出的牌？</h3><p>可以抽 1 张。抽到的牌能出时，可以选择出掉，也可以结束回合；抽牌后不能改出原来的手牌。</p></div><div><h3>04 · 留一张，要喊 UNO</h3><p>出牌后只剩 1 张时，记得先点“喊 UNO”。若漏喊，其他人在下家开始行动前可以抓漏，漏喊者罚抽 2 张。</p></div></div>
       <p class="rule-note">使用经典 108 张牌，开局桌面牌从数字牌开始。每局先出完手牌即获胜，不累计 500 分。万能牌需指定颜色；只有手中没有当前颜色时才能出 +4，本桌不设 +4 质疑环节。</p><p class="rule-note">短暂断线会暂停对局并保留位置 90 秒，返回原页面可尝试恢复；主动离开或超过保留时间会结束当前局。对局为临时房间，不计入云存档。</p>
       <div class="color-key" aria-label="牌色与图形对应"><span class="red">● 红色</span><span class="yellow">★ 黄色</span><span class="green">▲ 绿色</span><span class="blue">◆ 蓝色</span></div>

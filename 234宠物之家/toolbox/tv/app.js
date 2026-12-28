@@ -74,7 +74,7 @@ function launchChannel(channel, explicitUserGesture = true) {
       playerWindowRef.focus();
       setStatus(`已在官方播放窗切换至 ${String(channel.num).padStart(2, '0')} ${channel.name}`);
     } else if (explicitUserGesture) {
-      setStatus('浏览器拦截了弹出窗口，请允许弹窗或切换为“新标签页”模式后重试。');
+      setStatus('浏览器拦截了弹出窗口，请允许弹窗或切换为“标签页播放”后重试。');
     }
   } catch {
     setStatus('打开官方直播页失败，请点击“复制网址”在浏览器中直接打开。');
@@ -84,7 +84,7 @@ function launchChannel(channel, explicitUserGesture = true) {
 // Primary & secondary stage Canvas keys
 const watchKey = createKey({
   id: 'tv-watch-key',
-  label: '立即观看 / 切台播放',
+  label: '播放频道',
   icon: 'play',
   variant: 'primary'
 }, () => launchChannel(currentChannel(), true));
@@ -145,7 +145,7 @@ $('secondary-controls').append(favStageKey, sourceKey, copyKey);
 
 // Mode switcher chips
 const modePopupKey = createKey({
-  label: '复用小窗',
+  label: '小窗播放',
   variant: 'chip',
   className: 'wide',
   active: prefs.openMode === 'popup'
@@ -153,11 +153,11 @@ const modePopupKey = createKey({
   prefs.openMode = 'popup';
   savePrefs();
   syncModeChips();
-  setStatus('已设为“复用小窗”：桌面端切台将自动复用同一独立直播窗。');
+  setStatus('已切换到小窗播放，换台时保留当前窗口。');
 });
 
 const modeTabKey = createKey({
-  label: '复用标签页',
+  label: '标签页播放',
   variant: 'chip',
   className: 'wide',
   active: prefs.openMode === 'tab'
@@ -165,7 +165,7 @@ const modeTabKey = createKey({
   prefs.openMode = 'tab';
   savePrefs();
   syncModeChips();
-  setStatus('已设为“复用标签页”：切台将在同一官方标签页打开。');
+  setStatus('换台时将在同一标签页播放。');
 });
 
 const autoLaunchKey = createKey({
@@ -177,7 +177,7 @@ const autoLaunchKey = createKey({
   prefs.autoLaunch = !prefs.autoLaunch;
   savePrefs();
   syncModeChips();
-  setStatus(prefs.autoLaunch ? '点击频道时自动切台播放。' : '点击频道仅预览节目单，按“立即观看”再打开。');
+  setStatus(prefs.autoLaunch ? '点击频道时自动切台播放。' : '选台后先显示节目单，按“播放频道”观看。');
 });
 
 $('mode-chips').append(modePopupKey, modeTabKey, autoLaunchKey);

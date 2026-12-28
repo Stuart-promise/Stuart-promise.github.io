@@ -61,7 +61,7 @@
       <section class="tv-panel" aria-label="电视数字遥控器">
         <div class="tv-remote-head">
           <h3 class="tv-section-title">数字遥控器</h3>
-          <span class="tv-hint">可直接敲键盘 0–9 选台 · ↑↓ 换台 · Enter 观看</span>
+          <span class="tv-hint">数字键 0–9 选台 · ↑↓ 换台 · Enter 观看</span>
         </div>
         <div class="tv-keypad" id="remote-keypad"></div>
       </section>
@@ -76,10 +76,10 @@
         </ul>
       </section>
 
-      <section class="tv-panel tv-note" aria-label="工作原理与说明">
-        <strong>为什么采用“复用官方播放窗口”模式？</strong>
-        参照开源项目 <a href="https://github.com/Eanya-Tonic/CCTV_Viewer" target="_blank" rel="noopener">Eanya-Tonic/CCTV_Viewer</a> 收录的 41 个官方频道（央视网 20 台 + 央视频 21 卫视）及央视官方实时 EPG 节目单。
-        由于央视网和央视频官方明确禁止第三方网页 <code>iframe</code> 内嵌播放（央视频下发 <code>frame-ancestors 'self'</code>，央视网会触发版权拦截），本站使用浏览器同窗口复用技术：<strong>首次点击打开官方高清直播窗，后续在遥控台切台时自动在同一播放窗内换台</strong>，无须自建流服务器、无需维护 M3U8 源，画质与稳定性直接由官方平台保障。若在智能电视或安卓设备上使用，也可前往上述开源仓库了解 Android WebView 原生端。
+      <section class="tv-panel tv-note" aria-label="播放说明">
+        <strong>直播在官方页面播放，换台时沿用同一个窗口。</strong>
+        频道列表参考 <a href="https://github.com/Eanya-Tonic/CCTV_Viewer" target="_blank" rel="noopener">Eanya-Tonic/CCTV_Viewer</a>。节目单来自央视。
+
       </section>
     </section>
 
@@ -97,6 +97,6 @@
     </aside>
   </main>
 
-  <script type="module" src="./app.js?v=1"></script>
+  <script type="module" src="./app.js?v=copy1"></script>
 </body>
 </html>

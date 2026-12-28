@@ -75,7 +75,7 @@ function render(){
   h+='<div class="tools">'+key('ai','一句话记账')+key('photo','截图识别')+key('voice','语音记账')+'</div>'
   h+=panel('本月预算',budgets['总预算']?line('剩余 '+money(budgets['总预算']-spent),money(budgets['总预算']))+rail(spent,budgets['总预算']):'<p>为本月设定一个支出上限。</p>')+line(key('tab','预算与目标','',3),key('wallets','资产 '+money(balance)))
   if(d.shared)h+=settle()
-  h+=panel('最近记录',rows.length?items(rows.slice(0,5)):'<p>本月还没有记录。点下方「＋ 记账」开始。</p>')
+  h+=panel('最近记录',rows.length?items(rows.slice(0,5)):'<p>本月暂无收支记录</p>')
  }else if(page===1){
   h+=panel('本月流水 · '+rows.length+' 笔','<input id="filter" type="search" placeholder="搜索分类、账户、备注" aria-label="搜索本月账单"><div id="records">'+items(rows)+'</div>')
  }else if(page===3){
@@ -260,7 +260,7 @@ function exportExcel(){
 }
 function welcome(){
  data=null;nav.innerHTML='';close()
- app.innerHTML='<section class="welcome"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="49" fill="#e3efe7"/><rect x="25" y="19" width="50" height="62" rx="9" fill="#1a6853"/><path d="M40 36l10 9 10-9M50 45v19M39 47h22M39 55h22" stroke="#ffe199" stroke-width="4" fill="none"/></svg><h1>小爪记账</h1><p>用小院账号登录，随手记一笔。\n管理预算、存钱目标，也能和好友一起分账。</p><a href="../account.html">前往个人中心登录 ›</a></section>'
+ app.innerHTML='<section class="welcome"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="49" fill="#e3efe7"/><rect x="25" y="19" width="50" height="62" rx="9" fill="#1a6853"/><path d="M40 36l10 9 10-9M50 45v19M39 47h22M39 55h22" stroke="#ffe199" stroke-width="4" fill="none"/></svg><h1>小爪记账</h1><p>登录小院账号后可记录收支、管理预算和存钱目标，也能与好友分账。</p><a href="../account.html">前往个人中心登录 ›</a></section>'
 }
 window.addEventListener('pagehide',()=>{revision++;ticket='';data=null;close();app.replaceChildren();nav.replaceChildren()})
 window.addEventListener('pageshow',e=>{if(e.persisted)location.reload()})

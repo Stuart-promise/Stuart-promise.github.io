@@ -118,9 +118,9 @@
     }
     const incomplete = loaded.size < directories.length;
     retry.hidden = loading || !incomplete;
-    let summary = phrase ? (matches.length ? '找到 ' + matches.length + ' 个入口' : '没有匹配的入口，试试其他关键词。') : '常用入口';
-    if (loading && phrase) summary = matches.length ? summary + ' · 正在读取目录' : '正在读取目录…';
-    if (!loading && incomplete) summary += ' · 部分目录暂时无法读取';
+    let summary = phrase ? (matches.length ? '找到 ' + matches.length + ' 条结果' : '没有匹配的结果') : '常用入口';
+    if (loading && phrase) summary = matches.length ? summary + ' · 正在搜索' : '正在搜索…';
+    if (!loading && incomplete) summary += ' · 部分结果暂时无法显示';
     status.textContent = summary;
   }
 

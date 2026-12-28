@@ -70,7 +70,7 @@ async function loadList(reset=true){
     if(reset)$('post-list').replaceChildren();
     $('post-list').append(...result.posts.map(postCard));listCursor=result.nextCursor;$('more-posts').hidden=!listCursor;
     $('forum-total').textContent=(chosen==='all'?'全部话题':categories[chosen])+(search?' · “'+search+'” 的搜索结果':'')+' · '+result.total+' 篇帖子';
-    if(!result.total)$('post-list').replaceChildren(search?empty('没有找到相关帖子','试试其他关键词，或清空搜索查看当前分区的全部帖子。'):empty('第一段讨论，等你开启','这里还很安静。分享一个问题或发现，让小院热闹起来吧。'));
+    if(!result.total)$('post-list').replaceChildren(search?empty('没有找到相关帖子','搜索范围为当前分区。'):empty('暂无帖子','新帖发布后会显示在这里。'));
   }catch(e){if(run===sequence){if(reset)showError(e.message);else note(e.message);}}
   finally{if(run===sequence){listBusy=false;$('more-posts').disabled=false;}}
 }

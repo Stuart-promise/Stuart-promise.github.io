@@ -98,7 +98,7 @@
       if (!game.hidden) matches++;
     }
     for (const button of filters) button.setAttribute('aria-pressed', String(button.dataset.filter === category));
-    document.getElementById('library').textContent = category || '全部游戏';
+    document.getElementById('library').textContent = category === '移植游戏' ? '精选游戏' : category || '全部游戏';
     document.getElementById('count').textContent = '共 ' + matches + ' 款';
     document.getElementById('empty').hidden = matches !== 0;
   }

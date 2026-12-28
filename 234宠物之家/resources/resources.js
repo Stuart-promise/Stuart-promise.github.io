@@ -150,7 +150,7 @@ async function loadList(append = false) {
       const filtered = Boolean(query || selected.size);
       const empty = byId('resource-empty');
       empty.querySelector('h3').textContent = filtered ? '没有找到匹配的资源' : '还没有人分享资源';
-      empty.querySelector('p').textContent = filtered ? '试试其他标题关键词，或清除筛选。' : '分享一份学习资料，就会出现在这里。';
+      empty.querySelector('p').textContent = filtered ? '没有符合当前筛选条件的资料。' : '已发布的资料会显示在这里。';
       empty.hidden = false;
     }
   } catch (error) {

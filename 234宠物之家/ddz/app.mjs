@@ -73,7 +73,7 @@ function connect(mode,code){
       if(!welcomed||!Array.isArray(packet.players)||!Array.isArray(packet.hand))return;
       clearTimeout(connectTimeout);connection='online';retryCount=0;retryDeadline=0;
       if(pending&&packet.revision>=pending.revision+1){pending=null;clearTimeout(actionTimeout);}
-      if(state?.phase==='playing'&&packet.phase==='lobby')note(packet.log?.[packet.log.length-1]?.text||'本局已取消，重新邀请三位玩家准备后即可开局。');
+      if(state?.phase==='playing'&&packet.phase==='lobby')note(packet.log?.[packet.log.length-1]?.text||'本局已取消，三人重新准备后可开局。');
       if(!state)note('');
       if(state?.revision!==packet.revision){
         if(state?.hand.join(',')!==packet.hand.join(',')||state?.phase!==packet.phase)picked.clear()
@@ -108,8 +108,8 @@ function action(actionName,extra={}){
 }
 function invite(){const url=new URL('./',location.href);url.searchParams.set('room',credentials.code);return url.href;}
 async function copy(text){
-  try{await navigator.clipboard.writeText(text);$('invite-fallback').hidden=true;note('已复制，可以发给两位好友。');}
-  catch{$('invite-fallback').value=text;$('invite-fallback').hidden=false;$('invite-fallback').focus();$('invite-fallback').select();note('请长按下方内容复制后分享。');}
+  try{await navigator.clipboard.writeText(text);$('invite-fallback').hidden=true;note(/^d{6}$/.test(text)?'房间码已复制':'邀请链接已复制');}
+  catch{$('invite-fallback').value=text;$('invite-fallback').hidden=false;$('invite-fallback').focus();$('invite-fallback').select();note('自动复制失败，可手动复制下方内容。');}
 }
 function leave(){
   if(live()&&state)send({type:'action',id:randomId(),revision:state.revision,action:'leave'});
@@ -232,7 +232,7 @@ function render(){
  document.body.classList.toggle('playing',playing)
  const status=!live()?'正在重连…':s.paused?'有人断线，保留座位 90 秒':done?
   ((s.winner===s.landlord)===(s.you===s.landlord)?'你赢了！':'本局落败 · ')+(s.winner===s.landlord?'地主胜':'农民胜')+' '+s.spring:
-  !playing?(s.canStart?'准备完毕，请房主发牌':s.players.every(p=>p?.ready)?'等待房主发牌':'三人入座并准备后开始'):
+  !playing?(s.canStart?'准备完毕，请房主发牌':s.players.every(p=>p?.ready)?'等待房主发牌':'等待三人入座并准备'):
   bidding?who+'叫分 · 当前 '+s.bid+' 分':who+(s.leader==null?'领出':'出牌')+' · '+s.bid+' 分 × '+s.multiplier
  $('status').textContent=status
  $('last').textContent=s.leader!=null?name(s.leader)+' · '+s.kind:playing?s.log.at(-1)?.text:'邀请链接仅发给同桌好友'
@@ -263,7 +263,7 @@ key('social','邀请好友',async()=>{
  if(!uid||!state)return note('请先选择一位好友。')
  try{
   await PetAccount.request('/v1/relay-invites',{method:'POST',body:JSON.stringify({game:'ddz',uid,code:state.code})})
-  note('已发送，请好友在好友小院查看邀请。')
+  note('邀请已发送至好友小院')
  }catch(e){note(e.message)}
 },96)
 $('friend').add(new Option('选择站内好友',''))
@@ -274,7 +274,7 @@ PetAccount.ready.then(async()=>{
 }).catch(()=>{})
 
 
-if(/^\d{6}$/.test(invited)){$('room-input').value=invited;note('好友的房间码已填好，输入昵称后点击加入。');}
+if(/^\d{6}$/.test(invited)){$('room-input').value=invited;note('已填入房间码，昵称选填。');}
 credentials=readSaved();
 if(credentials&&/^\d{6}$/.test(invited)&&credentials.code!==invited){credentials=null;persist();}
 render();

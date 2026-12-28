@@ -11,12 +11,12 @@
 <div id="notice" role="status"></div>
 <section id="entry">
  <div class="hero"><div class="poster" aria-hidden="true"><i>Q<br>♥</i><i>K<br>♠</i><i>A<br>♦</i></div>
- <small>好友专桌　 /　 3 人联机</small><h1>三人斗地主</h1>
- <p>约两位好友，叫分定地主。出牌赢局分，不消耗账号积分。</p></div>
+ <small>好友联机</small><h1>三人斗地主</h1>
+ <p>三人开局，单局计分，不扣账号积分。</p></div>
  <div class="box"><h2>入座</h2><label>牌桌昵称<input id="nickname" maxlength="16" placeholder="输入昵称，可留空" autocomplete="off"></label>
  <div id="create"></div><hr>
  <label>已有房间码<input id="room-input" inputmode="numeric" maxlength="7" placeholder="6 位数字" autocomplete="off"></label>
- <div id="join"></div><small>无需注册即可同桌 · 断线保留座位 90 秒</small></div>
+ <div id="join"></div><small>游客可加入 · 断线后保留座位 90 秒</small></div>
 </section>
 <section id="room" hidden>
  <div class="bar"><strong id="code"></strong><div class="row" id="share"></div></div>
@@ -33,11 +33,11 @@
  <div id="history"></div>
 </section>
 <section id="help"><h3>牌桌规则</h3>
-<p>首次操作后播放音乐。音乐与音效可分别关闭，设备安装本地普通话语音时还可开关报牌。</p>
-<p>三人准备后房主发牌，每人 17 张。随机一位先叫分，轮流叫更高分或不叫。叫 3 分立即成为地主，三人都不叫则重发。地主获得 3 张底牌并先出。</p>
-<p>点牌选中，再点取消。顺子至少 5 张，连对至少 3 对，飞机至少 2 组三张，可带等量单张或对子。支持三带一、三带二、四带二、四带两对。2 和王不参与连续牌型。两人不出后重新领出。</p>
-<p>地主先出完则地主胜，否则两名农民胜。炸弹、王炸、春天和反春各翻倍。每位农民的局分为叫分乘倍数，地主按两份计。只记本局。</p>
+<p>首次操作后音乐响起。音乐和音效可单独关闭，设备有本地普通话语音时可开启报牌。</p>
+<p><strong>发牌与叫分</strong>　三人准备后由房主发牌，每人 17 张。随机一人先叫，之后只能加分或不叫。最高分者当地主，叫到 3 分直接定地主。都不叫则重新发牌。</p>
+<p><strong>出牌</strong>　地主拿 3 张底牌并先出。点牌选中，再点取消。连续两家不出，上一位出牌者可换牌型。</p><p><strong>牌型</strong>　顺子至少 5 张，连对至少 3 对，飞机至少 2 组连续三张，每组可带一张或一对。2 和王不能组成连续牌型。另有三带一、三带二、四带二和四带两对。</p>
+<p><strong>胜负与计分</strong>　地主先出完牌则地主胜，任一农民先出完牌则两名农民同胜。炸弹、王炸、春天和反春各翻一倍。每名农民按叫分 × 倍数结算，地主按双份结算。</p>
 <small>牌型与提示采用 <a href="https://github.com/kwai/DouZero">DouZero</a> 的规则代码 · <a href="LICENSE.txt">Apache 2.0</a></small></section>
 </main>
 <dialog id="leave-dialog"><h2>离开牌桌？</h2><p>主动离开会取消正在进行的牌局。</p><div class="row" id="confirm"></div></dialog>
-<script type="module" src="app.mjs?v=sound1"></script></body></html>
+<script type="module" src="app.mjs?v=copy1"></script></body></html>

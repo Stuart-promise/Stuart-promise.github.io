@@ -97,7 +97,7 @@ document.getElementById("undo").onclick=()=>{
 };
 document.getElementById("check").onclick=()=>{
   checked=new Set(puzzle.values.flatMap((n,i)=>n&&!puzzle.givens[i]&&n!==puzzle.solution[i]?[i]:[]));
-  document.getElementById("solo-status").textContent=checked.size?"有 "+checked.size+" 个数字不正确，已标红。":"已填数字均正确，继续加油。";
+  document.getElementById("solo-status").textContent=checked.size?"有 "+checked.size+" 个数字不正确，已标红。":"已填数字均正确。";
   render();
 };
 document.getElementById("hint").onclick=()=>{
