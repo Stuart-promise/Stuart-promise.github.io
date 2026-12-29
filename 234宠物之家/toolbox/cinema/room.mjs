@@ -6,6 +6,7 @@ function key(parent,label,fn,width='100%',variant='subtle'){
  const el=createKey({label,width,height:44,variant,accent:'#a3402b'},fn)
  el.addEventListener('touchend',e=>{if(e.cancelable)e.preventDefault()},{passive:false})
  el.addEventListener('contextmenu',e=>e.preventDefault())
+ el.update({ariaLabel:''})
  $(parent).append(el)
  return el
 }
