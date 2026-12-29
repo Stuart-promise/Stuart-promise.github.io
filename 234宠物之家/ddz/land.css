@@ -101,8 +101,9 @@ body:not(.seated) #players .player{display:block}
 #seat-tools canvas{height:clamp(30px,7cqh,42px)!important}
 #bot-dialog{width:min(360px,92vw);padding:18px;gap:10px}
 #bot-dialog h2{font-size:19px;margin:0}
+.bot-slot>span{grid-column:1/-1}
 #bot-list{display:grid;gap:8px}
-.bot-slot{display:grid;grid-template-columns:1fr 100px;gap:10px;align-items:center;font-size:14px}
+.bot-slot{display:grid;grid-template-columns:1fr 1fr;gap:6px;align-items:center;font-size:14px}
 @media(max-width:520px){
  body:not(.seated).mj #players{grid-template-columns:repeat(2,minmax(0,1fr))}
  body:not(.seated) #players .player{padding:6px 3px}

@@ -231,6 +231,8 @@ function paintHand(){
 const editSeats=key('seat-tools','调整电脑',()=>openDialog('bot-dialog'),96)
 key('bot-close','返回牌桌',()=>closeDialog('bot-dialog'), '100%')
 const seatKeys=new Map()
+const levels={normal:'中级',hard:'高级',easy:'初级'}
+let focusLevel=null
 function seats(s){
  const done=s.phase==='finished'
  const host=s.host===s.you&&s.phase!=='playing'
@@ -257,6 +259,26 @@ function seats(s){
   if(done){
    slot.append(element('span','',title+' · '+(p?.name||'空位')))
    list.append(slot)
+  }
+  if(p?.bot&&levels[p.level]){
+   const id='level:'+i
+   if(!seatKeys.has(id)){
+    seatKeys.set(id,key(slot,'难度',()=>{
+     if(!canAct()||state.host!==state.you||state.phase==='playing'||!state.players[i]?.bot)return
+     const choices=Object.keys(levels)
+     const level=choices[(choices.indexOf(state.players[i].level)+1)%choices.length]
+     focusLevel=i
+     action('level',{seat:i,level})
+    },'100%'))
+   }
+   const control=seatKeys.get(id)
+   slot.append(control)
+   const label='难度 '+levels[p.level]+' ↻'
+   control.update({label,ariaLabel:title+' 切换难度 当前'+levels[p.level],disabled:!canAct()})
+   if(focusLevel===i&&canAct()){
+    control.focus({preventScroll:true})
+    focusLevel=null
+   }
   }
   const id=i+':'+add
   if(!seatKeys.has(id)){
