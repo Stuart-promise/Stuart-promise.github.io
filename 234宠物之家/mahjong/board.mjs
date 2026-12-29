@@ -1,5 +1,5 @@
 const $=id=>document.getElementById(id)
-const rules={classic:'经典推倒胡',self:'只许自摸',simple:'无字牌 · 不吃'}
+const rules={zhuan:'湖南转转麻将',classic:'经典推倒胡',self:'只许自摸',simple:'无字牌 · 不吃'}
 const tileName=t=>t<27?(t%9+1)+'万筒条'[Math.floor(t/9)]:'东南西北中发白'[t-27]
 function node(cls,text=''){
  const el=document.createElement('div')
@@ -12,7 +12,7 @@ export function tile(t,select,index){
  const el=document.createElement('canvas'),c=el.getContext('2d')
  const n=t%9+1
  el.width=120;el.height=162
- el.setAttribute('aria-label',tileName(t))
+ el.setAttribute('aria-label',t===null?'暗杠':tileName(t))
  let down=null
  function paint(on=false){
   c.clearRect(0,0,120,162)
@@ -22,6 +22,12 @@ export function tile(t,select,index){
   rect(0,0,120,162,13,'#557e6e')
   rect(0,0,120,155,13,'#dfc399')
   rect(0,0,120,147,13,down!==null?'#f5c879':on?'#ffe888':'#fffdf1')
+  if(t===null){
+   rect(6,6,108,135,10,'#10624e')
+   rect(16,16,88,115,8,'#5f9c7d')
+   rect(20,20,80,107,6,'#146b57')
+   return
+  }
   function word(text,size,y,color){
    c.fillStyle=color;c.textAlign='center';c.textBaseline='middle'
    c.font='bold '+size+'px KaiTi, STKaiti, serif';c.fillText(text,60,y)
@@ -70,6 +76,7 @@ export function tile(t,select,index){
  return el
 }
 function optionLabel(a){
+ if(a.startsWith('补杠')&&$('rule')&&document.body.classList.contains('hunan-table'))return '加杠 '+tileName(Number(a.slice(2)))
  if(a.startsWith('吃')){
   const t=Number(a.slice(1))
   return '吃 '+[t,t+1,t+2].map(i=>i%9+1).join('')+tileName(t).slice(-1)
@@ -80,10 +87,11 @@ let handId='',refresh
 export function renderMahjong({s,points,active,live,action,key,ready,start,picked}){
  const playing=s.phase==='playing',done=s.phase==='finished'
  const name=i=>s.players[i]?.name||'空位'
+ document.body.classList.toggle('hunan-table',!!s.match)
  $('code').textContent='房间 '+s.code+(playing||done?'':' · '+rules[s.rule])
  $('actions').replaceChildren(ready,start)
  ready.hidden=playing;start.hidden=playing||s.host!==s.you
- const label=s.players[s.you].ready?'取消准备':done?'再来一局':'准备'
+ const label=s.players[s.you].ready?'取消准备':done?(s.match?(s.match.final?'再开一场':'下一局准备'):'再来一局'):'准备'
  ready.update({label,ariaLabel:label,disabled:!active})
  start.update({disabled:!active||!s.canStart})
  $('status').textContent=!live?'正在重连…':s.paused?'等待断线玩家重连':done?
@@ -92,12 +100,26 @@ export function renderMahjong({s,points,active,live,action,key,ready,start,picke
   (s.turn===s.you?'轮到你':name(s.turn))+(s.claims?'回应':'出牌')
  $('bottom').textContent=playing||done?rules[s.rule]+' · 余 '+s.wall+' 张':''
  $('last').textContent=done?'我的积分 '+points(s.players[s.you],s,s.you):s.last&&playing?name(s.last[0])+' 打出 '+tileName(s.last[1]):''
+ if(s.match&&(playing||done)){
+  const m=s.match
+  $('bottom').textContent='转转 · '+m.number+'/'+m.config.rounds+' 局 · 余 '+s.wall+' 张'
+  if(live&&!s.paused){
+   if(done){
+    $('status').textContent=s.winner===-1?'流局':s.results.map(r=>name(r.seat)).join('、')+' '+s.results[0].method
+    $('last').textContent=(m.final?'全场结束':'下庄 · '+name(m.nextDealer))+'　累计 '+m.stats[s.you].total+' 分'
+   }else{
+    if(s.robbing)$('last').textContent=name(s.last[0])+' 加杠 '+tileName(s.last[1])
+    if(s.accepted.length)$('status').textContent=s.accepted.length+' 家已胡 · '+(s.turn===s.you?'轮到你':name(s.turn))+'回应'
+    if(s.turn===s.you&&!s.claims&&s.options.includes('自摸'))$('status').textContent='可自摸'
+   }
+  }
+ }
  $('history').replaceChildren(...s.log.slice(-4).reverse().map(l=>node('',l.text)))
  $('players').replaceChildren(...s.players.map((p,i)=>{
   const side=['self','right','across','left'][(i-s.you+4)%4]
   const seat=node('player '+side+(s.turn===i?' turn':''))
   const b=document.createElement('b'),info=document.createElement('span')
-  b.textContent=(i===s.dealer?'庄 · ':'')+name(i)+(i===s.you?'（我）':'')
+  b.textContent=(s.match?(i+1)+' · ':'')+(i===s.dealer?'庄 · ':'')+name(i)+(i===s.you?'（我）':'')
   info.textContent=!p?'等待入座':!p.online?'断线':playing?p.count+' 张 · '+points(p,s,i):
    done?points(p,s,i):(i===s.host?'房主 · ':'')+(p.ready?'已准备':'未准备')
   const badge=node('badge')
@@ -112,7 +134,7 @@ export function renderMahjong({s,points,active,live,action,key,ready,start,picke
    list.forEach((t,j)=>{
     const el=tile(t)
     if(records?.[j]?.[1]==='taken')el.className='claimed'
-    else if(!done&&i===s.last?.[0]&&j===list.length-1)el.className='latest'
+    else if(!done&&!s.robbing&&i===s.last?.[0]&&j===list.length-1)el.className='latest'
     river.append(el)
    })
    const open=node('open')
@@ -136,7 +158,7 @@ export function renderMahjong({s,points,active,live,action,key,ready,start,picke
  refresh=()=>{
   const j=[...picked][0]
   for(const c of $('hand').children)c.repaint(Number(c.dataset.index)===j)
-  $('mine').textContent=j==null?'':tileName(s.hand[j])
+  $('mine').textContent=j==null?([s.passedHu?'过胡':'',s.passedPeng?'过碰':''].filter(Boolean).join('·')):tileName(s.hand[j])
   discard?.update({disabled:!active||j==null})
  }
  for(const a of s.options||[]){

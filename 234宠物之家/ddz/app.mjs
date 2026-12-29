@@ -1,7 +1,9 @@
 import {changed,initSound,pick} from './audio.mjs?v=score1'
 const $=id=>document.getElementById(id);
-import {renderMahjong,tile} from '../mahjong/board.mjs?v=score1'
+import {renderMahjong,tile} from '../mahjong/board.mjs?v=zhuan1'
+import {setupZhuan,roomSettings,matchInfo,report} from '../mahjong/zhuan.mjs?v=1'
 const mj=document.body.classList.contains('mj')
+if(mj)setupZhuan()
 const KEY=mj?'pet234:mahjong:resume:v1':'pet234:ddz:resume:v1';
 let socket=null,state=null,credentials=null,connection='idle',generation=0,pending=null;
 let heartbeat,connectTimeout,retryTimer,actionTimeout,retryDeadline=0,retryCount=0,lastMessage=0,receivedAt=0;
@@ -58,7 +60,7 @@ function connect(mode,code){
     if(!globalThis.crypto?.getRandomValues){note('请使用支持安全随机数的新版浏览器。');return;}
     pending=null;state=null;retryDeadline=0;retryCount=0;note('');credentials=null;persist();
     code=codeOf(code);
-    connect.hello={type:'hello',version:1,mode,name,...(mj?{rule:$('rule').value}:{}),...(mode==='join'?{code}:{})};
+    connect.hello={type:'hello',version:1,mode,name,...(mj&&mode==='create'?{rule:$('rule').value,...roomSettings()}:{}),...(mode==='join'?{code}:{})};
   }else if(!credentials)return;
   ++generation;const run=generation;clearTimers();const old=socket;socket=null;if(old)old.close();
   if(mode==='resume'&&!retryDeadline)retryDeadline=Date.now()+90000;
@@ -92,8 +94,8 @@ function connect(mode,code){
       if(!welcomed||!Array.isArray(packet.players)||!Array.isArray(packet.hand))return;
       clearTimeout(connectTimeout);connection='online';retryCount=0;retryDeadline=0;
       if(pending&&packet.revision>=pending.revision+1){pending=null;clearTimeout(actionTimeout);}
-      if(state?.phase==='playing'&&packet.phase==='lobby')note(packet.log?.[packet.log.length-1]?.text||'本局已取消，三人重新准备后可开局。');
-      if(!state||state.phase!==packet.phase)note('');
+      if(state?.phase==='playing'&&packet.phase==='lobby')note(packet.log?.at(-1)?.text||'本局已取消，重新准备后可开局。')
+      else if(!state||state.phase!==packet.phase)note('')
       if(state?.revision!==packet.revision){
         if(state?.hand.join(',')!==packet.hand.join(',')||state?.phase!==packet.phase)picked.clear()
         hintIndex=0
@@ -270,6 +272,7 @@ function seats(s){
   k.update({disabled:!canAct(),ariaLabel:title+' '+label})
  })
 }
+let lastReport=''
 const showRecords=key('records','牌谱',()=>{updateDetails(state);openDialog('ledger')},63)
 key('back','返回牌桌',()=>closeDialog('ledger'),'100%')
 function points(p,s,i){
@@ -278,6 +281,8 @@ function points(p,s,i){
  return (p.points??1000)+' 分'+delta
 }
 function updateDetails(s){
+ const done=s.match&&s.phase==='finished'
+ $('ledger-title').textContent=done?(s.match.final?'全场结算':'本局结算')+' · 第 '+s.match.number+' / '+s.match.config.rounds+' 局':'本局出牌'
  const rows=s.players.map((p,i)=>{
   const row=element('section','record-row')
   row.append(element('strong','',p.name+(i===s.you?'（我）':'')+' · '+points(p,s,i)))
@@ -292,13 +297,14 @@ function updateDetails(s){
   }
   if(!trail.childElementCount)trail.textContent='尚未出牌'
   row.append(trail)
-  if(mj&&s.revealed){
+  if(mj&&s.revealed&&!s.match){
    const rest=element('div','record-cards','手牌')
    rest.append(...s.revealed[i].map(t=>tile(t)))
    row.append(rest)
   }
   return row
  })
+ if(s.match)rows.unshift(report(s,tile))
  $('details').replaceChildren(...rows)
 }
 function played(el,s,i){
@@ -328,15 +334,27 @@ function render(){
  const s=state,playing=s.phase==='playing',bidding=playing&&s.landlord==null,done=s.phase==='finished',mine=s.turn===s.you
  $('records').hidden=!playing&&!done
  if(s.saveFailed)note('积分保存失败，本局仅显示局分。')
+ const summary=s.match&&done
+ const caption=summary?'结算':'牌谱'
+ showRecords.update({label:caption,ariaLabel:caption})
+ if($('ledger').open&&playing&&lastReport)closeDialog('ledger')
+ if(!done&&(!$('ledger').open||playing))lastReport=''
  if($('ledger').open){
-  if(!playing&&!done)closeDialog('ledger')
+  if(!playing&&!done){if(!lastReport)closeDialog('ledger')}
   else updateDetails(s)
  }
  document.body.classList.toggle('seated',playing||done)
  document.body.classList.toggle('playing',playing)
  if(mj){
+  matchInfo(s)
   renderMahjong({s,points,active:canAct()&&!s.paused,live:live(),action,key,ready,start,picked})
   seats(s)
+  if(summary&&lastReport!==s.code+'-'+s.round){
+   lastReport=s.code+'-'+s.round
+   updateDetails(s)
+   openDialog('ledger')
+   $('details').scrollTop=0
+  }
   return
  }
  const name=i=>s.players[i]?.name||'空位'

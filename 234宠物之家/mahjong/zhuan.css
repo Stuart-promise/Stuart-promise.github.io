@@ -1,0 +1,41 @@
+#entry.hunan{grid-template-columns:minmax(0,1fr) minmax(390px,1.3fr);gap:4%;padding:3% 1%}
+#entry.hunan .box{padding:20px;gap:10px}
+#entry.hunan h1{font-size:clamp(34px,5vw,60px)}
+#zz-intro{border-top:1px solid #fff3;padding-top:18px;margin:24px auto 0;max-width:360px}
+#zz-intro strong{font-size:24px;color:#ffdc99;letter-spacing:2px}
+#zz-intro p{margin:6px 0}
+#hunan-fields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;border-block:1px solid #ffffff26;padding:12px 0}
+#hunan-fields label{font-size:13px;min-width:0;gap:4px;color:#e9e1c9}
+#hunan-fields select{width:100%;font-size:15px;padding:8px 3px;border-radius:7px}
+.factor-title{grid-column:1/-1;font-size:13px;color:#ecca81;padding-top:4px}
+#hunan-info{margin-bottom:12px;font-size:14px;color:#ffe8ac;line-height:1.8}
+.muted{color:#b5dbcd;font-size:13px}
+.zz-report{color:#e8f3e9;font-size:14px;line-height:1.6;overflow-wrap:anywhere}
+.zz-report h3{color:#ffe2a1;font-size:16px;margin:10px 0 6px}
+.zz-report h3:first-child{margin-top:0}
+.zz-grid{border-collapse:collapse;width:100%;text-align:center;font-variant-numeric:tabular-nums;font-size:14px}
+.zz-grid th{background:#0b2e29;color:#e8c882}
+.zz-grid th,.zz-grid td{padding:5px 3px;border-bottom:1px solid #ffffff20}
+.zz-grid td{max-width:116px;overflow-wrap:anywhere}
+.zz-grid .local{background:#ffffff10;color:#ffe7b5;font-weight:bold}
+.win-line{padding:8px 0;border-bottom:1px solid #ffffff23}
+.win-line strong,.next-dealer{color:#ffe5aa}
+.next-dealer{margin:6px 0}
+.warn{color:#ffa488}
+.final-hand strong{min-width:65px;max-width:150px}
+.final-hand canvas{width:clamp(20px,4vmax,32px)}
+.final-hand .run+.run{margin-left:5px}
+.hunan-table.seated #actions{max-width:69%;justify-content:center}
+.hunan-table.seated #actions canvas{min-width:0;flex-shrink:1}
+.hunan-table.seated #mine{font-size:clamp(10px,2.4cqh,14px)}
+@media(max-width:740px){
+ #entry.hunan{grid-template-columns:1fr;gap:16px;padding:16px 0}
+ #entry.hunan .poster,#entry.hunan .hero>p,#entry.hunan .hero>small,#entry.hunan h1{display:none}
+ #zz-intro{border:0;margin:0 auto;padding:0}
+ #entry.hunan .box{padding:14px}
+}
+@media(max-height:450px),(max-width:450px){
+ .zz-grid{font-size:12px}
+ .zz-grid th,.zz-grid td{padding:4px 2px}
+ .zz-report{font-size:13px}
+}
