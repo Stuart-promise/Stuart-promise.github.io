@@ -6,11 +6,11 @@ function node(cls,text=''){
  el.className=cls;el.textContent=text
  return el
 }
-const colors=['#0a4d47','#bd392e','#25478c']
+import {face} from './faces.mjs'
 import {pick} from '../ddz/audio.mjs?v=score1'
 export function tile(t,select,index){
  const el=document.createElement('canvas'),c=el.getContext('2d')
- const n=t%9+1
+
  el.width=120;el.height=162
  el.setAttribute('aria-label',t===null?'暗杠':tileName(t))
  let down=null
@@ -21,44 +21,14 @@ export function tile(t,select,index){
   }
   rect(0,0,120,162,13,'#557e6e')
   rect(0,0,120,155,13,'#dfc399')
-  rect(0,0,120,147,13,down!==null?'#f5c879':on?'#ffe888':'#fffdf1')
+  rect(0,0,120,147,13,down!==null?'#f5c879':on?'#ffe888':'#fffefa')
   if(t===null){
    rect(6,6,108,135,10,'#10624e')
    rect(16,16,88,115,8,'#5f9c7d')
    rect(20,20,80,107,6,'#146b57')
    return
   }
-  function word(text,size,y,color){
-   c.fillStyle=color;c.textAlign='center';c.textBaseline='middle'
-   c.font='bold '+size+'px KaiTi, STKaiti, serif';c.fillText(text,60,y)
-  }
-  if(t<9){word('一二三四五六七八九'[t],64,40,'#172a38');word('萬',66,106,colors[1])}
-  else if(t>=27){
-   if(t===33){rect(20,20,80,107,6,colors[2]);rect(28,28,64,91,3,'#fffdf1')}
-   else word('東南西北中發'[t-27],95,75,t===31?colors[1]:t===32?colors[0]:'#142d45')
-  }else{
-   const pts=[[],[[0,0]],[[0,-1],[0,1]],[[-1,-1],[0,0],[1,1]],
-    [[-1,-1],[1,-1],[-1,1],[1,1]]]
-   pts[5]=[...pts[4],[0,0]]
-   pts[6]=[...pts[4],[-1,0],[1,0]]
-   pts[7]=[[0,-1.35],[-1,-.5],[1,-.5],[-1,.38],[1,.38],[-1,1.25],[1,1.25]]
-   pts[8]=[...pts[6],[0,-1],[0,1]]
-   pts[9]=[...pts[8],[0,0]]
-   for(const [i,[x,y]] of pts[n].entries()){
-    const a=60+x*34,b=75+y*41,col=colors[(i===0&&n%2?1:(y>0?0:2))]
-    if(t<18){
-     const r=n===1?43:n<=2?24:16
-     for(const [k,color] of [[1,col],[.72,'#fffdf1'],[.57,col],[.29,colors[1]]]){
-      c.fillStyle=color;c.beginPath();c.arc(a,b,r*k,0,Math.PI*2);c.fill()
-     }
-    }else{
-     const h=n===1?94:n===7?29:36
-     rect(a-10,b-h/2,20,h,7,col);rect(a-14,b-4,28,8,4,col)
-     rect(a-5,b-h/2+4,4,h-8,2,'#ffffff9a')
-    }
-   }
-   rect(2,2,27,29,5,'#fffdf1');c.textAlign='center';c.font='bold 26px system-ui';c.fillStyle='#142d45';c.fillText(n,15,24)
-  }
+  face(c,t)
  }
  paint()
  if(!select)return el

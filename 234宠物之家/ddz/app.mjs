@@ -1,6 +1,6 @@
 import {changed,initSound,pick} from './audio.mjs?v=score1'
 const $=id=>document.getElementById(id);
-import {renderMahjong,tile} from '../mahjong/board.mjs?v=zhuan1'
+import {renderMahjong,tile} from '../mahjong/board.mjs?v=faces1'
 import {setupZhuan,roomSettings,matchInfo,report} from '../mahjong/zhuan.mjs?v=1'
 const mj=document.body.classList.contains('mj')
 if(mj)setupZhuan()
